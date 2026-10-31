@@ -156,7 +156,7 @@ export function App() {
 
         <RecordingPanel recorder={recorder} collection={collection} onSave={() => void saveCurrentTake()}
           onDiscard={takeNavigation.requestDiscard} onNext={nextWord} onEditSession={id => void editSession(id)} />
-      </div> : view === 'catalog' ? <CatalogView catalog={catalog} onTrashed={recorder.forgetTake} onEditSession={id => void editSession(id)} /> : <EvaluationView sessions={collection.sessions} onPlay={id => void catalog.select(id)} />}
+      </div> : view === 'catalog' ? <CatalogView catalog={catalog} sessions={collection.sessions} onTrashed={recorder.forgetTake} onEditSession={id => void editSession(id)} /> : <EvaluationView sessions={collection.sessions} onPlay={id => void catalog.select(id)} />}
 
       <section aria-label="Последняя запись" className="playback-dock" data-playback-dock>
         <div className="playback-heading">

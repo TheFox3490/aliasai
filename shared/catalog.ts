@@ -32,7 +32,7 @@ export interface CatalogQuery {
   offset?: number;
   limit?: number;
   trash?: boolean;
-  sessionId?: string;
+  sessionId?: string | null;
 }
 export interface CatalogPage {
   items: RecordingSummary[];

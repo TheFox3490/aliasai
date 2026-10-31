@@ -250,9 +250,10 @@ export class RecordingCatalog {
     if (!Number.isInteger(offset) || offset < 0 || !Number.isInteger(limit) || limit < 1 || limit > 200) throw new Error('Некорректная страница каталога.');
     const term = (query.query ?? '').trim().toLocaleLowerCase('ru');
     const status = query.status === 'all' ? '' : query.status ?? '';
-    if ((query.trash !== undefined && typeof query.trash !== 'boolean') || (query.sessionId !== undefined && query.sessionId !== '' && !validId(query.sessionId))) throw new Error('Некорректный фильтр сессии.');
-    const where = `WHERE instr(search_text,?)>0 AND (?='' OR reference_status=?) AND deleted_at IS ${query.trash ? 'NOT ' : ''}NULL AND (?='' OR session_id=?)`;
-    const params = [term, status, status, query.sessionId ?? '', query.sessionId ?? ''];
+    if ((query.trash !== undefined && typeof query.trash !== 'boolean') || (query.sessionId !== undefined && query.sessionId !== null && query.sessionId !== '' && !validId(query.sessionId))) throw new Error('Некорректный фильтр сессии.');
+    const sessionId = query.sessionId === undefined ? '' : query.sessionId;
+    const where = `WHERE instr(search_text,?)>0 AND (?='' OR reference_status=?) AND deleted_at IS ${query.trash ? 'NOT ' : ''}NULL AND (?='' OR session_id IS ?)`;
+    const params = [term, status, status, sessionId, sessionId];
     const rows = this.db.prepare(`SELECT r.*,s.name AS session_name,s.speaker FROM recordings r LEFT JOIN recording_sessions s ON s.id=r.session_id ${where} ORDER BY started_at DESC,r.id DESC LIMIT ? OFFSET ?`).all(...params, limit, offset) as Row[];
     return {
       items: rows.map(row => this.summary(row)),

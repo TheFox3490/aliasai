@@ -155,3 +155,22 @@ test('session condition propagation is atomic, covers trash, preserves custom ed
     assert.throws(()=>catalog.updateSession({id:session.id,expected:done.session,name:'Имя',speaker:'А',conditions:'',updateMatchingConditions:'yes'}));
   } finally { catalog.close(); }
 });
+
+test('session, unassigned, annotation, text, trash and pagination filters compose', async () => {
+  const catalog=await RecordingCatalog.open(await fixture());
+  try {
+    const a=catalog.createSession({name:'Дом',speaker:'А',conditions:'Тишина'}),b=catalog.createSession({name:'Зал',speaker:'Б',conditions:'Шум'});
+    const ids=[];for(const sid of [a.id,a.id,b.id,null,null])ids.push((await catalog.save({...request(),context:{word:'Птица',sessionId:sid}})).id);
+    catalog.update(annotation(catalog.get(ids[0]),{word:'Птица',referenceText:'птица',referenceStatus:'verified'}));
+    catalog.trash(ids[1],true);catalog.trash(ids[4],true);
+    assert.equal(catalog.list({sessionId:a.id}).total,1);assert.equal(catalog.list({sessionId:a.id,status:'verified',query:'ПТИЦА'}).total,1);
+    assert.equal(catalog.list({sessionId:b.id,status:'verified'}).total,0);
+    assert.equal(catalog.list({sessionId:null}).items[0].id,ids[3]);
+    assert.equal(catalog.list({sessionId:null,trash:true}).items[0].id,ids[4]);
+    assert.equal(catalog.list({sessionId:a.id,trash:true,status:'draft'}).items[0].id,ids[1]);
+    assert.equal(catalog.list({sessionId:'',limit:1,offset:1}).items.length,1);
+    assert.equal(catalog.list({sessionId:undefined}).total,3);
+    assert.throws(()=>catalog.list({sessionId:123}));
+    assert.throws(()=>catalog.list({sessionId:'../invalid'}));
+  } finally {catalog.close();}
+});

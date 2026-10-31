@@ -61,6 +61,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 .view-tabs button { @apply rounded px-4 text-sm text-stone-500 hover:bg-stone-200 disabled:opacity-50; height: 30px; }
 .view-tabs button[aria-selected="true"] { @apply bg-white font-medium text-teal-800 shadow-sm; }
 .catalog-sidebar { @apply border-r border-stone-200 bg-stone-50; display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: 12px; }
+.catalog-filters { display: grid; gap: 6px; margin-top: 8px; flex-shrink: 0; }
 .desktop-input { @apply rounded border border-stone-300 bg-white text-stone-800 disabled:bg-stone-100; display: block; width: 100%; height: 30px; min-width: 0; padding: 0 8px; font-size: 12px; user-select: text; }
 .catalog-list { min-height: 0; overflow-y: auto; overflow-x: hidden; flex: 1; margin: 10px -12px 0; padding-bottom: 4px; }
 .catalog-item { @apply block w-full border-b border-stone-200 text-left hover:bg-stone-100; padding: 10px 12px; }

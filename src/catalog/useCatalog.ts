@@ -13,7 +13,10 @@ export function useCatalog() {
   const [trash, setTrash] = useState(false);
   const [warnings, setWarnings] = useState<string[]>([]);
   const [search, setSearchState] = useState('');
+  const searchRef = useRef('');
   const [filter, setFilterState] = useState<CatalogQuery['status']>('all');
+  const [sessionFilter, setSessionFilterState] = useState('');
+  const initialized = useRef(false);
   const query = useRef<CatalogQuery>({ query: '', status: 'all' });
   const [loading, setLoading] = useState(false);
   const [loadingDetail, setLoadingDetail] = useState(false);
@@ -124,6 +127,33 @@ export function useCatalog() {
     finally { navigation.current = false; setLoadingDetail(false); }
   }, [flush, readSelection, publishSelection]);
 
+  const applyQuery = useCallback(async (nextQuery: CatalogQuery, preferredId?: string) => {
+    if (navigation.current) return false;
+    navigation.current = true; setLoadingDetail(true);
+    try {
+      await flush();
+      const page = await loadList(false, nextQuery, false);
+      const selected = page.items.find(item => item.id === preferredId)
+        ?? page.items.find(item => item.id === detailRef.current?.id) ?? page.items[0];
+      const keepSelection = !!selected && selected.id === detailRef.current?.id;
+      const selection = selected && !keepSelection ? await readSelection(selected.id) : null;
+      query.current = nextQuery; initialized.current = true;
+      setFilterState(nextQuery.status ?? 'all'); setTrash(nextQuery.trash ?? false);
+      setSessionFilterState(nextQuery.sessionId === null ? '__none__' : nextQuery.sessionId ?? '');
+      publishPage(page);
+      if (!keepSelection) publishSelection(selection);
+      return true;
+    } catch (err) {
+      initialized.current = true;
+      setFilterState(query.current.status ?? 'all');
+      setSessionFilterState(query.current.sessionId === null ? '__none__' : query.current.sessionId ?? '');
+      if (searchRef.current === (nextQuery.query ?? '')) {
+        searchRef.current = query.current.query ?? ''; setSearchState(searchRef.current);
+      }
+      setError(errorText(err)); return false;
+    } finally { navigation.current = false; setLoadingDetail(false); }
+  }, [flush, loadList, readSelection, publishPage, publishSelection]);
+
   const updateForm = useCallback((patch: Partial<Annotation>) => {
     formRef.current = { ...formRef.current, ...patch };
     setForm(formRef.current);
@@ -165,13 +195,12 @@ export function useCatalog() {
   }, [loadList]);
 
   useEffect(() => {
+    if (loadingDetail || (initialized.current && search === (query.current.query ?? ''))) return;
     const timer = window.setTimeout(() => {
-      void loadList().then(page => {
-        if (!detailRef.current && page.items[0]) void select(page.items[0].id);
-      }).catch(() => undefined);
+      void applyQuery({ ...query.current, query: search });
     }, 180);
     return () => clearTimeout(timer);
-  }, [search, filter, loadList, select]);
+  }, [search, loadingDetail, applyQuery]);
 
   useEffect(() => {
     const beforeClose = (event: BeforeUnloadEvent) => {
@@ -199,24 +228,12 @@ export function useCatalog() {
   }, [flush]);
 
   const onSaved = useCallback(async (id: string) => {
-    query.current = { ...query.current, trash: false };
-    setTrash(false);
-    await loadList();
-    await select(id);
-  }, [loadList, select]);
+    await applyQuery({ ...query.current, trash: false }, id);
+  }, [applyQuery]);
 
   const changeTrash = async (value: boolean) => {
     if (navigation.current || (query.current.trash ?? false) === value) return;
-    navigation.current = true; setLoadingDetail(true);
-    try {
-      await flush();
-      const nextQuery = { ...query.current, trash: value };
-      const page = await loadList(false, nextQuery, false);
-      const selection = page.items[0] ? await readSelection(page.items[0].id) : null;
-      query.current = nextQuery;
-      setTrash(value); publishPage(page); publishSelection(selection);
-    } catch (err) { setError(errorText(err)); }
-    finally { navigation.current = false; setLoadingDetail(false); }
+    await applyQuery({ ...query.current, query: search, trash: value });
   };
   const moveToTrash = async (expectedId?: string) => {
     if (!detailRef.current || navigation.current) return null;
@@ -237,12 +254,19 @@ export function useCatalog() {
   };
 
   return {
-    items, ...counts, warnings, search, filter, trash, changeTrash, moveToTrash, loading, loadingDetail, error, detail, audioBytes, audioError,
+    items, ...counts, warnings, search, filter, sessionFilter, trash, changeTrash, moveToTrash, loading, loadingDetail, error, detail, audioBytes, audioError,
     form, updateForm, isDirty, saving, closing, saveMessage, saveError, flush, select, onSaved, discard,
-    refresh: () => void loadList().catch(() => undefined),
+    refresh: () => void applyQuery({ ...query.current, query: search }),
     loadMore: () => void loadList(true).catch(() => undefined),
-    setSearch: (value: string) => { query.current = { ...query.current, query: value }; setSearchState(value); },
-    setFilter: (value: CatalogQuery['status']) => { query.current = { ...query.current, status: value }; setFilterState(value); },
+    setSearch: (value: string) => { searchRef.current = value; setSearchState(value); },
+    setFilter: (value: CatalogQuery['status']) => {
+      if (navigation.current) return;
+      setFilterState(value ?? 'all'); void applyQuery({ ...query.current, query: search, status: value ?? 'all' });
+    },
+    setSessionFilter: (value: string) => {
+      if (navigation.current) return;
+      setSessionFilterState(value); void applyQuery({ ...query.current, query: search, sessionId: value === '__none__' ? null : value });
+    },
   };
 }
 

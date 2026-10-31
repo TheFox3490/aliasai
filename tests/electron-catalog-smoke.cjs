@@ -152,6 +152,18 @@ async function run() {
   assert.equal((await js('window.aliasAI.listRecordings()')).totalAll, 2);
   console.info('PASS: legacy migration → fields → verified reference → Ctrl+S; catalog Space does not record');
 
+  slowList=true;
+  await js(`document.querySelector('[aria-label="Поиск записей"]').focus()`);
+  await input('Поиск записей','СНЕГ');
+  await waitFor(`document.querySelector('.catalog-workspace').getAttribute('aria-busy')==='true'`);
+  assert.equal(await js(`document.activeElement.getAttribute('aria-label')`),'Поиск записей');
+  await input('Поиск записей','СНЕГИРЬ');await sleep(600);
+  await waitFor(`document.querySelector('.catalog-workspace').getAttribute('aria-busy')==='false'&&document.querySelectorAll('[data-recording-id]').length===1`);
+  assert.equal(await js(`document.activeElement.getAttribute('aria-label')`),'Поиск записей');
+  assert.equal(await js(`document.querySelector('[aria-label="Поиск записей"]').value`),'СНЕГИРЬ');
+  slowList=false;await input('Поиск записей','');await waitFor(`document.querySelectorAll('[data-recording-id]').length===2`);
+  console.info('PASS: delayed live search keeps input focus and the latest typed query');
+
   await input('Поиск записей', 'СНЕГИРЬ');
   await waitFor(`document.querySelectorAll('[data-recording-id]').length===1`);
   await select('Фильтр разметки', 'verified');
@@ -236,6 +248,10 @@ async function run() {
   await input('Эталонная расшифровка', '');
   await js(`window.dispatchEvent(new KeyboardEvent('keydown',{code:'KeyS',key:'s',ctrlKey:true,bubbles:true}))`);
   await waitFor(`document.querySelector('[role="status"]').textContent.includes('заполните')`);
+  await select('Фильтр сессии','__none__');
+  await waitFor(`document.querySelector('.catalog-workspace').getAttribute('aria-busy')==='false'&&document.querySelector('[aria-label="Фильтр сессии"]').value===''`);
+  assert.equal(await js(`document.querySelector('[aria-label="Эталонная расшифровка"]').value`),'');
+  assert.equal(await js(`document.querySelector('.catalog-item-selected').dataset.recordingId`),'legacy-first');
   await click('Запись');
   await waitFor(`document.querySelector('[role="status"]').textContent.includes('заполните')`);
   assert.ok(await js(`!!document.querySelector('[aria-label="Эталонная расшифровка"]')`));

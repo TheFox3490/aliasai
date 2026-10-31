@@ -1,5 +1,5 @@
 import type { CatalogState } from './useCatalog';
-import type { ReferenceStatus } from '../../shared/catalog';
+import type { ReferenceStatus, RecordingSession } from '../../shared/catalog';
 import { useRef, useState } from 'react';
 import { AsrView } from './AsrView';
 import { TrashDialog } from './TrashDialog';
@@ -8,7 +8,7 @@ import type { TrashTarget } from './TrashDialog';
 const statusLabels: Record<ReferenceStatus, string> = { draft: 'Черновик', verified: 'Проверено по аудио', excluded: 'Исключено из оценки' };
 const date = (value: string) => new Date(value).toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
 
-export function CatalogView({ catalog, onTrashed, onEditSession }: { catalog: CatalogState; onTrashed?: (id: string) => void; onEditSession: (id: string) => void }) {
+export function CatalogView({ catalog, sessions, onTrashed, onEditSession }: { catalog: CatalogState; sessions: RecordingSession[]; onTrashed?: (id: string) => void; onEditSession: (id: string) => void }) {
   const [mode, setMode] = useState<'reference' | 'asr'>('reference');
   const [trashTarget, setTrashTarget] = useState<TrashTarget | null>(null);
   const [confirming, setConfirming] = useState(false);
@@ -28,22 +28,28 @@ export function CatalogView({ catalog, onTrashed, onEditSession }: { catalog: Ca
     } finally { confirmationPending.current = false; setConfirming(false); }
   }
   return <div className="workspace catalog-workspace" aria-busy={catalog.loadingDetail}>
-    <section aria-label="Список записей" className="catalog-sidebar" inert={catalog.loadingDetail}>
+    <section aria-label="Список записей" className="catalog-sidebar">
       <div className="flex items-center justify-between gap-2">
         <h2 className="text-sm font-semibold">Записи <span className="font-normal text-stone-400">{catalog.total}</span></h2>
         <button className="desktop-button px-2" aria-disabled={catalog.loading} onClick={() => { if (!catalog.loading) catalog.refresh(); }}>Обновить</button>
       </div>
-      <div className="editor-modes mt-2" aria-label="Раздел каталога">
+      <div className="editor-modes mt-2" aria-label="Раздел каталога" inert={catalog.loadingDetail}>
         <button aria-pressed={!catalog.trash} onClick={() => void catalog.changeTrash(false)}>Каталог</button>
         <button aria-pressed={catalog.trash} onClick={() => void catalog.changeTrash(true)}>Корзина ({catalog.trashTotal})</button>
       </div>
-      <input aria-label="Поиск записей" type="search" maxLength={300} placeholder="Слово, текст, условия…" value={catalog.search}
+      <input aria-label="Поиск записей" type="search" maxLength={300} placeholder="Слово, текст, условия…" value={catalog.search} disabled={catalog.closing}
         onChange={event => catalog.setSearch(event.target.value)} className="desktop-input mt-2" />
-      <select aria-label="Фильтр разметки" value={catalog.filter} onChange={event => catalog.setFilter(event.target.value as ReferenceStatus | 'all')}
-        className="desktop-select mt-2 w-full">
-        <option value="all">Все записи</option>
-        {Object.entries(statusLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-      </select>
+      <div className="catalog-filters" role="group" aria-label="Фильтры каталога" inert={catalog.loadingDetail}>
+        <select aria-label="Фильтр сессии" title={sessions.find(session => session.id === catalog.sessionFilter)?.name || (catalog.sessionFilter === '__none__' ? 'Записи без сессии' : 'Все сессии')}
+          value={catalog.sessionFilter} onChange={event => catalog.setSessionFilter(event.target.value)} className="desktop-select w-full">
+          <option value="">Все сессии</option><option value="__none__">Без сессии</option>
+          {sessions.map(session => <option key={session.id} value={session.id}>{session.name}</option>)}
+        </select>
+        <select aria-label="Фильтр разметки" value={catalog.filter} onChange={event => catalog.setFilter(event.target.value as ReferenceStatus | 'all')} className="desktop-select w-full">
+          <option value="all">Любая разметка</option>
+          {Object.entries(statusLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+        </select>
+      </div>
       {catalog.warnings.length > 0 && <p className="catalog-import-warning" title={catalog.warnings.join('\n')}>Не добавлены файлы: {catalog.warnings.length}. Подробности — при наведении.</p>}
       <div className="catalog-list" aria-label="Записи каталога">
         {catalog.items.map(item => <button key={item.id} data-recording-id={item.id} aria-pressed={detail?.id === item.id}
@@ -53,7 +59,7 @@ export function CatalogView({ catalog, onTrashed, onEditSession }: { catalog: Ca
           <span className="mt-1 flex justify-between gap-2 text-xs text-stone-500"><span>{date(item.startedAt)}</span><span>{item.durationSeconds.toFixed(2)} с</span></span>
           <span className={`mt-1 block text-[10px] ${item.referenceStatus === 'verified' ? 'text-teal-700' : 'text-stone-400'}`}>{statusLabels[item.referenceStatus]}</span>
         </button>)}
-        {!catalog.items.length && <p className="p-3 text-xs leading-5 text-stone-500">{catalog.loading ? 'Загрузка…' : catalog.totalAll ? 'По этому фильтру записей нет.' : 'Сделайте первую запись во вкладке «Запись».'}</p>}
+        {!catalog.items.length && <p className="p-3 text-xs leading-5 text-stone-500">{catalog.loading ? 'Загрузка…' : catalog.sessionFilter || catalog.filter !== 'all' || catalog.search.trim() ? 'По выбранным фильтрам записей нет.' : catalog.trash ? 'Корзина пуста.' : catalog.totalAll ? 'По этому фильтру записей нет.' : 'Сделайте первую запись во вкладке «Запись».'}</p>}
       </div>
       {catalog.items.length < catalog.total && <button className="desktop-button shrink-0" disabled={catalog.loading} onClick={catalog.loadMore}>Загрузить ещё ({catalog.items.length} / {catalog.total})</button>}
     </section>
