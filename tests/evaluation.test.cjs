@@ -8,6 +8,7 @@ const { RecordingCatalog } = require('../dist-electron/electron/catalog.cjs');
 const { AsrManager } = require('../dist-electron/electron/asr.cjs');
 const { EvaluationManager } = require('../dist-electron/electron/evaluation.cjs');
 const { normalize, editCounts, scoreText, summarize } = require('../dist-electron/shared/evaluation.js');
+const gigaamRevision=require('../ml/gigaam-model-lock.json').revision;
 const { encodeWav } = require('../dist-electron/shared/wav.js');
 const root = path.resolve(__dirname, '..'), revision = require('../ml/model-lock.json').revision;
 const request = () => ({ wav: new Uint8Array(encodeWav([new Float32Array(4800).fill(.1)], 48000)),
@@ -90,6 +91,28 @@ test('sequential batch freezes references and aggregates only verified samples, 
   evaluation.dispose(); manager.dispose(); catalog.close();
   const reopened = await RecordingCatalog.open(dir), restartedAsr = new AsrManager(reopened, root), restarted = new EvaluationManager(reopened, restartedAsr);
   try { assert.deepEqual(restarted.get(started.id), report); } finally { restarted.dispose(); restartedAsr.dispose(); reopened.close(); }
+});
+
+test('model-specific latest and new batches never substitute another model; reports survive restart', async () => {
+  const {catalog,dir,ids,update}=await fixture();update(ids[0],'эталон');
+  const manager=new AsrManager(catalog,root,model=>({transcribe:async()=>({...result(model==='gigaam-v3-ctc'?'эталон':'другой текст'),environment:{modelRevision:model==='gigaam-v3-ctc'?gigaamRevision:revision}}),dispose(){}}));
+  const evaluation=new EvaluationManager(catalog,manager);
+  let gigaReport,whisperReport;
+  try {
+    const whisper=await manager.transcribe(ids[0],8);
+    const missing=evaluation.start({ids:[ids[0]],profile:'ru-basic-v1',threads:8,mode:'latest',model:'gigaam-v3-ctc'});await wait(()=>!evaluation.status());
+    assert.equal(evaluation.get(missing.id).items[0].status,'skipped');
+    const started=evaluation.start({ids:[ids[0]],profile:'ru-basic-v1',threads:8,mode:'new',model:'gigaam-v3-ctc'});await wait(()=>!evaluation.status());
+    gigaReport=evaluation.get(started.id);assert.equal(summarize(gigaReport).wer,0);assert.equal(gigaReport.config.model,'gigaam-v3-ctc');
+    assert.notEqual(gigaReport.items[0].runId,whisper.id);
+    const old=evaluation.start({ids:[ids[0]],profile:'ru-basic-v1',threads:8,mode:'latest'});await wait(()=>!evaluation.status());
+    whisperReport=evaluation.get(old.id);assert.equal(whisperReport.items[0].runId,whisper.id);assert.ok(summarize(whisperReport).wer>0);
+    assert.throws(()=>evaluation.start({ids,profile:'ru-basic-v1',threads:8,mode:'new',model:'__proto__'}),/Неизвестная/);
+    assert.equal(catalog.get(ids[0]).referenceText,'эталон');
+  } finally {evaluation.dispose();manager.dispose();catalog.close();}
+  const reopened=await RecordingCatalog.open(dir), asr=new AsrManager(reopened,root), reports=new EvaluationManager(reopened,asr);
+  try {assert.deepEqual(reports.get(gigaReport.id),gigaReport);assert.deepEqual(reports.get(whisperReport.id),whisperReport);}
+  finally {reports.dispose();asr.dispose();reopened.close();}
 });
 
 test('latest mode includes the latest failed matching attempt, and reports missing settings explicitly', async () => {

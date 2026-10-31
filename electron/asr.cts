@@ -4,7 +4,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import type { RecordingCatalog } from './catalog.cjs';
-import type { AsrConfig, AsrResult, AsrRun, AsrStatus } from '../shared/asr.js';
+import { isAsrModel } from '../shared/asr.js';
+import type { AsrConfig, AsrModel, AsrResult, AsrRun, AsrStatus } from '../shared/asr.js';
 
 export interface AsrEngine {
   transcribe(input: { requestId: string; audioPath: string; sha256: string; threads: 4 | 8 }, phase: (value: AsrStatus['phase']) => void): Promise<AsrResult>;
@@ -16,15 +17,17 @@ export class PythonAsrEngine implements AsrEngine {
   private ready: Promise<void> | null = null;
   private pending: { id: string; resolve: (value: AsrResult) => void; reject: (error: Error) => void; phase: (value: AsrStatus['phase']) => void } | null = null;
   private rejectReady: ((error: Error) => void) | null = null;
-  constructor(private root: string) {}
+  constructor(private root: string, private model: AsrModel = 'whisper-small') {}
 
   private start() {
     if (this.ready) return this.ready;
     const python = path.join(this.root, '.venv', process.platform === 'win32' ? 'Scripts/python.exe' : 'bin/python');
     if (!existsSync(python)) throw new Error('Python ASR не подготовлен. Выполните настройку из README.');
-    if (!existsSync(path.join(this.root, '.models/faster-whisper-small/model.bin'))) throw new Error('Локальная Whisper small не загружена. Подготовьте модель по README.');
-    const child = spawn(python, ['-u', path.join(this.root, 'ml/asr_worker.py'), '--model-dir', path.join(this.root, '.models/faster-whisper-small'),
-      '--lock-file', path.join(this.root, 'ml/model-lock.json')], {
+    const gigaam = this.model === 'gigaam-v3-ctc';
+    const modelDir = gigaam ? '.models/gigaam-v3-ctc-int8' : '.models/faster-whisper-small';
+    if (!existsSync(path.join(this.root, modelDir, gigaam ? 'v3_ctc.int8.onnx' : 'model.bin'))) throw new Error('Локальная модель ASR не загружена. Подготовьте выбранную модель по README.');
+    const child = spawn(python, ['-u', path.join(this.root, gigaam ? 'ml/gigaam_worker.py' : 'ml/asr_worker.py'), '--model-dir', path.join(this.root, modelDir),
+      '--lock-file', path.join(this.root, gigaam ? 'ml/gigaam-model-lock.json' : 'ml/model-lock.json')], {
       cwd: this.root, windowsHide: true, stdio: 'pipe',
       env: { ...process.env, PYTHONUTF8: '1', PYTHONUNBUFFERED: '1', HF_HUB_OFFLINE: '1', HF_HUB_DISABLE_TELEMETRY: '1', TOKENIZERS_PARALLELISM: 'false' },
     });
@@ -90,25 +93,30 @@ export class PythonAsrEngine implements AsrEngine {
 
 export class AsrManager {
   private engine: AsrEngine | null = null;
+  private engineModel: AsrModel | null = null;
   private active: { id: string; recordingId: string; started: number; timer: ReturnType<typeof setTimeout>; resolve: (run: AsrRun) => void; reject: (error: unknown) => void } | null = null;
   private phase: AsrStatus['phase'] = 'idle';
   constructor(private catalog: RecordingCatalog, private root: string,
-    private createEngine: () => AsrEngine = () => new PythonAsrEngine(root), private timeoutMs = 180000) { catalog.recoverAsr(); }
+    private createEngine: (model: AsrModel) => AsrEngine = model => new PythonAsrEngine(root, model), private timeoutMs = 180000) { catalog.recoverAsr(); }
 
   status(): AsrStatus { return { busy: !!this.active, phase: this.phase, recordingId: this.active?.recordingId ?? null, runId: this.active?.id ?? null }; }
 
-  configuration(threads: 4 | 8): AsrConfig {
+  configuration(threads: 4 | 8, model: AsrModel = 'whisper-small'): AsrConfig {
     if (![4, 8].includes(threads)) throw new Error('Можно выбрать 4 или 8 потоков CPU.');
+    if (!isAsrModel(model)) throw new Error('Неизвестная модель ASR.');
     let revision = 'not-prepared';
-    try { revision = JSON.parse(readFileSync(path.join(this.root, 'ml/model-lock.json'), 'utf8')).revision; } catch { /* A failed setup attempt will still be recorded. */ }
+    try { revision = JSON.parse(readFileSync(path.join(this.root, model === 'gigaam-v3-ctc' ? 'ml/gigaam-model-lock.json' : 'ml/model-lock.json'), 'utf8')).revision; } catch { /* A failed setup attempt will still be recorded. */ }
+    if (model === 'gigaam-v3-ctc') return { pipeline: 'gigaam-v3-ctc-onnx-int8-v1', model, repository: 'istupakov/gigaam-v3-onnx', revision,
+      device: 'cpu', computeType: 'int8', cpuThreads: threads, language: 'ru', decoder: 'ctc-greedy', runtime: 'onnx-asr-0.12.0',
+      preprocessing: 'pyav-16000-mono+gigaam-v3-numpy-v1', vadFilter: false, timeoutMs: this.timeoutMs };
     return { pipeline: 'faster-whisper-small-cpu-v1', model: 'small', repository: 'Systran/faster-whisper-small', revision,
       device: 'cpu', computeType: 'int8', cpuThreads: threads, language: 'ru', beamSize: 1, temperature: 0,
       conditionOnPreviousText: false, vadFilter: false, timeoutMs: this.timeoutMs };
   }
 
-  transcribe(recordingId: string, threads: 4 | 8): Promise<AsrRun> {
+  transcribe(recordingId: string, threads: 4 | 8, model: AsrModel = 'whisper-small'): Promise<AsrRun> {
     if (this.active) throw new Error('Уже выполняется распознавание. Дождитесь результата или остановите его.');
-    const config = this.configuration(threads);
+    const config = this.configuration(threads, model);
     const source = this.catalog.get(recordingId);
     const run = this.catalog.beginAsr(recordingId, config);
     this.phase = 'starting';
@@ -118,7 +126,8 @@ export class AsrManager {
       void (async () => {
         await this.catalog.audio(recordingId); // Verify the source; the worker verifies and reads its own immutable byte snapshot again.
         if (this.active !== job) return;
-        this.engine ??= this.createEngine();
+        if (this.engine && this.engineModel !== model) { this.engine.dispose(); this.engine = null; }
+        this.engine ??= this.createEngine(model); this.engineModel = model;
         const result = await this.engine.transcribe({ requestId: run.id, audioPath: source.wavPath, sha256: source.sha256, threads }, phase => {
           if (this.active === job) this.phase = phase;
         });

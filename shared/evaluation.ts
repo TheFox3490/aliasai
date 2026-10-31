@@ -1,4 +1,4 @@
-import type { AsrConfig } from './asr.js';
+import type { AsrConfig, AsrModel } from './asr.js';
 import type { RecordingDetail } from './catalog.js';
 
 export type MetricProfile = 'ru-basic-v1' | 'verbatim-v1';
@@ -17,7 +17,7 @@ export interface EvaluationReport {
   id: string; createdAt: string; finishedAt: string | null; status: 'running' | 'completed' | 'cancelled' | 'interrupted';
   profile: MetricProfile; rules: string; config: AsrConfig; mode: 'new' | 'latest'; items: EvaluationItem[];
 }
-export interface EvaluationRequest { ids: string[]; profile: MetricProfile; threads: 4 | 8; mode: 'new' | 'latest' }
+export interface EvaluationRequest { ids: string[]; profile: MetricProfile; threads: 4 | 8; mode: 'new' | 'latest'; model?: AsrModel }
 
 export function normalize(text: string, profile: MetricProfile): string {
   const nfc = text.normalize('NFC');

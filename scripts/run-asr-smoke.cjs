@@ -3,10 +3,12 @@ const { spawn } = require('node:child_process');
 const { mkdirSync, writeFileSync, readFileSync, readdirSync, existsSync } = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
+const { DatabaseSync } = require('node:sqlite');
 const { RecordingCatalog } = require('../dist-electron/electron/catalog.cjs');
 const { inspectWav } = require('../dist-electron/shared/wav.js');
 const root = path.resolve(__dirname, '..');
-const profile = path.join(root, 'artifacts', `asr-smoke-${Date.now()}`);
+const gigaam = process.argv.includes('--gigaam');
+const profile = path.join(root, 'artifacts', `${gigaam ? 'gigaam' : 'asr'}-smoke-${Date.now()}`);
 const env = { ...process.env };
 delete env.ELECTRON_RUN_AS_NODE;
 function run(stage) {
@@ -17,9 +19,16 @@ function run(stage) {
   });
 }
 (async () => {
-  if (!existsSync(path.join(root, '.models/faster-whisper-small/model.bin'))) throw new Error('Prepare the real model first: see README');
-  const sourceDir = process.argv[2] || path.join(process.env.APPDATA, 'aliasai', 'recordings');
-  const candidates = readdirSync(sourceDir).filter(name => name.endsWith('.wav') && existsSync(path.join(sourceDir, name.replace(/\.wav$/, '.json'))))
+  if (!existsSync(path.join(root, gigaam ? '.models/gigaam-v3-ctc-int8/v3_ctc.int8.onnx' : '.models/faster-whisper-small/model.bin'))) throw new Error('Prepare the real model first: see README');
+  const sourceDir = process.argv.slice(2).find(arg => arg !== '--gigaam') || path.join(process.env.APPDATA, 'aliasai', 'recordings');
+  let activeFiles = null;
+  const sourceDatabase = path.join(sourceDir, '..', 'catalog.sqlite');
+  if (existsSync(sourceDatabase)) {
+    const db = new DatabaseSync(sourceDatabase, { readOnly: true });
+    try { activeFiles = new Set(db.prepare('SELECT wav_filename FROM recordings WHERE deleted_at IS NULL').all().map(row => row.wav_filename)); }
+    finally { db.close(); }
+  }
+  const candidates = readdirSync(sourceDir).filter(name => (!activeFiles || activeFiles.has(name)) && name.endsWith('.wav') && existsSync(path.join(sourceDir, name.replace(/\.wav$/, '.json'))))
     .map(name => ({ name, duration: inspectWav(new Uint8Array(readFileSync(path.join(sourceDir, name)))).durationSeconds })).sort((a, b) => a.duration - b.duration);
   if (!candidates.length) throw new Error('Record at least one short WAV before the real ASR smoke test');
   const wav = readFileSync(path.join(sourceDir, candidates[0].name));
@@ -33,7 +42,7 @@ function run(stage) {
   catalog.update({ id: verified.id, expectedRevision: 0, word: 'Контроль', conditions: 'Изолированный тест ASR', referenceText: 'Ручной эталон — не менять.', referenceStatus: 'verified' });
   const draft = await catalog.save({ wav, metadata });
   catalog.close();
-  writeFileSync(path.join(profile, 'fixture.json'), JSON.stringify({ verifiedId: verified.id, draftId: draft.id }));
+  writeFileSync(path.join(profile, 'fixture.json'), JSON.stringify({ verifiedId: verified.id, draftId: draft.id, model: gigaam ? 'gigaam-v3-ctc' : 'whisper-small' }));
   await run('recognize');
   await run('restart');
   assert.deepEqual(readFileSync(path.join(sourceDir, candidates[0].name)), wav);

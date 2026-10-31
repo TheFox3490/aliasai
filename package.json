@@ -15,6 +15,7 @@
     "test:audio-smoke": "npm run build && node scripts/run-audio-smoke.cjs",
     "test:catalog-smoke": "npm run build && node scripts/run-catalog-smoke.cjs",
     "test:asr-smoke": "npm run build && node scripts/run-asr-smoke.cjs",
+    "test:gigaam-smoke": "npm run build && node scripts/run-asr-smoke.cjs --gigaam",
     "test:workflow-smoke": "npm run build && node scripts/run-workflow-smoke.cjs",
     "test:take-smoke": "npm run build && node scripts/run-take-smoke.cjs",
     "test:session-smoke": "npm run build && node scripts/run-session-smoke.cjs"

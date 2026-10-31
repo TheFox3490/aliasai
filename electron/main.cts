@@ -10,6 +10,7 @@ import type { AnnotationUpdate, CatalogQuery, SessionInput, SessionUpdate } from
 import { AsrManager } from './asr.cjs';
 import { EvaluationManager } from './evaluation.cjs';
 import type { EvaluationRequest } from '../shared/evaluation.js';
+import type { AsrModel } from '../shared/asr.js';
 
 const pagePath = path.join(__dirname, '../../dist/index.html');
 const pageUrl = pathToFileURL(pagePath).href;
@@ -105,7 +106,7 @@ void app.whenReady().then(async () => {
   ipcMain.handle('catalog:get', (event, id: string) => { assertSender(event); return catalog.get(id); });
   ipcMain.handle('catalog:audio', (event, id: string) => { assertSender(event); return catalog.audio(id); });
   ipcMain.handle('catalog:update', (event, update: AnnotationUpdate) => { assertSender(event); return catalog.update(update); });
-  ipcMain.handle('asr:transcribe', (event, id: string, threads: 4 | 8) => { assertSender(event); if (evaluation.status()) throw new Error('Сначала завершите пакетную оценку.'); return asr.transcribe(id, threads); });
+  ipcMain.handle('asr:transcribe', (event, id: string, threads: 4 | 8, model?: AsrModel) => { assertSender(event); if (evaluation.status()) throw new Error('Сначала завершите пакетную оценку.'); return asr.transcribe(id, threads, model); });
   ipcMain.handle('asr:list', (event, id: string, offset?: number) => { assertSender(event); return catalog.listAsr(id, offset); });
   ipcMain.handle('asr:status', (event) => { assertSender(event); return asr.status(); });
   ipcMain.handle('asr:cancel', (event) => { assertSender(event); if (evaluation.status()) evaluation.cancel(); else asr.stop(); });

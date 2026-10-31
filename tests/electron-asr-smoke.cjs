@@ -5,10 +5,12 @@ const assert = require('node:assert/strict');
 const profile = process.argv[2];
 const stage = process.argv[3];
 const fixture = JSON.parse(readFileSync(path.join(profile, 'fixture.json'), 'utf8'));
+const model = fixture.model ?? 'whisper-small';
+async function select(label,value) { await js(`{const s=document.querySelector('[aria-label=${JSON.stringify(label)}]');s.value=${JSON.stringify(value)};s.dispatchEvent(new Event('change',{bubbles:true}));}`); await js('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))'); }
 app.setPath('userData', profile);
 let win;
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
-const js = code => win.webContents.executeJavaScript(code, true);
+const js = code => win.webContents.executeJavaScript(code, true).catch(error => { console.error('Renderer script failed:',code); throw error; });
 async function waitFor(code, timeout = 45000) {
   const end = Date.now() + timeout;
   while (Date.now() < end) { if (await js(code)) return; await sleep(70); }
@@ -38,6 +40,7 @@ async function run() {
   await waitFor(`document.querySelector('[aria-label="Объясняемое слово"]')?.value==='Контроль'`);
   await click('ASR');
   await waitFor(`!!document.querySelector('[aria-label="ASR-черновик"]')`);
+  await select('Модель ASR', model);
   if (stage === 'restart') {
     const history = await js(`window.aliasAI.listAsrRuns(${JSON.stringify(fixture.verifiedId)})`);
     assert.equal(history.total, 4);
@@ -58,7 +61,8 @@ async function run() {
   assert.equal(cold.status, 'succeeded', cold.error);
   assert.equal(cold.config.cpuThreads, 8);
   assert.equal(cold.coldModel, true);
-  assert.equal(cold.environment.effectiveDecoding.initial_prompt, null);
+  if(model==='whisper-small')assert.equal(cold.environment.effectiveDecoding.initial_prompt, null);
+  else {assert.equal(cold.config.model,model);assert.equal(cold.environment.effectiveDecoding.decoder,'ctc-greedy');assert.deepEqual(cold.environment.providers,['CPUExecutionProvider']);}
   assert.equal(cold.environment.effectiveDecoding.hotwords, null);
   assert.ok(/[А-Яа-яЁё]/.test(cold.text), 'UTF-8 Russian result must cross the worker/IPC boundary intact');
   assert.equal(await js(`Array.from(document.querySelectorAll('button')).find(b=>b.textContent.trim()==='В черновик').disabled`), true);
@@ -103,6 +107,30 @@ async function run() {
   assert.equal(layout.height, layout.viewport);
   writeFileSync(path.join(profile, 'asr-minimum.png'), (await win.webContents.capturePage()).toPNG());
   console.info('PASS: ASR controls/history/output/player fit the minimum window without page scrolling');
+  if(model==='gigaam-v3-ctc') {
+    // The explicit draft-copy remounts the ASR panel; test both real engine switches.
+    await select('Модель ASR','whisper-small');await click('Распознать');
+    const whisper=await completed(fixture.draftId,2);assert.equal(whisper.status,'succeeded',whisper.error);assert.equal(whisper.config.model,'small');
+    await select('Модель ASR',model);await click('Распознать');
+    const back=await completed(fixture.draftId,3);assert.equal(back.status,'succeeded',back.error);assert.equal(back.config.model,model);assert.equal(back.coldModel,true);
+    const options=await js(`document.querySelector('[aria-label="История ASR"]').textContent`);assert.match(options,/GigaAM/);assert.match(options,/Whisper/);
+    await click('Оценка');await waitFor(`document.querySelectorAll('.evaluation-candidate').length===2`);
+    await click('Выбрать загруженные');await waitFor(`Array.from(document.querySelectorAll('button')).some(b=>b.textContent.trim()==='Начать (2)'&&!b.disabled)`);
+    await select('Модель оценки',model);await select('Режим оценки','latest');await click('Начать (2)');
+    await waitFor(`window.aliasAI.getEvaluationStatus().then(id=>!id)`);
+    await waitFor(`Array.from(document.querySelectorAll('button')).some(b=>b.textContent.trim()==='Начать (2)'&&!b.disabled)`);
+    const g=await js(`window.aliasAI.listEvaluations().then(r=>window.aliasAI.getEvaluation(r[0].id))`);
+    assert.equal(g.config.model,model);assert.equal(g.items.find(i=>i.source.id===fixture.verifiedId).status,'failed');
+    await select('Модель оценки','whisper-small');await click('Начать (2)');await waitFor(`window.aliasAI.getEvaluationStatus().then(id=>!id)`);
+    await waitFor(`Array.from(document.querySelectorAll('button')).some(b=>b.textContent.trim()==='Начать (2)'&&!b.disabled)`);
+    const w=await js(`window.aliasAI.listEvaluations().then(r=>window.aliasAI.getEvaluation(r[0].id))`);
+    assert.equal(w.config.model,'small');assert.equal(w.items.find(i=>i.source.id===fixture.verifiedId).status,'skipped');
+    await sleep(1200);
+    const fit=await js(`(()=>{const dock=document.querySelector('[data-playback-dock]').getBoundingClientRect();return {h:innerHeight,body:document.body.scrollHeight,outside:Array.from(document.querySelectorAll('.evaluation-panel select,.evaluation-panel button,.evaluation-panel textarea,.evaluation-results')).filter(e=>!e.parentElement.closest('.evaluation-results')).filter(e=>e.getBoundingClientRect().bottom>dock.top+1).map(e=>e.getAttribute('aria-label')||e.textContent)};})()`);
+    assert.equal(fit.h,fit.body);assert.deepEqual(fit.outside,[],JSON.stringify(fit));
+    writeFileSync(path.join(profile,'evaluation-models-minimum.png'),(await win.webContents.capturePage()).toPNG());
+    console.info('PASS: real GigaAM→Whisper→GigaAM switching, labeled history, isolated latest batches and minimum evaluation layout');
+  }
   win.close();
 }
 setTimeout(() => { console.error('Real ASR smoke timed out'); app.exit(1); }, 120000).unref();

@@ -1,7 +1,7 @@
 import type { SaveRecordingRequest, SavedRecording } from './recording.js';
 import type { AnnotationUpdate, CatalogPage, CatalogQuery, RecordingDetail, RecordingSession, SessionInput, SessionUpdate, SessionUpdateResult } from './catalog.js';
 import type { EvaluationReport, EvaluationRequest } from './evaluation.js';
-import type { AsrRun, AsrRunPage, AsrStatus } from './asr.js';
+import type { AsrModel, AsrRun, AsrRunPage, AsrStatus } from './asr.js';
 
 export interface RuntimeInfo {
   platform: string;
@@ -19,7 +19,7 @@ export interface AliasApi {
   readRecordingAudio: (id: string) => Promise<Uint8Array>;
   updateAnnotation: (update: AnnotationUpdate) => Promise<RecordingDetail>;
   takeUnloadAction: () => Promise<'close' | 'reload'>;
-  transcribeRecording: (id: string, threads: 4 | 8) => Promise<AsrRun>;
+  transcribeRecording: (id: string, threads: 4 | 8, model?: AsrModel) => Promise<AsrRun>;
   listAsrRuns: (id: string, offset?: number) => Promise<AsrRunPage>;
   getAsrStatus: () => Promise<AsrStatus>;
   cancelAsr: () => Promise<void>;

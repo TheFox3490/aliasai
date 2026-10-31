@@ -10,6 +10,7 @@ const { encodeWav } = require('../dist-electron/shared/wav.js');
 const root = path.resolve(__dirname, '..');
 const revision = require('../ml/model-lock.json').revision;
 const result = () => ({ text: 'Результат распознавания', modelLoadMs: 10, inferenceMs: 20, coldModel: false, environment: { test: true, modelRevision: revision }, segments: [] });
+const gigaamRevision = require('../ml/gigaam-model-lock.json').revision;
 
 async function fixture() {
   const dir = path.join(root, 'artifacts', `asr-unit-${randomUUID()}`);
@@ -21,6 +22,26 @@ async function fixture() {
       trackSettings: { sampleRate: 48000 }, audioContextSampleRate: 48000 } });
   return { catalog, sample, dir };
 }
+
+test('model switching replaces the resident engine; configs/history stay separate and old Whisper identity is stable', async () => {
+  const { catalog, sample } = await fixture();
+  const created=[], disposed=[], seen=[];
+  const manager=new AsrManager(catalog,root,model=>{
+    created.push(model);return {transcribe:async input=>{seen.push(input);return {...result(),environment:{modelRevision:model==='gigaam-v3-ctc'?gigaamRevision:revision}};},dispose(){disposed.push(model);}};
+  });
+  try {
+    const oldConfig={pipeline:'faster-whisper-small-cpu-v1',model:'small',repository:'Systran/faster-whisper-small',revision,device:'cpu',computeType:'int8',cpuThreads:8,language:'ru',beamSize:1,temperature:0,conditionOnPreviousText:false,vadFilter:false,timeoutMs:180000};
+    assert.equal(JSON.stringify(manager.configuration(8)),JSON.stringify(oldConfig));
+    for(const model of ['whisper-small','gigaam-v3-ctc','gigaam-v3-ctc','whisper-small'])assert.equal((await manager.transcribe(sample.id,8,model)).status,'succeeded');
+    assert.deepEqual(created,['whisper-small','gigaam-v3-ctc','whisper-small']);
+    assert.deepEqual(disposed,['whisper-small','gigaam-v3-ctc']);
+    assert.equal(catalog.listAsr(sample.id).items.filter(r=>r.config.model==='gigaam-v3-ctc').length,2);
+    assert.throws(()=>manager.transcribe(sample.id,8,'unknown'),/Неизвестная/);
+    assert.throws(()=>manager.configuration(8,null),/Неизвестная/);
+    assert.equal(catalog.listAsr(sample.id).total,4);
+    for(const input of seen)assert.deepEqual(Object.keys(input).sort(),['audioPath','requestId','sha256','threads']);
+  } finally {manager.dispose();catalog.close();}
+});
 
 test('ASR runs are separate from verified references; only audio identity/settings reach the resident worker', async () => {
   const { catalog, sample } = await fixture();

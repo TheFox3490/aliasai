@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { AsrRun, AsrStatus } from '../../shared/asr';
+import type { AsrModel, AsrRun, AsrStatus } from '../../shared/asr';
 import { errorText } from './useCatalog';
 
 export function useAsr(recordingId: string | undefined) {
@@ -7,6 +7,7 @@ export function useAsr(recordingId: string | undefined) {
   const [total, setTotal] = useState(0);
   const [selectedId, setSelectedId] = useState('');
   const [threads, setThreads] = useState<4 | 8>(8);
+  const [model, setModel] = useState<AsrModel>('whisper-small');
   const [status, setStatus] = useState<AsrStatus>({ busy: false, phase: 'idle', recordingId: null, runId: null });
   const [submitting, setSubmitting] = useState(false);
   const [message, setMessage] = useState('');
@@ -55,7 +56,7 @@ export function useAsr(recordingId: string | undefined) {
     if (!id || submitting || status.busy) return;
     setSubmitting(true); setMessage('');
     try {
-      const run = await window.aliasAI.transcribeRecording(id, threads);
+      const run = await window.aliasAI.transcribeRecording(id, threads, model);
       if (id === currentId.current) {
         await refresh(false, run.id);
         setMessage(run.status === 'succeeded' ? 'ASR-черновик сохранён отдельно от эталона.' : run.error);
@@ -65,7 +66,7 @@ export function useAsr(recordingId: string | undefined) {
   }
 
   return { runs, total, selected: runs.find(run => run.id === selectedId) ?? null, selectedId, setSelectedId,
-    threads, setThreads, status, busy: submitting || status.busy, message, transcribe,
+    threads, setThreads, model, setModel, status, busy: submitting || status.busy, message, transcribe,
     refresh: () => void refresh(), loadMore: () => void refresh(true),
     cancel: () => void window.aliasAI.cancelAsr().catch(error => setMessage(errorText(error))) };
 }

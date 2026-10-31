@@ -1,0 +1,22 @@
+{
+  "repository": "istupakov/gigaam-v3-onnx",
+  "revision": "322c3b29492673eb7d0b434bfa9dfb8653e34d02",
+  "files": {
+    "config.json": {
+      "bytes": 135,
+      "sha256": "0641fcf73f4af791c73f05083e38a658ff5dcbee3534a0c61396c10f4b97f0fe"
+    },
+    "v3_ctc.int8.onnx": {
+      "bytes": 224721181,
+      "sha256": "ceb61454e2e1a2dec5872cbac1de0fe0a4271d1148f6b26b5bda53ff30a12acd"
+    },
+    "v3_vocab.txt": {
+      "bytes": 198,
+      "sha256": "a9143c30844d3c0bee3e9e927e4084774eb1b9eeaafc473b2c4521e4911a7c07"
+    },
+    "LICENSE.txt": {
+      "bytes": 1070,
+      "sha256": "f00de6715714c7a63d08639cdbfaa40224eefc407302614bd19f1a8b98c875aa"
+    }
+  }
+}

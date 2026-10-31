@@ -3,6 +3,7 @@ import { setImmediate } from 'node:timers/promises';
 import type { RecordingCatalog } from './catalog.cjs';
 import type { AsrManager } from './asr.cjs';
 import type { AsrRun } from '../shared/asr.js';
+import { configModel } from '../shared/asr.js';
 import type { EvaluationReport, EvaluationRequest } from '../shared/evaluation.js';
 import { profileRules, scoreText } from '../shared/evaluation.js';
 
@@ -37,7 +38,7 @@ export class EvaluationManager {
     if (this.active || this.asr.status().busy) throw new Error('Дождитесь завершения текущего распознавания.');
     if (!input || !Array.isArray(input.ids) || !input.ids.length || input.ids.length > 500 || new Set(input.ids).size !== input.ids.length
       || !Object.hasOwn(profileRules, input.profile) || !['new', 'latest'].includes(input.mode)) throw new Error('Выберите от 1 до 500 разных записей и профиль оценки.');
-    const config = this.asr.configuration(input.threads);
+    const config = this.asr.configuration(input.threads, input.model);
     const sources = input.ids.map(id => this.catalog.get(id));
     if (sources.some(source => source.deletedAt)) throw new Error('Восстановите записи из корзины перед оценкой.');
     const report: EvaluationReport = { id: randomUUID(), createdAt: new Date().toISOString(), finishedAt: null, status: 'running',
@@ -60,8 +61,8 @@ export class EvaluationManager {
       try {
         let run: AsrRun | undefined;
         if (report.mode === 'new') {
-          if (JSON.stringify(this.asr.configuration(report.config.cpuThreads)) !== JSON.stringify(report.config)) throw new Error('Настройки модели изменились после начала пакета.');
-          const job = this.asr.transcribe(item.source.id, report.config.cpuThreads);
+          if (JSON.stringify(this.asr.configuration(report.config.cpuThreads, configModel(report.config))) !== JSON.stringify(report.config)) throw new Error('Настройки модели изменились после начала пакета.');
+          const job = this.asr.transcribe(item.source.id, report.config.cpuThreads, configModel(report.config));
           item.runId = this.asr.status().runId; this.save(report);
           run = await job;
         } else {
