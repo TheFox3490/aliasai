@@ -730,6 +730,50 @@ isMenuBarVisible=false и content size тот же; прежние провер�
 Обычное приложение перезапущено в подготовке, mic off; Alt+Shift проверен через
 Windows UI, File/Edit не появляются. Ctrl+R через старое native menu больше нет.
 
+### 7.9. Редактирование сессий — 2026-10-31
+
+Пользователь попросил редактировать название (главное), говорящего и условия,
+и подобрать место в интерфейсе. Добавлены SVG-карандаши рядом с выбором сессии
+в подготовке и рядом с названием сессии выбранного WAV в каталоге.
+Общая `SessionDialog.tsx` для create/edit вынесена в корень App: prefilled fields,
+Save/Cancel/Escape, name autofocus/select, inline validation, busy/ref guard.
+PTT блокируется при открытии/загрузке формы; текущие слово и выбранный session ID
+при edit сохраняются. В каталоге перед открытием выполняется flush аннотации,
+после edit перечитывается выбранная запись без замены audio. Новая сессия всё ещё
+выбирается автоматически и очищает поле слова, как до этого.
+
+- Новый ограниченный sessions:update IPC с прежним main-frame sender guard.
+  SessionUpdate содержит ID, новые поля, expected snapshot name/speaker/conditions
+  и updateMatchingConditions. Backend валидирует ID/типы/длины, имя не пустое.
+  BEGIN IMMEDIATE + сравнение expected защищают от stale overwrite. Схема БД3
+  не менялась: revision/новая таблица для простой правки не понадобились.
+- Имя/говорящий — live-метаданные сессии, меняются у всех связанных примеров,
+  включая trash. Перестраивается search_text каждого источника, чтобы поиск
+  и фильтр по прежнему ID работали после переименования. ID/createdAt не меняются.
+- Новые условия по умолчанию только для будущих WAV. Явный checkbox позволяет
+  заменить условия у существующих записей, где conditions == previous session
+  default. Индивидуальные и исторические отличающиеся значения остаются.
+  При изменении conditions увеличиваются annotation revision/updatedAt; это
+  защищает от stale autosave. При rename/speaker-only revision аннотации прежняя.
+  Эталоны/статусы, source hashes, raw WAV/JSON, asr_runs/evaluation snapshots не
+  меняются. Старые отчёты остаются воспроизводимыми даже после исправления сессии.
+- Build и24 Node-теста прошли: прежние21 +3 для редактирования/поиска/restart,
+  optional propagation/custom/trash/revision conflicts, invalid/stale inputs,
+  сохранности источников и неподвижности готового отчёта/ASR-истории.
+- `test:session-smoke` на отдельном профиле/fake mic: создание и prefilled edit,
+  Cancel/Escape/invalid empty name, word/ID preservation, новые условия при записи
+  через цикл дубля, вход из каталога с pending annotation flush, optional apply,
+  поиск/trash/evaluation filter и реальный restart. Источники byte-identical.
+  Прошёл: `artifacts/session-smoke-1793455205190`. Форма и кнопки при700×563
+  просмотрены; session dialog имеет собственный overflow при длинном содержимом.
+  README обновлён; изменение фиксируется отдельным Git-коммитом.
+- Рабочее приложение перезапущено с новым sessions:update. До/после сверены
+  все строки recordings/sessions/asr_runs/evaluations и хэши WAV/JSON: идентичны
+  (11 записей,4 активных,1 сессия,7 прогонов). Рабочая сессия не переименовывалась
+  агентом. Восстановлено введённое до перезапуска слово «API» в подготовке;
+  микрофон выключен, карандаш выбранной сессии виден. Основной коммит этапа:
+  `feat: edit session metadata and optionally update shared conditions`.
+
 ## 8. Предложенное продолжение
 
 1. Первый ASR, пакетный replay и WER/CER уже подключены. Собрать 20–30 реальных

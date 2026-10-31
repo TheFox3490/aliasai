@@ -44,6 +44,12 @@ export interface CatalogPage {
 
 export interface RecordingSession { id: string; name: string; conditions: string; speaker: string; createdAt: string }
 export type SessionInput = Pick<RecordingSession, 'name' | 'conditions' | 'speaker'>;
+export interface SessionUpdate extends SessionInput {
+  id: string;
+  expected: SessionInput;
+  updateMatchingConditions: boolean;
+}
+export interface SessionUpdateResult { session: RecordingSession; updatedRecordings: number }
 export interface AnnotationUpdate extends Annotation {
   id: string;
   expectedRevision: number;

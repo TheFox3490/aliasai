@@ -1,9 +1,9 @@
 import type { RecorderState } from './useRecorder';
 import { CollectionContext, useCollection } from '../catalog/CollectionContext';
 
-export function RecordingPanel({ recorder, collection, onSave, onDiscard, onNext }: {
+export function RecordingPanel({ recorder, collection, onSave, onDiscard, onNext, onEditSession }: {
   recorder: RecorderState; collection: ReturnType<typeof useCollection>;
-  onSave: () => void; onDiscard: () => void; onNext: () => void;
+  onSave: () => void; onDiscard: () => void; onNext: () => void; onEditSession: (id: string) => void;
 }) {
   const { step, phase, take, active } = recorder;
   const busy = ['opening','recording','stopping','saving'].includes(phase);
@@ -20,7 +20,7 @@ export function RecordingPanel({ recorder, collection, onSave, onDiscard, onNext
         {recording ? 'Записываем' : phase === 'saving' ? 'Сохраняем' : phase === 'opening' ? 'Подключение' : active ? 'Микрофон включён' : 'Микрофон выключен'}
       </span>
     </header>
-    {step === 'prepare' ? <CollectionContext state={collection} disabled={busy} /> : <div className="take-context-summary">
+    {step === 'prepare' ? <CollectionContext state={collection} disabled={busy || collection.opening} onEdit={onEditSession} /> : <div className="take-context-summary">
       <p className="truncate text-base font-semibold" title={contextWord}>{contextWord}</p>
       <p className="truncate text-xs text-stone-500" title={[session?.name, session?.speaker, session?.conditions].filter(Boolean).join(' · ')}>{session?.name || 'Без сессии'}{session?.speaker ? ` · ${session.speaker}` : ''}</p>
     </div>}
@@ -31,7 +31,7 @@ export function RecordingPanel({ recorder, collection, onSave, onDiscard, onNext
       </div>}
       {step === 'prepare' && <>
         <p className="take-guidance">{active ? 'Проверьте слово и сессию. После подготовки станет доступна запись.' : 'Включите микрофон, затем подготовьте запись.'}</p>
-        <button className="desktop-button take-primary" disabled={phase !== 'ready' || (!collection.withoutWord && !collection.word.trim()) || collection.creating}
+        <button className="desktop-button take-primary" disabled={phase !== 'ready' || (!collection.withoutWord && !collection.word.trim()) || collection.dialogOpen}
           onClick={() => recorder.prepare({ word: collection.word, sessionId: collection.sessionId || null }, collection.withoutWord)}>Готов к записи</button>
       </>}
       {step === 'armed' && <>

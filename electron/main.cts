@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url';
 import type { RuntimeInfo } from '../shared/runtime.js';
 import { RecordingCatalog } from './catalog.cjs';
 import type { SaveRecordingRequest } from '../shared/recording.js';
-import type { AnnotationUpdate, CatalogQuery, SessionInput } from '../shared/catalog.js';
+import type { AnnotationUpdate, CatalogQuery, SessionInput, SessionUpdate } from '../shared/catalog.js';
 import { AsrManager } from './asr.cjs';
 import { EvaluationManager } from './evaluation.cjs';
 import type { EvaluationRequest } from '../shared/evaluation.js';
@@ -111,6 +111,7 @@ void app.whenReady().then(async () => {
   ipcMain.handle('asr:cancel', (event) => { assertSender(event); if (evaluation.status()) evaluation.cancel(); else asr.stop(); });
   ipcMain.handle('sessions:list', event => { assertSender(event); return catalog.sessions(); });
   ipcMain.handle('sessions:create', (event, input: SessionInput) => { assertSender(event); return catalog.createSession(input); });
+  ipcMain.handle('sessions:update', (event, input: SessionUpdate) => { assertSender(event); return catalog.updateSession(input); });
   ipcMain.handle('catalog:trash', (event, id: string, trashed: boolean) => {
     assertSender(event);
     if (asr.status().recordingId === id || evaluation.contains(id)) throw new Error('Сначала остановите распознавание этой записи или её пакет.');

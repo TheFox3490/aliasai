@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { RecordingSession } from '../../shared/catalog';
 import { errorText } from './useCatalog';
 
@@ -8,18 +8,26 @@ export function useCollection() {
   const [word, setWord] = useState('');
   const [withoutWord, setWithoutWordState] = useState(false);
   const [creating, setCreating] = useState(false);
+  const [editing, setEditing] = useState<RecordingSession | null>(null);
+  const [opening, setOpening] = useState(false);
   const [error, setError] = useState('');
   useEffect(() => { void window.aliasAI.listSessions().then(setSessions).catch(err => setError(errorText(err))); }, []);
   return { sessions, sessionId, word, setWord, withoutWord,
     setWithoutWord: (value: boolean) => { setWithoutWordState(value); if (value) setWord(''); },
     clearWord: () => { setWord(''); setWithoutWordState(false); },
-    creating, setCreating, error,
+    creating, setCreating, editing, setEditing, opening, setOpening, error, setError,
+    dialogOpen: creating || !!editing || opening,
+    refresh: async () => { const current = await window.aliasAI.listSessions(); setSessions(current); return current; },
     choose: (id: string) => { setSessionId(id); try { localStorage.setItem('aliasai.session', id); } catch { /* Optional preference. */ } },
-    created: (session: RecordingSession) => { setSessions(current => [session, ...current]); setSessionId(session.id); setWord(''); setWithoutWordState(false); setCreating(false); try { localStorage.setItem('aliasai.session', session.id); } catch { /* Optional preference. */ } },
+    saved: (session: RecordingSession) => {
+      setError('');
+      if (editing) { setSessions(current => current.map(item => item.id === session.id ? session : item)); setEditing(null); }
+      else { setSessions(current => [session, ...current]); setSessionId(session.id); setWord(''); setWithoutWordState(false); setCreating(false); try { localStorage.setItem('aliasai.session', session.id); } catch { /* Optional preference. */ } }
+    },
   };
 }
 
-export function CollectionContext({ state, disabled }: { state: ReturnType<typeof useCollection>; disabled: boolean }) {
+export function CollectionContext({ state, disabled, onEdit }: { state: ReturnType<typeof useCollection>; disabled: boolean; onEdit: (id: string) => void }) {
   const session = state.sessions.find(item => item.id === state.sessionId);
   return <div className="collection-context">
     <label className="annotation-label">Слово до записи
@@ -31,32 +39,13 @@ export function CollectionContext({ state, disabled }: { state: ReturnType<typeo
         {state.sessions.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
       </select>
     </label>
-    <button className="desktop-button self-end px-2" disabled={disabled} onClick={() => state.setCreating(true)}>Новая</button>
+    <div className="flex self-end gap-1">
+      <button className="desktop-button px-2" disabled={disabled} onClick={() => state.setCreating(true)}>Новая</button>
+      <button className="desktop-button catalog-icon-button" disabled={disabled || !session} aria-label="Редактировать сессию" title="Редактировать выбранную сессию" aria-haspopup="dialog" onClick={() => session && onEdit(session.id)}>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="m15 4 5 5M4 20l5-1L20 8a2 2 0 0 0-5-5L4 14z" /></svg>
+      </button>
+    </div>
     <label className="col-span-3 flex items-center gap-2 text-xs text-stone-600"><input aria-label="Запись без слова" type="checkbox" checked={state.withoutWord} disabled={disabled} onChange={event => state.setWithoutWord(event.target.checked)} />Запись без слова</label>
     <p className="col-span-3 truncate text-[11px] text-stone-500" title={session ? `${session.speaker} · ${session.conditions}` : ''}>{state.error || (session ? [session.speaker, session.conditions].filter(Boolean).join(' · ') || 'Условия не указаны' : 'Общие условия можно задать один раз в новой сессии.')}</p>
-    {state.creating && <SessionDialog onCancel={() => state.setCreating(false)} onCreated={state.created} />}
   </div>;
-}
-
-function SessionDialog({ onCancel, onCreated }: { onCancel: () => void; onCreated: (session: RecordingSession) => void }) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const [busy, setBusy] = useState(false), [error, setError] = useState('');
-  useEffect(() => { dialog.current?.showModal(); }, []);
-  return <dialog ref={dialog} className="session-dialog" onCancel={event => { event.preventDefault(); if (!busy) onCancel(); }} aria-label="Новая сессия">
-    <form onSubmit={event => {
-      event.preventDefault(); const data = new FormData(event.currentTarget); setBusy(true);
-      void window.aliasAI.createSession({ name: String(data.get('name')), conditions: String(data.get('conditions')), speaker: String(data.get('speaker')) })
-        .then(onCreated).catch(err => setError(errorText(err))).finally(() => setBusy(false));
-    }}>
-      <h2 className="mb-3 text-base font-semibold">Новая сессия записи</h2>
-      <fieldset disabled={busy} className="flex flex-col gap-3">
-        <label className="annotation-label">Название<input className="desktop-input" name="name" aria-label="Название сессии" required maxLength={120} defaultValue={new Date().toLocaleString('ru-RU')} /></label>
-        <label className="annotation-label">Говорящий<input className="desktop-input" name="speaker" aria-label="Говорящий" maxLength={120} placeholder="Имя или условный код" /></label>
-        <label className="annotation-label">Общие условия<textarea className="reference-text h-20" name="conditions" aria-label="Общие условия" maxLength={4000} placeholder="Помещение, шум, расстояние до микрофона…" /></label>
-        <p className="text-xs text-stone-500">Условия копируются в каждую запись; затем их можно уточнить в каталоге.</p>
-        {error && <p role="status" className="text-xs text-red-700">{error}</p>}
-        <div className="flex justify-end gap-2"><button type="button" className="desktop-button px-3" onClick={onCancel}>Отмена</button><button className="desktop-button px-3">Создать сессию</button></div>
-      </fieldset>
-    </form>
-  </dialog>;
 }

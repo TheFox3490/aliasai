@@ -112,3 +112,46 @@ test('failed SQLite insert rolls back only the new capture files', async () => {
   await assert.rejects(catalog.save(request()));
   assert.deepEqual((await readdir(catalog.directory)).sort(), before);
 });
+
+test('editing a session renames existing sources/search, preserves historical conditions, and persists across restart', async () => {
+  const dir = await fixture(); let catalog = await RecordingCatalog.open(dir);
+  const session = catalog.createSession({ name:'Утро', speaker:'Участник-Альфа', conditions:'Тишина' });
+  const sample = await catalog.save({ ...request(), context:{ word:'Снегирь', sessionId:session.id } });
+  const before = catalog.get(sample.id), wav = await readFile(sample.wavPath), manifest = await readFile(sample.metadataPath);
+  const changed = catalog.updateSession({ id:session.id, expected:session, name:'Дом, утро', speaker:'Участник-Бета', conditions:'Разговоры', updateMatchingConditions:false });
+  assert.equal(changed.updatedRecordings,0); assert.equal(changed.session.id,session.id); assert.equal(changed.session.createdAt,session.createdAt);
+  const record=catalog.get(sample.id); assert.equal(record.sessionName,'Дом, утро'); assert.equal(record.speaker,'Участник-Бета'); assert.equal(record.conditions,'Тишина'); assert.equal(record.revision,before.revision);
+  assert.equal(catalog.list({query:'ДОМ, УТРО'}).total,1); assert.equal(catalog.list({query:'Участник-Альфа'}).total,0);
+  const next = await catalog.save({ ...request(), context:{word:'Река',sessionId:session.id} });
+  assert.equal(catalog.get(next.id).conditions,'Разговоры');
+  catalog.close();catalog=await RecordingCatalog.open(dir);
+  try {
+    assert.deepEqual(catalog.sessions()[0],changed.session);
+    assert.equal(catalog.get(sample.id).conditions,'Тишина');assert.equal(catalog.get(sample.id).sha256,before.sha256);
+    assert.deepEqual(await catalog.audio(sample.id),wav);assert.deepEqual(await readFile(sample.metadataPath),manifest);
+  } finally { catalog.close(); }
+});
+
+test('session condition propagation is atomic, covers trash, preserves custom edits, and rejects stale or invalid updates', async () => {
+  const catalog=await RecordingCatalog.open(await fixture());
+  try {
+    const session=catalog.createSession({name:'Зал',speaker:'А',conditions:'Шум'}), samples=[];
+    for(let i=0;i<3;i++)samples.push(await catalog.save({...request(),context:{word:`слово ${i}`,sessionId:session.id}}));
+    const custom=catalog.update(annotation(catalog.get(samples[1].id),{conditions:'Индивидуальные условия',referenceText:'Эталон',referenceStatus:'verified'}));
+    const trashed=catalog.trash(samples[2].id,true), first=catalog.get(samples[0].id);
+    const done=catalog.updateSession({id:session.id,expected:session,name:'Новый зал',speaker:'Б',conditions:'Тихо',updateMatchingConditions:true});
+    assert.equal(done.updatedRecordings,2);
+    assert.equal(catalog.get(first.id).conditions,'Тихо');assert.equal(catalog.get(first.id).revision,first.revision+1);
+    assert.equal(catalog.get(trashed.id).conditions,'Тихо');assert.equal(catalog.get(trashed.id).deletedAt,trashed.deletedAt);
+    assert.equal(catalog.list({trash:true,query:'НОВЫЙ ЗАЛ'}).total,1);
+    assert.equal(catalog.get(custom.id).conditions,custom.conditions);assert.equal(catalog.get(custom.id).revision,custom.revision);assert.equal(catalog.get(custom.id).referenceText,'Эталон');
+    assert.throws(()=>catalog.update(annotation(first)),/другом окне/);
+    const snapshot=JSON.stringify({sessions:catalog.sessions(),records:catalog.db.prepare('SELECT * FROM recordings ORDER BY id').all()});
+    assert.throws(()=>catalog.updateSession({id:session.id,expected:session,name:'Устаревшее',speaker:'C',conditions:'Плохой перезаписанный текст',updateMatchingConditions:true}),/уже изменена/);
+    assert.equal(JSON.stringify({sessions:catalog.sessions(),records:catalog.db.prepare('SELECT * FROM recordings ORDER BY id').all()}),snapshot);
+    assert.throws(()=>catalog.updateSession({id:session.id,expected:done.session,name:' ',speaker:'А',conditions:'',updateMatchingConditions:false}));
+    assert.throws(()=>catalog.updateSession({id:'unknown',expected:done.session,name:'Имя',speaker:'А',conditions:'',updateMatchingConditions:false}),/не найдена/);
+    assert.throws(()=>catalog.updateSession({id:session.id,expected:null,name:'Имя',speaker:'А',conditions:'',updateMatchingConditions:false}));
+    assert.throws(()=>catalog.updateSession({id:session.id,expected:done.session,name:'Имя',speaker:'А',conditions:'',updateMatchingConditions:'yes'}));
+  } finally { catalog.close(); }
+});

@@ -8,7 +8,7 @@ import type { TrashTarget } from './TrashDialog';
 const statusLabels: Record<ReferenceStatus, string> = { draft: 'Черновик', verified: 'Проверено по аудио', excluded: 'Исключено из оценки' };
 const date = (value: string) => new Date(value).toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
 
-export function CatalogView({ catalog, onTrashed }: { catalog: CatalogState; onTrashed?: (id: string) => void }) {
+export function CatalogView({ catalog, onTrashed, onEditSession }: { catalog: CatalogState; onTrashed?: (id: string) => void; onEditSession: (id: string) => void }) {
   const [mode, setMode] = useState<'reference' | 'asr'>('reference');
   const [trashTarget, setTrashTarget] = useState<TrashTarget | null>(null);
   const [confirming, setConfirming] = useState(false);
@@ -72,6 +72,10 @@ export function CatalogView({ catalog, onTrashed }: { catalog: CatalogState; onT
         </header>
         <div className="flex shrink-0 items-center gap-2 text-xs text-stone-500">
           <span className="min-w-0 flex-1 truncate" title={`${detail.sessionName} · ${detail.speaker}`}>{detail.deletedAt ? 'В корзине · аудио и история сохранены' : detail.sessionName || 'Без сессии'}</span>
+          {detail.sessionId && <button className="desktop-button catalog-icon-button" aria-label="Редактировать сессию" title={`Редактировать сессию «${detail.sessionName}»`} aria-haspopup="dialog"
+            disabled={catalog.loadingDetail || catalog.saving || catalog.closing} onClick={() => onEditSession(detail.sessionId!)}>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="m15 4 5 5M4 20l5-1L20 8a2 2 0 0 0-5-5L4 14z" /></svg>
+          </button>}
           <button className={`desktop-button catalog-icon-button ${detail.deletedAt ? '' : 'trash-trigger'}`} disabled={catalog.loadingDetail || catalog.saving || catalog.closing}
             aria-label={detail.deletedAt ? 'Восстановить запись' : 'Переместить в корзину'} title={detail.deletedAt ? 'Восстановить запись' : 'Переместить в корзину'}
             aria-haspopup="dialog"

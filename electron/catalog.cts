@@ -5,7 +5,7 @@ import path from 'node:path';
 import { inspectWav } from '../shared/wav.js';
 import { saveRecording, validateRecording } from './recordings.cjs';
 import type { RecordingMetadata, SaveRecordingRequest } from '../shared/recording.js';
-import type { AnnotationUpdate, CatalogPage, CatalogQuery, RecordingDetail, RecordingSummary, RecordingSession, SessionInput } from '../shared/catalog.js';
+import type { AnnotationUpdate, CatalogPage, CatalogQuery, RecordingDetail, RecordingSummary, RecordingSession, SessionInput, SessionUpdate, SessionUpdateResult } from '../shared/catalog.js';
 import type { AsrConfig, AsrResult, AsrRun, AsrRunPage, AsrRunStatus } from '../shared/asr.js';
 
 type Row = Record<string, string | number | null>;
@@ -13,6 +13,11 @@ const statuses = ['draft', 'verified', 'excluded'];
 const validId = (value: unknown): value is string => typeof value === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9._-]{0,159}$/.test(value);
 const hash = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex');
 const searchText = (values: string[]) => values.join('\n').toLocaleLowerCase('ru');
+function validSession(value: unknown): value is SessionInput {
+  const input = value as SessionInput | null;
+  return !!input && typeof input.name === 'string' && !!input.name.trim() && input.name.length <= 120
+    && typeof input.conditions === 'string' && input.conditions.length <= 4000 && typeof input.speaker === 'string' && input.speaker.length <= 120;
+}
 
 export class RecordingCatalog {
   readonly directory: string;
@@ -69,11 +74,38 @@ export class RecordingCatalog {
   }
 
   createSession(input: SessionInput): RecordingSession {
-    if (!input || typeof input.name !== 'string' || !input.name.trim() || input.name.length > 120
-        || typeof input.conditions !== 'string' || input.conditions.length > 4000 || typeof input.speaker !== 'string' || input.speaker.length > 120) throw new Error('Некорректные условия сессии.');
+    if (!validSession(input)) throw new Error('Некорректные условия сессии.');
     const value = { ...input, name: input.name.trim(), id: randomUUID(), createdAt: new Date().toISOString() };
     this.db.prepare('INSERT INTO recording_sessions VALUES (?,?,?,?,?)').run(value.id, value.name, value.conditions, value.speaker, value.createdAt);
     return value;
+  }
+
+  updateSession(input: SessionUpdate): SessionUpdateResult {
+    if (!input || !validId(input.id) || !validSession(input) || !validSession(input.expected) || typeof input.updateMatchingConditions !== 'boolean') throw new Error('Некорректные данные сессии.');
+    this.db.exec('BEGIN IMMEDIATE');
+    try {
+      const previous = this.db.prepare('SELECT * FROM recording_sessions WHERE id=?').get(input.id) as Row | undefined;
+      if (!previous) throw new Error('Сессия не найдена.');
+      if (previous.name !== input.expected.name || previous.conditions !== input.expected.conditions || previous.speaker !== input.expected.speaker) {
+        throw new Error('Сессия уже изменена. Закройте форму и откройте её заново, чтобы перечитать данные.');
+      }
+      const session: RecordingSession = { id: input.id, name: input.name.trim(), conditions: input.conditions, speaker: input.speaker, createdAt: String(previous.created_at) };
+      this.db.prepare('UPDATE recording_sessions SET name=?,conditions=?,speaker=? WHERE id=?').run(session.name, session.conditions, session.speaker, session.id);
+      const rows = this.db.prepare('SELECT * FROM recordings WHERE session_id=?').all(input.id) as Row[];
+      const update = this.db.prepare('UPDATE recordings SET conditions=?,search_text=?,revision=revision+?,updated_at=? WHERE id=?');
+      let updatedRecordings = 0;
+      const now = new Date().toISOString();
+      for (const row of rows) {
+        // Preserve per-recording edits. Renaming/relabeling updates search even in trash.
+        const changed = input.updateMatchingConditions && row.conditions === previous.conditions && row.conditions !== session.conditions;
+        const conditions = changed ? session.conditions : String(row.conditions);
+        if (changed) updatedRecordings++;
+        update.run(conditions, searchText([String(row.id), String(row.microphone_label), String(row.word), conditions, String(row.reference_text), session.name, session.speaker]),
+          Number(changed), changed ? now : String(row.updated_at), String(row.id));
+      }
+      this.db.exec('COMMIT');
+      return { session, updatedRecordings };
+    } catch (error) { this.db.exec('ROLLBACK'); throw error; }
   }
 
   trash(id: string, trashed: boolean) {

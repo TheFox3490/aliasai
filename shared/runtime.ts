@@ -1,5 +1,5 @@
 import type { SaveRecordingRequest, SavedRecording } from './recording.js';
-import type { AnnotationUpdate, CatalogPage, CatalogQuery, RecordingDetail, RecordingSession, SessionInput } from './catalog.js';
+import type { AnnotationUpdate, CatalogPage, CatalogQuery, RecordingDetail, RecordingSession, SessionInput, SessionUpdate, SessionUpdateResult } from './catalog.js';
 import type { EvaluationReport, EvaluationRequest } from './evaluation.js';
 import type { AsrRun, AsrRunPage, AsrStatus } from './asr.js';
 
@@ -25,6 +25,7 @@ export interface AliasApi {
   cancelAsr: () => Promise<void>;
   listSessions: () => Promise<RecordingSession[]>;
   createSession: (input: SessionInput) => Promise<RecordingSession>;
+  updateSession: (input: SessionUpdate) => Promise<SessionUpdateResult>;
   trashRecording: (id: string, trashed: boolean) => Promise<RecordingDetail>;
   startEvaluation: (input: EvaluationRequest) => Promise<EvaluationReport>;
   getEvaluation: (id: string) => Promise<EvaluationReport>;

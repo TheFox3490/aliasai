@@ -133,3 +133,20 @@ test('schema 2 migration preserves annotations, WAV identity and previous ASR ru
   const reopened = await RecordingCatalog.open(dir);
   try { assert.equal(reopened.get(ids[0]).sha256, source.sha256); assert.equal(reopened.get(ids[0]).referenceText,'старый эталон'); assert.equal(reopened.asrRun(run.id).text, 'текст'); assert.equal(reopened.db.prepare('PRAGMA user_version').get().user_version,3); } finally { reopened.close(); }
 });
+
+test('editing a session leaves completed evaluation snapshots and ASR history unchanged', async () => {
+  const {catalog,update}=await fixture();
+  const session=catalog.createSession({name:'До правки',speaker:'А',conditions:'Шум'});
+  const sample=await catalog.save({...request(),context:{word:'Слово',sessionId:session.id}});update(sample.id,'эталон');
+  const manager=new AsrManager(catalog,root,()=>({transcribe:async()=>result('эталон'),dispose(){}}));
+  const evaluation=new EvaluationManager(catalog,manager);
+  try {
+    const run=await manager.transcribe(sample.id,8);
+    const started=evaluation.start({ids:[sample.id],profile:'ru-basic-v1',threads:8,mode:'latest'});await wait(()=>!evaluation.status());
+    const report=evaluation.get(started.id);
+    catalog.updateSession({id:session.id,expected:session,name:'После правки',speaker:'Б',conditions:'Тишина',updateMatchingConditions:true});
+    assert.deepEqual(evaluation.get(started.id),report);assert.deepEqual(catalog.asrRun(run.id),run);
+    assert.equal(report.items[0].source.sessionName,'До правки');assert.equal(report.items[0].source.conditions,'Шум');
+    assert.equal(catalog.get(sample.id).sessionName,'После правки');assert.equal(catalog.get(sample.id).conditions,'Тишина');
+  } finally {evaluation.dispose();manager.dispose();catalog.close();}
+});

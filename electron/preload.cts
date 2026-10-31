@@ -16,6 +16,7 @@ const api: AliasApi = {
   cancelAsr: () => ipcRenderer.invoke('asr:cancel'),
   listSessions: () => ipcRenderer.invoke('sessions:list'),
   createSession: input => ipcRenderer.invoke('sessions:create', input),
+  updateSession: input => ipcRenderer.invoke('sessions:update', input),
   trashRecording: (id, trashed) => ipcRenderer.invoke('catalog:trash', id, trashed),
   startEvaluation: input => ipcRenderer.invoke('evaluation:start', input),
   getEvaluation: id => ipcRenderer.invoke('evaluation:get', id),

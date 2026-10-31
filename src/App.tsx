@@ -1,8 +1,10 @@
 import { useEffect, useLayoutEffect, useState } from 'react';
 import { useRecorder } from './audio/useRecorder';
-import { useCatalog } from './catalog/useCatalog';
+import { useCatalog, errorText } from './catalog/useCatalog';
 import { CatalogView } from './catalog/CatalogView';
 import { useCollection } from './catalog/CollectionContext';
+import { SessionDialog } from './catalog/SessionDialog';
+import type { RecordingSession } from '../shared/catalog';
 import { EvaluationView } from './catalog/EvaluationView';
 import { AudioPlayer } from './audio/AudioPlayer';
 import { RecordingPanel } from './audio/RecordingPanel';
@@ -24,7 +26,7 @@ function recordingCount(count: number) {
 export function App() {
   const [view, setView] = useState<WorkspaceView>('record');
   const collection = useCollection();
-  const recorder = useRecorder(view === 'record' && !collection.creating);
+  const recorder = useRecorder(view === 'record' && !collection.dialogOpen);
   const catalog = useCatalog();
   const { preferences, phase, active, take } = recorder;
   const [playbackUrl, setPlaybackUrl] = useState('');
@@ -46,7 +48,25 @@ export function App() {
   }
   function nextWord() { recorder.reset(); collection.clearWord(); }
   const takeNavigation = useTakeNavigation({ recorder, save: saveCurrentTake, discard: nextWord, flush: catalog.flush, changeView: setView });
-  const navigationDisabled = captureBusy || takeNavigation.busy || catalog.closing;
+  const navigationDisabled = captureBusy || takeNavigation.busy || catalog.closing || collection.opening;
+
+  async function editSession(id: string) {
+    if (collection.opening || collection.dialogOpen || captureBusy) return;
+    collection.setOpening(true);
+    try {
+      await catalog.flush();
+      const sessions = await collection.refresh();
+      const session = sessions.find(item => item.id === id);
+      if (!session) throw new Error('Сессия не найдена.');
+      collection.setEditing(session);
+    } catch (error) { collection.setError(errorText(error)); }
+    finally { collection.setOpening(false); }
+  }
+  function sessionSaved(session: RecordingSession) {
+    collection.saved(session);
+    if (catalog.detail?.sessionId === session.id) void catalog.discard();
+    else catalog.refresh();
+  }
 
   useLayoutEffect(() => {
     if (!playbackBytes) { setPlaybackUrl(''); return; }
@@ -135,8 +155,8 @@ export function App() {
         </section>
 
         <RecordingPanel recorder={recorder} collection={collection} onSave={() => void saveCurrentTake()}
-          onDiscard={takeNavigation.requestDiscard} onNext={nextWord} />
-      </div> : view === 'catalog' ? <CatalogView catalog={catalog} onTrashed={recorder.forgetTake} /> : <EvaluationView sessions={collection.sessions} onPlay={id => void catalog.select(id)} />}
+          onDiscard={takeNavigation.requestDiscard} onNext={nextWord} onEditSession={id => void editSession(id)} />
+      </div> : view === 'catalog' ? <CatalogView catalog={catalog} onTrashed={recorder.forgetTake} onEditSession={id => void editSession(id)} /> : <EvaluationView sessions={collection.sessions} onPlay={id => void catalog.select(id)} />}
 
       <section aria-label="Последняя запись" className="playback-dock" data-playback-dock>
         <div className="playback-heading">
@@ -157,6 +177,8 @@ export function App() {
       {takeNavigation.intent && <TakeDecisionDialog intent={takeNavigation.intent} word={recorder.preparedContext?.word ?? ''}
         hasTake={!!take} saved={!!take?.saved} busy={takeNavigation.busy || captureBusy} error={takeNavigation.error}
         onStay={takeNavigation.stay} onSave={takeNavigation.saveAndProceed} onDiscard={takeNavigation.discardAndProceed} />}
+      {(collection.creating || collection.editing) && <SessionDialog key={collection.editing?.id ?? 'new'} session={collection.editing}
+        onCancel={() => { collection.setCreating(false); collection.setEditing(null); }} onSaved={sessionSaved} />}
     </main>
   );
 }
