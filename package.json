@@ -1,0 +1,38 @@
+{
+  "name": "aliasai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Исследование распознавания русской речи: ASR и Omni",
+  "type": "module",
+  "main": "dist-electron/electron/main.cjs",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.electron.json",
+    "build": "npm run typecheck && tsc -p tsconfig.electron.json && vite build",
+    "start": "npm run build && node scripts/start-electron.cjs",
+    "start:built": "node scripts/start-electron.cjs",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "test": "npm run build:electron && node --test tests/audio.test.ts tests/catalog.test.cjs tests/asr.test.cjs tests/evaluation.test.cjs",
+    "test:audio-smoke": "npm run build && node scripts/run-audio-smoke.cjs",
+    "test:catalog-smoke": "npm run build && node scripts/run-catalog-smoke.cjs",
+    "test:asr-smoke": "npm run build && node scripts/run-asr-smoke.cjs",
+    "test:workflow-smoke": "npm run build && node scripts/run-workflow-smoke.cjs"
+  },
+  "engines": {
+    "node": ">=24.13.0 <25"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.3",
+    "@types/node": "24.19.2",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.1.2",
+    "electron": "45.1.0",
+    "tailwindcss": "4.3.3",
+    "typescript": "7.0.2",
+    "vite": "8.3.5"
+  }
+}

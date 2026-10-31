@@ -1,0 +1,148 @@
+import { app, BrowserWindow, ipcMain, session, shell } from 'electron';
+import type { IpcMainInvokeEvent } from 'electron';
+import { mkdir } from 'node:fs/promises';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import type { RuntimeInfo } from '../shared/runtime.js';
+import { RecordingCatalog } from './catalog.cjs';
+import type { SaveRecordingRequest } from '../shared/recording.js';
+import type { AnnotationUpdate, CatalogQuery, SessionInput } from '../shared/catalog.js';
+import { AsrManager } from './asr.cjs';
+import { EvaluationManager } from './evaluation.cjs';
+import type { EvaluationRequest } from '../shared/evaluation.js';
+
+const pagePath = path.join(__dirname, '../../dist/index.html');
+const pageUrl = pathToFileURL(pagePath).href;
+let mainWindow: BrowserWindow | null = null;
+let catalog: RecordingCatalog;
+let asr: AsrManager;
+let evaluation: EvaluationManager;
+let closeRequested = false;
+
+// One owner per profile: avoid duplicate resident CPU models and ambiguous interrupted runs.
+if (!app.requestSingleInstanceLock()) app.exit(0);
+app.on('second-instance', () => {
+  if (mainWindow?.isMinimized()) mainWindow.restore();
+  mainWindow?.show(); mainWindow?.focus();
+});
+
+function assertSender(event: IpcMainInvokeEvent) {
+  if (event.sender !== mainWindow?.webContents || event.senderFrame !== event.sender.mainFrame || event.senderFrame.url !== pageUrl) {
+    throw new Error('Unexpected IPC sender');
+  }
+}
+
+function createWindow() {
+  closeRequested = false;
+  const window = new BrowserWindow({
+    title: 'AliasAI',
+    width: 1000,
+    height: 720,
+    minWidth: 700,
+    minHeight: 600,
+    backgroundColor: '#f5f5f4',
+    show: false,
+    autoHideMenuBar: true,
+    webPreferences: {
+      preload: path.join(__dirname, 'preload.cjs'),
+      nodeIntegration: false,
+      contextIsolation: true,
+      sandbox: true,
+    },
+  });
+  mainWindow = window;
+  window.on('close', () => { closeRequested = true; });
+  window.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+  window.webContents.on('will-navigate', (event) => {
+    if (event.url !== pageUrl) event.preventDefault();
+  });
+  window.webContents.on('render-process-gone', (_event, details) => {
+    console.error('[AliasAI] Renderer stopped:', details.reason);
+  });
+  window.once('ready-to-show', () => {
+    window.show();
+    console.info('[AliasAI] Window ready');
+  });
+  window.on('closed', () => { mainWindow = null; });
+  void window.loadFile(pagePath).catch((error: unknown) => {
+    console.error('[AliasAI] Failed to load window:', error);
+    app.exit(1);
+  });
+}
+
+void app.whenReady().then(async () => {
+  catalog = await RecordingCatalog.open(app.getPath('userData'));
+  asr = new AsrManager(catalog, path.join(__dirname, '../..'));
+  evaluation = new EvaluationManager(catalog, asr);
+  // Only the application's main document may access audio input. No camera or subframes.
+  session.defaultSession.setPermissionRequestHandler((contents, permission, callback, details) => {
+    const types = 'mediaTypes' in details ? details.mediaTypes : undefined;
+    callback(contents === mainWindow?.webContents && contents.getURL() === pageUrl
+      && details.isMainFrame && details.requestingUrl === pageUrl && permission === 'media'
+      && !!types?.length && types.every(type => type === 'audio'));
+  });
+  session.defaultSession.setPermissionCheckHandler((contents, permission, _origin, details) => {
+    return contents === mainWindow?.webContents && contents?.getURL() === pageUrl
+      && details.isMainFrame && details.requestingUrl === pageUrl
+      && permission === 'media' && details.mediaType === 'audio';
+  });
+  ipcMain.handle('runtime:info', (event): RuntimeInfo => {
+    assertSender(event);
+    console.info('[AliasAI] Runtime IPC OK');
+    return {
+      platform: process.platform,
+      electron: process.versions.electron,
+      chromium: process.versions.chrome,
+      node: process.versions.node,
+    };
+  });
+  ipcMain.handle('recordings:save', async (event, request: SaveRecordingRequest) => {
+    assertSender(event);
+    return catalog.save(request);
+  });
+  ipcMain.handle('catalog:list', (event, query?: CatalogQuery) => { assertSender(event); return catalog.list(query); });
+  ipcMain.handle('catalog:get', (event, id: string) => { assertSender(event); return catalog.get(id); });
+  ipcMain.handle('catalog:audio', (event, id: string) => { assertSender(event); return catalog.audio(id); });
+  ipcMain.handle('catalog:update', (event, update: AnnotationUpdate) => { assertSender(event); return catalog.update(update); });
+  ipcMain.handle('asr:transcribe', (event, id: string, threads: 4 | 8) => { assertSender(event); if (evaluation.status()) throw new Error('Сначала завершите пакетную оценку.'); return asr.transcribe(id, threads); });
+  ipcMain.handle('asr:list', (event, id: string, offset?: number) => { assertSender(event); return catalog.listAsr(id, offset); });
+  ipcMain.handle('asr:status', (event) => { assertSender(event); return asr.status(); });
+  ipcMain.handle('asr:cancel', (event) => { assertSender(event); if (evaluation.status()) evaluation.cancel(); else asr.stop(); });
+  ipcMain.handle('sessions:list', event => { assertSender(event); return catalog.sessions(); });
+  ipcMain.handle('sessions:create', (event, input: SessionInput) => { assertSender(event); return catalog.createSession(input); });
+  ipcMain.handle('catalog:trash', (event, id: string, trashed: boolean) => {
+    assertSender(event);
+    if (asr.status().recordingId === id || evaluation.contains(id)) throw new Error('Сначала остановите распознавание этой записи или её пакет.');
+    return catalog.trash(id, trashed);
+  });
+  ipcMain.handle('evaluation:start', (event, input: EvaluationRequest) => { assertSender(event); return evaluation.start(input); });
+  ipcMain.handle('evaluation:get', (event, id: string) => { assertSender(event); return evaluation.get(id); });
+  ipcMain.handle('evaluation:list', (event, offset?: number) => { assertSender(event); return evaluation.list(offset); });
+  ipcMain.handle('evaluation:status', event => { assertSender(event); return evaluation.status(); });
+  ipcMain.handle('evaluation:cancel', event => { assertSender(event); evaluation.cancel(); });
+  ipcMain.handle('app:unload-action', (event) => {
+    assertSender(event);
+    const action = closeRequested ? 'close' : 'reload';
+    closeRequested = false;
+    return action;
+  });
+  ipcMain.handle('recordings:open-folder', async (event) => {
+    assertSender(event);
+    const directory = path.join(app.getPath('userData'), 'recordings');
+    await mkdir(directory, { recursive: true });
+    const error = await shell.openPath(directory);
+    if (error) throw new Error(error);
+  });
+  createWindow();
+  app.on('activate', () => {
+    if (BrowserWindow.getAllWindows().length === 0) createWindow();
+  });
+}).catch((error: unknown) => {
+  console.error('[AliasAI] Startup failed:', error);
+  app.exit(1);
+});
+
+app.on('window-all-closed', () => {
+  if (process.platform !== 'darwin') app.quit();
+});
+app.on('will-quit', () => { evaluation?.dispose(); asr?.dispose(); catalog?.close(); });
