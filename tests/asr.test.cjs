@@ -11,6 +11,7 @@ const root = path.resolve(__dirname, '..');
 const revision = require('../ml/model-lock.json').revision;
 const result = () => ({ text: 'Результат распознавания', modelLoadMs: 10, inferenceMs: 20, coldModel: false, environment: { test: true, modelRevision: revision }, segments: [] });
 const gigaamRevision = require('../ml/gigaam-model-lock.json').revision;
+const qwenRevision = require('../ml/qwen-model-lock.json').revision;
 
 async function fixture() {
   const dir = path.join(root, 'artifacts', `asr-unit-${randomUUID()}`);
@@ -40,6 +41,21 @@ test('model switching replaces the resident engine; configs/history stay separat
     assert.throws(()=>manager.configuration(8,null),/Неизвестная/);
     assert.equal(catalog.listAsr(sample.id).total,4);
     for(const input of seen)assert.deepEqual(Object.keys(input).sort(),['audioPath','requestId','sha256','threads']);
+  } finally {manager.dispose();catalog.close();}
+});
+
+test('Qwen FP32 runtime is separate, model selection is explicit, and stale runtime output is rejected', async () => {
+  const {catalog,sample}=await fixture();let stale=false;const created=[];let manager;
+  manager=new AsrManager(catalog,root,model=>{created.push(model);return {transcribe:async input=>{
+    assert.deepEqual(Object.keys(input).sort(),['audioPath','requestId','sha256','threads']);
+    return {...result(),environment:{modelRevision:qwenRevision,runtimeLockSha256:stale?'wrong':manager.configuration(input.threads,model).runtimeLockSha256}};
+  },dispose(){}};});
+  try {
+    const good=await manager.transcribe(sample.id,8,'qwen3-asr-0.6b');assert.equal(good.status,'succeeded');
+    assert.equal(good.config.computeType,'float32');assert.equal(good.config.context,'');assert.equal(good.config.maxNewTokens,256);assert.equal(good.config.doSample,false);
+    assert.match(good.config.runtimeLockSha256,/^[a-f0-9]{64}$/);assert.equal(good.config.forcedAligner,false);
+    stale=true;const bad=await manager.transcribe(sample.id,4,'qwen3-asr-0.6b');assert.equal(bad.status,'failed');assert.match(bad.error,/Окружение Qwen/);
+    assert.deepEqual(created,['qwen3-asr-0.6b']);assert.equal(catalog.get(sample.id).referenceText,'');assert.equal(catalog.listAsr(sample.id).total,2);
   } finally {manager.dispose();catalog.close();}
 });
 

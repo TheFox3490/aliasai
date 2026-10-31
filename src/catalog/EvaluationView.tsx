@@ -3,7 +3,7 @@ import type { RecordingSummary, RecordingSession } from '../../shared/catalog';
 import type { EvaluationReport, MetricProfile } from '../../shared/evaluation';
 import { errorRate, profileRules, summarize } from '../../shared/evaluation';
 import { errorText } from './useCatalog';
-import { asrModels, configModel } from '../../shared/asr';
+import { asrModels, asrPrecision, configModel } from '../../shared/asr';
 import type { AsrModel } from '../../shared/asr';
 
 type History = Awaited<ReturnType<typeof window.aliasAI.listEvaluations>>;
@@ -81,7 +81,7 @@ export function EvaluationView({ sessions, onPlay }: { sessions: RecordingSessio
     <section className="evaluation-panel" aria-label="Пакетная оценка ASR">
       <div className="evaluation-options">
         <select className="desktop-select col-span-2" aria-label="Модель оценки" value={model} disabled={!!activeId || submitting} onChange={event => setModel(event.target.value as AsrModel)}>
-          {Object.entries(asrModels).map(([id, label]) => <option key={id} value={id}>{label} · CPU INT8</option>)}
+          {Object.entries(asrModels).map(([id, label]) => <option key={id} value={id}>{label} · CPU {asrPrecision[id as AsrModel]}</option>)}
         </select>
         <select className="desktop-select" aria-label="Профиль оценки" value={profile} disabled={!!activeId || submitting} onChange={event => setProfile(event.target.value as MetricProfile)}><option value="ru-basic-v1">Русский · базовый</option><option value="verbatim-v1">Строгий</option></select>
         <select className="desktop-select" aria-label="Потоки оценки" value={threads} disabled={!!activeId || submitting} onChange={event => setThreads(Number(event.target.value) as 4 | 8)}><option value={8}>8 потоков CPU</option><option value={4}>4 потока CPU</option></select>

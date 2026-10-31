@@ -11,7 +11,7 @@ app.setPath('userData', profile);
 let win;
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 const js = code => win.webContents.executeJavaScript(code, true).catch(error => { console.error('Renderer script failed:',code); throw error; });
-async function waitFor(code, timeout = 45000) {
+async function waitFor(code, timeout = 180000) {
   const end = Date.now() + timeout;
   while (Date.now() < end) { if (await js(code)) return; await sleep(70); }
   throw new Error(`Timeout: ${code}\n${await js('document.body.innerText')}`);
@@ -62,7 +62,8 @@ async function run() {
   assert.equal(cold.config.cpuThreads, 8);
   assert.equal(cold.coldModel, true);
   if(model==='whisper-small')assert.equal(cold.environment.effectiveDecoding.initial_prompt, null);
-  else {assert.equal(cold.config.model,model);assert.equal(cold.environment.effectiveDecoding.decoder,'ctc-greedy');assert.deepEqual(cold.environment.providers,['CPUExecutionProvider']);}
+  else if(model==='gigaam-v3-ctc'){assert.equal(cold.config.model,model);assert.equal(cold.environment.effectiveDecoding.decoder,'ctc-greedy');assert.deepEqual(cold.environment.providers,['CPUExecutionProvider']);}
+  else {assert.equal(cold.config.model,model);assert.equal(cold.config.computeType,'float32');assert.equal(cold.environment.effectiveDevice,'cpu');assert.equal(cold.environment.effectiveDecoding.context,'');assert.equal(cold.environment.runtimeLockSha256,cold.config.runtimeLockSha256);assert.ok(cold.environment.generatedTokens>0&&cold.environment.generatedTokens<=256);}
   assert.equal(cold.environment.effectiveDecoding.hotwords, null);
   assert.ok(/[А-Яа-яЁё]/.test(cold.text), 'UTF-8 Russian result must cross the worker/IPC boundary intact');
   assert.equal(await js(`Array.from(document.querySelectorAll('button')).find(b=>b.textContent.trim()==='В черновик').disabled`), true);
@@ -71,7 +72,7 @@ async function run() {
   assert.equal(warm.status, 'succeeded', warm.error);
   assert.equal(warm.coldModel, false);
   assert.equal(warm.modelLoadMs, 0);
-  console.info(`PASS: real CPU INT8 model → persisted UTF-8 draft; resident model reused. Cold total ${(cold.totalMs/1000).toFixed(2)}s, warm inference ${(warm.inferenceMs/1000).toFixed(2)}s`);
+  console.info(`PASS: real CPU ${cold.config.computeType==='float32'?'FP32':'INT8'} model → persisted UTF-8 draft; resident model reused. Cold total ${(cold.totalMs/1000).toFixed(2)}s, warm inference ${(warm.inferenceMs/1000).toFixed(2)}s`);
 
   await click('Распознать');
   await waitFor(`window.aliasAI.getAsrStatus().then(s=>s.busy)`);
@@ -107,13 +108,13 @@ async function run() {
   assert.equal(layout.height, layout.viewport);
   writeFileSync(path.join(profile, 'asr-minimum.png'), (await win.webContents.capturePage()).toPNG());
   console.info('PASS: ASR controls/history/output/player fit the minimum window without page scrolling');
-  if(model==='gigaam-v3-ctc') {
+  if(model!=='whisper-small') {
     // The explicit draft-copy remounts the ASR panel; test both real engine switches.
     await select('Модель ASR','whisper-small');await click('Распознать');
     const whisper=await completed(fixture.draftId,2);assert.equal(whisper.status,'succeeded',whisper.error);assert.equal(whisper.config.model,'small');
     await select('Модель ASR',model);await click('Распознать');
     const back=await completed(fixture.draftId,3);assert.equal(back.status,'succeeded',back.error);assert.equal(back.config.model,model);assert.equal(back.coldModel,true);
-    const options=await js(`document.querySelector('[aria-label="История ASR"]').textContent`);assert.match(options,/GigaAM/);assert.match(options,/Whisper/);
+    const options=await js(`document.querySelector('[aria-label="История ASR"]').textContent`);assert.match(options,model==='gigaam-v3-ctc'?/GigaAM/:/Qwen/);assert.match(options,/Whisper/);
     await click('Оценка');await waitFor(`document.querySelectorAll('.evaluation-candidate').length===2`);
     await click('Выбрать загруженные');await waitFor(`Array.from(document.querySelectorAll('button')).some(b=>b.textContent.trim()==='Начать (2)'&&!b.disabled)`);
     await select('Модель оценки',model);await select('Режим оценки','latest');await click('Начать (2)');
@@ -129,9 +130,9 @@ async function run() {
     const fit=await js(`(()=>{const dock=document.querySelector('[data-playback-dock]').getBoundingClientRect();return {h:innerHeight,body:document.body.scrollHeight,outside:Array.from(document.querySelectorAll('.evaluation-panel select,.evaluation-panel button,.evaluation-panel textarea,.evaluation-results')).filter(e=>!e.parentElement.closest('.evaluation-results')).filter(e=>e.getBoundingClientRect().bottom>dock.top+1).map(e=>e.getAttribute('aria-label')||e.textContent)};})()`);
     assert.equal(fit.h,fit.body);assert.deepEqual(fit.outside,[],JSON.stringify(fit));
     writeFileSync(path.join(profile,'evaluation-models-minimum.png'),(await win.webContents.capturePage()).toPNG());
-    console.info('PASS: real GigaAM→Whisper→GigaAM switching, labeled history, isolated latest batches and minimum evaluation layout');
+    console.info(`PASS: real ${model}→Whisper→${model} switching, labeled history, isolated latest batches and minimum evaluation layout`);
   }
   win.close();
 }
-setTimeout(() => { console.error('Real ASR smoke timed out'); app.exit(1); }, 120000).unref();
+setTimeout(() => { console.error('Real ASR smoke timed out'); app.exit(1); }, model==='qwen3-asr-0.6b'?360000:120000).unref();
 require('../dist-electron/electron/main.cjs');

@@ -1,6 +1,6 @@
 import type { RecordingDetail } from '../../shared/catalog';
 import type { AsrRunStatus } from '../../shared/asr';
-import { asrModels, configModel } from '../../shared/asr';
+import { asrModels, asrPrecision, asrDecoder, configModel } from '../../shared/asr';
 import type { AsrModel } from '../../shared/asr';
 import { useAsr } from './useAsr';
 
@@ -10,10 +10,11 @@ const seconds = (ms: number | null) => ms === null ? '—' : `${(ms / 1000).toFi
 export function AsrView({ detail, canUseDraft, onUseDraft }: { detail: RecordingDetail; canUseDraft: boolean; onUseDraft: (text: string) => void }) {
   const asr = useAsr(detail.id);
   const run = asr.selected;
+  const displayedModel = run ? configModel(run.config) : asr.model;
   const phase = asr.status.phase === 'starting' ? 'Запуск Python…' : asr.status.phase === 'loading' ? 'Загрузка модели в память…' : 'Распознавание…';
   return <div className="asr-panel">
     <select aria-label="Модель ASR" value={asr.model} disabled={asr.busy} onChange={event => asr.setModel(event.target.value as AsrModel)} className="desktop-select w-full">
-      {Object.entries(asrModels).map(([id, label]) => <option key={id} value={id}>{label} · CPU INT8</option>)}
+      {Object.entries(asrModels).map(([id, label]) => <option key={id} value={id}>{label} · CPU {asrPrecision[id as AsrModel]}</option>)}
     </select>
     <div className="asr-toolbar">
       <select aria-label="Потоки ASR" value={asr.threads} disabled={asr.busy} onChange={event => asr.setThreads(Number(event.target.value) as 4 | 8)} className="desktop-select w-28">
@@ -33,7 +34,7 @@ export function AsrView({ detail, canUseDraft, onUseDraft }: { detail: Recording
       {asr.runs.length < asr.total && <button className="desktop-button px-2" onClick={asr.loadMore}>Ещё ({asr.runs.length}/{asr.total})</button>}
     </div>
     <div className="asr-metrics" title={run ? JSON.stringify({ config: run.config, environment: run.environment }, null, 2) : ''}>
-      <p>{asrModels[run ? configModel(run.config) : asr.model]} · CPU · INT8 · русский · {(run ? configModel(run.config) : asr.model) === 'whisper-small' ? 'beam 1' : 'CTC greedy'}</p>
+      <p>{asrModels[displayedModel]} · CPU · {asrPrecision[displayedModel]} · русский · {asrDecoder[displayedModel]}</p>
       <p>{run ? `Обработка ${seconds(run.inferenceMs)} · Всего ${seconds(run.totalMs)} · RTF ${run.inferenceMs === null ? '—' : (run.inferenceMs / (detail.durationSeconds * 1000)).toFixed(2)} · ${run.coldModel === null ? labels[run.status] : run.coldModel ? 'Загрузка' : 'Прогрето'} ${run.coldModel ? seconds(run.modelLoadMs) : ''}` : 'Веса загружаются один раз. Настройки и версии сохраняются с каждым прогоном.'}</p>
     </div>
     <label className="reference-field annotation-label">ASR-черновик

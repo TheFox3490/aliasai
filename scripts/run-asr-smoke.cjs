@@ -8,7 +8,8 @@ const { RecordingCatalog } = require('../dist-electron/electron/catalog.cjs');
 const { inspectWav } = require('../dist-electron/shared/wav.js');
 const root = path.resolve(__dirname, '..');
 const gigaam = process.argv.includes('--gigaam');
-const profile = path.join(root, 'artifacts', `${gigaam ? 'gigaam' : 'asr'}-smoke-${Date.now()}`);
+const qwen = process.argv.includes('--qwen');
+const profile = path.join(root, 'artifacts', `${qwen ? 'qwen' : gigaam ? 'gigaam' : 'asr'}-smoke-${Date.now()}`);
 const env = { ...process.env };
 delete env.ELECTRON_RUN_AS_NODE;
 function run(stage) {
@@ -19,8 +20,8 @@ function run(stage) {
   });
 }
 (async () => {
-  if (!existsSync(path.join(root, gigaam ? '.models/gigaam-v3-ctc-int8/v3_ctc.int8.onnx' : '.models/faster-whisper-small/model.bin'))) throw new Error('Prepare the real model first: see README');
-  const sourceDir = process.argv.slice(2).find(arg => arg !== '--gigaam') || path.join(process.env.APPDATA, 'aliasai', 'recordings');
+  if (!existsSync(path.join(root, qwen ? '.models/qwen3-asr-0.6b/model.safetensors' : gigaam ? '.models/gigaam-v3-ctc-int8/v3_ctc.int8.onnx' : '.models/faster-whisper-small/model.bin'))) throw new Error('Prepare the real model first: see README');
+  const sourceDir = process.argv.slice(2).find(arg => !['--gigaam','--qwen'].includes(arg)) || path.join(process.env.APPDATA, 'aliasai', 'recordings');
   let activeFiles = null;
   const sourceDatabase = path.join(sourceDir, '..', 'catalog.sqlite');
   if (existsSync(sourceDatabase)) {
@@ -42,7 +43,7 @@ function run(stage) {
   catalog.update({ id: verified.id, expectedRevision: 0, word: 'Контроль', conditions: 'Изолированный тест ASR', referenceText: 'Ручной эталон — не менять.', referenceStatus: 'verified' });
   const draft = await catalog.save({ wav, metadata });
   catalog.close();
-  writeFileSync(path.join(profile, 'fixture.json'), JSON.stringify({ verifiedId: verified.id, draftId: draft.id, model: gigaam ? 'gigaam-v3-ctc' : 'whisper-small' }));
+  writeFileSync(path.join(profile, 'fixture.json'), JSON.stringify({ verifiedId: verified.id, draftId: draft.id, model: qwen ? 'qwen3-asr-0.6b' : gigaam ? 'gigaam-v3-ctc' : 'whisper-small' }));
   await run('recognize');
   await run('restart');
   assert.deepEqual(readFileSync(path.join(sourceDir, candidates[0].name)), wav);

@@ -3,9 +3,16 @@ import type { ChildProcessWithoutNullStreams } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
+import { createHash } from 'node:crypto';
 import type { RecordingCatalog } from './catalog.cjs';
 import { isAsrModel } from '../shared/asr.js';
 import type { AsrConfig, AsrModel, AsrResult, AsrRun, AsrStatus } from '../shared/asr.js';
+
+const engineFiles: Record<AsrModel, { venv: string; directory: string; file: string; worker: string; lock: string }> = {
+  'whisper-small': { venv: '.venv', directory: '.models/faster-whisper-small', file: 'model.bin', worker: 'ml/asr_worker.py', lock: 'ml/model-lock.json' },
+  'gigaam-v3-ctc': { venv: '.venv', directory: '.models/gigaam-v3-ctc-int8', file: 'v3_ctc.int8.onnx', worker: 'ml/gigaam_worker.py', lock: 'ml/gigaam-model-lock.json' },
+  'qwen3-asr-0.6b': { venv: 'ml/qwen/.venv', directory: '.models/qwen3-asr-0.6b', file: 'model.safetensors', worker: 'ml/qwen_worker.py', lock: 'ml/qwen-model-lock.json' },
+};
 
 export interface AsrEngine {
   transcribe(input: { requestId: string; audioPath: string; sha256: string; threads: 4 | 8 }, phase: (value: AsrStatus['phase']) => void): Promise<AsrResult>;
@@ -21,13 +28,12 @@ export class PythonAsrEngine implements AsrEngine {
 
   private start() {
     if (this.ready) return this.ready;
-    const python = path.join(this.root, '.venv', process.platform === 'win32' ? 'Scripts/python.exe' : 'bin/python');
+    const files = engineFiles[this.model];
+    const python = path.join(this.root, files.venv, process.platform === 'win32' ? 'Scripts/python.exe' : 'bin/python');
     if (!existsSync(python)) throw new Error('Python ASR не подготовлен. Выполните настройку из README.');
-    const gigaam = this.model === 'gigaam-v3-ctc';
-    const modelDir = gigaam ? '.models/gigaam-v3-ctc-int8' : '.models/faster-whisper-small';
-    if (!existsSync(path.join(this.root, modelDir, gigaam ? 'v3_ctc.int8.onnx' : 'model.bin'))) throw new Error('Локальная модель ASR не загружена. Подготовьте выбранную модель по README.');
-    const child = spawn(python, ['-u', path.join(this.root, gigaam ? 'ml/gigaam_worker.py' : 'ml/asr_worker.py'), '--model-dir', path.join(this.root, modelDir),
-      '--lock-file', path.join(this.root, gigaam ? 'ml/gigaam-model-lock.json' : 'ml/model-lock.json')], {
+    if (!existsSync(path.join(this.root, files.directory, files.file))) throw new Error('Локальная модель ASR не загружена. Подготовьте выбранную модель по README.');
+    const child = spawn(python, ['-u', path.join(this.root, files.worker), '--model-dir', path.join(this.root, files.directory),
+      '--lock-file', path.join(this.root, files.lock)], {
       cwd: this.root, windowsHide: true, stdio: 'pipe',
       env: { ...process.env, PYTHONUTF8: '1', PYTHONUNBUFFERED: '1', HF_HUB_OFFLINE: '1', HF_HUB_DISABLE_TELEMETRY: '1', TOKENIZERS_PARALLELISM: 'false' },
     });
@@ -105,7 +111,15 @@ export class AsrManager {
     if (![4, 8].includes(threads)) throw new Error('Можно выбрать 4 или 8 потоков CPU.');
     if (!isAsrModel(model)) throw new Error('Неизвестная модель ASR.');
     let revision = 'not-prepared';
-    try { revision = JSON.parse(readFileSync(path.join(this.root, model === 'gigaam-v3-ctc' ? 'ml/gigaam-model-lock.json' : 'ml/model-lock.json'), 'utf8')).revision; } catch { /* A failed setup attempt will still be recorded. */ }
+    try { revision = JSON.parse(readFileSync(path.join(this.root, engineFiles[model].lock), 'utf8')).revision; } catch { /* A failed setup attempt will still be recorded. */ }
+    if (model === 'qwen3-asr-0.6b') {
+      let runtimeLockSha256 = 'not-prepared';
+      try { runtimeLockSha256 = createHash('sha256').update(readFileSync(path.join(this.root, 'ml/qwen/uv.lock'), 'utf8').replace(/\r\n/g, '\n')).digest('hex'); } catch { /* Setup failure is recorded. */ }
+      return { pipeline: 'qwen3-asr-0.6b-transformers-cpu-fp32-v1', model, repository: 'Qwen/Qwen3-ASR-0.6B', revision,
+        device: 'cpu', computeType: 'float32', cpuThreads: threads, language: 'ru', decoder: 'greedy', runtime: 'qwen-asr-0.0.6+transformers-4.57.6',
+        runtimeLockSha256, preprocessing: 'pyav-16000-mono+qwen-processor-v1', context: '', maxNewTokens: 256,
+        doSample: false, numBeams: 1, attention: 'sdpa', forcedAligner: false, timeoutMs: this.timeoutMs };
+    }
     if (model === 'gigaam-v3-ctc') return { pipeline: 'gigaam-v3-ctc-onnx-int8-v1', model, repository: 'istupakov/gigaam-v3-onnx', revision,
       device: 'cpu', computeType: 'int8', cpuThreads: threads, language: 'ru', decoder: 'ctc-greedy', runtime: 'onnx-asr-0.12.0',
       preprocessing: 'pyav-16000-mono+gigaam-v3-numpy-v1', vadFilter: false, timeoutMs: this.timeoutMs };
@@ -133,6 +147,7 @@ export class AsrManager {
         });
         if (this.active !== job) return;
         if (result.environment.modelRevision !== config.revision) throw new Error('Ревизия модели изменилась во время работы. Перезапустите ASR перед следующим прогоном.');
+        if (config.model === 'qwen3-asr-0.6b' && result.environment.runtimeLockSha256 !== config.runtimeLockSha256) throw new Error('Окружение Qwen изменилось. Перезапустите ASR перед следующим прогоном.');
         result.environment = { ...result.environment, hostCpu: os.cpus()[0]?.model, logicalCpus: os.cpus().length, hostPlatform: process.platform, hostArch: process.arch };
         this.finish('succeeded', '', result);
       })().catch(error => {
