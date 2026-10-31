@@ -1,4 +1,4 @@
-const { app } = require('electron');
+const { app, Menu } = require('electron');
 const path = require('node:path');
 const { writeFileSync } = require('node:fs');
 const assert = require('node:assert/strict');
@@ -116,6 +116,16 @@ app.on('browser-window-created', (_event, window) => {
 async function run() {
   win.setTitle('AliasAI — автоматическая проверка каталога');
   await waitFor(`!!document.querySelector('audio') && document.querySelector('audio').readyState>=1`);
+  const contentSize=win.getContentSize();
+  assert.equal(Menu.getApplicationMenu(),null);
+  for(const event of [
+    {type:'keyDown',keyCode:'Alt'}, {type:'keyUp',keyCode:'Alt'},
+    {type:'keyDown',keyCode:'Alt',modifiers:['alt']}, {type:'keyDown',keyCode:'Shift',modifiers:['alt','shift']},
+    {type:'keyUp',keyCode:'Shift',modifiers:['alt']}, {type:'keyUp',keyCode:'Alt'},
+  ]) win.webContents.sendInputEvent(event);
+  await sleep(80);
+  assert.equal(win.isMenuBarVisible(),false);assert.deepEqual(win.getContentSize(),contentSize);
+  console.info('PASS: no native application menu; Alt/Alt+Shift leave the menu hidden and content size unchanged');
   assert.equal((await js('window.aliasAI.listRecordings()')).totalAll, 2);
   if (stage === 'restart') {
     await click('Каталог');

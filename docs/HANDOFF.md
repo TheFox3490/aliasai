@@ -714,6 +714,22 @@ prototype`, 58 файлов, рабочий прототип со всеми п�
   с тем же префиксом (в Git не входят). Исходники фиксируются отдельным коммитом
   `feat: require review and explicit acceptance for each recording take`.
 
+### 7.8. Удаление native menu при Alt/Alt+Shift — 2026-10-31
+
+Пользователя раздражало появление File/Edit при смене раскладки Shift+Alt.
+autoHideMenuBar скрывал меню до нажатия Alt, поэтому заменён полным удалением:
+Menu.setApplicationMenu(null) до создания BrowserWindow. Сам Alt/смена раскладки
+не перехватываются. Стандартные пункты/accelerators меню также удалены; Ctrl+S
+остаётся renderer shortcut, тесты reload вызывают webContents.reload напрямую.
+При изменениях main требуется настоящий перезапуск приложения.
+
+Build и catalog smoke прошли: application menu=null, после Alt/Alt+Shift
+isMenuBarVisible=false и content size тот же; прежние проверки каталога/плеера/
+диалогов/autosave/reload/native-close/restart тоже прошли.
+Артефакты `artifacts/catalog-smoke-1793454223858`. Исправление фиксируется Git-коммитом.
+Обычное приложение перезапущено в подготовке, mic off; Alt+Shift проверен через
+Windows UI, File/Edit не появляются. Ctrl+R через старое native menu больше нет.
+
 ## 8. Предложенное продолжение
 
 1. Первый ASR, пакетный replay и WER/CER уже подключены. Собрать 20–30 реальных

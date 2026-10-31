@@ -1,4 +1,4 @@
-import { app, BrowserWindow, ipcMain, session, shell } from 'electron';
+import { app, BrowserWindow, ipcMain, Menu, session, shell } from 'electron';
 import type { IpcMainInvokeEvent } from 'electron';
 import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
@@ -42,7 +42,6 @@ function createWindow() {
     minHeight: 600,
     backgroundColor: '#f5f5f4',
     show: false,
-    autoHideMenuBar: true,
     webPreferences: {
       preload: path.join(__dirname, 'preload.cjs'),
       nodeIntegration: false,
@@ -71,6 +70,8 @@ function createWindow() {
 }
 
 void app.whenReady().then(async () => {
+  // Remove the native menu entirely: auto-hide still reveals it on Alt/Alt+Shift.
+  Menu.setApplicationMenu(null);
   catalog = await RecordingCatalog.open(app.getPath('userData'));
   asr = new AsrManager(catalog, path.join(__dirname, '../..'));
   evaluation = new EvaluationManager(catalog, asr);
