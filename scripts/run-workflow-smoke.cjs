@@ -25,7 +25,7 @@ function run(stage) { return new Promise((resolve,reject) => {
     const sample = await catalog.save({ wav, metadata }); ids.push(sample.id);
     catalog.update({ id:sample.id, expectedRevision:0, word:`Контроль ${i+1}`, conditions:'Изолированный тест. Эталон намеренно условный.', referenceText:'Тестовый эталон, не измерение качества.', referenceStatus:'verified' });
   }
-  catalog.close(); writeFileSync(path.join(profile,'fixture.json'),JSON.stringify({ids}));
+  catalog.close(); writeFileSync(path.join(profile,'fixture.json'),JSON.stringify({ids,duration:candidates[0].duration}));
   writeFileSync(path.join(profile,'input.wav'),new Uint8Array(encodeWav([Float32Array.from({length:48000},(_,i)=>.15*Math.sin(2*Math.PI*440*i/48000))],48000)));
   await run('workflow'); await run('restart');
   assert.deepEqual(readFileSync(sourcePath),wav); assert.deepEqual(readFileSync(manifestPath),manifest);

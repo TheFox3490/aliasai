@@ -23,7 +23,7 @@ async function layout(name) {
 app.on('browser-window-created',(_event,window)=>{ win=window; win.webContents.once('did-finish-load',()=>run().catch(error=>{console.error(error);app.exit(1);})); });
 async function run() {
   win.setTitle('AliasAI — проверка сессий, корзины и оценки');
-  await waitFor(`!!document.querySelector('[data-ptt]')`);
+  await waitFor(`!!document.querySelector('[data-take-step]')`);
   if(stage==='restart') {
     const state=JSON.parse(readFileSync(path.join(profile,'state.json')));
     assert.equal((await js('window.aliasAI.listSessions()'))[0].name,'Шумный зал');
@@ -41,14 +41,19 @@ async function run() {
   await input('Название сессии','Шумный зал'); await input('Говорящий','А'); await input('Общие условия','Разговоры, один метр');
   await click('Создать сессию'); await waitFor(`!document.querySelector('dialog')`);
   const sessionId=await js(`document.querySelector('[aria-label="Сессия записи"]').value`);
-  await input('Слово до записи','Проверка до записи'); await click('Включить микрофон'); await waitFor(`!document.querySelector('[data-ptt]').disabled`);
+  await input('Слово до записи','Проверка до записи'); await click('Включить микрофон');
+  await waitFor(`Array.from(document.querySelectorAll('button')).some(b=>b.textContent.trim()==='Готов к записи'&&!b.disabled)`);
+  await click('Готов к записи');await waitFor(`!!document.querySelector('[data-ptt]')`);
   await layout('record');
   await js('document.activeElement?.blur()'); win.webContents.sendInputEvent({type:'keyDown',keyCode:'Space'});
   await waitFor(`document.querySelector('[data-ptt]').textContent.includes('Идёт запись')`);
-  assert.equal(await js(`document.querySelector('[aria-label="Слово до записи"]').disabled`),true);
+  assert.equal(await js(`!!document.querySelector('[aria-label="Слово до записи"]')`),false);
+  assert.equal(await js(`document.querySelector('.take-context-summary').textContent.includes('Проверка до записи')`),true);
   await sleep(400);win.webContents.sendInputEvent({type:'keyUp',keyCode:'Space'});
-  await waitFor(`window.aliasAI.listRecordings().then(p=>p.totalAll===3)`);
-  await waitFor(`!document.querySelector('[data-ptt]').disabled`); await click('Выключить микрофон');
+  await waitFor(`document.querySelector('[data-take-step]')?.getAttribute('data-take-step')==='review'`);
+  assert.equal((await js('window.aliasAI.listRecordings()')).totalAll,2);
+  await click('Сохранить запись');await waitFor(`document.querySelector('[data-take-step]')?.getAttribute('data-take-step')==='saved'`);
+  await waitFor(`window.aliasAI.listRecordings().then(p=>p.totalAll===3)`);await click('Выключить микрофон');
   const recorded=(await js(`window.aliasAI.listRecordings({sessionId:${JSON.stringify(sessionId)}})`)).items[0];
   assert.equal(recorded.word,'Проверка до записи');assert.equal(recorded.conditions,'Разговоры, один метр');assert.equal(recorded.speaker,'А');
   await click('Каталог');await waitFor(`document.querySelector('[aria-label="Объясняемое слово"]')?.value==='Проверка до записи'`);
@@ -68,7 +73,7 @@ async function run() {
   // Nav tab is first matching button; the second Catalog button changes the trash scope.
   await js(`Array.from(document.querySelectorAll('[aria-label="Раздел каталога"] button'))[0].click()`);
   await waitFor(`document.querySelectorAll('[data-recording-id]').length===3`);await layout('catalog');
-  console.info('PASS: pre-record session/word → automatic save → reversible trash → identical WAV and annotation');
+  console.info('PASS: pre-record session/word → review and explicit save → reversible trash → identical WAV and annotation');
   await click('Оценка');await waitFor(`document.querySelectorAll('.evaluation-candidate').length===3`);
   for(const id of fixture.ids) await js(`document.querySelector('input[aria-label="Оценить Контроль ${fixture.ids.indexOf(id)+1}"]').click()`);
   await click('Начать (2)');await waitFor('window.aliasAI.getEvaluationStatus().then(Boolean)');
@@ -78,7 +83,9 @@ async function run() {
   await waitFor(`window.aliasAI.getEvaluation(${JSON.stringify(reportId)}).then(r=>r.status==='completed')`,90000);
   const report=await js(`window.aliasAI.getEvaluation(${JSON.stringify(reportId)})`);
   await waitFor(`document.querySelector('.recording-path')?.textContent.includes(${JSON.stringify(fixture.ids[0])})`);
-  assert.ok(await js(`document.querySelector('audio').duration>3.8`));
+  await waitFor(`document.querySelector('audio').readyState>=1`);
+  const duration=await js(`document.querySelector('audio').duration`);
+  assert.ok(Math.abs(duration-fixture.duration)<.001,`Playback duration ${duration} must match copied source ${fixture.duration}`);
   assert.ok(report.items.every(item=>item.status==='completed'&&item.score&&item.runId));
   const runs=await js(`Promise.all(${JSON.stringify(fixture.ids)}.map(id=>window.aliasAI.listAsrRuns(id).then(p=>p.items[0])))`);
   assert.equal(runs[0].coldModel,true);assert.equal(runs[1].coldModel,false);

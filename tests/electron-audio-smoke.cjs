@@ -35,6 +35,10 @@ function files() {
   catch (error) { if (error.code === 'ENOENT') return []; throw error; }
 }
 async function ready(timeout = 10000) { await waitFor(`!document.querySelector('[data-ptt]').disabled && document.querySelector('[data-ptt]').textContent.includes('Удерживайте')`, timeout); }
+async function micReady() { await waitFor(`Array.from(document.querySelectorAll('button')).some(b=>b.textContent.trim()==='Выключить микрофон'&&!b.disabled)`); }
+async function review(timeout = 10000) { await waitFor(`document.querySelector('[data-take-step]')?.getAttribute('data-take-step')==='review'`, timeout); }
+async function accept() { await click('Сохранить запись'); await waitFor(`document.querySelector('[data-take-step]')?.getAttribute('data-take-step')==='saved'`); }
+async function repeat() { await click('Ещё дубль этого слова'); await ready(); }
 async function keyDown() {
   await js('document.activeElement?.blur()');
   win.webContents.sendInputEvent({ type: 'keyDown', keyCode: 'Space' });
@@ -50,9 +54,9 @@ app.on('browser-window-created', (_event, window) => {
 
 async function run() {
   win.setTitle('AliasAI — автоматическая проверка');
-  await waitFor(`!!document.querySelector('[data-ptt]')`);
+  await waitFor(`!!document.querySelector('[data-take-step]')`);
   await click('Включить микрофон');
-  await ready();
+  await micReady();
   await waitFor(`document.querySelector('meter').value > 0.05`);
   await click('Выключить микрофон');
   const deviceId = await js(`Array.from(document.querySelector('select[aria-label="Микрофон"]').options).find(o=>o.value!=='default')?.value`);
@@ -60,12 +64,17 @@ async function run() {
   await choose('Микрофон', deviceId);
   await choose('Лимит записи', '15');
   await click('Включить микрофон');
+  await micReady();
+  await js(`document.querySelector('[aria-label="Запись без слова"]').click()`);
+  await click('Готов к записи');
   await ready();
 
   await keyDown();
   await sleep(1100);
   keyUp();
-  await ready();
+  await review();
+  assert.equal(files().length, 0, 'A finished take must wait for explicit acceptance');
+  await accept();
   let takes = files();
   assert.equal(takes.length, 1);
   assert.equal(takes[0].stopReason, 'released');
@@ -84,28 +93,30 @@ async function run() {
   assert.ok(decoded.t > 0 && Number.isFinite(decoded.duration) && !decoded.error);
   console.info('PASS: selected microphone → PTT keyboard → non-silent PCM WAV + metadata → playback');
 
+  await repeat();
   const rect = await js(`(()=>{const r=document.querySelector('[data-ptt]').getBoundingClientRect();return {x:Math.round(r.x+r.width/2),y:Math.round(r.y+r.height/2)}})()`);
   win.webContents.sendInputEvent({ type: 'mouseDown', ...rect, button: 'left', clickCount: 1 });
   await waitFor(`document.querySelector('[data-ptt]').textContent.includes('Идёт запись')`);
   await sleep(350);
   win.webContents.sendInputEvent({ type: 'mouseUp', x: 5, y: 5, button: 'left', clickCount: 1 });
-  await ready();
-  assert.equal(files().length, 2, 'Release outside the button must save');
+  await review();await accept();
+  assert.equal(files().length, 2, 'Release outside the button yields a take accepted explicitly');
   console.info('PASS: pointer capture handles release outside the PTT button');
 
-  await keyDown();
+  await repeat();await keyDown();
   await sleep(250);
   await js(`window.dispatchEvent(new Event('blur'))`);
-  await ready();
+  await review();await accept();
   keyUp();
   takes = files();
   assert.equal(takes.length, 3);
   assert.equal(takes[2].stopReason, 'blur');
   console.info('PASS: losing focus stops and saves the held interval');
 
-  await keyDown();
-  await ready(18000); // The hard 15-second audio-thread limit, without a key release.
+  await repeat();await keyDown();
+  await review(18000); // The hard 15-second audio-thread limit, without a key release.
   keyUp();
+  await accept();
   takes = files();
   assert.equal(takes.length, 4);
   assert.equal(takes[3].durationSeconds, 15);
@@ -123,14 +134,15 @@ async function run() {
     if (failNextSave) { failNextSave = false; throw new Error('Simulated disk failure'); }
     return store.save(request);
   });
-  await keyDown();
+  await repeat();await keyDown();
   await sleep(250);
   keyUp();
+  await review();await click('Сохранить запись');
   await waitFor(`document.querySelector('[role="status"]').textContent.includes('Не удалось сохранить')`);
   assert.equal(files().length, 4);
-  assert.equal(await js(`document.querySelector('[data-ptt]').disabled`), true);
+  assert.equal(await js(`!!document.querySelector('[data-ptt]')`), false);
   await click('Повторить сохранение');
-  await ready();
+  await waitFor(`document.querySelector('[data-take-step]')?.getAttribute('data-take-step')==='saved'`);
   assert.equal(files().length, 5);
   console.info('PASS: invalid WAV rejected; failed save retains audio, prevents overwrite, and can be retried');
 
@@ -138,10 +150,10 @@ async function run() {
   await click('Выключить микрофон');
   await js(`localStorage.setItem('aliasai.capture.v1', JSON.stringify({...JSON.parse(localStorage.getItem('aliasai.capture.v1')),deviceId:'missing-test-device'}))`);
   await new Promise(resolve => { win.webContents.once('did-finish-load', resolve); win.webContents.reload(); });
-  await waitFor(`!!document.querySelector('[data-ptt]')`);
+  await waitFor(`!!document.querySelector('[data-take-step]')`);
   await click('Включить микрофон');
   await waitFor(`document.querySelector('[role="status"]').textContent.includes('недоступен')`);
-  assert.equal(await js(`document.querySelector('[data-ptt]').disabled`), true);
+  assert.equal(await js(`!!document.querySelector('[data-ptt]')`), false);
   assert.equal(files().length, 5);
   assert.equal(failed, false);
   console.info('PASS: camera denied; missing selected microphone does not silently fall back');
@@ -150,5 +162,5 @@ async function run() {
 }
 
 // A bounded deadline also catches a startup/preload failure before run() begins.
-setTimeout(() => { console.error('Audio smoke timed out'); app.exit(1); }, 45000).unref();
+setTimeout(() => { console.error('Audio smoke timed out'); app.exit(1); }, 60000).unref();
 require('../dist-electron/electron/main.cjs');

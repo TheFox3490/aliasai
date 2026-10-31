@@ -4,6 +4,8 @@ import type { CaptureOptions, RecordingMetadata, SavedRecording, StopReason, Sav
 
 export type Phase = 'off' | 'opening' | 'ready' | 'recording' | 'stopping' | 'saving';
 export interface Preferences extends CaptureOptions { limitSeconds: 15 | 20 }
+export type TakeStep = 'prepare' | 'armed' | 'review' | 'saved';
+type TakeContext = NonNullable<SaveRecordingRequest['context']>;
 interface Take { wav: ArrayBuffer; metadata: RecordingMetadata; context?: SaveRecordingRequest['context']; saved?: SavedRecording }
 const preferenceKey = 'aliasai.capture.v1';
 
@@ -30,15 +32,22 @@ function microphoneError(error: unknown) {
   return error instanceof Error ? error.message : 'Не удалось включить микрофон.';
 }
 
-export function useRecorder(enabled = true, context?: SaveRecordingRequest['context']) {
-  const contextSnapshot = useRef(context);
+export function useRecorder(enabled = true) {
+  const contextSnapshot = useRef<TakeContext | null>(null);
+  const [preparedContext, setPreparedContext] = useState<TakeContext | null>(null);
+  const [step, setStepState] = useState<TakeStep>('prepare');
+  const stepRef = useRef<TakeStep>('prepare');
+  const setStep = useCallback((next: TakeStep) => { stepRef.current = next; setStepState(next); }, []);
+  const [saveError, setSaveError] = useState(false);
   const [preferences, setPreferences] = useState(loadPreferences);
   const [devices, setDevices] = useState<MediaDeviceInfo[]>([]);
   const [phase, setPhase] = useState<Phase>('off');
   const [notice, setNotice] = useState('Выберите микрофон и включите его для проверки уровня.');
   const [meter, setMeter] = useState({ rms: 0, peak: 0 });
   const [elapsed, setElapsed] = useState(0);
-  const [take, setTake] = useState<Take | null>(null);
+  const [take, setTakeState] = useState<Take | null>(null);
+  const takeRef = useRef<Take | null>(null);
+  const setTake = useCallback((next: Take | null) => { takeRef.current = next; setTakeState(next); }, []);
   const [active, setActive] = useState<{ label: string; settings: MediaTrackSettings; sampleRate: number } | null>(null);
   const capture = useRef<MicrophoneCapture | null>(null);
   const currentPhase = useRef<Phase>('off');
@@ -85,19 +94,24 @@ export function useRecorder(enabled = true, context?: SaveRecordingRequest['cont
     setMeter({ rms: 0, peak: 0 });
   }, []);
 
-  const persist = useCallback(async (next: Take) => {
+  const saveTake = useCallback(async () => {
+    const next = takeRef.current;
+    if (!next || next.saved || currentPhase.current === 'saving' || ['recording', 'stopping'].includes(currentPhase.current)) return null;
     changePhase('saving');
-    setTake(next);
+    setSaveError(false);
     try {
       const saved = await window.aliasAI.saveRecording({ wav: new Uint8Array(next.wav), metadata: next.metadata, context: next.context });
       setTake({ ...next, saved });
-      setNotice(next.metadata.stopReason === 'max-duration' ? 'Достигнут лимит. WAV и параметры записи сохранены.'
-        : next.metadata.stopReason === 'device-ended' ? 'Микрофон отключился. Полученная часть записи сохранена.'
-        : next.metadata.stopReason === 'blur' ? 'Окно потеряло фокус. Запись остановлена и сохранена.'
-        : 'WAV и параметры записи сохранены. Можно прослушать результат.');
-    } catch { setNotice('Не удалось сохранить запись на диск. Аудио осталось в окне: повторите сохранение.'); }
+      setStep('saved');
+      setNotice('Запись сохранена в каталоге. Выберите следующее слово или ещё один дубль этого слова.');
+      return saved;
+    } catch {
+      setSaveError(true); setStep('review');
+      setNotice('Не удалось сохранить запись на диск. Дубль остался в окне: повторите сохранение.');
+      return null;
+    }
     finally { changePhase(capture.current ? 'ready' : 'off'); }
-  }, [changePhase]);
+  }, [changePhase, setStep, setTake]);
 
   async function connect() {
     if (currentPhase.current !== 'off') return;
@@ -112,11 +126,18 @@ export function useRecorder(enabled = true, context?: SaveRecordingRequest['cont
           owner.current = null;
           if (closeAfterStop.current) { disconnectNow(); closeAfterStop.current = false; }
           if (!wav || !metadata.current) {
-            setNotice('Слишком короткое нажатие: аудио не получено. Попробуйте удерживать кнопку дольше.');
+            setStep(takeRef.current && !takeRef.current.saved ? 'review' : 'armed');
+            setNotice('Слишком короткое нажатие: аудио не получено. Предыдущий дубль, если он был, остался на проверке.');
             changePhase(capture.current ? 'ready' : 'off');
             return;
           }
-          void persist({ wav, metadata: { ...metadata.current, stopReason: reason }, context: contextSnapshot.current });
+          setTake({ wav, metadata: { ...metadata.current, stopReason: reason }, context: contextSnapshot.current ?? undefined });
+          setSaveError(false); setStep('review');
+          changePhase(capture.current ? 'ready' : 'off');
+          setNotice(reason === 'max-duration' ? 'Достигнут лимит. Прослушайте дубль и решите, сохранить ли его.'
+            : reason === 'device-ended' ? 'Микрофон отключился. Полученная часть дубля доступна для проверки.'
+            : reason === 'blur' ? 'Окно потеряло фокус. Дубль остановлен и ожидает вашего решения.'
+            : 'Дубль готов. Прослушайте его, затем сохраните или перезапишите.');
         },
         onEnded: () => {
           if (currentPhase.current === 'recording' || currentPhase.current === 'stopping') {
@@ -141,7 +162,7 @@ export function useRecorder(enabled = true, context?: SaveRecordingRequest['cont
       capture.current = next;
       setActive({ label: next.label, settings: next.settings, sampleRate: next.sampleRate });
       changePhase('ready');
-      setNotice('Микрофон включён. Уровень отображается постоянно; в файл пишется только удержание PTT.');
+      setNotice('Микрофон включён. Подготовьте слово и нажмите «Готов к записи».');
       await refreshDevices();
     } catch (error) {
       if (attempt !== generation.current) return;
@@ -158,10 +179,8 @@ export function useRecorder(enabled = true, context?: SaveRecordingRequest['cont
 
   const begin = useCallback((inputOwner: string) => {
     const mic = capture.current;
-    if (!enabled || currentPhase.current !== 'ready' || owner.current || !mic) return;
-    if (take && !take.saved) { setNotice('Сначала сохраните предыдущую запись кнопкой «Повторить сохранение».'); return; }
+    if (!enabled || document.querySelector('dialog[open]') || stepRef.current !== 'armed' || currentPhase.current !== 'ready' || owner.current || !mic) return;
     audio.current?.pause();
-    contextSnapshot.current = context ? { ...context } : undefined;
     const { limitSeconds, ...requested } = preferences;
     metadata.current = {
       schemaVersion: 1, startedAt: new Date().toISOString(), stopReason: 'released', limitSeconds,
@@ -173,14 +192,14 @@ export function useRecorder(enabled = true, context?: SaveRecordingRequest['cont
     setElapsed(0);
     changePhase('recording');
     setNotice('Идёт запись. Отпустите кнопку или пробел для завершения.');
-  }, [preferences, changePhase, take, enabled, context]);
+  }, [preferences, changePhase, enabled]);
 
   useEffect(() => {
     const down = (event: KeyboardEvent) => {
       if (!enabled || event.code !== 'Space' || event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
       const target = event.target;
       if (target instanceof Element && target.closest('input, textarea, select, a, [contenteditable="true"], button:not([data-ptt])')) return;
-      if (currentPhase.current !== 'ready') return;
+      if (currentPhase.current !== 'ready' || stepRef.current !== 'armed') return;
       event.preventDefault();
       begin('keyboard');
     };
@@ -210,7 +229,31 @@ export function useRecorder(enabled = true, context?: SaveRecordingRequest['cont
     }
   }
 
+  function prepare(context: TakeContext, withoutWord: boolean) {
+    if (!enabled || stepRef.current !== 'prepare' || currentPhase.current !== 'ready') return;
+    if (!withoutWord && !context.word.trim()) { setNotice('Введите слово или выберите «Запись без слова».'); return; }
+    const frozen = { word: withoutWord ? '' : context.word.trim(), sessionId: context.sessionId };
+    contextSnapshot.current = frozen; setPreparedContext(frozen); setStep('armed');
+    setNotice('Готово к записи. Удерживайте кнопку или пробел; после отпускания дубль останется на проверке.');
+  }
+  function reset() {
+    if (['recording','stopping','saving','opening'].includes(currentPhase.current)) return;
+    setTake(null); contextSnapshot.current = null; setPreparedContext(null); setSaveError(false); setStep('prepare');
+    setNotice('Введите следующее слово или выберите «Запись без слова», затем подтвердите подготовку.');
+  }
+  function retake() {
+    if (!contextSnapshot.current || ['recording','stopping','saving','opening'].includes(currentPhase.current)) return;
+    if (takeRef.current?.saved) setTake(null);
+    setSaveError(false); setStep('armed');
+    setNotice('Повторный дубль того же слова. Удерживайте кнопку или пробел.');
+  }
+  const hasPendingTake = () => !!takeRef.current && !takeRef.current.saved;
+  const needsDecision = () => hasPendingTake() || ['recording','stopping','saving'].includes(currentPhase.current);
+
   return { preferences, setPreferences, devices, refreshDevices, phase, notice, setNotice, meter, elapsed, take, active,
-    forgetTake: (id: string) => setTake(current => current?.saved?.id === id ? null : current),
-    connect, disconnect, begin, release, audio, retrySave: () => { if (take && !take.saved) void persist(take); } };
+    step, preparedContext, prepare, reset, retake, saveTake, saveError, hasPendingTake, needsDecision,
+    forgetTake: (id: string) => { if (takeRef.current?.saved?.id === id) reset(); },
+    connect, disconnect, begin, release, audio };
 }
+
+export type RecorderState = ReturnType<typeof useRecorder>;

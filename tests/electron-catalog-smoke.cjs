@@ -128,7 +128,7 @@ async function run() {
     return;
   }
   await click('Включить микрофон');
-  await waitFor(`!document.querySelector('[data-ptt]').disabled`);
+  await waitFor(`Array.from(document.querySelectorAll('button')).some(b=>b.textContent.trim()==='Выключить микрофон'&&!b.disabled)`);
   await click('Каталог');
   await waitFor(`!!document.querySelector('[aria-label="Эталонная расшифровка"]')`);
   // A connected microphone must not turn Space in the catalog into a new take.
@@ -233,7 +233,7 @@ async function run() {
   await waitFor(`document.querySelector('[aria-label="Эталонная расшифровка"]').value===${JSON.stringify(reference)}`);
   await saved();
   await click('Запись');
-  await waitFor(`!!document.querySelector('[data-ptt]')`);
+  await waitFor(`!!document.querySelector('[data-take-step]')`);
   await click('Выключить микрофон');
   await click('Каталог');
   await waitFor(`!!document.querySelector('[aria-label="Эталонная расшифровка"]')`);

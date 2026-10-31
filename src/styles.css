@@ -93,6 +93,19 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 .trash-confirm:not(:disabled):hover { background: #991b1b; }
 .restore-confirm:not(:disabled) { color: white; background: #115e59; border-color: #115e59; }
 .restore-confirm:not(:disabled):hover { background: #134e4a; }
+.take-step-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0; }
+.take-context-summary { @apply rounded border border-stone-200 bg-stone-50; min-width: 0; flex-shrink: 0; padding: 8px 10px; margin-top: 12px; }
+.take-stage-content { display: flex; flex: 1; min-height: 0; flex-direction: column; justify-content: center; gap: 14px; width: 100%; max-width: 600px; margin: 0 auto; }
+.take-guidance { @apply text-stone-500; font-size: 12px; line-height: 18px; }
+.take-primary { min-height: 34px; padding: 0 12px; }
+.take-primary:not(:disabled) { color: white; background: #115e59; border-color: #115e59; }
+.take-primary:not(:disabled):hover { background: #134e4a; }
+.take-link { @apply text-teal-800; align-self: center; font-size: 11px; }
+.take-review-message { display: flex; flex-direction: column; gap: 8px; }
+.take-review-actions { display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: 8px; align-items: center; }
+.take-review-actions .desktop-button, .take-saved-actions .desktop-button { height: 34px; }
+.take-saved-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.take-decision-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 20px; }
 .evaluation-panel { display: flex; flex-direction: column; gap: 6px; min-height: 0; min-width: 0; padding: 12px 16px; }
 .evaluation-options { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 5px; flex-shrink: 0; }
 .evaluation-candidate { @apply flex items-center gap-2 border-b border-stone-200; padding: 9px 12px; }
@@ -128,4 +141,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
   .ptt-button { min-height: 64px; }
   .recording-notice { margin-top: 8px; font-size: 11px; min-height: 36px; }
   .collection-context { margin-top: 8px; }
+  .take-stage-content { gap: 9px; }
+  .take-guidance { font-size: 11px; line-height: 16px; }
+  .take-context-summary { margin-top: 8px; padding: 6px 8px; }
 }
