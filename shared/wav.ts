@@ -51,3 +51,24 @@ export function inspectWav(bytes: Uint8Array) {
   }
   return { sampleRate, samples: dataSize / 2, durationSeconds: dataSize / 2 / sampleRate };
 }
+
+/** Guard against accidental taps and near-digital silence, not a speech/VAD classifier.
+ * Do not gate Omni on ASR text: a failed ASR can still have useful speech for Omni.
+ */
+export function dialogueAudioIssue(bytes: Uint8Array): string | null {
+  if (!(bytes instanceof Uint8Array)) throw new Error('Некорректное аудио диалога.');
+  const info = inspectWav(bytes);
+  if (info.durationSeconds < 0.18) return 'Слишком короткое нажатие. Удерживайте кнопку, пока говорите. Реплика не отправлена.';
+  const view = new DataView(bytes.buffer, bytes.byteOffset + 44, bytes.byteLength - 44);
+  const frame = Math.round(info.sampleRate * 0.02);
+  let signalSamples = 0;
+  for (let start = 0; start < info.samples; start += frame) {
+    const end = Math.min(start + frame, info.samples);
+    let sum = 0;
+    for (let index = start; index < end; index++) { const value = view.getInt16(index * 2, true) / 32768; sum += value * value; }
+    // A deliberately low -70 dBFS floor preserves quiet and short speech.
+    if (Math.sqrt(sum / (end - start)) >= 0.00031623) signalSamples += end - start;
+  }
+  if (signalSamples < info.sampleRate * 0.04) return 'Не получен заметный звуковой сигнал. Проверьте микрофон и повторите. Реплика не отправлена.';
+  return null;
+}

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { MicrophoneCapture } from './capture';
+import { dialogueAudioIssue } from '../../shared/wav';
 import type { CaptureOptions, RecordingMetadata, SavedRecording, StopReason, SaveRecordingRequest } from '../../shared/recording';
 
 export type Phase = 'off' | 'opening' | 'ready' | 'recording' | 'stopping' | 'saving';
@@ -55,6 +56,7 @@ export function useRecorder(enabled = true, dialogue?: { onCaptured: (take: Take
   const metadata = useRef<RecordingMetadata | null>(null);
   const closeAfterStop = useRef(false);
   const owner = useRef<string | null>(null);
+  const reservedSpace = useRef(false);
   const started = useRef(0);
   const generation = useRef(0);
   const audio = useRef<HTMLAudioElement>(null);
@@ -130,6 +132,8 @@ export function useRecorder(enabled = true, dialogue?: { onCaptured: (take: Take
             changePhase(capture.current ? 'ready' : 'off');
             if (!wav || !metadata.current) { setNotice('Слишком короткое нажатие: аудио не получено.'); return; }
             if (reason !== 'released' && reason !== 'max-duration') { setNotice('Запись прервана и не отправлена. Повторите реплику.'); return; }
+            const issue = dialogueAudioIssue(new Uint8Array(wav));
+            if (issue) { setNotice(issue); return; }
             setNotice('Реплика отправлена.');
             dialogueRef.current.onCaptured({ wav, metadata: { ...metadata.current, stopReason: reason } });
             return;
@@ -206,25 +210,31 @@ export function useRecorder(enabled = true, dialogue?: { onCaptured: (take: Take
 
   useEffect(() => {
     const down = (event: KeyboardEvent) => {
-      if (!enabled || event.code !== 'Space' || event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
+      if ((!enabled && !dialogueRef.current) || event.code !== 'Space' || event.altKey || event.ctrlKey || event.metaKey || event.isComposing || document.querySelector('dialog[open]')) return;
       const target = event.target;
-      if (target instanceof Element && target.closest('input, textarea, select, a, [contenteditable="true"], button:not([data-ptt])')) return;
-      if (currentPhase.current !== 'ready' || stepRef.current !== 'armed') return;
+      // Keep literal spaces and native list interaction in editable controls.
+      // Buttons/checkboxes/tabs instead reserve Space for PTT, including while busy/off.
+      if (target instanceof Element && target.closest('textarea, select, [contenteditable="true"], input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="range"])')) return;
       event.preventDefault();
+      event.stopPropagation();
+      reservedSpace.current = true;
+      if (event.repeat || !enabled || currentPhase.current !== 'ready' || stepRef.current !== 'armed') return;
       begin('keyboard');
     };
     const up = (event: KeyboardEvent) => {
-      if (event.code === 'Space' && owner.current === 'keyboard') { event.preventDefault(); release('released', 'keyboard'); }
+      if (event.code === 'Space' && (reservedSpace.current || owner.current === 'keyboard')) {
+        event.preventDefault(); event.stopPropagation(); reservedSpace.current = false; release('released', 'keyboard');
+      }
     };
-    const blur = () => release('blur');
+    const blur = () => { reservedSpace.current = false; release('blur'); };
     const visibility = () => { if (document.hidden) release('blur'); };
-    window.addEventListener('keydown', down);
-    window.addEventListener('keyup', up);
+    window.addEventListener('keydown', down, true);
+    window.addEventListener('keyup', up, true);
     window.addEventListener('blur', blur);
     document.addEventListener('visibilitychange', visibility);
     return () => {
-      window.removeEventListener('keydown', down);
-      window.removeEventListener('keyup', up);
+      window.removeEventListener('keydown', down, true);
+      window.removeEventListener('keyup', up, true);
       window.removeEventListener('blur', blur);
       document.removeEventListener('visibilitychange', visibility);
     };

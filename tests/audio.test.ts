@@ -2,7 +2,20 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
-import { encodeWav, inspectWav } from '../shared/wav.ts';
+import { dialogueAudioIssue, encodeWav, inspectWav } from '../shared/wav.ts';
+
+test('dialogue rejects accidental taps, silent WAV and isolated clicks but preserves short quiet signal', () => {
+  const wav = (data: Float32Array, rate = 16000) => new Uint8Array(encodeWav([data], rate));
+  assert.match(dialogueAudioIssue(wav(new Float32Array(1451).fill(.1)))!, /короткое/);
+  assert.match(dialogueAudioIssue(wav(new Float32Array(16000)))!, /сигнал/);
+  const click = new Float32Array(16000); click[8000] = .5;
+  assert.match(dialogueAudioIssue(wav(click))!, /сигнал/);
+  for (const rate of [16000, 48000]) {
+    const quiet = new Float32Array(rate * .3);
+    for (let i = rate * .1; i < rate * .16; i++) quiet[i] = .002 * Math.sin(2 * Math.PI * 220 * i / rate);
+    assert.equal(dialogueAudioIssue(wav(quiet, rate)), null);
+  }
+});
 
 test('PCM WAV: correct timing, byte order, clipping and invalid header rejection', () => {
   const wav = new Uint8Array(encodeWav([new Float32Array([-2, -1, 0]), new Float32Array([0.5, 1, 2, NaN])], 48000));

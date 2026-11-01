@@ -5,6 +5,7 @@ import type { AsrResult } from '../shared/asr.js';
 import type { ChatMessage, DialogueAsr, DialogueConfig, DialogueSend, DialogueStatus, DialogueTurn, JudgeDecision } from '../shared/dialogue.js';
 import { dialogueContextTurns, dialoguePrompt } from '../shared/dialogue.js';
 import { DialogueStore } from './dialogue-store.cjs';
+import { dialogueAudioIssue } from '../shared/wav.js';
 
 export interface Judge { evaluate(input: { transcript: string; signal: AbortSignal }): Promise<JudgeDecision> }
 export interface SpeechSynthesizer { speak(text: string, signal: AbortSignal): Promise<'disabled'>; stop(): void }
@@ -35,6 +36,8 @@ export class ConversationController {
   send(request: DialogueSend): Promise<void> {
     if (this.active) throw new Error('Дождитесь ответа или остановите текущий ход.');
     const dialogue = this.store.get(request?.dialogueId);
+    const issue = dialogueAudioIssue(request.wav);
+    if (issue) throw new Error(issue);
     const job: Job = { dialogueId: dialogue.id, turn: null, controller: new AbortController(), phase: 'saving', done: Promise.resolve() };
     this.active = job;
     job.timer = setTimeout(() => this.abort(new Error('Превышено время ожидания ответа (240 с).')), this.timeoutMs);

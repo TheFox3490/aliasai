@@ -9,7 +9,7 @@ const { defaultDialogueConfig, dialogueContextTurns } = require('../dist-electro
 const root = path.resolve(__dirname, '..');
 const deferred = () => { let resolve, reject; const promise = new Promise((a,b) => {resolve=a;reject=b}); return {promise,resolve,reject}; };
 const result = text => ({text,modelLoadMs:2,inferenceMs:3,coldModel:false,environment:{fixture:true},segments:[]});
-const request = id => ({dialogueId:id,wav:new Uint8Array(encodeWav([new Float32Array(1600).fill(.1)],16000)),metadata:{schemaVersion:1,startedAt:new Date().toISOString(),stopReason:'released',limitSeconds:20,microphoneLabel:'Fixture',requested:{deviceId:'default',noiseSuppression:false,autoGainControl:false,echoCancellation:false},trackSettings:{sampleRate:16000},audioContextSampleRate:16000}});
+const request = id => ({dialogueId:id,wav:new Uint8Array(encodeWav([new Float32Array(4800).fill(.1)],16000)),metadata:{schemaVersion:1,startedAt:new Date().toISOString(),stopReason:'released',limitSeconds:20,microphoneLabel:'Fixture',requested:{deviceId:'default',noiseSuppression:false,autoGainControl:false,echoCancellation:false},trackSettings:{sampleRate:16000},audioContextSampleRate:16000}});
 async function fixture(mode = 'asr', options = {}) {
   const dir = path.join(root,'artifacts',`dialogue-unit-${randomUUID()}`); await mkdir(dir,{recursive:true});
   const store = await DialogueStore.open(dir), dialogue = store.create({...defaultDialogueConfig,mode});
@@ -95,9 +95,21 @@ test('WAV hash is immutable, invalid capture/config/IDs are rejected; unfinished
   const f=await fixture();
   try {
     assert.throws(()=>f.store.create({...defaultDialogueConfig,mode:'bad'}));assert.throws(()=>f.store.get('../catalog.sqlite'));
-    await assert.rejects(f.controller.send({...request(f.dialogue.id),wav:new Uint8Array(10)}));
+    assert.throws(()=>f.controller.send({...request(f.dialogue.id),wav:new Uint8Array(10)}));
     const turn=await f.store.add(request(f.dialogue.id));const source=await f.store.audio(f.dialogue.id,turn.id);
     await writeFile(source.audioPath,Buffer.alloc(100));await assert.rejects(f.store.audio(f.dialogue.id,turn.id),/изменён/);
     f.store.close();const store=await DialogueStore.open(f.dir);assert.equal(store.get(f.dialogue.id).turns[0].status,'interrupted');store.close();
   } finally {await f.controller.dispose();}
+});
+
+test('bad audio is refused before creating a turn or loading engines; empty ASR does not veto valid Omni audio',async()=>{
+  const f=await fixture('audio',{recognize:async()=>result('')});
+  try {
+    for (const samples of [new Float32Array(1451).fill(.1),new Float32Array(4800)]) {
+      assert.throws(()=>f.controller.send({...request(f.dialogue.id),wav:new Uint8Array(encodeWav([samples],16000))}),/Реплика не отправлена/);
+    }
+    assert.equal(f.store.get(f.dialogue.id).count,0);assert.equal(f.calls.length,0);assert.equal(f.controller.status().busy,false);
+    await f.controller.send(request(f.dialogue.id));
+    assert.equal(f.store.get(f.dialogue.id).turns[0].status,'completed');assert.equal(f.calls.length,1);
+  } finally {await f.close();}
 });
