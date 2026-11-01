@@ -1,0 +1,2419 @@
+{
+  "schema": "aliasai-gemma4-vulkan-audio-v1",
+  "date": "2026-11-01",
+  "baselineReportId": "187c45a2-2e3c-463c-9b01-8e2c6ca9375c",
+  "profile": "ru-basic-v1",
+  "rules": "NFC; нижний регистр; ё=е; пунктуация разделяет слова; числа не переписываются; CER без пробелов; оговорки сохраняются.",
+  "baseline": {
+    "config": {
+      "pipeline": "gemma4-e4b-llama-cpu-v1",
+      "model": "gemma4-e4b-no-thinking",
+      "repository": "unsloth/gemma-4-E4B-it-qat-GGUF",
+      "revision": "8c5a9e4fd5482e2be20fe0bf013b4c262a8f4265",
+      "device": "cpu",
+      "computeType": "mixed-gguf",
+      "quantization": "UD-Q4_K_XL",
+      "projector": "mmproj-BF16.gguf",
+      "cpuThreads": 8,
+      "language": "ru",
+      "runtime": "llama.cpp-b12032-win-cpu-x64",
+      "runtimeLockSha256": "1f0007aa5e9129c28857f4e9a3224f1d3a9518d794d55112444c452a55d58f90",
+      "modelLockSha256": "24a032eccae88a11640153cade283b22215ff21410b85ba84bf801e2e84f77e1",
+      "contextSize": 65536,
+      "temperature": 1,
+      "topP": 0.95,
+      "topK": 64,
+      "minP": 0.05,
+      "seed": 42,
+      "maxTokens": 4096,
+      "enableThinking": false,
+      "prompt": "Дословно расшифруй русскую речь на аудиозаписи. Сохрани повторы, оговорки и слова-паразиты. Не пересказывай, не исправляй речь и не добавляй пояснения. Выведи только расшифровку.",
+      "promptVersion": "ru-verbatim-v1",
+      "cachePrompt": false,
+      "parallel": 1,
+      "reasoningFormat": "deepseek",
+      "timeoutMs": 180000
+    },
+    "metrics": {
+      "words": {
+        "substitutions": 17,
+        "deletions": 1,
+        "insertions": 15,
+        "reference": 634
+      },
+      "characters": {
+        "substitutions": 18,
+        "deletions": 9,
+        "insertions": 19,
+        "reference": 3009
+      },
+      "wer": 0.052050473186119876,
+      "cer": 0.015287470920571618,
+      "scored": 20,
+      "selected": 20,
+      "failures": 0,
+      "cold": {
+        "n": 1,
+        "median": 44362.034000000014,
+        "p95": 44362.034000000014
+      },
+      "warm": {
+        "n": 19,
+        "median": 26726.39639999997,
+        "p95": 37517.95609999995
+      }
+    },
+    "sessions": {
+      "7f704583-12d0-4916-87cb-09ad9578187b": {
+        "words": {
+          "substitutions": 3,
+          "deletions": 0,
+          "insertions": 4,
+          "reference": 279
+        },
+        "characters": {
+          "substitutions": 3,
+          "deletions": 2,
+          "insertions": 6,
+          "reference": 1315
+        },
+        "wer": 0.025089605734767026,
+        "cer": 0.008365019011406844,
+        "scored": 10,
+        "selected": 10,
+        "failures": 0,
+        "cold": {
+          "n": 1,
+          "median": 44362.034000000014,
+          "p95": 44362.034000000014
+        },
+        "warm": {
+          "n": 9,
+          "median": 26474.5515,
+          "p95": 32686.556699999986
+        }
+      },
+      "bde410d7-fd57-4c99-9279-bb162a0c29c8": {
+        "words": {
+          "substitutions": 14,
+          "deletions": 1,
+          "insertions": 11,
+          "reference": 355
+        },
+        "characters": {
+          "substitutions": 15,
+          "deletions": 7,
+          "insertions": 13,
+          "reference": 1694
+        },
+        "wer": 0.07323943661971831,
+        "cer": 0.02066115702479339,
+        "scored": 10,
+        "selected": 10,
+        "failures": 0,
+        "cold": {
+          "n": 0,
+          "median": null,
+          "p95": null
+        },
+        "warm": {
+          "n": 10,
+          "median": 27317.59824999998,
+          "p95": 37517.95609999995
+        }
+      }
+    }
+  },
+  "runs": [
+    {
+      "file": "audio-vulkan-cpu-audio-1793544881515.json",
+      "profile": "vulkan-cpu-audio",
+      "config": {
+        "pipeline": "gemma4-e4b-audio-probe-v1",
+        "model": "gemma4-e4b-no-thinking",
+        "repository": "unsloth/gemma-4-E4B-it-qat-GGUF",
+        "revision": "8c5a9e4fd5482e2be20fe0bf013b4c262a8f4265",
+        "device": "vulkan",
+        "computeType": "mixed-gguf",
+        "quantization": "UD-Q4_K_XL",
+        "projector": "mmproj-BF16.gguf",
+        "cpuThreads": 8,
+        "language": "ru",
+        "runtime": "llama.cpp-b12032-win-vulkan-x64",
+        "runtimeLockSha256": "27f6b0122cf1d4ed58d7a001362d8aeb86b7bb2172712653b4fd8fdb5ffa8b04",
+        "modelLockSha256": "24a032eccae88a11640153cade283b22215ff21410b85ba84bf801e2e84f77e1",
+        "contextSize": 65536,
+        "temperature": 1,
+        "topP": 0.95,
+        "topK": 64,
+        "minP": 0.05,
+        "seed": 42,
+        "maxTokens": 4096,
+        "enableThinking": false,
+        "prompt": "Дословно расшифруй русскую речь на аудиозаписи. Сохрани повторы, оговорки и слова-паразиты. Не пересказывай, не исправляй речь и не добавляй пояснения. Выведи только расшифровку.",
+        "promptVersion": "ru-verbatim-v1",
+        "cachePrompt": false,
+        "parallel": 1,
+        "reasoningFormat": "deepseek",
+        "timeoutMs": 180000,
+        "audioEncoderDevice": "CPU"
+      },
+      "layerOffload": {
+        "layers": 43,
+        "total": 43
+      },
+      "audioEncoderPlacement": {
+        "device": "CPU",
+        "evidence": "CLIP using CPU backend\r\n0.07.565.827 I load_hparams: projector:          gemma4a"
+      },
+      "metrics": {
+        "words": {
+          "substitutions": 16,
+          "deletions": 3,
+          "insertions": 17,
+          "reference": 634
+        },
+        "characters": {
+          "substitutions": 19,
+          "deletions": 8,
+          "insertions": 21,
+          "reference": 3009
+        },
+        "wer": 0.056782334384858045,
+        "cer": 0.015952143569292122,
+        "scored": 20,
+        "selected": 20,
+        "failures": 0,
+        "cold": {
+          "n": 1,
+          "median": 35515.239700000006,
+          "p95": 35515.239700000006
+        },
+        "warm": {
+          "n": 19,
+          "median": 12466.612999999983,
+          "p95": 19877.4663
+        }
+      },
+      "sessions": {
+        "7f704583-12d0-4916-87cb-09ad9578187b": {
+          "words": {
+            "substitutions": 2,
+            "deletions": 0,
+            "insertions": 4,
+            "reference": 279
+          },
+          "characters": {
+            "substitutions": 2,
+            "deletions": 0,
+            "insertions": 6,
+            "reference": 1315
+          },
+          "wer": 0.021505376344086023,
+          "cer": 0.006083650190114068,
+          "scored": 10,
+          "selected": 10,
+          "failures": 0,
+          "cold": {
+            "n": 1,
+            "median": 35515.239700000006,
+            "p95": 35515.239700000006
+          },
+          "warm": {
+            "n": 9,
+            "median": 11842.676,
+            "p95": 13968.695799999994
+          }
+        },
+        "bde410d7-fd57-4c99-9279-bb162a0c29c8": {
+          "words": {
+            "substitutions": 14,
+            "deletions": 3,
+            "insertions": 13,
+            "reference": 355
+          },
+          "characters": {
+            "substitutions": 17,
+            "deletions": 8,
+            "insertions": 15,
+            "reference": 1694
+          },
+          "wer": 0.08450704225352113,
+          "cer": 0.023612750885478158,
+          "scored": 10,
+          "selected": 10,
+          "failures": 0,
+          "cold": {
+            "n": 0,
+            "median": null,
+            "p95": null
+          },
+          "warm": {
+            "n": 10,
+            "median": 13408.582150000002,
+            "p95": 19877.4663
+          }
+        }
+      },
+      "changes": {
+        "improved": 1,
+        "worsened": 2,
+        "equal": 17,
+        "sameRawText": 15,
+        "sameNormalizedText": 16
+      },
+      "pairedMedianSpeedup": 2.048591095458492,
+      "items": [
+        {
+          "index": 0,
+          "sourceId": "2026-10-31T14-59-49-826Z_d29afd45-af31-4cc9-957f-f1aef1c70ecb",
+          "text": "Блин, это вот эти странные строчки, э-э с кучей скобочек, звёздочек и слэшей. Ты через них можешь в тексте что-то искать, например, почту или номер телефона по определённому шаблону.",
+          "score": {
+            "words": {
+              "substitutions": 1,
+              "deletions": 0,
+              "insertions": 2,
+              "reference": 29
+            },
+            "characters": {
+              "substitutions": 1,
+              "deletions": 0,
+              "insertions": 2,
+              "reference": 143
+            }
+          },
+          "totalMs": 35515.239700000006,
+          "inferenceMs": 12672.608299999996,
+          "modelLoadMs": 9925.5522,
+          "coldModel": true,
+          "serverTimings": {
+            "cache_n": 0,
+            "prompt_n": 400,
+            "prompt_ms": 5471.706,
+            "prompt_per_token_ms": 13.679265000000001,
+            "prompt_per_second": 73.10334290621608,
+            "predicted_n": 57,
+            "predicted_ms": 6963.954,
+            "predicted_per_token_ms": 124.35632142857142,
+            "predicted_per_second": 8.041408659505793
+          },
+          "usage": {
+            "completion_tokens": 57,
+            "prompt_tokens": 400,
+            "total_tokens": 457,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "index": 1,
+          "sourceId": "2026-10-31T14-59-26-863Z_d3818ee9-fbf6-4838-938b-7508504be08d",
+          "text": "Это когда у тебя несколько серверов и перед ними стоит такая штука, которая распределяет запросы между ними, чтобы не получилось, что один сервер умирает, а остальные ничего не делают.",
+          "score": {
+            "words": {
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "reference": 29
+            },
+            "characters": {
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "reference": 151
+            }
+          },
+          "totalMs": 10764.741999999998,
+          "inferenceMs": 10742.483800000002,
+          "modelLoadMs": 0,
+          "coldModel": false,
+          "serverTimings": {
+            "cache_n": 0,
+            "prompt_n": 377,
+            "prompt_ms": 5319.248,
+            "prompt_per_token_ms": 14.109411140583553,
+            "prompt_per_second": 70.87468002995912,
+            "predicted_n": 41,
+            "predicted_ms": 5042.249,
+            "predicted_per_token_ms": 126.056225,
+            "predicted_per_second": 7.932968006935001
+          },
+          "usage": {
+            "completion_tokens": 41,
+            "prompt_tokens": 377,
+            "total_tokens": 418,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "index": 2,
+          "sourceId": "2026-10-31T14-58-54-005Z_2771289c-f3fd-452c-b4ff-9502637375bc",
+          "text": "О, это когда, короче, два потока или процесса друг друга ждут. Один что-то заблокировал, второй тоже и никто не может дальше работать. Они типа зависли навсегда.",
+          "score": {
+            "words": {
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "reference": 27
+            },
+            "characters": {
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "reference": 128
+            }
+          },
+          "totalMs": 11842.676,
+          "inferenceMs": 11821.027500000004,
+          "modelLoadMs": 0,
+          "coldModel": false,
+          "serverTimings": {
+            "cache_n": 0,
+            "prompt_n": 339,
+            "prompt_ms": 5829.585,
+            "prompt_per_token_ms": 17.19641592920354,
+            "prompt_per_second": 58.151652304580864,
+            "predicted_n": 43,
+            "predicted_ms": 5618.643,
+            "predicted_per_token_ms": 133.77721428571428,
+            "predicted_per_second": 7.47511454278195
+          },
+          "usage": {
+            "completion_tokens": 43,
+            "prompt_tokens": 339,
+            "total_tokens": 382,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "index": 3,
+          "sourceId": "2026-10-31T14-58-21-111Z_ca5256f3-678d-44ba-b47a-39d99bf314cc",
+          "text": "Ну это такая модель, которую обучают на куче данных. Типа там слои, веса всякие, и она потом может что-то предсказывать или генерировать. Ну, ChatGPT, например, на этом основан.",
+          "score": {
+            "words": {
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "reference": 29
+            },
+            "characters": {
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "reference": 140
+            }
+          },
+          "totalMs": 13968.695799999994,
+          "inferenceMs": 13941.979399999997,
+          "modelLoadMs": 0,
+          "coldModel": false,
+          "serverTimings": {
+            "cache_n": 0,
+            "prompt_n": 389,
+            "prompt_ms": 6582.035,
+            "prompt_per_token_ms": 16.92039845758355,
+            "prompt_per_second": 59.10026306453855,
+            "predicted_n": 51,
+            "predicted_ms": 6947.193,
+            "predicted_per_token_ms": 138.94386,
+            "predicted_per_second": 7.197151425043178
+          },
+          "usage": {
+            "completion_tokens": 51,
+            "prompt_tokens": 389,
+            "total_tokens": 440,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "index": 4,
+          "sourceId": "2026-10-31T14-57-37-205Z_aa7fd5fa-bb13-40ff-9513-9a4baa094c6e",
+          "text": "Эта такая программа, которая берёт твой код и превращает его в то, что комп уже может выполнить. Ну, например, в C++ такое есть, а в Python немножко по-другому.",
+          "score": {
+            "words": {
+              "substitutions": 1,
+              "deletions": 0,
+              "insertions": 0,
+              "reference": 29
+            },
+            "characters": {
+              "substitutions": 1,
+              "deletions": 0,
+              "insertions": 0,
+              "reference": 123
+            }
+          },
+          "totalMs": 13365.918099999995,
+          "inferenceMs": 13336.659799999994,
+          "modelLoadMs": 0,
+          "coldModel": false,
+          "serverTimings": {
+            "cache_n": 0,
+            "prompt_n": 373,
+            "prompt_ms": 6814.669,
+            "prompt_per_token_ms": 18.269890080428954,
+            "prompt_per_second": 54.73486679984017,
+            "predicted_n": 45,
+            "predicted_ms": 6075.142,
+            "predicted_per_token_ms": 138.0714090909091,
+            "predicted_per_second": 7.242629061180792
+          },
+          "usage": {
+            "completion_tokens": 45,
+            "prompt_tokens": 373,
+            "total_tokens": 418,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "index": 5,
+          "sourceId": "2026-10-31T14-57-13-140Z_beaef07c-f4cb-4119-9ea6-5788e89ec0e4",
+          "text": "Ну это типа способ, как одна программа общается с другой. Например, ты отправляешь запрос на сервер, а он тебе JSON возвращает с какими-то данными.",
+          "score": {
+            "words": {
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "reference": 25
+            },
+            "characters": {
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "reference": 118
+            }
+          },
+          "totalMs": 11655.258600000001,
+          "inferenceMs": 11629.035999999993,
+          "modelLoadMs": 0,
+          "coldModel": false,
+          "serverTimings": {
+            "cache_n": 0,
+            "prompt_n": 388,
+            "prompt_ms": 6649.721,
+            "prompt_per_token_ms": 17.13845618556701,
+            "prompt_per_second": 58.348312658531086,
+            "predicted_n": 37,
+            "predicted_ms": 4536.196,
+            "predicted_per_token_ms": 126.00544444444444,
+            "predicted_per_second": 7.9361650157973775
+          },
+          "usage": {
+            "completion_tokens": 37,
+            "prompt_tokens": 388,
+            "total_tokens": 425,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "index": 6,
+          "sourceId": "2026-10-31T14-56-48-056Z_ce656d3d-22e9-42cd-8faa-c0334976c25f",
+          "text": "Это когда ты, допустим, уже что-то загрузил или посчитал, и оно где-то сохраняется, чтобы в следующий раз заново не делать. Ну, типа для ускорения.",
+          "score": {
+            "words": {
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "reference": 26
+            },
+            "characters": {
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "reference": 115
+            }
+          },
+          "totalMs": 10645.352100000004,
+          "inferenceMs": 10623.319300000003,
+          "modelLoadMs": 0,
+          "coldModel": false,
+          "serverTimings": {
+            "cache_n": 0,
+            "prompt_n": 295,
+            "prompt_ms": 4715.274,
+            "prompt_per_token_ms": 15.983979661016951,
+            "prompt_per_second": 62.56264217095337,
+            "predicted_n": 43,
+            "predicted_ms": 5583.336,
+            "predicted_per_token_ms": 132.93657142857143,
+            "predicted_per_second": 7.522384466920851
+          },
+          "usage": {
+            "completion_tokens": 43,
+            "prompt_tokens": 295,
+            "total_tokens": 338,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "index": 7,
+          "sourceId": "2026-10-31T14-56-05-275Z_d3242470-950a-4ed0-9e68-a29c27d7c578",
+          "text": "Блин. Ну это где ты сохраняешь изменения в коде. Можешь потом откатиться назад. И ещё там ветки всякие, конфликты, когда несколько человек работают над одним проектом.",
+          "score": {
+            "words": {
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 1,
+              "reference": 25
+            },
+            "characters": {
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 1,
+              "reference": 135
+            }
+          },
+          "totalMs": 12242.366000000009,
+          "inferenceMs": 12215.94679999999,
+          "modelLoadMs": 0,
+          "coldModel": false,
+          "serverTimings": {
+            "cache_n": 0,
+            "prompt_n": 379,
+            "prompt_ms": 5910.416,
+            "prompt_per_token_ms": 15.594765171503958,
+            "prompt_per_second": 64.12408195971315,
+            "predicted_n": 44,
+            "predicted_ms": 5955.577,
+            "predicted_per_token_ms": 138.50179069767444,
+            "predicted_per_second": 7.22012325589947
+          },
+          "usage": {
+            "completion_tokens": 44,
+            "prompt_tokens": 379,
+            "total_tokens": 423,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "index": 8,
+          "sourceId": "2026-10-31T14-55-23-716Z_cff4236d-dbc6-41e1-ae9a-ddb5e6b242f5",
+          "text": "Это когда функция, ну, сама себя вызывает, типа, ты что-то делаешь, и чтобы это сделать, тебе надо ещё раз сделать то же самое, только с меньшей задачей.",
+          "score": {
+            "words": {
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "reference": 28
+            },
+            "characters": {
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "reference": 118
+            }
+          },
+          "totalMs": 11735.328000000009,
+          "inferenceMs": 11710.235599999985,
+          "modelLoadMs": 0,
+          "coldModel": false,
+          "serverTimings": {
+            "cache_n": 0,
+            "prompt_n": 325,
+            "prompt_ms": 6023.46,
+            "prompt_per_token_ms": 18.533723076923078,
+            "prompt_per_second": 53.95569988013534,
+            "predicted_n": 41,
+            "predicted_ms": 5319.19,
+            "predicted_per_token_ms": 132.97975,
+            "predicted_per_second": 7.519941946048178
+          },
+          "usage": {
+            "completion_tokens": 41,
+            "prompt_tokens": 325,
+            "total_tokens": 366,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "index": 9,
+          "sourceId": "2026-10-31T14-54-42-206Z_2c4c848e-4592-4bf8-9f14-de58fa0af97e",
+          "text": "Ну, короче, это такая штука, в которой ты можешь запустить своё приложение, и там, типа, всё уже есть, все библиотеки, эти зависимости, и оно потом на другом компе тоже работает. Ну, по идее.",
+          "score": {
+            "words": {
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 1,
+              "reference": 32
+            },
+            "characters": {
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 3,
+              "reference": 144
+            }
+          },
+          "totalMs": 12693.371799999994,
+          "inferenceMs": 12662.62479999999,
+          "modelLoadMs": 0,
+          "coldModel": false,
+          "serverTimings": {
+            "cache_n": 0,
+            "prompt_n": 367,
+            "prompt_ms": 5708.083,
+            "prompt_per_token_ms": 15.553359673024522,
+            "prompt_per_second": 64.29479038759598,
+            "predicted_n": 52,
+            "predicted_ms": 6601.452,
+            "predicted_per_token_ms": 129.44023529411766,
+            "predicted_per_second": 7.725573101190465
+          },
+          "usage": {
+            "completion_tokens": 52,
+            "prompt_tokens": 367,
+            "total_tokens": 419,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "index": 10,
+          "sourceId": "2026-10-31T14-36-17-735Z_19d89a08-4a04-464b-a009-e86859e88304",
+          "text": "Блин, это вот странные строчки, э с кучей скобочек, звёздочек и слэшей. Ты через них можешь в тексте что-то искать, например, почту, номер телефона или менять, если там нужно, там и так далее. Ну обычно для их поиск всё-таки используется.",
+          "score": {
+            "words": {
+              "substitutions": 2,
+              "deletions": 0,
+              "insertions": 1,
+              "reference": 41
+            },
+            "characters": {
+              "substitutions": 1,
+              "deletions": 1,
+              "insertions": 1,
+              "reference": 186
+            }
+          },
+          "totalMs": 16375.748400000011,
+          "inferenceMs": 16338.471300000005,
+          "modelLoadMs": 0,
+          "coldModel": false,
+          "serverTimings": {
+            "cache_n": 0,
+            "prompt_n": 434,
+            "prompt_ms": 6970.667,
+            "prompt_per_token_ms": 16.06144470046083,
+            "prompt_per_second": 62.2608998536295,
+            "predicted_n": 70,
+            "predicted_ms": 8959.324,
+            "predicted_per_token_ms": 129.84527536231886,
+            "predicted_per_second": 7.701473905843788
+          },
+          "usage": {
+            "completion_tokens": 70,
+            "prompt_tokens": 434,
+            "total_tokens": 504,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "index": 11,
+          "sourceId": "2026-10-31T14-35-47-933Z_797aaae1-6936-4fe9-9901-d8373a5defc7",
+          "text": "Это когда у тебя несколько серверов и перед ними стоит такая штука, которая распределяет запросы между ними, чтобы не получилось, что один сервер умирает, а остальные ничего не делают, например.",
+          "score": {
+            "words": {
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "reference": 30
+            },
+            "characters": {
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "reference": 159
+            }
+          },
+          "totalMs": 11394.533600000024,
+          "inferenceMs": 11369.060600000026,
+          "modelLoadMs": 0,
+          "coldModel": false,
+          "serverTimings": {
+            "cache_n": 0,
+            "prompt_n": 336,
+            "prompt_ms": 5613.789,
+            "prompt_per_token_ms": 16.707705357142856,
+            "prompt_per_second": 59.85262360234773,
+            "predicted_n": 43,
+            "predicted_ms": 5355.421,
+            "predicted_per_token_ms": 127.51002380952382,
+            "predicted_per_second": 7.842520690716938
+          },
+          "usage": {
+            "completion_tokens": 43,
+            "prompt_tokens": 336,
+            "total_tokens": 379,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "index": 12,
+          "sourceId": "2026-10-31T14-35-22-351Z_f16a725c-ff90-4169-aa6e-cfdee13ad48f",
+          "text": "Ой, это когда, короче, два потока или процесса друг друга ждут. Один что-то заблокировал, второй им тоже и никто не может дальше работать. Они типа зависли навсегда, получается.",
+          "score": {
+            "words": {
+              "substitutions": 1,
+              "deletions": 0,
+              "insertions": 1,
+              "reference": 28
+            },
+            "characters": {
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 3,
+              "reference": 138
+            }
+          },
+          "totalMs": 12466.612999999983,
+          "inferenceMs": 12434.92419999998,
+          "modelLoadMs": 0,
+          "coldModel": false,
+          "serverTimings": {
+            "cache_n": 0,
+            "prompt_n": 386,
+            "prompt_ms": 5997.915,
+            "prompt_per_token_ms": 15.538639896373057,
+            "prompt_per_second": 64.35569693801929,
+            "predicted_n": 47,
+            "predicted_ms": 6069.675,
+            "predicted_per_token_ms": 131.94945652173914,
+            "predicted_per_second": 7.578659483415503
+          },
+          "usage": {
+            "completion_tokens": 47,
+            "prompt_tokens": 386,
+            "total_tokens": 433,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "index": 13,
+          "sourceId": "2026-10-31T14-34-35-734Z_5f668cf1-4a15-4279-a84b-34b48a005e7f",
+          "text": "Ну это такая модель, которая обучают на куче данных, э-э там типа слои веса всякие, она потом может что-то предсказывать или генерировать. Ну, чат-GPT, например, на этом основой получается.",
+          "score": {
+            "words": {
+              "substitutions": 3,
+              "deletions": 1,
+              "insertions": 3,
+              "reference": 30
+            },
+            "characters": {
+              "substitutions": 7,
+              "deletions": 2,
+              "insertions": 2,
+              "reference": 150
+            }
+          },
+          "totalMs": 13055.244600000005,
+          "inferenceMs": 13025.310200000007,
+          "modelLoadMs": 0,
+          "coldModel": false,
+          "serverTimings": {
+            "cache_n": 0,
+            "prompt_n": 351,
+            "prompt_ms": 5644.107,
+            "prompt_per_token_ms": 16.080076923076923,
+            "prompt_per_second": 62.188757229443034,
+            "predicted_n": 55,
+            "predicted_ms": 7024.867,
+            "predicted_per_token_ms": 130.09012962962964,
+            "predicted_per_second": 7.686978273040613
+          },
+          "usage": {
+            "completion_tokens": 55,
+            "prompt_tokens": 351,
+            "total_tokens": 406,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "index": 14,
+          "sourceId": "2026-10-31T14-34-02-080Z_edec9531-4a3f-4f96-9c20-af560a409810",
+          "text": "Это такая программа, которая берёт твой код и превращает его в то, что комп уже может выполнять. Э, ну, например, в C++ такой есть, а в Python, э, используется другой подход, немного по-другому.",
+          "score": {
+            "words": {
+              "substitutions": 1,
+              "deletions": 0,
+              "insertions": 2,
+              "reference": 32
+            },
+            "characters": {
+              "substitutions": 1,
+              "deletions": 0,
+              "insertions": 2,
+              "reference": 146
+            }
+          },
+          "totalMs": 13761.919699999999,
+          "inferenceMs": 13723.904299999995,
+          "modelLoadMs": 0,
+          "coldModel": false,
+          "serverTimings": {
+            "cache_n": 0,
+            "prompt_n": 392,
+            "prompt_ms": 6448.647,
+            "prompt_per_token_ms": 16.450630102040815,
+            "prompt_per_second": 60.78794513019553,
+            "predicted_n": 53,
+            "predicted_ms": 6898.205,
+            "predicted_per_token_ms": 132.65778846153847,
+            "predicted_per_second": 7.538192906705439
+          },
+          "usage": {
+            "completion_tokens": 53,
+            "prompt_tokens": 392,
+            "total_tokens": 445,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "index": 15,
+          "sourceId": "2026-10-31T14-33-14-587Z_7dd0b4aa-dd17-42dc-9797-63870fafdab1",
+          "text": "Ну это, типа, способ, как одна программа общается с другой, например, ты отправляешь запрос на сервер, а он тебе JSON возвращает там с какими-то данными.",
+          "score": {
+            "words": {
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "reference": 26
+            },
+            "characters": {
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "reference": 121
+            }
+          },
+          "totalMs": 10042.24159999998,
+          "inferenceMs": 10010.958599999984,
+          "modelLoadMs": 0,
+          "coldModel": false,
+          "serverTimings": {
+            "cache_n": 0,
+            "prompt_n": 302,
+            "prompt_ms": 4758.075,
+            "prompt_per_token_ms": 15.755215231788078,
+            "prompt_per_second": 63.471046589219384,
+            "predicted_n": 40,
+            "predicted_ms": 4939.311,
+            "predicted_per_token_ms": 126.64899999999999,
+            "predicted_per_second": 7.895838103735522
+          },
+          "usage": {
+            "completion_tokens": 40,
+            "prompt_tokens": 302,
+            "total_tokens": 342,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "index": 16,
+          "sourceId": "2026-10-31T12-50-51-729Z_5f279ef2-556c-4942-bd36-9844a6393bac",
+          "text": "Ну это когда ты, допустим, уже что-то загрузил там, посчитал, и оно ну где сохраняет, чтоб в следующий раз заново эту херню не делать. Ну, типа, там для ускорения так получается и так далее.",
+          "score": {
+            "words": {
+              "substitutions": 1,
+              "deletions": 1,
+              "insertions": 0,
+              "reference": 36
+            },
+            "characters": {
+              "substitutions": 0,
+              "deletions": 2,
+              "insertions": 1,
+              "reference": 148
+            }
+          },
+          "totalMs": 12239.38499999998,
+          "inferenceMs": 12202.2218,
+          "modelLoadMs": 0,
+          "coldModel": false,
+          "serverTimings": {
+            "cache_n": 0,
+            "prompt_n": 314,
+            "prompt_ms": 4893.781,
+            "prompt_per_token_ms": 15.585289808917198,
+            "prompt_per_second": 64.16306737060772,
+            "predicted_n": 55,
+            "predicted_ms": 7010.567,
+            "predicted_per_token_ms": 129.82531481481482,
+            "predicted_per_second": 7.702658001842077
+          },
+          "usage": {
+            "completion_tokens": 55,
+            "prompt_tokens": 314,
+            "total_tokens": 369,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "index": 17,
+          "sourceId": "2026-10-31T12-50-33-820Z_b1e86dd9-4f2d-4a81-92b1-aa8e4d58f49f",
+          "text": "Блин, ну это, знаешь, где ты сохраняешь изменения типа в коде и можешь потом откатиться назад, э-э и там ветки всякие, конфликты, когда несколько человек работают над одним проектом. А по сути это, ну, самая популярная получается система контроля версий, которая используется вот для решения таких.",
+          "score": {
+            "words": {
+              "substitutions": 4,
+              "deletions": 0,
+              "insertions": 3,
+              "reference": 44
+            },
+            "characters": {
+              "substitutions": 7,
+              "deletions": 0,
+              "insertions": 3,
+              "reference": 238
+            }
+          },
+          "totalMs": 17806.94769999999,
+          "inferenceMs": 17776.357600000018,
+          "modelLoadMs": 0,
+          "coldModel": false,
+          "serverTimings": {
+            "cache_n": 0,
+            "prompt_n": 487,
+            "prompt_ms": 8040.583,
+            "prompt_per_token_ms": 16.510437371663244,
+            "prompt_per_second": 60.567747388466735,
+            "predicted_n": 72,
+            "predicted_ms": 9329.817,
+            "predicted_per_token_ms": 131.4058732394366,
+            "predicted_per_second": 7.610009928383376
+          },
+          "usage": {
+            "completion_tokens": 72,
+            "prompt_tokens": 487,
+            "total_tokens": 559,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "index": 18,
+          "sourceId": "2026-10-31T12-49-51-911Z_26f78a05-53f4-47eb-90ec-53637010ff12",
+          "text": "Короче, это когда функция сама себя, получается, вызывает. Э, ну, то есть таким образом ты типа делаешь что-то, что тебе нужно сделать. Тебе это ещё раз нужно сделать то же самое, только там с меньшей задачей. Ты так по кругу, получается, вызываешь, вызываешь, вызываешь и так далее. Как вот это явление называется?",
+          "score": {
+            "words": {
+              "substitutions": 0,
+              "deletions": 1,
+              "insertions": 1,
+              "reference": 53
+            },
+            "characters": {
+              "substitutions": 0,
+              "deletions": 1,
+              "insertions": 1,
+              "reference": 247
+            }
+          },
+          "totalMs": 19877.4663,
+          "inferenceMs": 19831.996900000027,
+          "modelLoadMs": 0,
+          "coldModel": false,
+          "serverTimings": {
+            "cache_n": 0,
+            "prompt_n": 526,
+            "prompt_ms": 9067.22,
+            "prompt_per_token_ms": 17.2380608365019,
+            "prompt_per_second": 58.011165495046995,
+            "predicted_n": 82,
+            "predicted_ms": 10254.61,
+            "predicted_per_token_ms": 126.60012345679013,
+            "predicted_per_second": 7.898886452044494
+          },
+          "usage": {
+            "completion_tokens": 82,
+            "prompt_tokens": 526,
+            "total_tokens": 608,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "index": 19,
+          "sourceId": "2026-10-31T12-49-00-784Z_f03c9a06-f3c1-4494-8c07-85104411b77f",
+          "text": "Ну, короче, это такая штука, э, в которой ты можешь запустить своё там приложение и там всё типа уже есть в библиотеке зависимости, и оно потом, в общем, на другом компе тоже работает, э, по идее получается.",
+          "score": {
+            "words": {
+              "substitutions": 2,
+              "deletions": 0,
+              "insertions": 2,
+              "reference": 35
+            },
+            "characters": {
+              "substitutions": 1,
+              "deletions": 2,
+              "insertions": 2,
+              "reference": 161
+            }
+          },
+          "totalMs": 14186.129099999962,
+          "inferenceMs": 14148.606100000034,
+          "modelLoadMs": 0,
+          "coldModel": false,
+          "serverTimings": {
+            "cache_n": 0,
+            "prompt_n": 422,
+            "prompt_ms": 7220.764,
+            "prompt_per_token_ms": 17.110815165876776,
+            "prompt_per_second": 58.44256923505601,
+            "predicted_n": 55,
+            "predicted_ms": 6483.147,
+            "predicted_per_token_ms": 120.05827777777777,
+            "predicted_per_second": 8.329288229929075
+          },
+          "usage": {
+            "completion_tokens": 55,
+            "prompt_tokens": 422,
+            "total_tokens": 477,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "file": "audio-vulkan-gpu-audio-1793545215227.json",
+      "profile": "vulkan-gpu-audio",
+      "config": {
+        "pipeline": "gemma4-e4b-audio-probe-v1",
+        "model": "gemma4-e4b-no-thinking",
+        "repository": "unsloth/gemma-4-E4B-it-qat-GGUF",
+        "revision": "8c5a9e4fd5482e2be20fe0bf013b4c262a8f4265",
+        "device": "vulkan",
+        "computeType": "mixed-gguf",
+        "quantization": "UD-Q4_K_XL",
+        "projector": "mmproj-BF16.gguf",
+        "cpuThreads": 8,
+        "language": "ru",
+        "runtime": "llama.cpp-b12032-win-vulkan-x64",
+        "runtimeLockSha256": "27f6b0122cf1d4ed58d7a001362d8aeb86b7bb2172712653b4fd8fdb5ffa8b04",
+        "modelLockSha256": "24a032eccae88a11640153cade283b22215ff21410b85ba84bf801e2e84f77e1",
+        "contextSize": 65536,
+        "temperature": 1,
+        "topP": 0.95,
+        "topK": 64,
+        "minP": 0.05,
+        "seed": 42,
+        "maxTokens": 4096,
+        "enableThinking": false,
+        "prompt": "Дословно расшифруй русскую речь на аудиозаписи. Сохрани повторы, оговорки и слова-паразиты. Не пересказывай, не исправляй речь и не добавляй пояснения. Выведи только расшифровку.",
+        "promptVersion": "ru-verbatim-v1",
+        "cachePrompt": false,
+        "parallel": 1,
+        "reasoningFormat": "deepseek",
+        "timeoutMs": 180000,
+        "audioEncoderDevice": "Vulkan0"
+      },
+      "layerOffload": {
+        "layers": 43,
+        "total": 43
+      },
+      "audioEncoderPlacement": {
+        "device": "Vulkan0",
+        "evidence": "CLIP using Vulkan0 backend\r\n0.03.408.752 I load_hparams: projector:          gemma4a"
+      },
+      "metrics": {
+        "words": {
+          "substitutions": 15,
+          "deletions": 3,
+          "insertions": 16,
+          "reference": 634
+        },
+        "characters": {
+          "substitutions": 16,
+          "deletions": 12,
+          "insertions": 21,
+          "reference": 3009
+        },
+        "wer": 0.05362776025236593,
+        "cer": 0.016284479893652375,
+        "scored": 20,
+        "selected": 20,
+        "failures": 0,
+        "cold": {
+          "n": 1,
+          "median": 23197.767,
+          "p95": 23197.767
+        },
+        "warm": {
+          "n": 19,
+          "median": 8788.649699999994,
+          "p95": 15147.698000000004
+        }
+      },
+      "sessions": {
+        "7f704583-12d0-4916-87cb-09ad9578187b": {
+          "words": {
+            "substitutions": 2,
+            "deletions": 0,
+            "insertions": 4,
+            "reference": 279
+          },
+          "characters": {
+            "substitutions": 2,
+            "deletions": 0,
+            "insertions": 6,
+            "reference": 1315
+          },
+          "wer": 0.021505376344086023,
+          "cer": 0.006083650190114068,
+          "scored": 10,
+          "selected": 10,
+          "failures": 0,
+          "cold": {
+            "n": 1,
+            "median": 23197.767,
+            "p95": 23197.767
+          },
+          "warm": {
+            "n": 9,
+            "median": 8541.691000000006,
+            "p95": 9745.454299999998
+          }
+        },
+        "bde410d7-fd57-4c99-9279-bb162a0c29c8": {
+          "words": {
+            "substitutions": 13,
+            "deletions": 3,
+            "insertions": 12,
+            "reference": 355
+          },
+          "characters": {
+            "substitutions": 14,
+            "deletions": 12,
+            "insertions": 15,
+            "reference": 1694
+          },
+          "wer": 0.07887323943661972,
+          "cer": 0.024203069657615112,
+          "scored": 10,
+          "selected": 10,
+          "failures": 0,
+          "cold": {
+            "n": 0,
+            "median": null,
+            "p95": null
+          },
+          "warm": {
+            "n": 10,
+            "median": 9580.391449999981,
+            "p95": 15147.698000000004
+          }
+        }
+      },
+      "changes": {
+        "improved": 1,
+        "worsened": 2,
+        "equal": 17,
+        "sameRawText": 16,
+        "sameNormalizedText": 17
+      },
+      "pairedMedianSpeedup": 2.844247696279635,
+      "items": [
+        {
+          "index": 0,
+          "sourceId": "2026-10-31T14-59-49-826Z_d29afd45-af31-4cc9-957f-f1aef1c70ecb",
+          "text": "Блин, это вот эти странные строчки, э-э с кучей скобочек, звёздочек и слэшей. Ты через них можешь в тексте что-то искать, например, почту или номер телефона по определённому шаблону.",
+          "score": {
+            "words": {
+              "substitutions": 1,
+              "deletions": 0,
+              "insertions": 2,
+              "reference": 29
+            },
+            "characters": {
+              "substitutions": 1,
+              "deletions": 0,
+              "insertions": 2,
+              "reference": 143
+            }
+          },
+          "totalMs": 23197.767,
+          "inferenceMs": 12150.732200000002,
+          "modelLoadMs": 4534.351199999999,
+          "coldModel": true,
+          "serverTimings": {
+            "cache_n": 0,
+            "prompt_n": 400,
+            "prompt_ms": 7152.585,
+            "prompt_per_token_ms": 17.8814625,
+            "prompt_per_second": 55.92383732594579,
+            "predicted_n": 57,
+            "predicted_ms": 4927.534,
+            "predicted_per_token_ms": 87.99167857142857,
+            "predicted_per_second": 11.364711029898526
+          },
+          "usage": {
+            "completion_tokens": 57,
+            "prompt_tokens": 400,
+            "total_tokens": 457,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "index": 1,
+          "sourceId": "2026-10-31T14-59-26-863Z_d3818ee9-fbf6-4838-938b-7508504be08d",
+          "text": "Это когда у тебя несколько серверов и перед ними стоит такая штука, которая распределяет запросы между ними, чтобы не получилось, что один сервер умирает, а остальные ничего не делают.",
+          "score": {
+            "words": {
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "reference": 29
+            },
+            "characters": {
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "reference": 151
+            }
+          },
+          "totalMs": 7423.0939,
+          "inferenceMs": 7415.035899999999,
+          "modelLoadMs": 0,
+          "coldModel": false,
+          "serverTimings": {
+            "cache_n": 0,
+            "prompt_n": 377,
+            "prompt_ms": 3297.477,
+            "prompt_per_token_ms": 8.746623342175067,
+            "prompt_per_second": 114.32983459778492,
+            "predicted_n": 41,
+            "predicted_ms": 3914.266,
+            "predicted_per_token_ms": 97.85665,
+            "predicted_per_second": 10.219029570294914
+          },
+          "usage": {
+            "completion_tokens": 41,
+            "prompt_tokens": 377,
+            "total_tokens": 418,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "index": 2,
+          "sourceId": "2026-10-31T14-58-54-005Z_2771289c-f3fd-452c-b4ff-9502637375bc",
+          "text": "О, это когда, короче, два потока или процесса друг друга ждут. Один что-то заблокировал, второй тоже и никто не может дальше работать. Они типа зависли навсегда.",
+          "score": {
+            "words": {
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "reference": 27
+            },
+            "characters": {
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "reference": 128
+            }
+          },
+          "totalMs": 8619.300600000002,
+          "inferenceMs": 8610.857299999996,
+          "modelLoadMs": 0,
+          "coldModel": false,
+          "serverTimings": {
+            "cache_n": 0,
+            "prompt_n": 339,
+            "prompt_ms": 4084.926,
+            "prompt_per_token_ms": 12.049929203539822,
+            "prompt_per_second": 82.98803944061656,
+            "predicted_n": 43,
+            "predicted_ms": 4296.555,
+            "predicted_per_token_ms": 102.29892857142858,
+            "predicted_per_second": 9.7752734458188
+          },
+          "usage": {
+            "completion_tokens": 43,
+            "prompt_tokens": 339,
+            "total_tokens": 382,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "index": 3,
+          "sourceId": "2026-10-31T14-58-21-111Z_ca5256f3-678d-44ba-b47a-39d99bf314cc",
+          "text": "Ну это такая модель, которую обучают на куче данных. Типа там слои, веса всякие, и она потом может что-то предсказывать или генерировать. Ну, ChatGPT, например, на этом основан.",
+          "score": {
+            "words": {
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "reference": 29
+            },
+            "characters": {
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "reference": 140
+            }
+          },
+          "totalMs": 9745.454299999998,
+          "inferenceMs": 9738.164499999999,
+          "modelLoadMs": 0,
+          "coldModel": false,
+          "serverTimings": {
+            "cache_n": 0,
+            "prompt_n": 389,
+            "prompt_ms": 4466.413,
+            "prompt_per_token_ms": 11.48178149100257,
+            "prompt_per_second": 87.09449842636586,
+            "predicted_n": 51,
+            "predicted_ms": 5048.932,
+            "predicted_per_token_ms": 100.97864,
+            "predicted_per_second": 9.903084454296474
+          },
+          "usage": {
+            "completion_tokens": 51,
+            "prompt_tokens": 389,
+            "total_tokens": 440,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "index": 4,
+          "sourceId": "2026-10-31T14-57-37-205Z_aa7fd5fa-bb13-40ff-9513-9a4baa094c6e",
+          "text": "Эта такая программа, которая берёт твой код и превращает его в то, что комп уже может выполнить. Ну, например, в C++ такое есть, а в Python немножко по-другому.",
+          "score": {
+            "words": {
+              "substitutions": 1,
+              "deletions": 0,
+              "insertions": 0,
+              "reference": 29
+            },
+            "characters": {
+              "substitutions": 1,
+              "deletions": 0,
+              "insertions": 0,
+              "reference": 123
+            }
+          },
+          "totalMs": 8657.965000000004,
+          "inferenceMs": 8649.7828,
+          "modelLoadMs": 0,
+          "coldModel": false,
+          "serverTimings": {
+            "cache_n": 0,
+            "prompt_n": 373,
+            "prompt_ms": 4016.029,
+            "prompt_per_token_ms": 10.766833780160859,
+            "prompt_per_second": 92.87781537434117,
+            "predicted_n": 45,
+            "predicted_ms": 4399.009,
+            "predicted_per_token_ms": 99.97747727272727,
+            "predicted_per_second": 10.002252780114794
+          },
+          "usage": {
+            "completion_tokens": 45,
+            "prompt_tokens": 373,
+            "total_tokens": 418,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "index": 5,
+          "sourceId": "2026-10-31T14-57-13-140Z_beaef07c-f4cb-4119-9ea6-5788e89ec0e4",
+          "text": "Ну это типа способ, как одна программа общается с другой. Например, ты отправляешь запрос на сервер, а он тебе JSON возвращает с какими-то данными.",
+          "score": {
+            "words": {
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "reference": 25
+            },
+            "characters": {
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "reference": 118
+            }
+          },
+          "totalMs": 8175.930499999995,
+          "inferenceMs": 8168.016500000005,
+          "modelLoadMs": 0,
+          "coldModel": false,
+          "serverTimings": {
+            "cache_n": 0,
+            "prompt_n": 388,
+            "prompt_ms": 4325.28,
+            "prompt_per_token_ms": 11.147628865979382,
+            "prompt_per_second": 89.70517515629047,
+            "predicted_n": 37,
+            "predicted_ms": 3603.487,
+            "predicted_per_token_ms": 100.09686111111111,
+            "predicted_per_second": 9.990323261884948
+          },
+          "usage": {
+            "completion_tokens": 37,
+            "prompt_tokens": 388,
+            "total_tokens": 425,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "index": 6,
+          "sourceId": "2026-10-31T14-56-48-056Z_ce656d3d-22e9-42cd-8faa-c0334976c25f",
+          "text": "Это когда ты, допустим, уже что-то загрузил или посчитал, и оно где-то сохраняется, чтобы в следующий раз заново не делать. Ну, типа для ускорения.",
+          "score": {
+            "words": {
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "reference": 26
+            },
+            "characters": {
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "reference": 115
+            }
+          },
+          "totalMs": 8084.058700000009,
+          "inferenceMs": 8067.910300000003,
+          "modelLoadMs": 0,
+          "coldModel": false,
+          "serverTimings": {
+            "cache_n": 0,
+            "prompt_n": 295,
+            "prompt_ms": 3342.912,
+            "prompt_per_token_ms": 11.331905084745761,
+            "prompt_per_second": 88.24641510156414,
+            "predicted_n": 43,
+            "predicted_ms": 4517.762,
+            "predicted_per_token_ms": 107.5657619047619,
+            "predicted_per_second": 9.296638468338971
+          },
+          "usage": {
+            "completion_tokens": 43,
+            "prompt_tokens": 295,
+            "total_tokens": 338,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "index": 7,
+          "sourceId": "2026-10-31T14-56-05-275Z_d3242470-950a-4ed0-9e68-a29c27d7c578",
+          "text": "Блин. Ну это где ты сохраняешь изменения в коде. Можешь потом откатиться назад. И ещё там ветки всякие, конфликты, когда несколько человек работают над одним проектом.",
+          "score": {
+            "words": {
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 1,
+              "reference": 25
+            },
+            "characters": {
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 1,
+              "reference": 135
+            }
+          },
+          "totalMs": 8541.691000000006,
+          "inferenceMs": 8532.626699999993,
+          "modelLoadMs": 0,
+          "coldModel": false,
+          "serverTimings": {
+            "cache_n": 0,
+            "prompt_n": 379,
+            "prompt_ms": 3954.141,
+            "prompt_per_token_ms": 10.433089709762534,
+            "prompt_per_second": 95.84888348695708,
+            "predicted_n": 44,
+            "predicted_ms": 4349.551,
+            "predicted_per_token_ms": 101.15234883720932,
+            "predicted_per_second": 9.886077896316193
+          },
+          "usage": {
+            "completion_tokens": 44,
+            "prompt_tokens": 379,
+            "total_tokens": 423,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "index": 8,
+          "sourceId": "2026-10-31T14-55-23-716Z_cff4236d-dbc6-41e1-ae9a-ddb5e6b242f5",
+          "text": "Это когда функция, ну, сама себя вызывает, типа, ты что-то делаешь, и чтобы это сделать, тебе надо ещё раз сделать то же самое, только с меньшей задачей.",
+          "score": {
+            "words": {
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "reference": 28
+            },
+            "characters": {
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "reference": 118
+            }
+          },
+          "totalMs": 8167.4765999999945,
+          "inferenceMs": 8159.116699999999,
+          "modelLoadMs": 0,
+          "coldModel": false,
+          "serverTimings": {
+            "cache_n": 0,
+            "prompt_n": 325,
+            "prompt_ms": 3856.751,
+            "prompt_per_token_ms": 11.866926153846155,
+            "prompt_per_second": 84.26782024559013,
+            "predicted_n": 41,
+            "predicted_ms": 4089.232,
+            "predicted_per_token_ms": 102.2308,
+            "predicted_per_second": 9.781787876060834
+          },
+          "usage": {
+            "completion_tokens": 41,
+            "prompt_tokens": 325,
+            "total_tokens": 366,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "index": 9,
+          "sourceId": "2026-10-31T14-54-42-206Z_2c4c848e-4592-4bf8-9f14-de58fa0af97e",
+          "text": "Ну, короче, это такая штука, в которой ты можешь запустить своё приложение, и там, типа, всё уже есть, все библиотеки, эти зависимости, и оно потом на другом компе тоже работает. Ну, по идее.",
+          "score": {
+            "words": {
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 1,
+              "reference": 32
+            },
+            "characters": {
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 3,
+              "reference": 144
+            }
+          },
+          "totalMs": 9345.579200000007,
+          "inferenceMs": 9335.5438,
+          "modelLoadMs": 0,
+          "coldModel": false,
+          "serverTimings": {
+            "cache_n": 0,
+            "prompt_n": 367,
+            "prompt_ms": 4054.359,
+            "prompt_per_token_ms": 11.047299727520436,
+            "prompt_per_second": 90.51985776296574,
+            "predicted_n": 52,
+            "predicted_ms": 5052.93,
+            "predicted_per_token_ms": 99.07705882352941,
+            "predicted_per_second": 10.09315387309937
+          },
+          "usage": {
+            "completion_tokens": 52,
+            "prompt_tokens": 367,
+            "total_tokens": 419,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "index": 10,
+          "sourceId": "2026-10-31T14-36-17-735Z_19d89a08-4a04-464b-a009-e86859e88304",
+          "text": "Блин, это вот странные строчки, э с кучей скобочек, звёздочек и слэшей. Ты через них можешь в тексте что-то искать, например, почту, номер телефона или менять, если там нужно, там и так далее. Ну обычно для их поиск всё-таки используется.",
+          "score": {
+            "words": {
+              "substitutions": 2,
+              "deletions": 0,
+              "insertions": 1,
+              "reference": 41
+            },
+            "characters": {
+              "substitutions": 1,
+              "deletions": 1,
+              "insertions": 1,
+              "reference": 186
+            }
+          },
+          "totalMs": 11660.399600000004,
+          "inferenceMs": 11650.473500000007,
+          "modelLoadMs": 0,
+          "coldModel": false,
+          "serverTimings": {
+            "cache_n": 0,
+            "prompt_n": 434,
+            "prompt_ms": 4500.868,
+            "prompt_per_token_ms": 10.370663594470047,
+            "prompt_per_second": 96.42584497034794,
+            "predicted_n": 70,
+            "predicted_ms": 6904.517,
+            "predicted_per_token_ms": 100.06546376811593,
+            "predicted_per_second": 9.993457905889723
+          },
+          "usage": {
+            "completion_tokens": 70,
+            "prompt_tokens": 434,
+            "total_tokens": 504,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "index": 11,
+          "sourceId": "2026-10-31T14-35-47-933Z_797aaae1-6936-4fe9-9901-d8373a5defc7",
+          "text": "Это когда у тебя несколько серверов и перед ними стоит такая штука, которая распределяет запросы между ними, чтобы не получилось, что один сервер умирает, а остальные ничего не делают, например.",
+          "score": {
+            "words": {
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "reference": 30
+            },
+            "characters": {
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "reference": 159
+            }
+          },
+          "totalMs": 8332.612200000003,
+          "inferenceMs": 8323.042400000006,
+          "modelLoadMs": 0,
+          "coldModel": false,
+          "serverTimings": {
+            "cache_n": 0,
+            "prompt_n": 336,
+            "prompt_ms": 3902.782,
+            "prompt_per_token_ms": 11.615422619047619,
+            "prompt_per_second": 86.09243355124626,
+            "predicted_n": 43,
+            "predicted_ms": 4204.95,
+            "predicted_per_token_ms": 100.11785714285713,
+            "predicted_per_second": 9.988228159668962
+          },
+          "usage": {
+            "completion_tokens": 43,
+            "prompt_tokens": 336,
+            "total_tokens": 379,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "index": 12,
+          "sourceId": "2026-10-31T14-35-22-351Z_f16a725c-ff90-4169-aa6e-cfdee13ad48f",
+          "text": "Ой, это когда, короче, два потока или процесса друг друга ждут. Один что-то заблокировал, второй им тоже и никто не может дальше работать. Они типа зависли навсегда, получается.",
+          "score": {
+            "words": {
+              "substitutions": 1,
+              "deletions": 0,
+              "insertions": 1,
+              "reference": 28
+            },
+            "characters": {
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 3,
+              "reference": 138
+            }
+          },
+          "totalMs": 8788.649699999994,
+          "inferenceMs": 8773.595000000001,
+          "modelLoadMs": 0,
+          "coldModel": false,
+          "serverTimings": {
+            "cache_n": 0,
+            "prompt_n": 386,
+            "prompt_ms": 3998.067,
+            "prompt_per_token_ms": 10.357686528497409,
+            "prompt_per_second": 96.54665617159492,
+            "predicted_n": 47,
+            "predicted_ms": 4559.905,
+            "predicted_per_token_ms": 99.12836956521738,
+            "predicted_per_second": 10.08792946344277
+          },
+          "usage": {
+            "completion_tokens": 47,
+            "prompt_tokens": 386,
+            "total_tokens": 433,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "index": 13,
+          "sourceId": "2026-10-31T14-34-35-734Z_5f668cf1-4a15-4279-a84b-34b48a005e7f",
+          "text": "Ну это такая модель, которая обучают на куче данных, э-э там типа слои веса всякие, она потом что-то предсказывать или генерировать. Ну, ChatGPT, например, на этом основан, получается.",
+          "score": {
+            "words": {
+              "substitutions": 1,
+              "deletions": 2,
+              "insertions": 2,
+              "reference": 30
+            },
+            "characters": {
+              "substitutions": 2,
+              "deletions": 6,
+              "insertions": 2,
+              "reference": 150
+            }
+          },
+          "totalMs": 9181.878399999987,
+          "inferenceMs": 9164.876900000003,
+          "modelLoadMs": 0,
+          "coldModel": false,
+          "serverTimings": {
+            "cache_n": 0,
+            "prompt_n": 351,
+            "prompt_ms": 3886.838,
+            "prompt_per_token_ms": 11.073612535612536,
+            "prompt_per_second": 90.30476701112832,
+            "predicted_n": 52,
+            "predicted_ms": 5067.641,
+            "predicted_per_token_ms": 99.36550980392155,
+            "predicted_per_second": 10.06385416804387
+          },
+          "usage": {
+            "completion_tokens": 52,
+            "prompt_tokens": 351,
+            "total_tokens": 403,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "index": 14,
+          "sourceId": "2026-10-31T14-34-02-080Z_edec9531-4a3f-4f96-9c20-af560a409810",
+          "text": "Это такая программа, которая берёт твой код и превращает его в то, что комп уже может выполнять. Э, ну, например, в C++ такой есть, а в Python, э, используется другой подход, немного по-другому.",
+          "score": {
+            "words": {
+              "substitutions": 1,
+              "deletions": 0,
+              "insertions": 2,
+              "reference": 32
+            },
+            "characters": {
+              "substitutions": 1,
+              "deletions": 0,
+              "insertions": 2,
+              "reference": 146
+            }
+          },
+          "totalMs": 9978.904499999975,
+          "inferenceMs": 9960.684999999998,
+          "modelLoadMs": 0,
+          "coldModel": false,
+          "serverTimings": {
+            "cache_n": 0,
+            "prompt_n": 392,
+            "prompt_ms": 4445.6,
+            "prompt_per_token_ms": 11.340816326530613,
+            "prompt_per_second": 88.17707396077019,
+            "predicted_n": 53,
+            "predicted_ms": 5271.409,
+            "predicted_per_token_ms": 101.37325,
+            "predicted_per_second": 9.864535269412789
+          },
+          "usage": {
+            "completion_tokens": 53,
+            "prompt_tokens": 392,
+            "total_tokens": 445,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "index": 15,
+          "sourceId": "2026-10-31T14-33-14-587Z_7dd0b4aa-dd17-42dc-9797-63870fafdab1",
+          "text": "Ну это, типа, способ, как одна программа общается с другой, например, ты отправляешь запрос на сервер, а он тебе JSON возвращает там с какими-то данными.",
+          "score": {
+            "words": {
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "reference": 26
+            },
+            "characters": {
+              "substitutions": 0,
+              "deletions": 0,
+              "insertions": 0,
+              "reference": 121
+            }
+          },
+          "totalMs": 7709.607799999998,
+          "inferenceMs": 7696.278399999981,
+          "modelLoadMs": 0,
+          "coldModel": false,
+          "serverTimings": {
+            "cache_n": 0,
+            "prompt_n": 302,
+            "prompt_ms": 3463.482,
+            "prompt_per_token_ms": 11.468483443708609,
+            "prompt_per_second": 87.19548708496247,
+            "predicted_n": 40,
+            "predicted_ms": 4016.299,
+            "predicted_per_token_ms": 102.98202564102564,
+            "predicted_per_second": 9.71043241551488
+          },
+          "usage": {
+            "completion_tokens": 40,
+            "prompt_tokens": 302,
+            "total_tokens": 342,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "index": 16,
+          "sourceId": "2026-10-31T12-50-51-729Z_5f279ef2-556c-4942-bd36-9844a6393bac",
+          "text": "Ну это когда ты, допустим, уже что-то загрузил там, посчитал, и оно ну где сохраняет, чтоб в следующий раз заново эту херню не делать. Ну, типа, там для ускорения так получается и так далее.",
+          "score": {
+            "words": {
+              "substitutions": 1,
+              "deletions": 1,
+              "insertions": 0,
+              "reference": 36
+            },
+            "characters": {
+              "substitutions": 0,
+              "deletions": 2,
+              "insertions": 1,
+              "reference": 148
+            }
+          },
+          "totalMs": 9121.419699999999,
+          "inferenceMs": 9111.2255,
+          "modelLoadMs": 0,
+          "coldModel": false,
+          "serverTimings": {
+            "cache_n": 0,
+            "prompt_n": 314,
+            "prompt_ms": 3431.74,
+            "prompt_per_token_ms": 10.929108280254777,
+            "prompt_per_second": 91.49877321708522,
+            "predicted_n": 55,
+            "predicted_ms": 5478.586,
+            "predicted_per_token_ms": 101.4552962962963,
+            "predicted_per_second": 9.856557878255447
+          },
+          "usage": {
+            "completion_tokens": 55,
+            "prompt_tokens": 314,
+            "total_tokens": 369,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "index": 17,
+          "sourceId": "2026-10-31T12-50-33-820Z_b1e86dd9-4f2d-4a81-92b1-aa8e4d58f49f",
+          "text": "Блин, ну это, знаешь, где ты сохраняешь изменения типа в коде и можешь потом откатиться назад, э-э и там ветки всякие, конфликты, когда несколько человек работают над одним проектом. А по сути это, ну, самая популярная получается система контроля версий, которая используется вот для решения таких.",
+          "score": {
+            "words": {
+              "substitutions": 4,
+              "deletions": 0,
+              "insertions": 3,
+              "reference": 44
+            },
+            "characters": {
+              "substitutions": 7,
+              "deletions": 0,
+              "insertions": 3,
+              "reference": 238
+            }
+          },
+          "totalMs": 14287.47630000001,
+          "inferenceMs": 14265.362200000003,
+          "modelLoadMs": 0,
+          "coldModel": false,
+          "serverTimings": {
+            "cache_n": 0,
+            "prompt_n": 487,
+            "prompt_ms": 6237.477,
+            "prompt_per_token_ms": 12.807960985626282,
+            "prompt_per_second": 78.07644020170335,
+            "predicted_n": 72,
+            "predicted_ms": 7751.21,
+            "predicted_per_token_ms": 109.17197183098591,
+            "predicted_per_second": 9.159860202471613
+          },
+          "usage": {
+            "completion_tokens": 72,
+            "prompt_tokens": 487,
+            "total_tokens": 559,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "index": 18,
+          "sourceId": "2026-10-31T12-49-51-911Z_26f78a05-53f4-47eb-90ec-53637010ff12",
+          "text": "Короче, это когда функция сама себя получается вызывает. Э, ну, то есть таким образом ты типа делаешь что-то, что тебе нужно сделать. Тебе это ещё раз нужно сделать то же самое, только там с меньшей задачей, и ты так по кругу получаешь вызываешь, вызываешь, вызываешь и так далее. Как вот это явление называется?",
+          "score": {
+            "words": {
+              "substitutions": 1,
+              "deletions": 0,
+              "insertions": 1,
+              "reference": 53
+            },
+            "characters": {
+              "substitutions": 2,
+              "deletions": 1,
+              "insertions": 1,
+              "reference": 247
+            }
+          },
+          "totalMs": 15147.698000000004,
+          "inferenceMs": 15127.3695,
+          "modelLoadMs": 0,
+          "coldModel": false,
+          "serverTimings": {
+            "cache_n": 0,
+            "prompt_n": 526,
+            "prompt_ms": 6590.366,
+            "prompt_per_token_ms": 12.529212927756655,
+            "prompt_per_second": 79.81347318191433,
+            "predicted_n": 81,
+            "predicted_ms": 8236.773,
+            "predicted_per_token_ms": 102.9596625,
+            "predicted_per_second": 9.712541549949234
+          },
+          "usage": {
+            "completion_tokens": 81,
+            "prompt_tokens": 526,
+            "total_tokens": 607,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "index": 19,
+          "sourceId": "2026-10-31T12-49-00-784Z_f03c9a06-f3c1-4494-8c07-85104411b77f",
+          "text": "Ну, короче, это такая штука, э, в которой ты можешь запустить своё там приложение и там всё типа уже есть в библиотеке зависимости, и оно потом, в общем, на другом компе тоже работает, э, по идее получается.",
+          "score": {
+            "words": {
+              "substitutions": 2,
+              "deletions": 0,
+              "insertions": 2,
+              "reference": 35
+            },
+            "characters": {
+              "substitutions": 1,
+              "deletions": 2,
+              "insertions": 2,
+              "reference": 161
+            }
+          },
+          "totalMs": 10324.218200000003,
+          "inferenceMs": 10308.332200000004,
+          "modelLoadMs": 0,
+          "coldModel": false,
+          "serverTimings": {
+            "cache_n": 0,
+            "prompt_n": 422,
+            "prompt_ms": 4519.475,
+            "prompt_per_token_ms": 10.709656398104267,
+            "prompt_per_second": 93.37367725233572,
+            "predicted_n": 55,
+            "predicted_ms": 5533.457,
+            "predicted_per_token_ms": 102.47142592592593,
+            "predicted_per_second": 9.758818040873905
+          },
+          "usage": {
+            "completion_tokens": 55,
+            "prompt_tokens": 422,
+            "total_tokens": 477,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "file": "audio-cpu-1793545456484.json",
+      "profile": "cpu",
+      "config": {
+        "pipeline": "gemma4-e4b-audio-probe-v1",
+        "model": "gemma4-e4b-no-thinking",
+        "repository": "unsloth/gemma-4-E4B-it-qat-GGUF",
+        "revision": "8c5a9e4fd5482e2be20fe0bf013b4c262a8f4265",
+        "device": "cpu",
+        "computeType": "mixed-gguf",
+        "quantization": "UD-Q4_K_XL",
+        "projector": "mmproj-BF16.gguf",
+        "cpuThreads": 8,
+        "language": "ru",
+        "runtime": "llama.cpp-b12032-win-cpu-x64",
+        "runtimeLockSha256": "1f0007aa5e9129c28857f4e9a3224f1d3a9518d794d55112444c452a55d58f90",
+        "modelLockSha256": "24a032eccae88a11640153cade283b22215ff21410b85ba84bf801e2e84f77e1",
+        "contextSize": 65536,
+        "temperature": 1,
+        "topP": 0.95,
+        "topK": 64,
+        "minP": 0.05,
+        "seed": 42,
+        "maxTokens": 4096,
+        "enableThinking": false,
+        "prompt": "Дословно расшифруй русскую речь на аудиозаписи. Сохрани повторы, оговорки и слова-паразиты. Не пересказывай, не исправляй речь и не добавляй пояснения. Выведи только расшифровку.",
+        "promptVersion": "ru-verbatim-v1",
+        "cachePrompt": false,
+        "parallel": 1,
+        "reasoningFormat": "deepseek",
+        "timeoutMs": 180000,
+        "audioEncoderDevice": "CPU"
+      },
+      "items": [
+        {
+          "index": 15,
+          "text": "Ну это, типа, способ, как одна программа общается с другой, например, ты отправляешь запрос на сервер, а он тебе JSON возвращает там с какими-то данными.",
+          "totalMs": 26007.8039,
+          "inferenceMs": 16384.233399999997,
+          "coldModel": true,
+          "sameCpuText": true
+        },
+        {
+          "index": 3,
+          "text": "Ну это такая модель, которую обучают на куче данных. Типа там слои, веса всякие, и она потом уже что-то предсказывать или генерировать. Ну, ChatGPT, например, на этом основан.",
+          "totalMs": 25644.836499999998,
+          "inferenceMs": 25633.3007,
+          "coldModel": false,
+          "sameCpuText": true
+        },
+        {
+          "index": 9,
+          "text": "Ну, короче, это такая штука, в которой ты можешь запустить своё приложение, и там, типа, всё уже есть, все библиотеки, эти зависимости, и оно потом на другом компе тоже работает. Ну, по идее.",
+          "totalMs": 27562.372999999992,
+          "inferenceMs": 27543.487399999998,
+          "coldModel": false,
+          "sameCpuText": true
+        },
+        {
+          "index": 17,
+          "text": "Блин, ну это, знаешь, где ты сохраняешь изменения типа в коде и можешь потом откатиться назад, э-э и там ветки всякие, конфликты, когда несколько человек работают над одним проектом. А по сути это, ну, самая популярная получается система контроля версий, которая используется вот для решения таких.",
+          "totalMs": 34045.1305,
+          "inferenceMs": 34033.8287,
+          "coldModel": false,
+          "sameCpuText": true
+        },
+        {
+          "index": 15,
+          "text": "Ну это, типа, способ, как одна программа общается с другой, например, ты отправляешь запрос на сервер, а он тебе JSON возвращает там с какими-то данными.",
+          "totalMs": 19761.60179999999,
+          "inferenceMs": 19752.584899999987,
+          "coldModel": false,
+          "sameCpuText": true
+        }
+      ]
+    }
+  ],
+  "incomplete": [],
+  "sources": [
+    {
+      "index": 0,
+      "sourceId": "2026-10-31T14-59-49-826Z_d29afd45-af31-4cc9-957f-f1aef1c70ecb",
+      "sourceSha256": "fc2e5408768decd81dd7b2dfa2ebf8b38ff3b3ecf057ea9ff0eff240e84e0050",
+      "durationSeconds": 13.269333333333334,
+      "word": "Регулярное выражение",
+      "sessionId": "7f704583-12d0-4916-87cb-09ad9578187b",
+      "reference": "Блин, это вот эти странные строчки с кучей скобочек, звёздочек и слешей. Ты через них можешь в тексте что-то искать, например почту или номер телефона по определённому шаблону.",
+      "referenceRevision": 2,
+      "cpuText": "Блин, это вот эти странные строчки, э-э с кучей скобочек, звёздочек и слэшей. Ты через них можешь в тексте что-то искать, например, почту или номер телефона по определённому шаблону."
+    },
+    {
+      "index": 1,
+      "sourceId": "2026-10-31T14-59-26-863Z_d3818ee9-fbf6-4838-938b-7508504be08d",
+      "sourceSha256": "671a8e4883494def6ba29ea70fd2d828adcab8c80493be41d02b2137fa75f872",
+      "durationSeconds": 12.368,
+      "word": "Балансировщик нагрузки",
+      "sessionId": "7f704583-12d0-4916-87cb-09ad9578187b",
+      "reference": "Это когда у тебя несколько серверов, и перед ними стоит такая штука, которая распределяет запросы между ними. Чтобы не получилось, что один сервер умирает, а остальные ничего не делают.",
+      "referenceRevision": 2,
+      "cpuText": "Это когда у тебя несколько серверов и перед ними стоит такая штука, которая распределяет запросы между ними, чтобы не получилось, что один сервер умирает, а остальные ничего не делают."
+    },
+    {
+      "index": 2,
+      "sourceId": "2026-10-31T14-58-54-005Z_2771289c-f3fd-452c-b4ff-9502637375bc",
+      "sourceSha256": "e3531c851c82665158e2671650aa73edf95705813dce37b133ee491788a9e5a7",
+      "durationSeconds": 10.832,
+      "word": "Дедлок",
+      "sessionId": "7f704583-12d0-4916-87cb-09ad9578187b",
+      "reference": "О, это когда, короче, два потока или процесса друг друга ждут. Один что-то заблокировал, второй тоже, и никто не может дальше работать. Они типа зависли навсегда.",
+      "referenceRevision": 2,
+      "cpuText": "О, это когда, короче, два потока или процесса друг друга ждут. Один что-то заблокировал, второй тоже и никто не может дальше работать. Они типа зависли навсегда."
+    },
+    {
+      "index": 3,
+      "sourceId": "2026-10-31T14-58-21-111Z_ca5256f3-678d-44ba-b47a-39d99bf314cc",
+      "sourceSha256": "5642cf058514977ec9b935dd8bfc0391e7e786cec711eb304b255b0047f6216a",
+      "durationSeconds": 12.810666666666666,
+      "word": "Нейросеть",
+      "sessionId": "7f704583-12d0-4916-87cb-09ad9578187b",
+      "reference": "Ну, это такая модель, которую обучают на куче данных. Типа там слои, веса всякие, и она потом может что-то предсказывать или генерировать. Ну ChatGPT, например, на этом основан.",
+      "referenceRevision": 3,
+      "cpuText": "Ну это такая модель, которую обучают на куче данных. Типа там слои, веса всякие, и она потом уже что-то предсказывать или генерировать. Ну, ChatGPT, например, на этом основан."
+    },
+    {
+      "index": 4,
+      "sourceId": "2026-10-31T14-57-37-205Z_aa7fd5fa-bb13-40ff-9513-9a4baa094c6e",
+      "sourceSha256": "07c568fb43c120e94eee063f61155384d1a8b51692308614bcd30ffce2214e31",
+      "durationSeconds": 12.170666666666667,
+      "word": "Компилятор",
+      "sessionId": "7f704583-12d0-4916-87cb-09ad9578187b",
+      "reference": "Это такая программа, которая берёт твой код и превращает его в то, что комп уже может выполнить. Ну, например, в C++ такое есть, а в Python немножко по-другому.",
+      "referenceRevision": 4,
+      "cpuText": "Эта такая программа, которая берёт твой код и превращает его в то, что комп уже может выполнить. Ну, например, в C++ такое есть, а в Python немножко по-другому."
+    },
+    {
+      "index": 5,
+      "sourceId": "2026-10-31T14-57-13-140Z_beaef07c-f4cb-4119-9ea6-5788e89ec0e4",
+      "sourceSha256": "719435867007b20da670c3ca1885ed43048535723529bc803bd5d25f8b36c4be",
+      "durationSeconds": 12.8,
+      "word": "API",
+      "sessionId": "7f704583-12d0-4916-87cb-09ad9578187b",
+      "reference": "Ну это типа способ, как одна программа общается с другой. Например, ты отправляешь запрос на сервер, а он тебе JSON возвращает с какими-то данными.",
+      "referenceRevision": 2,
+      "cpuText": "Ну это типа способ, как одна программа общается с другой. Например, ты отправляешь запрос на сервер, а он тебе JSON возвращает с какими-то данными."
+    },
+    {
+      "index": 6,
+      "sourceId": "2026-10-31T14-56-48-056Z_ce656d3d-22e9-42cd-8faa-c0334976c25f",
+      "sourceSha256": "c2efb4a8d4da4c7caaffb9cbf2eca683fbf02299e0b029a2fe0c111e75159cb9",
+      "durationSeconds": 9.050666666666666,
+      "word": "Кэш",
+      "sessionId": "7f704583-12d0-4916-87cb-09ad9578187b",
+      "reference": "Это когда ты, допустим, уже что-то загрузил или посчитал, и оно где-то сохраняется, чтобы в следующий раз заново не делать. Ну типа для ускорения.",
+      "referenceRevision": 4,
+      "cpuText": "Это когда ты, допустим, уже что-то загрузил или посчитал, и оно где-то сохраняется, чтобы в следующий раз заново не делать. Ну, типа для ускорения."
+    },
+    {
+      "index": 7,
+      "sourceId": "2026-10-31T14-56-05-275Z_d3242470-950a-4ed0-9e68-a29c27d7c578",
+      "sourceSha256": "e87b6bcbd1568a4b88764e323e732569ac7ee997024c5aa57a9c9e28066af37d",
+      "durationSeconds": 12.410666666666666,
+      "word": "Git",
+      "sessionId": "7f704583-12d0-4916-87cb-09ad9578187b",
+      "reference": "Блин, ну это где ты сохраняешь изменения в коде, можешь потом откатиться назад. Ещё там ветки всякие, конфликты, когда несколько человек работают над одним проектом.",
+      "referenceRevision": 4,
+      "cpuText": "Блин. Ну это где ты сохраняешь изменения в коде. Можешь потом откатиться назад. И ещё там ветки всякие, конфликты, когда несколько человек работают над одним проектом."
+    },
+    {
+      "index": 8,
+      "sourceId": "2026-10-31T14-55-23-716Z_cff4236d-dbc6-41e1-ae9a-ddb5e6b242f5",
+      "sourceSha256": "c1ecb554e2fb3673a8e5f6df7f813cd3c9a100d8053df1e57db8dc3197df570e",
+      "durationSeconds": 10.269333333333334,
+      "word": "Рекурсия",
+      "sessionId": "7f704583-12d0-4916-87cb-09ad9578187b",
+      "reference": "Это когда функция, ну, сама себя вызывает. Типа ты что-то делаешь, и чтобы это сделать, тебе надо ещё раз сделать то же самое, только с меньшей задачей.",
+      "referenceRevision": 3,
+      "cpuText": "Это когда функция, ну, сама себя вызывает, типа, ты что-то делаешь, и чтобы это сделать, тебе надо ещё раз сделать то же самое, только с меньшей задачей."
+    },
+    {
+      "index": 9,
+      "sourceId": "2026-10-31T14-54-42-206Z_2c4c848e-4592-4bf8-9f14-de58fa0af97e",
+      "sourceSha256": "001975694bdd42a8707588a6545e061f396e528186ea36d027bb7ea1c16f0a8b",
+      "durationSeconds": 11.949333333333334,
+      "word": "Docker",
+      "sessionId": "7f704583-12d0-4916-87cb-09ad9578187b",
+      "reference": "Ну короче, это такая штука, в которой ты можешь запустить своё приложение, и там типа всё уже есть, все библиотеки, зависимости. И оно потом на другом компе тоже работает, ну по идее.",
+      "referenceRevision": 2,
+      "cpuText": "Ну, короче, это такая штука, в которой ты можешь запустить своё приложение, и там, типа, всё уже есть, все библиотеки, эти зависимости, и оно потом на другом компе тоже работает. Ну, по идее."
+    },
+    {
+      "index": 10,
+      "sourceId": "2026-10-31T14-36-17-735Z_19d89a08-4a04-464b-a009-e86859e88304",
+      "sourceSha256": "b0598b7296ab18556c5a25cd70a20876a463f51f6133e8447510e8466078287d",
+      "durationSeconds": 14.64,
+      "word": "Регулярное выражение",
+      "sessionId": "bde410d7-fd57-4c99-9279-bb162a0c29c8",
+      "reference": "Блин, это вот странные строчки с кучей скобочек, звездочек и слэшей. Ты через них можешь в тексте что-то искать, например, почту номер телефона или менять, если там нужно, там и так далее. Но обычно для них поиск все-таки используется.",
+      "referenceRevision": 4,
+      "cpuText": "Блин, это вот странные строчки, э с кучей скобочек, звёздочек и слэшей. Ты через них можешь в тексте что-то искать, например, почту, номер телефона или менять, если там нужно, там и так далее. Ну обычно для их поиск всё-таки используется."
+    },
+    {
+      "index": 11,
+      "sourceId": "2026-10-31T14-35-47-933Z_797aaae1-6936-4fe9-9901-d8373a5defc7",
+      "sourceSha256": "68407b7dc8354d7cf675527d96e7c6039cc4ea5f1dd8b69febb7613ab5533fa4",
+      "durationSeconds": 10.698666666666666,
+      "word": "Балансировщик нагрузки",
+      "sessionId": "bde410d7-fd57-4c99-9279-bb162a0c29c8",
+      "reference": "Это когда у тебя несколько серверов и перед ними стоит такая штука, которая распределяет запросы между ними. Чтобы не получилось, что один сервер умирает, а остальные ничего не делают, например.",
+      "referenceRevision": 6,
+      "cpuText": "Это когда у тебя несколько серверов и перед ними стоит такая штука, которая распределяет запросы между ними, чтобы не получилось, что один сервер умирает, а остальные ничего не делают, например."
+    },
+    {
+      "index": 12,
+      "sourceId": "2026-10-31T14-35-22-351Z_f16a725c-ff90-4169-aa6e-cfdee13ad48f",
+      "sourceSha256": "14a1e6eaa247262e2a07310ff00c6f960cd866f98f3796128d561069c3aa31ea",
+      "durationSeconds": 12.72,
+      "word": "Дедлок",
+      "sessionId": "bde410d7-fd57-4c99-9279-bb162a0c29c8",
+      "reference": "О, это когда, короче, два потока или процесса друг друга ждут. Один что-то заблокировал, второй тоже и никто не может дальше работать. Они типа зависли навсегда получается.",
+      "referenceRevision": 4,
+      "cpuText": "Ой, это когда, короче, два потока или процесса друг друга ждут. Один что-то заблокировал, второй, тоже и никто не может дальше работать. Они типа зависли навсегда, получается."
+    },
+    {
+      "index": 13,
+      "sourceId": "2026-10-31T14-34-35-734Z_5f668cf1-4a15-4279-a84b-34b48a005e7f",
+      "sourceSha256": "b80f457e1532e0987dea4e5d6f11f8e21adac1e0959152a676682b9a469bcfb1",
+      "durationSeconds": 11.32,
+      "word": "Нейросеть",
+      "sessionId": "bde410d7-fd57-4c99-9279-bb162a0c29c8",
+      "reference": "Ну, это такая модель, которую обучают на куче данных. Там типа слои, веса всякие, и она потом может что-то предсказывать или генерировать. Ну ChatGPT, например, на этом основан получается.",
+      "referenceRevision": 15,
+      "cpuText": "Ну это такая модель, которая обучают на куче данных, э-э, там типа слои, веса всякие, и она потом может что-то предсказывать или генерировать. Ну, ChatGPT, например, на этом основу получается."
+    },
+    {
+      "index": 14,
+      "sourceId": "2026-10-31T14-34-02-080Z_edec9531-4a3f-4f96-9c20-af560a409810",
+      "sourceSha256": "00fe25b2ce2c9faf00fcf5c8265d7f325951323e9bb9f3935b6c5b7114e4f145",
+      "durationSeconds": 12.941333333333333,
+      "word": "Компилятор",
+      "sessionId": "bde410d7-fd57-4c99-9279-bb162a0c29c8",
+      "reference": "Это такая программа, которая берет твой код и превращает его в то, что комп уже может выполнять. Ну например, в C++ такое есть, а в Python используется другой подход, немного по-другому.",
+      "referenceRevision": 5,
+      "cpuText": "Это такая программа, которая берёт твой код и превращает его в то, что комп уже может выполнять. Э, ну, например, в C++ такой есть, а в Python, э, используется другой подход, немного по-другому."
+    },
+    {
+      "index": 15,
+      "sourceId": "2026-10-31T14-33-14-587Z_7dd0b4aa-dd17-42dc-9797-63870fafdab1",
+      "sourceSha256": "e8b4e454425229efcbf880c5d7a0a26c71b89328058938d0baf3b2efd6604e0c",
+      "durationSeconds": 9.349333333333334,
+      "word": "API",
+      "sessionId": "bde410d7-fd57-4c99-9279-bb162a0c29c8",
+      "reference": "Ну это типа способ, как одна программа общается с другой. Например, ты отправляешь запрос на сервер, а он тебе JSON возвращает там с какими-то данными.",
+      "referenceRevision": 7,
+      "cpuText": "Ну это, типа, способ, как одна программа общается с другой, например, ты отправляешь запрос на сервер, а он тебе JSON возвращает там с какими-то данными."
+    },
+    {
+      "index": 16,
+      "sourceId": "2026-10-31T12-50-51-729Z_5f279ef2-556c-4942-bd36-9844a6393bac",
+      "sourceSha256": "7a70bd72ba57160354ea4ece03999b5916ca94bb8abd49f8ac121def5da1bf2f",
+      "durationSeconds": 9.818666666666667,
+      "word": "Кэш",
+      "sessionId": "bde410d7-fd57-4c99-9279-bb162a0c29c8",
+      "reference": "Ну это когда ты, допустим, уже что-то загрузил, там посчитал и оно ну где-то сохраняет, что в следующий раз заново эту херню не делать. Ну типа там для ускорения, так получается и так далее.",
+      "referenceRevision": 4,
+      "cpuText": "Ну это когда ты, допустим, уже что-то загрузил там, посчитал, и оно ну где сохраняет, чтоб в следующий раз заново эту херню не делать. Ну, типа, там для ускорения так получается, и так далее."
+    },
+    {
+      "index": 17,
+      "sourceId": "2026-10-31T12-50-33-820Z_b1e86dd9-4f2d-4a81-92b1-aa8e4d58f49f",
+      "sourceSha256": "8c281ac042436d55c1e4689d6b665a34ab2784111cded3f4cc483d79df15bc5a",
+      "durationSeconds": 16.730666666666668,
+      "word": "Git",
+      "sessionId": "bde410d7-fd57-4c99-9279-bb162a0c29c8",
+      "reference": "Блин, ну это знаешь, где ты сохраняешь изменения типа в коде и можешь потом откатиться назад и там ветки всякие конфликты, когда несколько человек работать над одним проектом, по сути это ну самое популярное получается система контроля версий, которая используется вот для решений таких.",
+      "referenceRevision": 5,
+      "cpuText": "Блин, ну это, знаешь, где ты сохраняешь изменения типа в коде и можешь потом откатиться назад, э-э и там ветки всякие, конфликты, когда несколько человек работают над одним проектом. А по сути это, ну, самая популярная получается система контроля версий, которая используется вот для решения таких."
+    },
+    {
+      "index": 18,
+      "sourceId": "2026-10-31T12-49-51-911Z_26f78a05-53f4-47eb-90ec-53637010ff12",
+      "sourceSha256": "a25804b2a7d1c5950b791f76aeb0a5c88475dd899bbd9bb659125612728cc1a8",
+      "durationSeconds": 18.309333333333335,
+      "word": "Рекурсия",
+      "sessionId": "bde410d7-fd57-4c99-9279-bb162a0c29c8",
+      "reference": "Короче, это когда функция сама себя, получается, вызывает. Ну, то есть таким образом ты типа делаешь что-то, что тебе нужно сделать. Тебе это еще раз нужно сделать, то же самое, только там с меньшей задачей. И ты так по кругу, получается, вызываешь, вызываешь, вызываешь и так далее. Как вот это явление называется?",
+      "referenceRevision": 5,
+      "cpuText": "Короче, это когда функция сама себя получается вызывает. Э, ну, то есть таким образом ты типа делаешь что-то, что тебе нужно сделать. Тебе это ещё раз нужно сделать то же самое, только там с меньшей задачей, и ты так по кругу получаешь вызываешь, вызываешь, вызываешь и так далее. Как вот это явление называется?"
+    },
+    {
+      "index": 19,
+      "sourceId": "2026-10-31T12-49-00-784Z_f03c9a06-f3c1-4494-8c07-85104411b77f",
+      "sourceSha256": "42fcaf634d1fa75a0e4a9d3a57dc02dccab49b5176ff1f4c957c8e2acd1a3183",
+      "durationSeconds": 14.138666666666667,
+      "word": "Докер",
+      "sessionId": "bde410d7-fd57-4c99-9279-bb162a0c29c8",
+      "reference": "Ну, короче, это такая штука, в которой ты можешь запустить своё там приложение, и там всё типа уже есть, все библиотеки, зависимости, и оно потом, в общем, на другом компе тоже работает по идее, получается.",
+      "referenceRevision": 5,
+      "cpuText": "Ну, короче, это такая штука, э, в которой ты можешь запустить своё там приложение и там всё типа уже есть в библиотеке зависимости, и оно потом, в общем, на другом компе тоже работает, э, по идее получается."
+    }
+  ],
+  "resources": {
+    "vulkan-cpu-audio": {
+      "peakTreeRssGiB": 7.72613525390625,
+      "minimumAvailableRamGiB": 8.219738006591797,
+      "elapsedSeconds": 287.094000000041
+    },
+    "vulkan-gpu-audio": {
+      "peakTreeRssGiB": 7.864170074462891,
+      "minimumAvailableRamGiB": 10.125984191894531,
+      "elapsedSeconds": 205.85899999999674
+    },
+    "cpu": {
+      "peakTreeRssGiB": 7.3604736328125,
+      "minimumAvailableRamGiB": 10.587562561035156,
+      "elapsedSeconds": 134.26600000000326
+    }
+  },
+  "hardware": {
+    "CPU": "13th Gen Intel(R) Core(TM) i7-1355U",
+    "InstalledRamBytes": 33958002688,
+    "GPU": [
+      {
+        "Name": "Intel(R) Iris(R) Xe Graphics",
+        "DriverVersion": "31.0.101.5333"
+      }
+    ]
+  }
+}
