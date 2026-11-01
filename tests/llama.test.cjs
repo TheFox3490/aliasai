@@ -60,6 +60,12 @@ test('only a completed final answer is scored; thoughts, truncated answers and t
   const tool = response('текст'); tool.choices[0].message.tool_calls = [{}]; assert.throws(() => parseGemmaResponse(tool), /Некорректная/);
 });
 
+test('context exhaustion during decoding differs from hitting the 512-token answer limit',()=>{
+ const response=(input,output)=>({choices:[{finish_reason:'length',message:{content:'Частичный ответ'}}],usage:{prompt_tokens:input,completion_tokens:output}});
+ assert.throws(()=>parseGemmaResponse(response(65500,36),65536),error=>error instanceof GemmaGenerationError&&error.kind==='context');
+ assert.throws(()=>parseGemmaResponse(response(1000,512),65536),/не завершила/);
+});
+
 test('native HTTP child is reused warm, thinking is verified and separated, disposal kills only the owned child', async () => {
   const { input, audio } = await source();
   for (const model of ['gemma4-e4b-no-thinking', 'gemma4-e4b-thinking']) {

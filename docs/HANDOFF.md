@@ -1710,10 +1710,13 @@ GemmaGenerationError различает context/generation. Controller сохр�
 input/output/limit токены успешного запроса, не оценка будущего сообщения.
 Таймаут240с остаётся и может наступить до заполнения длинной аудиоистории.
 
-Проверки: build/typecheck,49unit/integration tests (10ходов обеих модальностей,
+Проверки: build/typecheck,50unit/integration tests (10ходов обеих модальностей,
 >200ходов, HTTP/process crash, контекст/ошибки/WAV/restart, отмена/судья),
 Electron UI-smoke c8completedходами и ошибками context/generation/restart.
 Artifact `artifacts/dialogue-ui-1793568118874`, компактная компоновка просмотрена.
+Отдельная проверка различает исчерпание контекста во время decode и обычный
+лимит512токенов ответа: первое —context, второе —generation, оба без частичного
+ответа. Реально проверен native input-overflow; decode-boundary покрыт unit.
 
 Настоящий native token-probe:18успешных запросов + намеренный overflow.
 На0,5/1/2/5/10/15/20сPCM16mono,20с16/48кГц и двух настоящих речевых WAV

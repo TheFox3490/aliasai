@@ -77,8 +77,13 @@ export function gemmaRequest(config: GemmaConfig, audio: Uint8Array) {
     max_tokens: config.maxTokens, cache_prompt: false, stream: false, reasoning_format: config.reasoningFormat };
 }
 
-export function parseGemmaResponse(response: any) {
+export function parseGemmaResponse(response: any, contextSize?: number) {
   const choice = response?.choices?.[0];
+  const inputTokens = response?.usage?.prompt_tokens, outputTokens = response?.usage?.completion_tokens;
+  if (choice?.finish_reason === 'length' && contextSize && Number.isInteger(inputTokens) && Number.isInteger(outputTokens)
+      && inputTokens + outputTokens >= contextSize - 1) {
+    throw new GemmaGenerationError('context', `Контекст закончился во время ответа: ${inputTokens} входных + ${outputTokens} выходных токенов, лимит ${contextSize}. Частичный ответ не принят.`);
+  }
   if (!choice || choice.finish_reason !== 'stop') throw new Error(`Gemma не завершила ответ (${choice?.finish_reason ?? 'нет результата'}); частичная расшифровка не принята.`);
   if (choice.message?.tool_calls?.length || typeof choice.message?.content !== 'string' || choice.message.content.length > 30000) throw new Error('Некорректная расшифровка Gemma.');
   if (/<\|channel>|<channel\|>|<think>|<\/think>/i.test(choice.message.content)) throw new Error('Ответ содержит неразобранные маркеры мышления; он не включён в метрики.');
@@ -180,7 +185,7 @@ export class LlamaServerEngine implements AsrEngine {
       const signal = this.controller!.signal; signal.throwIfAborted(); phase('recognizing');
       const body = input.messages ? { ...gemmaRequest(config, audio), messages: input.messages, max_tokens: dialogueMaxReplyTokens } : gemmaRequest(config, audio);
       const start = performance.now(), response = await this.request('/v1/chat/completions', signal, body), elapsed = performance.now() - start;
-      const parsed = parseGemmaResponse(response);
+      const parsed = parseGemmaResponse(response, input.messages ? config.contextSize : undefined);
       if (response.timings?.cache_n > 0 || response.usage?.prompt_tokens_details?.cached_tokens > 0) throw new Error('Gemma повторно использовала кэш промпта; такой прогон не сравнивается с полным replay.');
       return { text: parsed.text, modelLoadMs: loadMs, inferenceMs: elapsed, coldModel: cold, segments: [],
         environment: { ...this.environment,

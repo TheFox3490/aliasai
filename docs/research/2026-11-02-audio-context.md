@@ -15,12 +15,15 @@
 - В завершённых репликах показаны input/output tokens из фактического usage.
   Старые записи совместимы, миграции SQLite нет. Production prompt не менялся.
 
-Build/typecheck,49unit/integration tests, настоящий Electron smoke с restart:
+Build/typecheck,50unit/integration tests, настоящий Electron smoke с restart:
 обе модальности сохраняют первый ход после10отправок, при ошибках WAV/диагностика
 переживают restart, после сбоя можно продолжить, неуспешные ответы исключены.
 UI-smoke проверил8завершённых ходов в аудиодиалоге, ошибки context/generation,
 сохранённый звук и компактную компоновку. Программируемые адаптеры UI не
 подменяют приведённые ниже реальные native-замеры.
+Отдельный unit различает length из-за исчерпания контекста во время decode
+и достижение лимита512токенов ответа: context и generation соответственно.
+Реальная граница decode не прогонялась, native проверка ниже — input-overflow.
 
 ## Реальный native-эксперимент
 
