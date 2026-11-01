@@ -1,8 +1,10 @@
 // Named prompt comparison, full history. An interrupted run can resume exactly.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),crypto=require('node:crypto');
 const {LlamaServerEngine}=require('../dist-electron/electron/llama.cjs');
-const {dialoguePrompt,dialoguePromptVersion}=require('../dist-electron/shared/dialogue.js');
 const {captureSources,inputAudio,sanitized,sha,root}=require('./research_sources.cjs');
+// Keep the published production-v2 control frozen when the app switches prompts.
+const dialoguePromptVersion='ru-alias-dialogue-v2';
+const dialoguePrompt=fs.readFileSync(path.join(root,'prompts/ru-alias-dialogue-v2.txt'),'utf8').replace(/\r\n/g,'\n').trim();
 const resume=process.argv.indexOf('--resume');
 const directory=resume<0?path.join(root,'artifacts',`prompt-versions-${Date.now()}`):path.resolve(process.argv[resume+1]);fs.mkdirSync(directory,{recursive:true});
 const sources=captureSources(directory,[19,9,10,2]),previous=resume<0?null:JSON.parse(fs.readFileSync(path.join(directory,'results.json'),'utf8'));
