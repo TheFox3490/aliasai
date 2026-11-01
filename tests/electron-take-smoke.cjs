@@ -14,11 +14,11 @@ async function click(text) { await js(`Array.from((document.querySelector('dialo
 async function input(value) { await js(`{const e=document.querySelector('[aria-label="Слово до записи"]');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(e,${JSON.stringify(value)});e.dispatchEvent(new Event('input',{bubbles:true}));}`); }
 const count=()=>js('window.aliasAI.listRecordings().then(p=>p.totalAll)');
 async function step(value) { await waitFor(`document.querySelector('[data-take-step]')?.getAttribute('data-take-step')===${JSON.stringify(value)}`); }
-async function space(ms=180) {
+async function hotkey(ms=180) {
   await js('document.activeElement?.blur()');win.focus();win.webContents.focus();
-  win.webContents.sendInputEvent({type:'keyDown',keyCode:'Space'});await sleep(ms);win.webContents.sendInputEvent({type:'keyUp',keyCode:'Space'});
+  win.webContents.sendInputEvent({type:'keyDown',keyCode:'F8'});await sleep(ms);win.webContents.sendInputEvent({type:'keyUp',keyCode:'F8'});
 }
-async function record(ms=700) { await space(ms);await step('review');await waitFor(`document.querySelector('audio').readyState>=1`); }
+async function record(ms=700) { await hotkey(ms);await step('review');await waitFor(`document.querySelector('audio').readyState>=1`); }
 async function prepare(word) { await step('prepare');await input(word);await click('Готов к записи');await step('armed'); }
 async function connect() { await click('Включить микрофон');await waitFor(`Array.from(document.querySelectorAll('button')).some(b=>b.textContent.trim()==='Выключить микрофон'&&!b.disabled)`); }
 async function dialog() { await waitFor(`!!document.querySelector('dialog[open]')`); }
@@ -45,19 +45,20 @@ async function run() {
     assert.ok(page.items.every(item=>item.referenceStatus==='draft'&&item.referenceText===''));
     console.info('PASS: real restart retains only accepted takes and their exact words; next launch is unarmed with an empty word');app.exit(0);return;
   }
-  assert.equal(await count(),0);await space();await step('prepare');assert.equal(await count(),0);
+  await js(`{const e=document.querySelector('[aria-label="Клавиша разговора"]');e.value='F8';e.dispatchEvent(new Event('change',{bubbles:true}));}`);
+  assert.equal(await count(),0);await hotkey();await step('prepare');assert.equal(await count(),0);
   await connect();await screenshot('prepare-minimum');
-  await space();await step('prepare');assert.equal(await count(),0);
+  await hotkey();await step('prepare');assert.equal(await count(),0);
   assert.equal(await js(`Array.from(document.querySelectorAll('button')).find(b=>b.textContent.trim()==='Готов к записи').disabled`),true);
   await prepare('Снегирь');await screenshot('armed-minimum');
-  await space(300);await step('armed');assert.equal(await count(),0);
-  assert.ok(await js(`document.body.innerText.includes('Минимальная длительность — 0,5 с')`));
+  await hotkey(300);await step('armed');assert.equal(await count(),0);
+  await waitFor(`document.body.innerText.includes('Слишком короткое нажатие')`);
   await record(800);
   assert.equal(await count(),0);await screenshot('review-minimum');
-  await space();await step('review');assert.equal(await count(),0);
+  await hotkey();await step('review');assert.equal(await count(),0);
   await js(`(async()=>{const a=document.querySelector('audio');await a.play();await new Promise(r=>setTimeout(r,100));a.pause();})()`);
   const previousAudio=await js(`document.querySelector('audio').src`);
-  await click('Перезаписать');await step('armed');assert.equal(await count(),0);await space(300);await step('review');
+  await click('Перезаписать');await step('armed');assert.equal(await count(),0);await hotkey(300);await step('review');
   assert.equal(await js(`document.querySelector('audio').src`),previousAudio,'Rejected short retake must retain the previous take');
   assert.ok(await js(`document.body.innerText.includes('Предыдущий дубль остался на проверке')`));
   await click('Перезаписать');await step('armed');await record();
@@ -65,10 +66,10 @@ async function run() {
   await js(`{const b=Array.from(document.querySelectorAll('button')).find(b=>b.textContent.trim()==='Сохранить запись');b.click();b.click();}`);
   await step('saved');assert.equal(await count(),1);
   const first=(await js('window.aliasAI.listRecordings()')).items[0];assert.equal(first.word,'Снегирь');assert.ok(first.durationSeconds>=.5&&first.durationSeconds<1.2);
-  await screenshot('saved-minimum');await space();await step('saved');assert.equal(await count(),1);
+  await screenshot('saved-minimum');await hotkey();await step('saved');assert.equal(await count(),1);
   await click('Следующее слово');await step('prepare');assert.equal(await js(`document.querySelector('[aria-label="Слово до записи"]').value`),'');
-  await space();await step('prepare');assert.equal(await count(),1);
-  console.info('PASS: Space requires preparation, stop creates review only, retake replaces pending audio, save is once-only, next word clears stale text');
+  await hotkey();await step('prepare');assert.equal(await count(),1);
+  console.info('PASS: PTT requires preparation, stop creates review only, retake replaces pending audio, save is once-only, next word clears stale text');
 
   await prepare('Мост');await record();await click('Каталог');await dialog();assert.equal(await count(),1);
   assert.equal(await js('document.activeElement.textContent.trim()'),'Продолжить проверку');
@@ -98,9 +99,9 @@ async function run() {
   console.info('PASS: native close can be cancelled; reload waits for explicit discard/save and does not misinterpret an earlier cancelled close');
 
   await connect();await prepare('Финал');
-  await js('document.activeElement?.blur()');win.focus();win.webContents.focus();win.webContents.sendInputEvent({type:'keyDown',keyCode:'Space'});
+  await js('document.activeElement?.blur()');win.focus();win.webContents.focus();win.webContents.sendInputEvent({type:'keyDown',keyCode:'F8'});
   await waitFor(`document.querySelector('[data-ptt]').textContent.includes('Идёт запись')`);await sleep(700);
-  win.close();await dialog();await step('review');win.webContents.sendInputEvent({type:'keyUp',keyCode:'Space'});
+  win.close();await dialog();await step('review');win.webContents.sendInputEvent({type:'keyUp',keyCode:'F8'});
   await dialog();await waitFor(`!Array.from(document.querySelectorAll('dialog button')).find(b=>b.textContent.trim()==='Сохранить запись').disabled`);
   console.info('Checking Save during real native close after a held recording…');await click('Сохранить запись');
 }

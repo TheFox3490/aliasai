@@ -43,7 +43,7 @@ export function RecordingPanel({ recorder, collection, onSave, onDiscard, onNext
           onLostPointerCapture={event => recorder.release('released', `pointer:${event.pointerId}`)}
           className={`ptt-button ${recording ? 'bg-red-700' : 'bg-teal-800 hover:bg-teal-900'}`}>
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="size-6 shrink-0"><rect x="9" y="2" width="6" height="12" rx="3" /><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8" /></svg>
-          <span>{recording ? 'Идёт запись — отпустите' : phase === 'stopping' ? 'Завершаем дубль…' : 'Удерживайте для записи'}</span><kbd className="ptt-key">Пробел</kbd>
+          <span>{recording ? 'Идёт запись — отпустите' : phase === 'stopping' ? 'Завершаем дубль…' : 'Удерживайте для записи'}</span><kbd className="ptt-key">{recorder.pttKeyLabel}</kbd>
         </button>
         {!recorder.hasPendingTake() && <button className="take-link" disabled={busy} onClick={recorder.reset}>Изменить подготовку</button>}
       </>}

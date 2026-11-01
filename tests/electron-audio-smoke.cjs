@@ -41,10 +41,10 @@ async function accept() { await click('Сохранить запись'); await 
 async function repeat() { await click('Ещё дубль этого слова'); await ready(); }
 async function keyDown() {
   await js('document.activeElement?.blur()');
-  win.webContents.sendInputEvent({ type: 'keyDown', keyCode: 'Space' });
+  win.webContents.sendInputEvent({ type: 'keyDown', keyCode: 'F8' });
   await waitFor(`document.querySelector('[data-ptt]').textContent.includes('Идёт запись')`);
 }
-function keyUp() { win.webContents.sendInputEvent({ type: 'keyUp', keyCode: 'Space' }); }
+function keyUp() { win.webContents.sendInputEvent({ type: 'keyUp', keyCode: 'F8' }); }
 
 app.on('browser-window-created', (_event, window) => {
   win = window;
@@ -55,6 +55,7 @@ app.on('browser-window-created', (_event, window) => {
 async function run() {
   win.setTitle('AliasAI — автоматическая проверка');
   await waitFor(`!!document.querySelector('[data-take-step]')`);
+  await choose('Клавиша разговора', 'F8');
   await click('Включить микрофон');
   await micReady();
   await waitFor(`document.querySelector('meter').value > 0.05`);

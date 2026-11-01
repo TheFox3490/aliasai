@@ -45,11 +45,11 @@ async function run() {
   await waitFor(`Array.from(document.querySelectorAll('button')).some(b=>b.textContent.trim()==='Готов к записи'&&!b.disabled)`);
   await click('Готов к записи');await waitFor(`!!document.querySelector('[data-ptt]')`);
   await layout('record');
-  await js('document.activeElement?.blur()'); win.webContents.sendInputEvent({type:'keyDown',keyCode:'Space'});
+  await js(`{const e=document.querySelector('[aria-label="Клавиша разговора"]');e.value='F8';e.dispatchEvent(new Event('change',{bubbles:true}));}`);await js('document.activeElement?.blur()'); win.webContents.sendInputEvent({type:'keyDown',keyCode:'F8'});
   await waitFor(`document.querySelector('[data-ptt]').textContent.includes('Идёт запись')`);
   assert.equal(await js(`!!document.querySelector('[aria-label="Слово до записи"]')`),false);
   assert.equal(await js(`document.querySelector('.take-context-summary').textContent.includes('Проверка до записи')`),true);
-  await sleep(700);win.webContents.sendInputEvent({type:'keyUp',keyCode:'Space'});
+  await sleep(700);win.webContents.sendInputEvent({type:'keyUp',keyCode:'F8'});
   await waitFor(`document.querySelector('[data-take-step]')?.getAttribute('data-take-step')==='review'`);
   assert.equal((await js('window.aliasAI.listRecordings()')).totalAll,2);
   await click('Сохранить запись');await waitFor(`document.querySelector('[data-take-step]')?.getAttribute('data-take-step')==='saved'`);

@@ -39,6 +39,9 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 .timer-limit { @apply text-stone-400; font-size: 16px; }
 .ptt-button { @apply touch-none select-none rounded-lg text-white transition disabled:bg-stone-200 disabled:text-stone-500; display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; min-height: 86px; padding: 14px 18px; font-size: 14px; font-weight: 600; }
 .ptt-key { border: 1px solid currentColor; border-radius: 4px; padding: 2px 6px; font-family: inherit; font-size: 10px; font-weight: 400; opacity: .65; }
+.ptt-key-setting { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--color-stone-600); }
+.input-panel > .ptt-key-setting { margin-top: 12px; }
+.ptt-key-setting select { width: 122px; flex-shrink: 0; }
 .recording-notice { @apply text-stone-500; flex-shrink: 0; min-height: 40px; margin-top: 12px; font-size: 12px; line-height: 18px; }
 .playback-dock { @apply border-t border-stone-200 bg-stone-50; display: grid; grid-template-rows: 20px 34px 14px; gap: 6px; min-width: 0; padding: 10px 20px; position: relative; }
 .playback-heading { display: flex; min-width: 0; align-items: center; gap: 12px; }

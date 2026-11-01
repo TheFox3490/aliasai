@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { MicrophoneCapture } from './capture';
 import { captureAudioIssue } from '../../shared/wav';
+import { usePttKey } from './usePttKey';
 import type { CaptureOptions, RecordingMetadata, SavedRecording, StopReason, SaveRecordingRequest } from '../../shared/recording';
 
 export type Phase = 'off' | 'opening' | 'ready' | 'recording' | 'stopping' | 'saving';
@@ -34,6 +35,7 @@ function microphoneError(error: unknown) {
 }
 
 export function useRecorder(enabled = true, dialogue?: { onCaptured: (take: Take) => void }) {
+  const ptt = usePttKey();
   const dialogueRef = useRef(dialogue); dialogueRef.current = dialogue;
   const contextSnapshot = useRef<TakeContext | null>(null);
   const [preparedContext, setPreparedContext] = useState<TakeContext | null>(null);
@@ -56,7 +58,8 @@ export function useRecorder(enabled = true, dialogue?: { onCaptured: (take: Take
   const metadata = useRef<RecordingMetadata | null>(null);
   const closeAfterStop = useRef(false);
   const owner = useRef<string | null>(null);
-  const reservedSpace = useRef(false);
+  const reservedKey = useRef<string | null>(null);
+  const discardCapture = useRef(false);
   const started = useRef(0);
   const generation = useRef(0);
   const audio = useRef<HTMLAudioElement>(null);
@@ -128,6 +131,13 @@ export function useRecorder(enabled = true, dialogue?: { onCaptured: (take: Take
         onStopped: (wav, reason) => {
           owner.current = null;
           if (closeAfterStop.current) { disconnectNow(); closeAfterStop.current = false; }
+          if (discardCapture.current) {
+            discardCapture.current = false;
+            setStep(takeRef.current && !takeRef.current.saved ? 'review' : 'armed');
+            changePhase(capture.current ? 'ready' : 'off');
+            setNotice('Сочетание клавиш — запись отменена. Для разговора удерживайте только клавишу PTT.');
+            return;
+          }
           if (dialogueRef.current) {
             changePhase(capture.current ? 'ready' : 'off');
             if (!wav || !metadata.current) { setNotice('Слишком короткое нажатие: аудио не получено.'); return; }
@@ -184,7 +194,7 @@ export function useRecorder(enabled = true, dialogue?: { onCaptured: (take: Take
       setActive({ label: next.label, settings: next.settings, sampleRate: next.sampleRate });
       changePhase('ready');
       if (dialogueRef.current) setStep('armed');
-      setNotice(dialogueRef.current ? 'Удерживайте кнопку или пробел. Отпускание отправит реплику.' : 'Микрофон включён. Подготовьте слово и нажмите «Готов к записи».');
+      setNotice(dialogueRef.current ? 'Удерживайте кнопку или выбранную клавишу PTT. Отпускание отправит реплику.' : 'Микрофон включён. Подготовьте слово и нажмите «Готов к записи».');
       await refreshDevices();
     } catch (error) {
       if (attempt !== generation.current) return;
@@ -209,32 +219,40 @@ export function useRecorder(enabled = true, dialogue?: { onCaptured: (take: Take
       microphoneLabel: mic.label, requested, trackSettings: mic.settings, audioContextSampleRate: mic.sampleRate,
     };
     if (!mic.start(limitSeconds)) { setNotice('Аудиосистема не готова. Отключите и снова включите микрофон.'); return; }
+    discardCapture.current = false;
     owner.current = inputOwner;
     started.current = performance.now();
     setElapsed(0);
     changePhase('recording');
-    setNotice('Идёт запись. Отпустите кнопку или пробел для завершения.');
+    setNotice('Идёт запись. Отпустите кнопку или клавишу PTT для завершения.');
   }, [preferences, changePhase, enabled]);
 
   useEffect(() => {
+    // Electron synthetic input can expose code=ControlLeft with location=RIGHT.
+    // Native events also identify the physical side through location.
+    const physicalCode = (event: KeyboardEvent) => event.key === 'Control' && event.location === KeyboardEvent.DOM_KEY_LOCATION_RIGHT ? 'ControlRight' : event.code;
     const down = (event: KeyboardEvent) => {
-      if ((!enabled && !dialogueRef.current) || event.code !== 'Space' || event.altKey || event.ctrlKey || event.metaKey || event.isComposing || document.querySelector('dialog[open]')) return;
+      const code = physicalCode(event);
+      if (owner.current === 'keyboard' && code !== reservedKey.current) {
+        // Right Ctrl is also a modifier: Ctrl+C/etc must never send a voice turn.
+        discardCapture.current = true; release('blur'); return;
+      }
+      if ((!enabled && !dialogueRef.current) || code !== ptt.pttKey || event.altKey || event.metaKey || event.shiftKey
+          || (event.ctrlKey && ptt.pttKey !== 'ControlRight') || event.isComposing || document.querySelector('dialog[open]')) return;
       const target = event.target;
-      // Keep literal spaces and native list interaction in editable controls.
-      // Buttons/checkboxes/tabs instead reserve Space for PTT, including while busy/off.
-      if (target instanceof Element && target.closest('textarea, select, [contenteditable="true"], input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="range"])')) return;
+      if (target instanceof Element && target.closest('textarea, [contenteditable="true"], input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="range"])')) return;
       event.preventDefault();
       event.stopPropagation();
-      reservedSpace.current = true;
+      reservedKey.current = code;
       if (event.repeat || !enabled || currentPhase.current !== 'ready' || stepRef.current !== 'armed') return;
       begin('keyboard');
     };
     const up = (event: KeyboardEvent) => {
-      if (event.code === 'Space' && (reservedSpace.current || owner.current === 'keyboard')) {
-        event.preventDefault(); event.stopPropagation(); reservedSpace.current = false; release('released', 'keyboard');
+      if (physicalCode(event) === reservedKey.current) {
+        event.preventDefault(); event.stopPropagation(); reservedKey.current = null; release('released', 'keyboard');
       }
     };
-    const blur = () => { reservedSpace.current = false; release('blur'); };
+    const blur = () => { reservedKey.current = null; release('blur'); };
     const visibility = () => { if (document.hidden) release('blur'); };
     window.addEventListener('keydown', down, true);
     window.addEventListener('keyup', up, true);
@@ -246,7 +264,7 @@ export function useRecorder(enabled = true, dialogue?: { onCaptured: (take: Take
       window.removeEventListener('blur', blur);
       document.removeEventListener('visibilitychange', visibility);
     };
-  }, [begin, release, enabled]);
+  }, [begin, release, enabled, ptt.pttKey]);
 
   function disconnect() {
     if (currentPhase.current === 'recording') { closeAfterStop.current = true; release('disconnect'); }
@@ -262,7 +280,7 @@ export function useRecorder(enabled = true, dialogue?: { onCaptured: (take: Take
     if (!withoutWord && !context.word.trim()) { setNotice('Введите слово или выберите «Запись без слова».'); return; }
     const frozen = { word: withoutWord ? '' : context.word.trim(), sessionId: context.sessionId };
     contextSnapshot.current = frozen; setPreparedContext(frozen); setStep('armed');
-    setNotice('Готово к записи. Удерживайте кнопку или пробел; после отпускания дубль останется на проверке.');
+    setNotice('Готово к записи. Удерживайте кнопку или клавишу PTT; после отпускания дубль останется на проверке.');
   }
   function reset() {
     if (['recording','stopping','saving','opening'].includes(currentPhase.current)) return;
@@ -273,12 +291,12 @@ export function useRecorder(enabled = true, dialogue?: { onCaptured: (take: Take
     if (!contextSnapshot.current || ['recording','stopping','saving','opening'].includes(currentPhase.current)) return;
     if (takeRef.current?.saved) setTake(null);
     setSaveError(false); setStep('armed');
-    setNotice('Повторный дубль того же слова. Удерживайте кнопку или пробел.');
+    setNotice('Повторный дубль того же слова. Удерживайте кнопку или клавишу PTT.');
   }
   const hasPendingTake = () => !!takeRef.current && !takeRef.current.saved;
   const needsDecision = () => hasPendingTake() || ['recording','stopping','saving'].includes(currentPhase.current);
 
-  return { preferences, setPreferences, devices, refreshDevices, phase, notice, setNotice, meter, elapsed, take, active,
+  return { ...ptt, preferences, setPreferences, devices, refreshDevices, phase, notice, setNotice, meter, elapsed, take, active,
     step, preparedContext, prepare, reset, retake, saveTake, saveError, hasPendingTake, needsDecision,
     forgetTake: (id: string) => { if (takeRef.current?.saved?.id === id) reset(); },
     connect, disconnect, begin, release, audio };

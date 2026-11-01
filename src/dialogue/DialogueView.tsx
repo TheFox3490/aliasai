@@ -5,6 +5,7 @@ import { asrModels } from '../../shared/asr';
 import { useRecorder } from '../audio/useRecorder';
 import type { Take } from '../audio/useRecorder';
 import { errorText } from '../catalog/useCatalog';
+import { PttKeySelect } from '../audio/PttKeySelect';
 
 const phases = { idle: 'Готов к разговору', saving: 'Сохранение аудио…', preparing: 'Подготовка и распознавание…', generating: 'Gemma готовит ответ…', judging: 'Ожидание судьи…' };
 const labels = { failed: 'Ошибка', cancelled: 'Остановлено', interrupted: 'Прервано при закрытии', blocked: 'Ход остановлен судьёй', pending: 'Обработка', completed: 'Готово' };
@@ -121,6 +122,7 @@ export function DialogueView() {
             {recorder.devices.filter(device => device.deviceId !== 'default').map((device, index) => <option key={device.deviceId} value={device.deviceId}>{device.label || `Микрофон ${index + 1}`}</option>)}
           </select>
         </label>
+        <PttKeySelect recorder={recorder} />
         <details className="dialogue-processing"><summary>Обработка звука</summary><fieldset disabled={micLocked} className="grid gap-1 text-xs text-stone-600 mt-2">
           {([['noiseSuppression', 'Шумоподавление'], ['autoGainControl', 'Автогромкость'], ['echoCancellation', 'Эхоподавление']] as const).map(([key, label]) => <label key={key} className="flex items-center gap-2"><input type="checkbox" checked={recorder.preferences[key]} onChange={e => recorder.setPreferences({ ...recorder.preferences, [key]: e.target.checked })} />{label}</label>)}
         </fieldset></details>
@@ -131,7 +133,7 @@ export function DialogueView() {
     <div className="dialogue-main">
       <div className="dialogue-heading"><h2 className="text-sm font-semibold">Свободный диалог</h2><span className="text-xs text-stone-500">{!dialogue ? 'Выберите режим и начните разговор' : dialogue.config.mode === 'audio' ? 'Gemma слышит исходное аудио' : 'Gemma читает результат ASR'}</span></div>
       <div className="dialogue-messages" ref={list} tabIndex={0} aria-label="История диалога">
-        {!dialogue?.count && <div className="dialogue-empty"><p>Можно объяснять слова, задавать вопросы и уточнять ответы.</p><p className="mt-2 text-xs">{dialogue ? 'Включите микрофон и удерживайте кнопку или пробел.' : 'Выберите режим слева и нажмите «Новый диалог».'}</p></div>}
+        {!dialogue?.count && <div className="dialogue-empty"><p>Можно объяснять слова, задавать вопросы и уточнять ответы.</p><p className="mt-2 text-xs">{dialogue ? `Включите микрофон и удерживайте кнопку или ${recorder.pttKeyLabel}.` : 'Выберите режим слева и нажмите «Новый диалог».'}</p></div>}
         {dialogue?.turns.map(turn => <article className="dialogue-turn" key={turn.id} data-turn-status={turn.status}>
           <div className="dialogue-user">
             <div className="flex items-center gap-3 text-xs text-stone-500"><b>Вы · {turn.durationSeconds.toFixed(1)} с</b><button className="text-teal-800 hover:underline" disabled={captureBusy} onClick={() => void play(turn.id)}>Прослушать</button></div>
@@ -148,7 +150,7 @@ export function DialogueView() {
           onPointerDown={e => { if (e.button !== 0) return; e.currentTarget.setPointerCapture(e.pointerId); stopPlayback(); recorder.begin(`pointer:${e.pointerId}`); }}
           onPointerUp={e => recorder.release('released', `pointer:${e.pointerId}`)} onPointerCancel={() => recorder.release('blur')}
           onLostPointerCapture={e => recorder.release('released', `pointer:${e.pointerId}`)} onContextMenu={e => e.preventDefault()}>
-          {recorder.phase === 'recording' ? 'Идёт запись · отпустите, чтобы отправить' : busy ? phases[status.phase] === phases.idle ? 'Обработка реплики…' : phases[status.phase] : 'Удерживайте, чтобы говорить'}<span className="ptt-key">Пробел</span>
+          {recorder.phase === 'recording' ? 'Идёт запись · отпустите, чтобы отправить' : busy ? phases[status.phase] === phases.idle ? 'Обработка реплики…' : phases[status.phase] : 'Удерживайте, чтобы говорить'}<span className="ptt-key">{recorder.pttKeyLabel}</span>
         </button>
         <p className={`dialogue-notice ${error ? 'text-red-700' : 'text-stone-500'}`} role="status">{error || recorder.notice}</p>
         <p className="text-[10px] text-stone-400">В контексте последние {dialogueContextTurns} завершённых ходов. Вся история и WAV сохраняются локально. Прерванные ходы в контекст не входят.</p>

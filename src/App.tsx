@@ -12,6 +12,7 @@ import { TakeDecisionDialog } from './audio/TakeDecisionDialog';
 import { useTakeNavigation } from './audio/useTakeNavigation';
 import type { WorkspaceView } from './audio/useTakeNavigation';
 import { DialogueView } from './dialogue/DialogueView';
+import { PttKeySelect } from './audio/PttKeySelect';
 
 function actualSetting(value: boolean | string | undefined) {
   return value === undefined ? 'н/д' : typeof value === 'string' ? value : value ? 'вкл.' : 'выкл.';
@@ -128,6 +129,7 @@ export function App() {
             </button>
           </div>
 
+          <PttKeySelect recorder={recorder} />
           <fieldset className="processing-options" disabled={locked}>
             <legend className="text-xs font-semibold text-stone-600">Обработка звука</legend>
             {([
