@@ -48,7 +48,7 @@ let md='# Все ответы: сравнение версий промпта\n\
 for(const[protocol,index,mode]of keys){const group=raw.results.filter(r=>r.protocol===protocol&&r.index===index&&r.mode===mode);assert(group.length);md+=`## ${protocol} · ${index} · ${mode}\n\n`;
  if(protocol==='audio-guess'){const s=raw.sources[index];md+=`Ожидаемая карточка для разбора: ${s.expected}. Модели её не сообщали. [Исходный WAV](${path.join(directory,s.id+'.wav').replace(/\\/g,'/')}).\n\n`;}
  md+=(mode==='audio'?'Ориентир — сохранённый ASR, не передаётся аудиоветке: ':'Пользователь: ')+group[0].input+'\n\n';
- for(const r of group)md+=`**${r.profile}**\n\n`+r.reply.split('\n').map(line=>'> '+line).join('\n')+'\n\n';
+ for(const r of group)md+=`**${r.profile}**\n\n`+r.reply.split('\n').map(line=>line?'> '+line:'>').join('\n')+'\n\n';
 }
-fs.writeFileSync(path.join(root,'docs/research/2026-11-02-prompt-versions-replies.md'),md);
+fs.writeFileSync(path.join(root,'docs/research/2026-11-02-prompt-versions-replies.md'),md.trimEnd()+'\n');
 console.log(JSON.stringify({counts:summary.counts,descriptive:summary.descriptive}));
