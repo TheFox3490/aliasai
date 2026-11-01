@@ -1133,6 +1133,63 @@ llama-fresh.json, audio-path-check.json, genai-capability.json). Модели,
 7reports неизменны, новых строк нет. Неудачный эксперимент зафиксирован отдельно,
 причина ухудшения текста не локализована; текущий llama.cpp остаётся рабочим.
 
+### 7.17. Текстовый prefill/decode: llama.cpp CPU / OpenVINO CPU / Iris Xe — 2026-11-01
+
+По отдельному запросу пользователя измерена именно текстовая Gemma4 E4B;
+пользователь дополнительно подчеркнул CPU OpenVINO. Полный разбор:
+`docs/research/2026-11-01-gemma-text-benchmark.md`, переносимые числа и точные
+синтетические входы/token IDs — соседний `.json`. Аудиопроба 7.16 остаётся отдельной.
+
+- Новые `prepare_text_fixture.py`, `benchmark_text.py`, `summarize_text.py`
+  в ml/openvino. Ничего не подключено к Electron, новых весов/зависимостей нет.
+  CPU 8 threads, batch1, no-thinking/greedy/ignoreEOS, ровно 128 выходных токенов.
+  Вход 256/1025 token IDs проверен на полное совпадение HF/GGUF/OpenVINO.
+  HF-шаблон применён заранее, GenAI получает raw string/apply_chat_template=false,
+  обходит прежний Jinja parser; один BOS проверен. Нет аудио/эталонов/рабочей БД.
+- Для каждого размера один полный прогрев + 3 измерения, порядок размеров чередуется.
+  Всего 24 запроса / 18 измеряемых, модели запускались последовательно.
+  llama cache_prompt=false/cache_n=0, GenAI scheduler prefixcache=false.
+  Бюджет 4096, не production65536. llama: без mmproj, -b2048/-ub512/threads8/
+  threads-batch8/ngl0. Native GenAI VLMPipeline нужен для Gemma4 per-layer;
+  без Transformers/Optimum на пути генерации. LATENCY, CPUf32hint/1stream/8threads;
+  GPU IrisXe. Scheduler maxseq1/maxbatch2048/dynamicSplitFusefalse/cache_size1.
+  Внутренние microbatch/KV defaults различаются, максимумы runtime не искались.
+- Медианы для входов 256/1025: llama CPU decode 6,54/5,99 ток/с, TTFT 11,24/45,58 с,
+  prefillEffective 22,79/22,49 ток/с, total128=30,95/66,79 с.
+  OpenVINO CPU: decode 4,64/4,13, TTFT 8,27/30,29, prefill 30,96/33,83,
+  total 35,74/64,75 с. CPU OpenVINO не ускорил decode, на 29–31% медленнее;
+  prefill быстрее в 1,36–1,50 раза, длинный total128 почти равен llama.
+  OpenVINO Iris Xe: decode 8,72/8,78, TTFT 1,91/7,92, prefill 134,29/129,47,
+  total 16,48/22,33 с. Decode быстрее llama CPU в 1,33/1,47 раза, total в 1,88/2,99 раза.
+- Decode=(128−1)/(last−first token), исключает prefill. PrefillEffective=input/TTFT,
+  включает embedding + первый токен, не чистое матричное ядро. Native timings тоже
+  сохранены. Единицы сверены: GenAI timestamps в ms/raw durations в µs/getters в ms;
+  CPU raw-поле ошибочно названо rawMetricsMs, значения не переписаны, summarizer
+  нормализует через TTFT. Timestamp decode совпал с get_throughput. Все 24 вызова
+  с правильными длинами, все 3 процесса завершились кодом 0, без RAM/time stop.
+- Наблюдавшаяся загрузка: llama 3,59 с / OV CPU 15,35 / GPU 82,01; новые compiled
+  cache каталоги, время SHA/import отдельно. Peak RSS дерева 5,36/10,38/10,51 ГиБ.
+  Поле memoryMiB самого runner у llama ≈30 MiB не включает native child — не сравнивать
+  с памятью GenAI; общая RSS в guardJSON. GPU compiler diagnostic dump не помешал
+  загрузке/8 запросам, перенесён в artifacts. В отличие от аудио GPU текст работает.
+  Драйвер Intel 31.0.101.5333 от 2024-02-21, GPU architecture v12.3.0.
+- Это Unsloth QAT GGUF против OpenVINO AWQ IR, не одинаковые кванты. GPU-выигрыш
+  сравнивается с нашей CPU-сборкой llama; Vulkan llama на Iris Xe не проверялся.
+  Синтетический набор: 2 размера/n3, фоновые приложения/частоты не фиксировались.
+  Ответы осмысленные, но качество не оценивалось, тексты между стеками различаются;
+  у GPU короткий текст иногда варьируется даже при greedy. Не переносить выигрыш на ASR.
+
+Raw: `artifacts/gemma-text-bench-1793540415018501000/` — fixture, три completed
+text-*.json, summary, serverlog, gpu-kernel-errors. Журналы guard в
+`artifacts/gemma-text-{llama,openvino-cpu,openvino-gpu}.*`. Portable JSON в Git
+включает cases/sha/token IDs/метрики min/median/max/конфигурации/память.
+`prepare_text_fixture.py --frozen docs/research/2026-11-01-gemma-text-benchmark.json`
+повторяет именно эти входы; после backend-запусков `summarize_text.py --export PATH`
+экспортирует только завершённые сопоставимые конфигурации. Точное воспроизведение
+проверено реальным повтором prepare с frozen JSON; исходный pointer восстановлен.
+Все собственные процессы остановлены, рабочее приложение/данные не менялись.
+Результаты фиксируются отдельным коммитом.
+
 ## 8. Предложенное продолжение
 
 1. Три ASR (Whisper/GigaAM/Qwen3-ASR-0.6B) уже подключены и сравнены на20 WAV

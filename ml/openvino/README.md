@@ -3,7 +3,7 @@
 Это исследовательские скрипты, не backend рабочего приложения.
 Результат первой пробы на i7-1355U / 32 ГБ / Iris Xe:
 [подробный разбор](../../docs/research/2026-11-01-openvino-gemma-probe.md).
-На CPU текст хуже и задержка выше текущей llama.cpp; GPU-аудиозагрузка
+В аудиопробе на CPU текст хуже и задержка выше текущей llama.cpp; GPU-аудиозагрузка
 остановлена порогом RAM. Нативный GenAI пока только проверялся на совместимость.
 
 ## Подготовка из корня проекта в PowerShell
@@ -91,3 +91,64 @@ npm.cmd run build:electron
 Библиотеки/веса приложения, интерфейс и пользовательские записи эти скрипты
 не обновляют. Разница OpenVINO AWQ IR и Unsloth QAT GGUF не позволяет приписывать
 разницу качества или скорости одному лишь runtime.
+
+## Отдельный текстовый бенчмарк
+
+`prepare_text_fixture.py` создаёт синтетические русские входы около 256 и 1024
+токенов, уже оформленные официальным шаблоном без мышления. Одни и те же полные
+token IDs проверяются против GGUF и OpenVINO tokenizer до любого замера.
+Нативный GenAI получает готовую строку с `apply_chat_template=false`, чтобы
+не задействовать несовместимый Jinja parser. Ровно один BOS проверяется отдельно.
+Аудио, записи, эталоны и рабочая SQLite здесь вообще не используются.
+
+Запускать последовательно, оставляя интервал для завершения предыдущей команды:
+
+```powershell
+.\ml\openvino\.venv\Scripts\python.exe ml/openvino/prepare_text_fixture.py
+.\ml\openvino\.venv\Scripts\python.exe ml/openvino/run_bounded.py --log artifacts/gemma-text-llama.log --seconds 1200 ml/openvino/benchmark_text.py --backend llama --device CPU
+.\ml\openvino\.venv\Scripts\python.exe ml/openvino/run_bounded.py --log artifacts/gemma-text-openvino-cpu.log --seconds 1200 ml/openvino/benchmark_text.py --backend openvino --device CPU
+.\ml\openvino\.venv\Scripts\python.exe ml/openvino/run_bounded.py --log artifacts/gemma-text-openvino-gpu.log --seconds 1200 ml/openvino/benchmark_text.py --backend openvino --device GPU
+.\ml\openvino\.venv\Scripts\python.exe ml/openvino/summarize_text.py
+```
+
+Завершённый baseline и точные синтетические входы сохранены в
+[`2026-11-01-gemma-text-benchmark.md`](../../docs/research/2026-11-01-gemma-text-benchmark.md)
+и соседнем JSON. Повтор именно этих входов и переносимый экспорт после трёх запусков:
+
+```powershell
+.\ml\openvino\.venv\Scripts\python.exe ml/openvino/prepare_text_fixture.py --frozen docs/research/2026-11-01-gemma-text-benchmark.json
+.\ml\openvino\.venv\Scripts\python.exe ml/openvino/summarize_text.py --export artifacts/gemma-text-portable.json
+```
+
+Сначала выполняется prepare, затем три backend-команды, затем summarize.
+OpenVINO Iris Xe дал8,72/8,78ток/с decode против6,54/5,99у llama.cpp CPU.
+OpenVINO CPU —4,64/4,13, зато prefill быстрее CPU llama. Полные условия и
+ограничения разницы квантов/устройств приведены в отчёте.
+
+Batch1, greedy, фиксированные128 выходных токенов, ignore_eos=true ради измерения
+скорости заданной длины. Это ограниченный по длине тест, не оценка качества
+законченного ответа. Для каждого размера сначала один полный прогрев, затем
+три измерения с чередованием порядка размеров. Prefix cache отключён; llama
+дополнительно проверяет cache_n=0, GenAI получает enable_prefix_caching=false.
+Сохранены все сырые метрики и тексты, прогрев не попадает в итоговые медианы.
+
+llama.cpp: прежний CPU build/Unsloth GGUF, без mmproj, context4096,
+threads8/threads-batch8, batch2048/ubatch512. GenAI: нативный VLMPipeline
+(нужен Gemma4 per-layer embedder), LATENCY, max_num_seqs1, batch2048,
+dynamic_split_fuse=false, KV cache budget cache_size=1, CPU8/f32hint или GPU.
+4096 — общий проверяемый бюджет входа+выхода; GenAI резервирует KV по scheduler,
+а не копирует allocation llama.cpp. Прочие kernel/KV defaults принадлежат runtime.
+
+`decodeTps` в обоих случаях — (128−1)/(момент последнего−момент первого токена).
+У llama моменты взяты из локального SSE, у GenAI — из сырых native timestamps
+(timestamps в установленном Python binding — миллисекунды). TTFT — задержка первого токена.
+`prefillEffectiveTps` = входные токены / TTFT: включает подготовку embedding,
+prefill и первый токен, это не чистая скорость матричного ядра. Собственные
+prompt/decode метрики llama и GenAI тоже сохранены, с их исходными определениями.
+JSON `memoryMiB` относится к Python runner; для llama это не память native child.
+Raw durations этой версии возвращаются в микросекундах, в отличие от timestamps.
+Масштаб проверяется по getter TTFT, decode сверяется с native throughput.
+Первый CPU-захват сохранил durations в поле с неточным именем `rawMetricsMs`;
+summarizer учитывает реальные единицы, исходные числа не переписываются.
+Peak RSS дерева доступен в `.guard.json`. По-прежнему сравниваются два разных
+кванта весов, и эти замеры не отделяют их вклад от движка.
