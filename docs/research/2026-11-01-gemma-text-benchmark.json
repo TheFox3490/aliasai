@@ -1,5 +1,5 @@
 {
-  "schema": "aliasai-gemma4-text-benchmark-v1",
+  "schema": "aliasai-gemma4-text-benchmark-v2",
   "date": "2026-11-01",
   "hardware": {
     "cpu": "13th Gen Intel(R) Core(TM) i7-1355U",
@@ -1351,6 +1351,75 @@
       "batching": {
         "logicalTokens": 2048,
         "microbatchTokens": 512
+      },
+      "llamaExecution": {
+        "gpuLayers": "0",
+        "device": null,
+        "logVerbosity": 3,
+        "modalities": {
+          "vision": false,
+          "video": false,
+          "audio": false
+        }
+      }
+    },
+    "llama-vulkan": {
+      "model": {
+        "repository": "unsloth/gemma-4-E4B-it-qat-GGUF",
+        "revision": "8c5a9e4fd5482e2be20fe0bf013b4c262a8f4265",
+        "lockSha256": "24a032eccae88a11640153cade283b22215ff21410b85ba84bf801e2e84f77e1"
+      },
+      "runtime": {
+        "repository": "ggml-org/llama.cpp",
+        "revision": "b12032",
+        "lockSha256": "27f6b0122cf1d4ed58d7a001362d8aeb86b7bb2172712653b4fd8fdb5ffa8b04"
+      },
+      "settings": {
+        "thinking": false,
+        "decoding": "greedy",
+        "ignoreEos": true,
+        "outputTokens": 128,
+        "batch": 1,
+        "cpuThreads": 8,
+        "prefixCaching": false,
+        "repeats": 3,
+        "contextBudget": 4096,
+        "maxBatchTokens": 2048
+      },
+      "environmentLockSha256": "ad317f2db5ae777a6a00e056ffe028a3d5bfa130fd0f119b31df7b3b7a2dfa95",
+      "tokenizerIdsIdentical": true,
+      "loadMs": 17287.492999981623,
+      "deviceName": "Intel(R) Iris(R) Xe Graphics (16192 MiB, 15424 MiB free)",
+      "selectedDevice": "Vulkan0",
+      "offload": {
+        "layers": 43,
+        "total": 43,
+        "evidence": [
+          "0.00.060.708 I cmn  common_param:   - Vulkan0 : Intel(R) Iris(R) Xe Graphics (16192 MiB, 15424 MiB free)",
+          "0.00.463.677 I common_memory_breakdown_print: |   - Vulkan0 (Intel(R) Iris(R) Xe Graphics) | 16192 = 15423 + (2724 =  2493 +     104 +     127) +       -1955 |",
+          "0.00.599.339 I llama_prepare_model_devices: using device Vulkan0 (Intel(R) Iris(R) Xe Graphics) (unknown id) - 15423 MiB free",
+          "0.01.645.309 I load_tensors: offloading output layer to GPU",
+          "0.01.645.318 I load_tensors: offloading 41 repeating layers to GPU",
+          "0.01.645.319 I load_tensors: offloaded 43/43 layers to GPU",
+          "0.01.645.326 I load_tensors:      Vulkan0 model buffer size =  2493.31 MiB",
+          "0.03.343.545 I llama_kv_cache:    Vulkan0 KV buffer size =    64.00 MiB",
+          "0.03.373.958 I llama_kv_cache:    Vulkan0 KV buffer size =    40.00 MiB",
+          "0.03.491.366 I sched_reserve:    Vulkan0 compute buffer size =   127.02 MiB"
+        ]
+      },
+      "batching": {
+        "logicalTokens": 2048,
+        "microbatchTokens": 512
+      },
+      "llamaExecution": {
+        "gpuLayers": "all",
+        "device": "Vulkan0",
+        "logVerbosity": 4,
+        "modalities": {
+          "vision": false,
+          "video": false,
+          "audio": false
+        }
       }
     },
     "openvino-cpu": {
@@ -1494,6 +1563,86 @@
         "median": 5.986781093066493,
         "min": 5.366568534524087,
         "max": 6.271211013313139
+      }
+    },
+    {
+      "backend": "llama",
+      "device": "VULKAN",
+      "case": "short",
+      "inputTokens": 256,
+      "outputTokens": 128,
+      "n": 3,
+      "file": "text-llama-vulkan-1793543122971038600.json",
+      "loadMs": 17287.492999981623,
+      "ttftMs": {
+        "median": 2390.5370000284165,
+        "min": 2355.091000034008,
+        "max": 2414.607300015632
+      },
+      "prefillEffectiveTps": {
+        "median": 107.08890931073516,
+        "min": 106.02138078450383,
+        "max": 108.70068290197844
+      },
+      "decodeTps": {
+        "median": 9.144266639503249,
+        "min": 8.946180321617588,
+        "max": 9.482764761447928
+      },
+      "totalMs": {
+        "median": 16244.872600014787,
+        "min": 15808.574800030328,
+        "max": 16587.73339999607
+      },
+      "enginePromptTps": {
+        "median": 108.86043114684038,
+        "min": 108.33855629563391,
+        "max": 117.73422326915744
+      },
+      "enginePredictedTps": {
+        "median": 9.144468708888143,
+        "min": 8.945931214382691,
+        "max": 9.48283457605756
+      }
+    },
+    {
+      "backend": "llama",
+      "device": "VULKAN",
+      "case": "long",
+      "inputTokens": 1025,
+      "outputTokens": 128,
+      "n": 3,
+      "file": "text-llama-vulkan-1793543122971038600.json",
+      "loadMs": 17287.492999981623,
+      "ttftMs": {
+        "median": 9524.20169999823,
+        "min": 9422.937299998011,
+        "max": 11274.654100008775
+      },
+      "prefillEffectiveTps": {
+        "median": 107.62056834644635,
+        "min": 90.91187994842363,
+        "max": 108.77712197026041
+      },
+      "decodeTps": {
+        "median": 8.816082517097376,
+        "min": 8.153055579044354,
+        "max": 9.187428917676339
+      },
+      "totalMs": {
+        "median": 25099.083100038115,
+        "min": 23829.430599987973,
+        "max": 25102.36940003233
+      },
+      "enginePromptTps": {
+        "median": 107.81574762069054,
+        "min": 90.94743805947094,
+        "max": 109.0739641724484
+      },
+      "enginePredictedTps": {
+        "median": 8.815768146686052,
+        "min": 8.152857213747566,
+        "max": 9.187108042343743
       }
     },
     {
@@ -1692,6 +1841,11 @@
       "peakTreeRssGiB": 10.509593963623047,
       "minimumAvailableRamGiB": 5.711742401123047,
       "elapsedSecondsIncludingWarmupAndSetup": 254.10899999999674
+    },
+    "llama-vulkan": {
+      "peakTreeRssGiB": 4.997417449951172,
+      "minimumAvailableRamGiB": 12.014091491699219,
+      "elapsedSecondsIncludingWarmupAndSetup": 190.03100000001723
     }
   }
 }

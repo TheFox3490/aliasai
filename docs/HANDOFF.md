@@ -1190,6 +1190,48 @@ text-*.json, summary, serverlog, gpu-kernel-errors. Журналы guard в
 Все собственные процессы остановлены, рабочее приложение/данные не менялись.
 Результаты фиксируются отдельным коммитом.
 
+### 7.18. Vulkan llama.cpp в текстовом отчёте — 2026-11-01
+
+Пользователь поручил добавить Vulkan для полноты и сохранить отчёт на будущее.
+Обновлены прежние `docs/research/2026-11-01-gemma-text-benchmark.md` и JSON
+(schema v2, 4 конфигурации/8 строк). Исходный baseline v1 сохранён в Git e5993f7.
+
+- Официальный b12032 Vulkan x64, тот же dde879bc4. Архив 37523450 байт,
+  опубликованный SHA 19a8bbf269fa683ae7bc04f886c9c2a93e0655c2606f37d2b60069bf9e8bcc32
+  проверен. `ml/prepare_llama_vulkan.py` + `ml/llama-vulkan-runtime-lock.json`
+  закрепляют 52 EXE/DLL в отдельной `.runtime/llama-b12032-vulkan`.
+  CPU runtime приложения и веса не менялись, новых весов не скачивалось.
+- `benchmark_text.py --backend llama --device VULKAN`: прежний fixture,
+  те же GGUF / 256 и 1025 входных token IDs / 128 выходных / greedy/no-thinking,
+  context4096/batch2048/ubatch512/threads8. `-ngl all --device Vulkan0`,
+  trace4 для подтверждения размещения. Найдена Iris Xe, offload 43/43 проверен
+  до прогрева. CPU buffers 1512 MiB и Vulkan_Host 360 MiB остаются; это не заявление
+  об отсутствии CPU-операций. Vulkan model 2493,31 MiB, KV 64+40 MiB.
+- Для каждого входа 1 прогрев + 3 измерения. Все 8 запросов успешны, prefix cache0,
+  правильные входные/выходные длины. Vulkan добавлен позднее в тот же день,
+  прежние 3 конфигурации не перезапускались; суммарно 32 вызова / 24 измеряемых.
+- Vulkan medians256/1025: decode 9,14/8,82 ток/с; диапазоны 8,95–9,48/8,15–9,19;
+  prefillEffective 107,09/107,62; TTFT 2,39/9,52 с; total128 = 16,24/25,10 с.
+  На том же GGUF CPU→Vulkan: decode×1,40/1,47, prefill×4,70/4,79.
+  Против OpenVINO GPU 8,72/8,78 decode близок: +4,9%/+0,5% по медиане,
+  на длинном входе диапазоны пересекаются. OpenVINO prefill лучше×1,25/1,20;
+  total128 короткий почти равен (16,48/16,24 с), длинный у OV быстрее (22,33/25,10 с).
+  Кванты OpenVINO/Vulkan по-прежнему разные. Не объявлять общего победителя.
+- Загрузка Vulkan 17,29 с, peak RSS дерева 5,00 ГиБ, минимум free 12,01 ГиБ,
+  controller190,03с/exit0, без RAM/time stop. RSS не равен полной GPU памяти,
+  кэш драйвера не очищался. Синтетические тексты осмысленны; длинные CPU/Vulkan
+  совпали, короткие различались; качество отдельно не оценивалось. ASR не трогали.
+- Summarizer поддерживает4конфигурации, `--require-vulkan` требует завершённый
+  Vulkan; проверяет fixture/tokenizer SHA и одинаковые GGUF/build CPU/Vulkan.
+  Portable JSON включает offload evidence и параметры устройства. Для повторения
+  всех4сначала prepare frozen; для добавления к существующему опыту сохранять
+  прежний pointer. Raw Vulkan: text-llama-vulkan-1793543122971038600.json и
+  llama-server-vulkan.log в прежнем artifacts/gemma-text-bench-1793540415018501000;
+  controller log/guard — artifacts/gemma-text-llama-vulkan.*.
+
+Рабочее приложение и пользовательские данные не менялись. Все экспериментальные
+процессы освобождены; результаты сохраняются отдельным коммитом.
+
 ## 8. Предложенное продолжение
 
 1. Три ASR (Whisper/GigaAM/Qwen3-ASR-0.6B) уже подключены и сравнены на20 WAV

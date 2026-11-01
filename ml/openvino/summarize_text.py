@@ -1,6 +1,7 @@
 """Summarize completed, equally sized text runs; preserve all failed attempts separately."""
 import argparse
 from datetime import datetime
+import hashlib
 import json
 from pathlib import Path
 import statistics
@@ -16,9 +17,11 @@ def stats(values):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--export", type=Path, help="Write portable completed measurements and frozen synthetic cases")
+    parser.add_argument("--require-vulkan", action="store_true", help="Require the fourth llama.cpp Vulkan configuration")
     args = parser.parse_args()
     fixture_file = Path((ROOT / "artifacts/gemma-text-fixture-path.txt").read_text("utf-8"))
     fixture = json.loads(fixture_file.read_text("utf-8"))
+    fixture_sha = hashlib.sha256(fixture_file.read_bytes()).hexdigest()
     directory = Path(fixture["directory"])
     summary = {"directory": str(directory), "rows": [], "unfinishedAttempts": []}
     used = set()
@@ -30,13 +33,15 @@ def main():
             continue
         if result["settings"]["outputTokens"] != 128 or result["settings"]["repeats"] != 3:
             continue
+        if result["fixtureSha256"] != fixture_sha or not result["tokenizerIdsIdentical"]:
+            raise ValueError("Fixture/tokenizer identity mismatch")
         key = result["backend"], result["device"]
         if key in used:
             raise ValueError("Multiple completed runs for one backend; choose explicitly")
         used.add(key)
         configuration = {field: result[field] for field in
                          ["model", "runtime", "settings", "environmentLockSha256", "tokenizerIdsIdentical", "loadMs"]}
-        for field in ["deviceName", "scheduler", "openvino"]:
+        for field in ["deviceName", "scheduler", "openvino", "selectedDevice", "offload"]:
             if field in result:
                 configuration[field] = result[field]
         if "properties" in result:
@@ -45,6 +50,10 @@ def main():
             argv = result["serverArgs"]
             configuration["batching"] = {"logicalTokens": int(argv[argv.index("-b") + 1]),
                                          "microbatchTokens": int(argv[argv.index("-ub") + 1])}
+            configuration["llamaExecution"] = {"gpuLayers": argv[argv.index("-ngl") + 1],
+                                                "device": result.get("selectedDevice"),
+                                                "logVerbosity": int(argv[argv.index("--log-verbosity") + 1]) if "--log-verbosity" in argv else 3,
+                                                "modalities": result["serverProps"]["modalities"]}
         configurations["-".join(key).lower()] = configuration
         for case in fixture["cases"]:
             items = [i for i in result["items"] if i["case"] == case["label"] and not i["warmup"]]
@@ -77,13 +86,25 @@ def main():
                           "decodeTps": round(row["decodeTps"]["median"], 2),
                           "decodeRange": [round(row["decodeTps"][v], 2) for v in ["min", "max"]]}))
     print(json.dumps({"output": str(output), "unfinishedAttempts": summary["unfinishedAttempts"]}))
+    vulkan_key = ("llama", "VULKAN")
+    if args.require_vulkan and vulkan_key not in used:
+        raise ValueError("Completed Vulkan configuration is required")
+    if vulkan_key in used and ("llama", "CPU") in used:
+        if configurations["llama-cpu"]["model"] != configurations["llama-vulkan"]["model"]:
+            raise ValueError("CPU and Vulkan GGUF models differ")
+        if configurations["llama-cpu"]["runtime"]["revision"] != configurations["llama-vulkan"]["runtime"]["revision"]:
+            raise ValueError("CPU and Vulkan llama.cpp builds differ")
     if args.export:
-        if used != {("llama", "CPU"), ("openvino", "CPU"), ("openvino", "GPU")}:
-            raise ValueError("Portable export requires all three completed configurations")
+        base = {("llama", "CPU"), ("openvino", "CPU"), ("openvino", "GPU")}
+        if not base.issubset(used) or not used.issubset(base | {vulkan_key}):
+            raise ValueError("Portable export requires three base configurations and optional Vulkan")
         import psutil
         memory = {}
-        for key, log in [("llama-cpu", "gemma-text-llama"), ("openvino-cpu", "gemma-text-openvino-cpu"),
-                         ("openvino-gpu", "gemma-text-openvino-gpu")]:
+        logs = [("llama-cpu", "gemma-text-llama"), ("openvino-cpu", "gemma-text-openvino-cpu"),
+                ("openvino-gpu", "gemma-text-openvino-gpu")]
+        if vulkan_key in used:
+            logs.append(("llama-vulkan", "gemma-text-llama-vulkan"))
+        for key, log in logs:
             guard = json.loads((ROOT / f"artifacts/{log}.guard.json").read_text("utf-8"))
             if guard["reason"] is not None or guard["childExitCode"] != 0:
                 raise ValueError("Controller did not complete successfully")
@@ -101,7 +122,7 @@ def main():
             hardware["displayDriversAtExport"] = json.loads(driver.stdout)
         except (OSError, subprocess.SubprocessError, ValueError):
             hardware["displayDriversAtExport"] = None
-        exported = {"schema": "aliasai-gemma4-text-benchmark-v1",
+        exported = {"schema": "aliasai-gemma4-text-benchmark-v2" if vulkan_key in used else "aliasai-gemma4-text-benchmark-v1",
                     "date": datetime.fromtimestamp(first_capture_ns / 1e9).astimezone().date().isoformat(),
                     "hardware": hardware,
                     "definitions": {"prefillEffectiveTps": "inputTokens / TTFT seconds; includes embeddings and first token",

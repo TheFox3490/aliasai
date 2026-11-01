@@ -104,26 +104,30 @@ token IDs проверяются против GGUF и OpenVINO tokenizer до л
 Запускать последовательно, оставляя интервал для завершения предыдущей команды:
 
 ```powershell
-.\ml\openvino\.venv\Scripts\python.exe ml/openvino/prepare_text_fixture.py
+.\ml\openvino\.venv\Scripts\python.exe ml/openvino/prepare_text_fixture.py --frozen docs/research/2026-11-01-gemma-text-benchmark.json
+.\ml\openvino\.venv\Scripts\python.exe ml/prepare_llama_vulkan.py
 .\ml\openvino\.venv\Scripts\python.exe ml/openvino/run_bounded.py --log artifacts/gemma-text-llama.log --seconds 1200 ml/openvino/benchmark_text.py --backend llama --device CPU
 .\ml\openvino\.venv\Scripts\python.exe ml/openvino/run_bounded.py --log artifacts/gemma-text-openvino-cpu.log --seconds 1200 ml/openvino/benchmark_text.py --backend openvino --device CPU
 .\ml\openvino\.venv\Scripts\python.exe ml/openvino/run_bounded.py --log artifacts/gemma-text-openvino-gpu.log --seconds 1200 ml/openvino/benchmark_text.py --backend openvino --device GPU
-.\ml\openvino\.venv\Scripts\python.exe ml/openvino/summarize_text.py
+.\ml\openvino\.venv\Scripts\python.exe ml/openvino/run_bounded.py --log artifacts/gemma-text-llama-vulkan.log --seconds 1800 ml/openvino/benchmark_text.py --backend llama --device VULKAN
+.\ml\openvino\.venv\Scripts\python.exe ml/openvino/summarize_text.py --require-vulkan
 ```
 
 Завершённый baseline и точные синтетические входы сохранены в
 [`2026-11-01-gemma-text-benchmark.md`](../../docs/research/2026-11-01-gemma-text-benchmark.md)
-и соседнем JSON. Повтор именно этих входов и переносимый экспорт после трёх запусков:
+и соседнем JSON. Повтор именно этих входов и переносимый экспорт после четырёх запусков:
 
 ```powershell
 .\ml\openvino\.venv\Scripts\python.exe ml/openvino/prepare_text_fixture.py --frozen docs/research/2026-11-01-gemma-text-benchmark.json
-.\ml\openvino\.venv\Scripts\python.exe ml/openvino/summarize_text.py --export artifacts/gemma-text-portable.json
+.\ml\openvino\.venv\Scripts\python.exe ml/openvino/summarize_text.py --require-vulkan --export artifacts/gemma-text-portable.json
 ```
 
-Сначала выполняется prepare, затем три backend-команды, затем summarize.
+Сначала выполняется prepare, затем четыре backend-команды, затем summarize.
 OpenVINO Iris Xe дал8,72/8,78ток/с decode против6,54/5,99у llama.cpp CPU.
 OpenVINO CPU —4,64/4,13, зато prefill быстрее CPU llama. Полные условия и
 ограничения разницы квантов/устройств приведены в отчёте.
+Vulkan llama.cpp на том же GGUF — 9,14/8,82 ток/с, prefill107,09/107,62.
+OpenVINO GPU и Vulkan близки по decode; у OpenVINO лучше prefill.
 
 Batch1, greedy, фиксированные128 выходных токенов, ignore_eos=true ради измерения
 скорости заданной длины. Это ограниченный по длине тест, не оценка качества
@@ -132,8 +136,15 @@ Batch1, greedy, фиксированные128 выходных токенов, i
 дополнительно проверяет cache_n=0, GenAI получает enable_prefix_caching=false.
 Сохранены все сырые метрики и тексты, прогрев не попадает в итоговые медианы.
 
-llama.cpp: прежний CPU build/Unsloth GGUF, без mmproj, context4096,
-threads8/threads-batch8, batch2048/ubatch512. GenAI: нативный VLMPipeline
+llama.cpp: CPU или отдельный Vulkan build того же b12032/Unsloth GGUF,
+без mmproj, context4096, threads8/threads-batch8, batch2048/ubatch512.
+Vulkan: `-ngl all --device Vulkan0 --log-verbosity 4`, устройство выбирается
+по обнаруженной Iris Xe; до замера журнал должен подтвердить полный layer offload.
+CPU-сборка приложения не заменяется. Runtime Vulkan готовится отдельным
+`ml/prepare_llama_vulkan.py`, архив и все EXE/DLL проверяются по SHA.
+При добавлении Vulkan к готовому опыту используйте прежний fixture pointer;
+команда prepare создала бы новый каталог без прежних трёх результатов.
+GenAI: нативный VLMPipeline
 (нужен Gemma4 per-layer embedder), LATENCY, max_num_seqs1, batch2048,
 dynamic_split_fuse=false, KV cache budget cache_size=1, CPU8/f32hint или GPU.
 4096 — общий проверяемый бюджет входа+выхода; GenAI резервирует KV по scheduler,
