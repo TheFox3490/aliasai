@@ -59,6 +59,9 @@ test('native HTTP child is reused warm, thinking is verified and separated, disp
 
 test('cancel during asset verification cannot spawn a late process; cancellation also aborts an in-flight HTTP request', async () => {
   const { input } = await source(); let release, entered; const ready = new Promise(resolve => { entered = resolve; }); let launched = false;
+  const earlyChildren = [], earlyEngine = new LlamaServerEngine(root, 'gemma4-e4b-no-thinking', platform(earlyChildren));
+  const early = earlyEngine.transcribe(input, () => {}); earlyEngine.dispose();
+  await assert.rejects(early, /остановлен/); assert.equal(earlyChildren.length, 0);
   const engine = new LlamaServerEngine(root, 'gemma4-e4b-no-thinking', { verify: async () => { entered(); return new Promise(resolve => { release = resolve; }); }, launch() { launched = true; throw Error('must not launch'); } });
   const pending = engine.transcribe(input, () => {}); await ready; engine.dispose(); release(manifests);
   await assert.rejects(pending, /остановлен/); assert.equal(launched, false);
