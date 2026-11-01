@@ -16,7 +16,7 @@
 
 Это стоимость system message вместе с chat template и пустой user-репликой,
 не отдельная токенизация текста. Замер: [аудио и контекст](2026-11-02-audio-context.md).
-Реестр имён — `ml/prompts/versions.json`, полные строки и SHA каждого промпта
+Реестр имён — `prompts/versions.json`, полные строки и SHA каждого промпта
 есть в [JSON](2026-11-02-prompt-versions.json).
 
 user-v1/user-v1-1 идентичны user-original/user-edited из предыдущего отчёта.

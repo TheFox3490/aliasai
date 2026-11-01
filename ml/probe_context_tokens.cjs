@@ -33,7 +33,7 @@ async function measure(id,messages,source,extra={}){
  for(const [i,s] of sources.guesses.entries())await measure(`real-${i}`,[base,{role:'user',content:inputAudio(s)}],s,{seconds:s.durationSeconds,kind:'speech',session:s.session});
  const s=sources.guesses[0];await measure('two-audio-pairs',[base,{role:'user',content:inputAudio(s)},{role:'assistant',content:'ОК'},{role:'user',content:inputAudio(s)}],s,{seconds:2*s.durationSeconds,kind:'two-turn-history'});
  await measure('production-system-empty-user',[{role:'system',content:require('../dist-electron/shared/dialogue.js').dialoguePrompt},{role:'user',content:''}],source);
- for(const [id,file]of Object.entries(require('./prompts/versions.json')))await measure(`system-${id}`,[{role:'system',content:fs.readFileSync(path.join(__dirname,'prompts',file),'utf8').replace(/\r\n/g,'\n').trim()},{role:'user',content:''}],source);
+ for(const [id,file]of Object.entries(require('../prompts/versions.json')))await measure(`system-${id}`,[{role:'system',content:fs.readFileSync(path.join(root,'prompts',file),'utf8').replace(/\r\n/g,'\n').trim()},{role:'user',content:''}],source);
  try {await engine.chat({requestId:crypto.randomUUID(),messages:[base,{role:'user',content:' кот'.repeat(70000)}],audioPath:source.audioPath,sha256:source.sha256,threads:8},()=>{});throw Error('Expected overflow');}
  catch(error){assert(error instanceof GemmaGenerationError);assert.equal(error.kind,'context');metadata.overflow={kind:error.kind,message:error.message,details:error.details};save();console.log(JSON.stringify({overflow:metadata.overflow}));}
  await measure('after-overflow',[base,{role:'user',content:'Проверка связи'}],source);

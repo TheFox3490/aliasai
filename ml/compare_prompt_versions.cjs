@@ -6,7 +6,7 @@ const {captureSources,inputAudio,sanitized,sha,root}=require('./research_sources
 const resume=process.argv.indexOf('--resume');
 const directory=resume<0?path.join(root,'artifacts',`prompt-versions-${Date.now()}`):path.resolve(process.argv[resume+1]);fs.mkdirSync(directory,{recursive:true});
 const sources=captureSources(directory,[19,9,10,2]),previous=resume<0?null:JSON.parse(fs.readFileSync(path.join(directory,'results.json'),'utf8'));
-const profiles=[{id:'production-v2',text:dialoguePrompt},...Object.entries(require('./prompts/versions.json')).map(([id,file])=>({id,text:fs.readFileSync(path.join(__dirname,'prompts',file),'utf8').replace(/\r\n/g,'\n').trim()}))].map(p=>({...p,sha256:sha(p.text)}));
+const profiles=[{id:'production-v2',text:dialoguePrompt},...Object.entries(require('../prompts/versions.json')).map(([id,file])=>({id,text:fs.readFileSync(path.join(root,'prompts',file),'utf8').replace(/\r\n/g,'\n').trim()}))].map(p=>({...p,sha256:sha(p.text)}));
 if(previous)assert.deepEqual(previous.profiles,profiles);
 const scenarios=[
  {id:'clean-game-chat',turns:[

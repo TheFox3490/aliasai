@@ -1,5 +1,5 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
-const directory=path.join(__dirname,'prompts');
+const directory=path.join(__dirname,'../prompts');
 let prompt=fs.readFileSync(path.join(directory,'user-v2.txt'),'utf8').replace(/\r\n/g,'\n').trim();
 const edits=[
  ['Если спрашивает правила, объясни своими словами: ты загадываешь слово и описываешь его, а я пытаюсь угадать!',

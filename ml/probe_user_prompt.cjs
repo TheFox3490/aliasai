@@ -20,11 +20,11 @@ const audio = turns.map(t => {
   const audioPath = path.join(directory, t.id + '.wav'); fs.writeFileSync(audioPath, bytes);
   return { bytes, audioPath };
 });
-const readPrompt = name => fs.readFileSync(path.join(__dirname, 'prompts', name), 'utf8').replace(/\r\n/g, '\n').trim();
+const readPrompt = name => fs.readFileSync(path.join(__dirname, '../prompts', name), 'utf8').replace(/\r\n/g, '\n').trim();
 const profiles = [
   { id: 'production-v2', text: dialoguePrompt },
-  { id: 'user-original', text: readPrompt('2026-11-02-user-word-game.txt') },
-  { id: 'user-edited', text: readPrompt('2026-11-02-edited-word-game.txt') },
+  { id: 'user-original', text: readPrompt('user-v1.txt') },
+  { id: 'user-edited', text: readPrompt('user-v1-1.txt') },
 ].map(p => ({ ...p, sha256: sha(p.text) }));
 const scenarios = [
   { id: 'new-game-and-chat', kind: 'text', turns: [

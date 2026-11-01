@@ -1,7 +1,7 @@
 // Four proposed edits, kept separate from the user's submitted prompt.
 const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
-const directory = path.join(__dirname, 'prompts');
-let prompt = fs.readFileSync(path.join(directory, '2026-11-02-user-word-game.txt'), 'utf8').replace(/\r\n/g, '\n').trim();
+const directory = path.join(__dirname, '../prompts');
+let prompt = fs.readFileSync(path.join(directory, 'user-v1.txt'), 'utf8').replace(/\r\n/g, '\n').trim();
 const edits = [
   ['- Пользователь загадывает слово, которое тебе заранее неизвестно, и пытается объяснить его, не называя напрямую.',
     '- Пользователь загадывает слово, которое тебе заранее неизвестно, и пытается объяснить его, не называя напрямую.\n- В этой игре ты всегда угадываешь, а пользователь объясняет. После завершения раунда попроси пользователя объяснить следующее слово.'],
@@ -17,6 +17,6 @@ for (const [before, after] of edits) {
   assert.equal(prompt.split(before).length, 2, 'Edit must match once');
   prompt = prompt.replace(before, after);
 }
-const output = path.join(directory, '2026-11-02-edited-word-game.txt');
+const output = path.join(directory, 'user-v1-1.txt');
 fs.writeFileSync(output, prompt + '\n');
 console.log(output);
