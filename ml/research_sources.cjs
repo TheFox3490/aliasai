@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict');
 const {DatabaseSync}=require('node:sqlite');
 const root=path.resolve(__dirname,'..'),sha=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');
-function captureSources(directory) {
+function captureSources(directory,indices=[19,9]) {
  const snapshot=JSON.parse(fs.readFileSync(path.join(root,'artifacts/dialogue-modalities-1793560903530/source.json'),'utf8'));
  const prefix=snapshot.turns.slice(0,3).map(t=>{
   const bytes=fs.readFileSync(path.join(root,'artifacts/dialogue-modalities-1793560903530',t.id+'.wav'));assert.equal(sha(bytes),t.environment.sourceSha256);
@@ -12,7 +12,7 @@ function captureSources(directory) {
  const report=JSON.parse(fs.readFileSync(path.join(root,'docs/research/2026-11-01-gemma-vulkan-audio.json'),'utf8'));
  const db=new DatabaseSync(path.join(process.env.APPDATA,'aliasai','catalog.sqlite'),{readOnly:true});
  const guesses=[];
- try {for(const index of [19,9]) {
+ try {for(const index of indices) {
   const frozen=report.sources.find(s=>s.index===index),row=db.prepare('SELECT wav_filename,sha256,session_id FROM recordings WHERE id=?').get(frozen.sourceId);
   assert(row);assert.equal(row.sha256,frozen.sourceSha256);
   const bytes=fs.readFileSync(path.join(process.env.APPDATA,'aliasai','recordings',row.wav_filename));assert.equal(sha(bytes),row.sha256);
