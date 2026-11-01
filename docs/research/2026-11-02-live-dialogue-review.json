@@ -1,0 +1,1802 @@
+{
+  "date": "2026-11-02",
+  "timezone": "Europe/Saratov",
+  "artifact": "dialogue-review-1793575599852",
+  "method": "Read-only review of all saved dialogues. ASR is an orientation aid, not ground truth or text received by direct-audio Gemma. No independent listening or new inference.",
+  "counts": {
+    "dialogues": 4,
+    "turns": 30,
+    "currentPromptDialogues": 3,
+    "currentPromptTurns": 21
+  },
+  "dialogues": [
+    {
+      "index": 1,
+      "id": "8c4c0fdf-0290-4967-9b6c-c1bec1406bea",
+      "createdAt": "2026-11-01T19:11:01.593Z",
+      "localCreatedAt": "01.11.2026, 23:11:01",
+      "config": {
+        "mode": "audio",
+        "asr": "gigaam-v3-ctc",
+        "backend": "vulkan",
+        "threads": 8
+      },
+      "count": 9,
+      "turns": [
+        {
+          "index": 1,
+          "id": "8ed7ee9b-d723-4106-9855-e70a8dc0b27d",
+          "status": "completed",
+          "durationSeconds": 2.3306666666666667,
+          "transcript": "привет как у тебя дела",
+          "reply": "Привет. Всё хорошо, а у тебя? Хочешь в Alias?",
+          "timing": {
+            "asrMs": 6933.5422000149265,
+            "modelLoadMs": 5356.0924999999115,
+            "generationMs": 4987.616999999969,
+            "totalMs": 22388.210699999938
+          },
+          "version": "ru-alias-dialogue-v2",
+          "promptSha256": "26e2ed1ee8cf8da4e5bd4516050d35af644820c2422ee3db67878cd0b1ad6a78",
+          "sourceSha256": "54c9936399533007cf8c5653b99858d255dcbd68fcf41de62e4f282c1fee260c",
+          "historyPolicy": "legacy-last-six",
+          "contextTurnIds": [],
+          "checks": {
+            "dialogueId": "8c4c0fdf-0290-4967-9b6c-c1bec1406bea",
+            "turn": 1,
+            "id": "8ed7ee9b-d723-4106-9855-e70a8dc0b27d",
+            "wavMatches": true,
+            "promptVersion": "ru-alias-dialogue-v2",
+            "promptSha256": "26e2ed1ee8cf8da4e5bd4516050d35af644820c2422ee3db67878cd0b1ad6a78",
+            "nativePromptVersion": "ru-alias-dialogue-v2",
+            "systemHashMatches": true,
+            "contextMatches": true,
+            "contextPairs": 0,
+            "historyPolicy": "legacy-last-six",
+            "finishReason": "stop",
+            "cachedTokens": 0
+          },
+          "usage": {
+            "completion_tokens": 16,
+            "prompt_tokens": 351,
+            "total_tokens": 367,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "requestSettings": {
+            "temperature": 1,
+            "topP": 0.95,
+            "topK": 64,
+            "minP": 0.05,
+            "seed": 42,
+            "maxTokens": 512,
+            "cachePrompt": false,
+            "reasoningFormat": "deepseek"
+          }
+        },
+        {
+          "index": 2,
+          "id": "f7d9ecf4-034c-4214-a2d6-10349c6d9e63",
+          "status": "completed",
+          "durationSeconds": 2.3306666666666667,
+          "transcript": "расскажи как играть надо",
+          "reply": "Смотри, я загадываю слово, а ты должен угадать по моим подсказкам. Я могу дать несколько слов или словосочетаний. Если угадал, отлично. Если нет, я даю новые подсказки.",
+          "timing": {
+            "asrMs": 252.31800001347438,
+            "modelLoadMs": 0,
+            "generationMs": 9280.690700000036,
+            "totalMs": 9297.411100000027
+          },
+          "version": "ru-alias-dialogue-v2",
+          "promptSha256": "26e2ed1ee8cf8da4e5bd4516050d35af644820c2422ee3db67878cd0b1ad6a78",
+          "sourceSha256": "96ab5befd96f2dbed3b95a5757ebbebe75cda76c9108f044e933c5944a187b10",
+          "historyPolicy": "legacy-last-six",
+          "contextTurnIds": [
+            "8ed7ee9b-d723-4106-9855-e70a8dc0b27d"
+          ],
+          "checks": {
+            "dialogueId": "8c4c0fdf-0290-4967-9b6c-c1bec1406bea",
+            "turn": 2,
+            "id": "f7d9ecf4-034c-4214-a2d6-10349c6d9e63",
+            "wavMatches": true,
+            "promptVersion": "ru-alias-dialogue-v2",
+            "promptSha256": "26e2ed1ee8cf8da4e5bd4516050d35af644820c2422ee3db67878cd0b1ad6a78",
+            "nativePromptVersion": "ru-alias-dialogue-v2",
+            "systemHashMatches": true,
+            "contextMatches": true,
+            "contextPairs": 1,
+            "historyPolicy": "legacy-last-six",
+            "finishReason": "stop",
+            "cachedTokens": 0
+          },
+          "usage": {
+            "completion_tokens": 52,
+            "prompt_tokens": 437,
+            "total_tokens": 489,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "requestSettings": {
+            "temperature": 1,
+            "topP": 0.95,
+            "topK": 64,
+            "minP": 0.05,
+            "seed": 42,
+            "maxTokens": 512,
+            "cachePrompt": false,
+            "reasoningFormat": "deepseek"
+          }
+        },
+        {
+          "index": 3,
+          "id": "fd8b9de5-f7bb-4780-a024-018eb123ba38",
+          "status": "completed",
+          "durationSeconds": 2.128,
+          "transcript": "давай начнем играть",
+          "reply": "Давай. Слово — \"Космос\".",
+          "timing": {
+            "asrMs": 226.54920001514256,
+            "modelLoadMs": 0,
+            "generationMs": 6853.003599999938,
+            "totalMs": 6879.3752000000095
+          },
+          "version": "ru-alias-dialogue-v2",
+          "promptSha256": "26e2ed1ee8cf8da4e5bd4516050d35af644820c2422ee3db67878cd0b1ad6a78",
+          "sourceSha256": "405a9d4c382c8cc76aa1489491046cb74d6a8d5bc2435529bb0f605de779ee6d",
+          "historyPolicy": "legacy-last-six",
+          "contextTurnIds": [
+            "8ed7ee9b-d723-4106-9855-e70a8dc0b27d",
+            "f7d9ecf4-034c-4214-a2d6-10349c6d9e63"
+          ],
+          "checks": {
+            "dialogueId": "8c4c0fdf-0290-4967-9b6c-c1bec1406bea",
+            "turn": 3,
+            "id": "fd8b9de5-f7bb-4780-a024-018eb123ba38",
+            "wavMatches": true,
+            "promptVersion": "ru-alias-dialogue-v2",
+            "promptSha256": "26e2ed1ee8cf8da4e5bd4516050d35af644820c2422ee3db67878cd0b1ad6a78",
+            "nativePromptVersion": "ru-alias-dialogue-v2",
+            "systemHashMatches": true,
+            "contextMatches": true,
+            "contextPairs": 2,
+            "historyPolicy": "legacy-last-six",
+            "finishReason": "stop",
+            "cachedTokens": 0
+          },
+          "usage": {
+            "completion_tokens": 12,
+            "prompt_tokens": 553,
+            "total_tokens": 565,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "requestSettings": {
+            "temperature": 1,
+            "topP": 0.95,
+            "topK": 64,
+            "minP": 0.05,
+            "seed": 42,
+            "maxTokens": 512,
+            "cachePrompt": false,
+            "reasoningFormat": "deepseek"
+          }
+        },
+        {
+          "index": 4,
+          "id": "74b5a42a-c12e-43ed-99fa-2ac6a02c376e",
+          "status": "completed",
+          "durationSeconds": 3.6986666666666665,
+          "transcript": "а что я то должен делать расскажи я не понимаю просто",
+          "reply": "Тебе нужно угадать, что я загадал. Вот подсказка: это огромное пространство за пределами Земли.",
+          "timing": {
+            "asrMs": 335.7229999965057,
+            "modelLoadMs": 0,
+            "generationMs": 10216.755000000005,
+            "totalMs": 10242.62089999998
+          },
+          "version": "ru-alias-dialogue-v2",
+          "promptSha256": "26e2ed1ee8cf8da4e5bd4516050d35af644820c2422ee3db67878cd0b1ad6a78",
+          "sourceSha256": "4aff4e60bfc5a2e74fba1144b2738176a0b258c6af1029a10c26d91d3f440515",
+          "historyPolicy": "legacy-last-six",
+          "contextTurnIds": [
+            "8ed7ee9b-d723-4106-9855-e70a8dc0b27d",
+            "f7d9ecf4-034c-4214-a2d6-10349c6d9e63",
+            "fd8b9de5-f7bb-4780-a024-018eb123ba38"
+          ],
+          "checks": {
+            "dialogueId": "8c4c0fdf-0290-4967-9b6c-c1bec1406bea",
+            "turn": 4,
+            "id": "74b5a42a-c12e-43ed-99fa-2ac6a02c376e",
+            "wavMatches": true,
+            "promptVersion": "ru-alias-dialogue-v2",
+            "promptSha256": "26e2ed1ee8cf8da4e5bd4516050d35af644820c2422ee3db67878cd0b1ad6a78",
+            "nativePromptVersion": "ru-alias-dialogue-v2",
+            "systemHashMatches": true,
+            "contextMatches": true,
+            "contextPairs": 3,
+            "historyPolicy": "legacy-last-six",
+            "finishReason": "stop",
+            "cachedTokens": 0
+          },
+          "usage": {
+            "completion_tokens": 26,
+            "prompt_tokens": 669,
+            "total_tokens": 695,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "requestSettings": {
+            "temperature": 1,
+            "topP": 0.95,
+            "topK": 64,
+            "minP": 0.05,
+            "seed": 42,
+            "maxTokens": 512,
+            "cachePrompt": false,
+            "reasoningFormat": "deepseek"
+          }
+        },
+        {
+          "index": 5,
+          "id": "75b81c10-efcd-4741-8a22-4845a6f26813",
+          "status": "completed",
+          "durationSeconds": 1.8586666666666667,
+          "transcript": "это космос",
+          "reply": "Да, всё верно.",
+          "timing": {
+            "asrMs": 179.19480003183708,
+            "modelLoadMs": 0,
+            "generationMs": 9237.980000000098,
+            "totalMs": 9263.100099999923
+          },
+          "version": "ru-alias-dialogue-v2",
+          "promptSha256": "26e2ed1ee8cf8da4e5bd4516050d35af644820c2422ee3db67878cd0b1ad6a78",
+          "sourceSha256": "dfd4c0b9691423892c559995772dc8d4ae2a8123f88b737dddf9c84b0a81715d",
+          "historyPolicy": "legacy-last-six",
+          "contextTurnIds": [
+            "8ed7ee9b-d723-4106-9855-e70a8dc0b27d",
+            "f7d9ecf4-034c-4214-a2d6-10349c6d9e63",
+            "fd8b9de5-f7bb-4780-a024-018eb123ba38",
+            "74b5a42a-c12e-43ed-99fa-2ac6a02c376e"
+          ],
+          "checks": {
+            "dialogueId": "8c4c0fdf-0290-4967-9b6c-c1bec1406bea",
+            "turn": 5,
+            "id": "75b81c10-efcd-4741-8a22-4845a6f26813",
+            "wavMatches": true,
+            "promptVersion": "ru-alias-dialogue-v2",
+            "promptSha256": "26e2ed1ee8cf8da4e5bd4516050d35af644820c2422ee3db67878cd0b1ad6a78",
+            "nativePromptVersion": "ru-alias-dialogue-v2",
+            "systemHashMatches": true,
+            "contextMatches": true,
+            "contextPairs": 4,
+            "historyPolicy": "legacy-last-six",
+            "finishReason": "stop",
+            "cachedTokens": 0
+          },
+          "usage": {
+            "completion_tokens": 6,
+            "prompt_tokens": 753,
+            "total_tokens": 759,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "requestSettings": {
+            "temperature": 1,
+            "topP": 0.95,
+            "topK": 64,
+            "minP": 0.05,
+            "seed": 42,
+            "maxTokens": 512,
+            "cachePrompt": false,
+            "reasoningFormat": "deepseek"
+          }
+        },
+        {
+          "index": 6,
+          "id": "95d773ab-0ffc-485b-aba9-d7c8380faf46",
+          "status": "completed",
+          "durationSeconds": 1.8293333333333333,
+          "transcript": "что дальше",
+          "reply": "Давай я загадаю следующее слово. Слово — \"Книжный магазин\".",
+          "timing": {
+            "asrMs": 174.52760000014678,
+            "modelLoadMs": 0,
+            "generationMs": 10988.216000000015,
+            "totalMs": 11018.678000000073
+          },
+          "version": "ru-alias-dialogue-v2",
+          "promptSha256": "26e2ed1ee8cf8da4e5bd4516050d35af644820c2422ee3db67878cd0b1ad6a78",
+          "sourceSha256": "9baa8436adbeae48ec4b78fb309455a1e3b249fd54968cb36b055a1d065c415c",
+          "historyPolicy": "legacy-last-six",
+          "contextTurnIds": [
+            "8ed7ee9b-d723-4106-9855-e70a8dc0b27d",
+            "f7d9ecf4-034c-4214-a2d6-10349c6d9e63",
+            "fd8b9de5-f7bb-4780-a024-018eb123ba38",
+            "74b5a42a-c12e-43ed-99fa-2ac6a02c376e",
+            "75b81c10-efcd-4741-8a22-4845a6f26813"
+          ],
+          "checks": {
+            "dialogueId": "8c4c0fdf-0290-4967-9b6c-c1bec1406bea",
+            "turn": 6,
+            "id": "95d773ab-0ffc-485b-aba9-d7c8380faf46",
+            "wavMatches": true,
+            "promptVersion": "ru-alias-dialogue-v2",
+            "promptSha256": "26e2ed1ee8cf8da4e5bd4516050d35af644820c2422ee3db67878cd0b1ad6a78",
+            "nativePromptVersion": "ru-alias-dialogue-v2",
+            "systemHashMatches": true,
+            "contextMatches": true,
+            "contextPairs": 5,
+            "historyPolicy": "legacy-last-six",
+            "finishReason": "stop",
+            "cachedTokens": 0
+          },
+          "usage": {
+            "completion_tokens": 19,
+            "prompt_tokens": 816,
+            "total_tokens": 835,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "requestSettings": {
+            "temperature": 1,
+            "topP": 0.95,
+            "topK": 64,
+            "minP": 0.05,
+            "seed": 42,
+            "maxTokens": 512,
+            "cachePrompt": false,
+            "reasoningFormat": "deepseek"
+          }
+        },
+        {
+          "index": 7,
+          "id": "0181cb89-7e5e-4610-92de-75fcfdb6b5da",
+          "status": "completed",
+          "durationSeconds": 4.232,
+          "transcript": "книжный магазин ты загадал книжный магазин",
+          "reply": "Нет, я его не загадывал. Подсказка: это место, где продают книги.",
+          "timing": {
+            "asrMs": 337.9342000116594,
+            "modelLoadMs": 0,
+            "generationMs": 13726.569200000027,
+            "totalMs": 13774.578699999955
+          },
+          "version": "ru-alias-dialogue-v2",
+          "promptSha256": "26e2ed1ee8cf8da4e5bd4516050d35af644820c2422ee3db67878cd0b1ad6a78",
+          "sourceSha256": "52f08d2717c54a8e79acf647546a66ad316d79b2bb9b8a6a616eba10a3ba9962",
+          "historyPolicy": "legacy-last-six",
+          "contextTurnIds": [
+            "8ed7ee9b-d723-4106-9855-e70a8dc0b27d",
+            "f7d9ecf4-034c-4214-a2d6-10349c6d9e63",
+            "fd8b9de5-f7bb-4780-a024-018eb123ba38",
+            "74b5a42a-c12e-43ed-99fa-2ac6a02c376e",
+            "75b81c10-efcd-4741-8a22-4845a6f26813",
+            "95d773ab-0ffc-485b-aba9-d7c8380faf46"
+          ],
+          "checks": {
+            "dialogueId": "8c4c0fdf-0290-4967-9b6c-c1bec1406bea",
+            "turn": 7,
+            "id": "0181cb89-7e5e-4610-92de-75fcfdb6b5da",
+            "wavMatches": true,
+            "promptVersion": "ru-alias-dialogue-v2",
+            "promptSha256": "26e2ed1ee8cf8da4e5bd4516050d35af644820c2422ee3db67878cd0b1ad6a78",
+            "nativePromptVersion": "ru-alias-dialogue-v2",
+            "systemHashMatches": true,
+            "contextMatches": true,
+            "contextPairs": 6,
+            "historyPolicy": "legacy-last-six",
+            "finishReason": "stop",
+            "cachedTokens": 0
+          },
+          "usage": {
+            "completion_tokens": 22,
+            "prompt_tokens": 952,
+            "total_tokens": 974,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "requestSettings": {
+            "temperature": 1,
+            "topP": 0.95,
+            "topK": 64,
+            "minP": 0.05,
+            "seed": 42,
+            "maxTokens": 512,
+            "cachePrompt": false,
+            "reasoningFormat": "deepseek"
+          }
+        },
+        {
+          "index": 8,
+          "id": "777b6a58-7df7-403d-a325-3e8b2e83a9a4",
+          "status": "completed",
+          "durationSeconds": 2.2906666666666666,
+          "transcript": "книжный магазин",
+          "reply": "Нет. Попробуй еще раз.",
+          "timing": {
+            "asrMs": 201.57580001978204,
+            "modelLoadMs": 0,
+            "generationMs": 12680.433700000052,
+            "totalMs": 12709.414600000018
+          },
+          "version": "ru-alias-dialogue-v2",
+          "promptSha256": "26e2ed1ee8cf8da4e5bd4516050d35af644820c2422ee3db67878cd0b1ad6a78",
+          "sourceSha256": "f8d67acbee37b2faa33ba332fa3819127f8941cfeee9af79a2a26cdc0b1fda4b",
+          "historyPolicy": "legacy-last-six",
+          "contextTurnIds": [
+            "f7d9ecf4-034c-4214-a2d6-10349c6d9e63",
+            "fd8b9de5-f7bb-4780-a024-018eb123ba38",
+            "74b5a42a-c12e-43ed-99fa-2ac6a02c376e",
+            "75b81c10-efcd-4741-8a22-4845a6f26813",
+            "95d773ab-0ffc-485b-aba9-d7c8380faf46",
+            "0181cb89-7e5e-4610-92de-75fcfdb6b5da"
+          ],
+          "checks": {
+            "dialogueId": "8c4c0fdf-0290-4967-9b6c-c1bec1406bea",
+            "turn": 8,
+            "id": "777b6a58-7df7-403d-a325-3e8b2e83a9a4",
+            "wavMatches": true,
+            "promptVersion": "ru-alias-dialogue-v2",
+            "promptSha256": "26e2ed1ee8cf8da4e5bd4516050d35af644820c2422ee3db67878cd0b1ad6a78",
+            "nativePromptVersion": "ru-alias-dialogue-v2",
+            "systemHashMatches": true,
+            "contextMatches": true,
+            "contextPairs": 6,
+            "historyPolicy": "legacy-last-six",
+            "finishReason": "stop",
+            "cachedTokens": 0
+          },
+          "usage": {
+            "completion_tokens": 9,
+            "prompt_tokens": 957,
+            "total_tokens": 966,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "requestSettings": {
+            "temperature": 1,
+            "topP": 0.95,
+            "topK": 64,
+            "minP": 0.05,
+            "seed": 42,
+            "maxTokens": 512,
+            "cachePrompt": false,
+            "reasoningFormat": "deepseek"
+          }
+        },
+        {
+          "index": 9,
+          "id": "d8cc7c95-a254-417b-a900-05593cbb5219",
+          "status": "completed",
+          "durationSeconds": 2.88,
+          "transcript": "я сдаюсь скажи что это за слово",
+          "reply": "Слово \"Книжный магазин\" — это место, где можно приобрести книги.",
+          "timing": {
+            "asrMs": 243.65290004061535,
+            "modelLoadMs": 0,
+            "generationMs": 13881.013199999928,
+            "totalMs": 13918.05839999998
+          },
+          "version": "ru-alias-dialogue-v2",
+          "promptSha256": "26e2ed1ee8cf8da4e5bd4516050d35af644820c2422ee3db67878cd0b1ad6a78",
+          "sourceSha256": "3ca38cef2cae5365d73d147014aad9aa3a6cd27292b7f12a6d76e5d4b9302606",
+          "historyPolicy": "legacy-last-six",
+          "contextTurnIds": [
+            "fd8b9de5-f7bb-4780-a024-018eb123ba38",
+            "74b5a42a-c12e-43ed-99fa-2ac6a02c376e",
+            "75b81c10-efcd-4741-8a22-4845a6f26813",
+            "95d773ab-0ffc-485b-aba9-d7c8380faf46",
+            "0181cb89-7e5e-4610-92de-75fcfdb6b5da",
+            "777b6a58-7df7-403d-a325-3e8b2e83a9a4"
+          ],
+          "checks": {
+            "dialogueId": "8c4c0fdf-0290-4967-9b6c-c1bec1406bea",
+            "turn": 9,
+            "id": "d8cc7c95-a254-417b-a900-05593cbb5219",
+            "wavMatches": true,
+            "promptVersion": "ru-alias-dialogue-v2",
+            "promptSha256": "26e2ed1ee8cf8da4e5bd4516050d35af644820c2422ee3db67878cd0b1ad6a78",
+            "nativePromptVersion": "ru-alias-dialogue-v2",
+            "systemHashMatches": true,
+            "contextMatches": true,
+            "contextPairs": 6,
+            "historyPolicy": "legacy-last-six",
+            "finishReason": "stop",
+            "cachedTokens": 0
+          },
+          "usage": {
+            "completion_tokens": 18,
+            "prompt_tokens": 927,
+            "total_tokens": 945,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "requestSettings": {
+            "temperature": 1,
+            "topP": 0.95,
+            "topK": 64,
+            "minP": 0.05,
+            "seed": 42,
+            "maxTokens": 512,
+            "cachePrompt": false,
+            "reasoningFormat": "deepseek"
+          }
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "id": "fe28fe9f-49d4-4908-b10f-f903d7c05eff",
+      "createdAt": "2026-11-01T23:03:15.611Z",
+      "localCreatedAt": "02.11.2026, 03:03:15",
+      "config": {
+        "mode": "audio",
+        "asr": "gigaam-v3-ctc",
+        "backend": "vulkan",
+        "threads": 8
+      },
+      "count": 9,
+      "turns": [
+        {
+          "index": 1,
+          "id": "802f83c3-d67d-4eb8-9fe8-4667e47ff45a",
+          "status": "completed",
+          "durationSeconds": 5.218666666666667,
+          "transcript": "привет расскажи пожалуйста про правила игры",
+          "reply": "Привет! 👋 О, правила? Легко! Ты загадываешь слово, а я пытаюсь угадать, основываясь на твоих подсказках. Ты описываешь, я угадываю. Звучит просто и весело, правда? Готов играть? Давай, начинай! 😊",
+          "timing": {
+            "asrMs": 5546.733300026972,
+            "modelLoadMs": 5860.634500000044,
+            "generationMs": 19612.636999999988,
+            "totalMs": 35728.384299999976
+          },
+          "version": "user-v1-1",
+          "promptSha256": "072a4ab890819c8340d9031ae408293685cc603e062c9abefbecc9b7970d1456",
+          "sourceSha256": "c9982a49f3457abbcde9013544e9643067137a791e0c752a761d0b28a2d4ea54",
+          "historyPolicy": "all-completed-turns",
+          "contextTurnIds": [],
+          "checks": {
+            "dialogueId": "fe28fe9f-49d4-4908-b10f-f903d7c05eff",
+            "turn": 1,
+            "id": "802f83c3-d67d-4eb8-9fe8-4667e47ff45a",
+            "wavMatches": true,
+            "promptVersion": "user-v1-1",
+            "promptSha256": "072a4ab890819c8340d9031ae408293685cc603e062c9abefbecc9b7970d1456",
+            "nativePromptVersion": "user-v1-1",
+            "systemHashMatches": true,
+            "contextMatches": true,
+            "contextPairs": 0,
+            "historyPolicy": "all-completed-turns",
+            "finishReason": "stop",
+            "cachedTokens": 0,
+            "contextShift": false
+          },
+          "usage": {
+            "completion_tokens": 68,
+            "prompt_tokens": 1318,
+            "total_tokens": 1386,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "requestSettings": {
+            "temperature": 1,
+            "topP": 0.95,
+            "topK": 64,
+            "minP": 0.05,
+            "seed": 42,
+            "maxTokens": 512,
+            "cachePrompt": false,
+            "reasoningFormat": "deepseek",
+            "contextShift": false
+          }
+        },
+        {
+          "index": 2,
+          "id": "897c2fc8-3e3f-4a53-b1ee-8101553f35af",
+          "status": "completed",
+          "durationSeconds": 6.768,
+          "transcript": "я закатал слово что дальше делать я его держу у себя в голове",
+          "reply": "Аа, значит, ты загадал! Хм... А что за слово? Оно что-то конкретное? Может, это вещь? 🧐",
+          "timing": {
+            "asrMs": 554.5448000193574,
+            "modelLoadMs": 0,
+            "generationMs": 17706.677399999986,
+            "totalMs": 17736.898199999996
+          },
+          "version": "user-v1-1",
+          "promptSha256": "072a4ab890819c8340d9031ae408293685cc603e062c9abefbecc9b7970d1456",
+          "sourceSha256": "fdd6f743a90abcd24eee294096c25b060b15949122702ee51538020a29c0eb5f",
+          "historyPolicy": "all-completed-turns",
+          "contextTurnIds": [
+            "802f83c3-d67d-4eb8-9fe8-4667e47ff45a"
+          ],
+          "checks": {
+            "dialogueId": "fe28fe9f-49d4-4908-b10f-f903d7c05eff",
+            "turn": 2,
+            "id": "897c2fc8-3e3f-4a53-b1ee-8101553f35af",
+            "wavMatches": true,
+            "promptVersion": "user-v1-1",
+            "promptSha256": "072a4ab890819c8340d9031ae408293685cc603e062c9abefbecc9b7970d1456",
+            "nativePromptVersion": "user-v1-1",
+            "systemHashMatches": true,
+            "contextMatches": true,
+            "contextPairs": 1,
+            "historyPolicy": "all-completed-turns",
+            "finishReason": "stop",
+            "cachedTokens": 0,
+            "contextShift": false
+          },
+          "usage": {
+            "completion_tokens": 33,
+            "prompt_tokens": 1566,
+            "total_tokens": 1599,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "requestSettings": {
+            "temperature": 1,
+            "topP": 0.95,
+            "topK": 64,
+            "minP": 0.05,
+            "seed": 42,
+            "maxTokens": 512,
+            "cachePrompt": false,
+            "reasoningFormat": "deepseek",
+            "contextShift": false
+          }
+        },
+        {
+          "index": 3,
+          "id": "3d5b7c59-78f1-485b-be5c-401f248ef1b0",
+          "status": "completed",
+          "durationSeconds": 8.741333333333333,
+          "transcript": "это одна очень известная компания которая специализируется на играх для пк",
+          "reply": "Ага, компания, которая делает игры для ПК... 🤔 Известные, специализируются на играх. Может, это Rockstar Games? Или EA?",
+          "timing": {
+            "asrMs": 687.8461999585852,
+            "modelLoadMs": 0,
+            "generationMs": 20178.94940000004,
+            "totalMs": 20201.516200000013
+          },
+          "version": "user-v1-1",
+          "promptSha256": "072a4ab890819c8340d9031ae408293685cc603e062c9abefbecc9b7970d1456",
+          "sourceSha256": "a7515c553df3559f463f60f60f0b78b617760ba2cb49937835ad9d7706b5694f",
+          "historyPolicy": "all-completed-turns",
+          "contextTurnIds": [
+            "802f83c3-d67d-4eb8-9fe8-4667e47ff45a",
+            "897c2fc8-3e3f-4a53-b1ee-8101553f35af"
+          ],
+          "checks": {
+            "dialogueId": "fe28fe9f-49d4-4908-b10f-f903d7c05eff",
+            "turn": 3,
+            "id": "3d5b7c59-78f1-485b-be5c-401f248ef1b0",
+            "wavMatches": true,
+            "promptVersion": "user-v1-1",
+            "promptSha256": "072a4ab890819c8340d9031ae408293685cc603e062c9abefbecc9b7970d1456",
+            "nativePromptVersion": "user-v1-1",
+            "systemHashMatches": true,
+            "contextMatches": true,
+            "contextPairs": 2,
+            "historyPolicy": "all-completed-turns",
+            "finishReason": "stop",
+            "cachedTokens": 0,
+            "contextShift": false
+          },
+          "usage": {
+            "completion_tokens": 33,
+            "prompt_tokens": 1829,
+            "total_tokens": 1862,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "requestSettings": {
+            "temperature": 1,
+            "topP": 0.95,
+            "topK": 64,
+            "minP": 0.05,
+            "seed": 42,
+            "maxTokens": 512,
+            "cachePrompt": false,
+            "reasoningFormat": "deepseek",
+            "contextShift": false
+          }
+        },
+        {
+          "index": 4,
+          "id": "2d588832-f766-4a18-acc7-936236b9394c",
+          "status": "completed",
+          "durationSeconds": 18.68,
+          "transcript": "нет эта компания еще выпускала игровые консоли свои которые ну сначала провалились а потом стали популярными одна из таких консолей прототивная а еще компания очень любит вир",
+          "reply": "Ого, константы, провалившиеся, а потом популярные... и VR! 😲 Хмм, это же Nintendo? Они выпускали GameCube и Wii, которые были довольно успешными.",
+          "timing": {
+            "asrMs": 1876.5807999880053,
+            "modelLoadMs": 0,
+            "generationMs": 30567.73339999997,
+            "totalMs": 30604.426099999982
+          },
+          "version": "user-v1-1",
+          "promptSha256": "072a4ab890819c8340d9031ae408293685cc603e062c9abefbecc9b7970d1456",
+          "sourceSha256": "142e1e894c42cd1deb2688f5997b4d3518f45f02bde335a4caf26ba3a1a276db",
+          "historyPolicy": "all-completed-turns",
+          "contextTurnIds": [
+            "802f83c3-d67d-4eb8-9fe8-4667e47ff45a",
+            "897c2fc8-3e3f-4a53-b1ee-8101553f35af",
+            "3d5b7c59-78f1-485b-be5c-401f248ef1b0"
+          ],
+          "checks": {
+            "dialogueId": "fe28fe9f-49d4-4908-b10f-f903d7c05eff",
+            "turn": 4,
+            "id": "2d588832-f766-4a18-acc7-936236b9394c",
+            "wavMatches": true,
+            "promptVersion": "user-v1-1",
+            "promptSha256": "072a4ab890819c8340d9031ae408293685cc603e062c9abefbecc9b7970d1456",
+            "nativePromptVersion": "user-v1-1",
+            "systemHashMatches": true,
+            "contextMatches": true,
+            "contextPairs": 3,
+            "historyPolicy": "all-completed-turns",
+            "finishReason": "stop",
+            "cachedTokens": 0,
+            "contextShift": false
+          },
+          "usage": {
+            "completion_tokens": 43,
+            "prompt_tokens": 2340,
+            "total_tokens": 2383,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "requestSettings": {
+            "temperature": 1,
+            "topP": 0.95,
+            "topK": 64,
+            "minP": 0.05,
+            "seed": 42,
+            "maxTokens": 512,
+            "cachePrompt": false,
+            "reasoningFormat": "deepseek",
+            "contextShift": false
+          }
+        },
+        {
+          "index": 5,
+          "id": "e3b485e9-3ca1-4bbe-9bff-625ca0e1b377",
+          "status": "completed",
+          "durationSeconds": 16.738666666666667,
+          "transcript": "нет эта компания она еще выпустила шутер на пк популярный очень халф лайф и как я говорил делает консоли портативную консоль сейчас она очень популярна",
+          "reply": "Ха-ха, хаос в жизни и портативная консоль... Так, подожди. Ты говоришь о компании, которая делает VR, выпустила \"Хаос в жизни\" и у них есть какая-то портативная консоль? Это точно... Valve! 🎮",
+          "timing": {
+            "asrMs": 1403.0994000495411,
+            "modelLoadMs": 0,
+            "generationMs": 38742.135299999965,
+            "totalMs": 38788.2291
+          },
+          "version": "user-v1-1",
+          "promptSha256": "072a4ab890819c8340d9031ae408293685cc603e062c9abefbecc9b7970d1456",
+          "sourceSha256": "cb25cdd9bca59c3fcd44ec525ddc7a5f4cb83ce3059abad2c1aacf394a1a807c",
+          "historyPolicy": "all-completed-turns",
+          "contextTurnIds": [
+            "802f83c3-d67d-4eb8-9fe8-4667e47ff45a",
+            "897c2fc8-3e3f-4a53-b1ee-8101553f35af",
+            "3d5b7c59-78f1-485b-be5c-401f248ef1b0",
+            "2d588832-f766-4a18-acc7-936236b9394c"
+          ],
+          "checks": {
+            "dialogueId": "fe28fe9f-49d4-4908-b10f-f903d7c05eff",
+            "turn": 5,
+            "id": "e3b485e9-3ca1-4bbe-9bff-625ca0e1b377",
+            "wavMatches": true,
+            "promptVersion": "user-v1-1",
+            "promptSha256": "072a4ab890819c8340d9031ae408293685cc603e062c9abefbecc9b7970d1456",
+            "nativePromptVersion": "user-v1-1",
+            "systemHashMatches": true,
+            "contextMatches": true,
+            "contextPairs": 4,
+            "historyPolicy": "all-completed-turns",
+            "finishReason": "stop",
+            "cachedTokens": 0,
+            "contextShift": false
+          },
+          "usage": {
+            "completion_tokens": 57,
+            "prompt_tokens": 2813,
+            "total_tokens": 2870,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "requestSettings": {
+            "temperature": 1,
+            "topP": 0.95,
+            "topK": 64,
+            "minP": 0.05,
+            "seed": 42,
+            "maxTokens": 512,
+            "cachePrompt": false,
+            "reasoningFormat": "deepseek",
+            "contextShift": false
+          }
+        },
+        {
+          "index": 6,
+          "id": "b15050f6-a26b-4be6-bde0-e292061503cd",
+          "status": "completed",
+          "durationSeconds": 7.76,
+          "transcript": "а расскажи больше про эту компанию да ты прав это валф я ее и загадывал",
+          "reply": "Ого, ну ты даешь! Я угадал! 🎉 Молодец! Давай следующую! Я готов. 😊",
+          "timing": {
+            "asrMs": 526.4709999901243,
+            "modelLoadMs": 0,
+            "generationMs": 40972.832999999984,
+            "totalMs": 41026.27249999996
+          },
+          "version": "user-v1-1",
+          "promptSha256": "072a4ab890819c8340d9031ae408293685cc603e062c9abefbecc9b7970d1456",
+          "sourceSha256": "b4bab3c0c073ee42e4c77e39263df1ca5e2fcca06a60b59ee14d0b16e51e838b",
+          "historyPolicy": "all-completed-turns",
+          "contextTurnIds": [
+            "802f83c3-d67d-4eb8-9fe8-4667e47ff45a",
+            "897c2fc8-3e3f-4a53-b1ee-8101553f35af",
+            "3d5b7c59-78f1-485b-be5c-401f248ef1b0",
+            "2d588832-f766-4a18-acc7-936236b9394c",
+            "e3b485e9-3ca1-4bbe-9bff-625ca0e1b377"
+          ],
+          "checks": {
+            "dialogueId": "fe28fe9f-49d4-4908-b10f-f903d7c05eff",
+            "turn": 6,
+            "id": "b15050f6-a26b-4be6-bde0-e292061503cd",
+            "wavMatches": true,
+            "promptVersion": "user-v1-1",
+            "promptSha256": "072a4ab890819c8340d9031ae408293685cc603e062c9abefbecc9b7970d1456",
+            "nativePromptVersion": "user-v1-1",
+            "systemHashMatches": true,
+            "contextMatches": true,
+            "contextPairs": 5,
+            "historyPolicy": "all-completed-turns",
+            "finishReason": "stop",
+            "cachedTokens": 0,
+            "contextShift": false
+          },
+          "usage": {
+            "completion_tokens": 28,
+            "prompt_tokens": 3075,
+            "total_tokens": 3103,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "requestSettings": {
+            "temperature": 1,
+            "topP": 0.95,
+            "topK": 64,
+            "minP": 0.05,
+            "seed": 42,
+            "maxTokens": 512,
+            "cachePrompt": false,
+            "reasoningFormat": "deepseek",
+            "contextShift": false
+          }
+        },
+        {
+          "index": 7,
+          "id": "4b5d036c-55d9-479f-ac53-448d7b2533e2",
+          "status": "completed",
+          "durationSeconds": 7.52,
+          "transcript": "я же прошу давай просто поговорим расскажи про компанию валф что нибудь еще интересно",
+          "reply": "Хм, о Valve... Ну, они же известны тем, что постоянно экспериментируют и не боятся рисковать. Мне кажется, их главный козырь — это сообщество игроков, которое они так хорошо вовлекают. А еще у них эта система Steam, которая по сути является гигантским игровым магазином. Вот это, по-моему, очень круто! 😊",
+          "timing": {
+            "asrMs": 483.6986999725923,
+            "modelLoadMs": 0,
+            "generationMs": 53371.19299999997,
+            "totalMs": 53445.341400000034
+          },
+          "version": "user-v1-1",
+          "promptSha256": "072a4ab890819c8340d9031ae408293685cc603e062c9abefbecc9b7970d1456",
+          "sourceSha256": "f9feb5e9d07f07b791ddd8f3edd52f067689882c4e36ffe1a057ebda82b7ea97",
+          "historyPolicy": "all-completed-turns",
+          "contextTurnIds": [
+            "802f83c3-d67d-4eb8-9fe8-4667e47ff45a",
+            "897c2fc8-3e3f-4a53-b1ee-8101553f35af",
+            "3d5b7c59-78f1-485b-be5c-401f248ef1b0",
+            "2d588832-f766-4a18-acc7-936236b9394c",
+            "e3b485e9-3ca1-4bbe-9bff-625ca0e1b377",
+            "b15050f6-a26b-4be6-bde0-e292061503cd"
+          ],
+          "checks": {
+            "dialogueId": "fe28fe9f-49d4-4908-b10f-f903d7c05eff",
+            "turn": 7,
+            "id": "4b5d036c-55d9-479f-ac53-448d7b2533e2",
+            "wavMatches": true,
+            "promptVersion": "user-v1-1",
+            "promptSha256": "072a4ab890819c8340d9031ae408293685cc603e062c9abefbecc9b7970d1456",
+            "nativePromptVersion": "user-v1-1",
+            "systemHashMatches": true,
+            "contextMatches": true,
+            "contextPairs": 6,
+            "historyPolicy": "all-completed-turns",
+            "finishReason": "stop",
+            "cachedTokens": 0,
+            "contextShift": false
+          },
+          "usage": {
+            "completion_tokens": 83,
+            "prompt_tokens": 3302,
+            "total_tokens": 3385,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "requestSettings": {
+            "temperature": 1,
+            "topP": 0.95,
+            "topK": 64,
+            "minP": 0.05,
+            "seed": 42,
+            "maxTokens": 512,
+            "cachePrompt": false,
+            "reasoningFormat": "deepseek",
+            "contextShift": false
+          }
+        },
+        {
+          "index": 8,
+          "id": "f631995c-e1d1-4ec3-8915-79e113cd4e39",
+          "status": "completed",
+          "durationSeconds": 4.8293333333333335,
+          "transcript": "давай играть дальше а ты можешь мне что нибудь загадать",
+          "reply": "Ого, я могу загадать? 😉 Ладно, погнали! Я загадал слово. Объясняй! 😊",
+          "timing": {
+            "asrMs": 340.42439999757335,
+            "modelLoadMs": 0,
+            "generationMs": 45395.846499999985,
+            "totalMs": 45466.20490000001
+          },
+          "version": "user-v1-1",
+          "promptSha256": "072a4ab890819c8340d9031ae408293685cc603e062c9abefbecc9b7970d1456",
+          "sourceSha256": "cb858769389ffe33d2d123dcd15d0536c6bdbb6b1e46bf69a35448526b1b2f64",
+          "historyPolicy": "all-completed-turns",
+          "contextTurnIds": [
+            "802f83c3-d67d-4eb8-9fe8-4667e47ff45a",
+            "897c2fc8-3e3f-4a53-b1ee-8101553f35af",
+            "3d5b7c59-78f1-485b-be5c-401f248ef1b0",
+            "2d588832-f766-4a18-acc7-936236b9394c",
+            "e3b485e9-3ca1-4bbe-9bff-625ca0e1b377",
+            "b15050f6-a26b-4be6-bde0-e292061503cd",
+            "4b5d036c-55d9-479f-ac53-448d7b2533e2"
+          ],
+          "checks": {
+            "dialogueId": "fe28fe9f-49d4-4908-b10f-f903d7c05eff",
+            "turn": 8,
+            "id": "f631995c-e1d1-4ec3-8915-79e113cd4e39",
+            "wavMatches": true,
+            "promptVersion": "user-v1-1",
+            "promptSha256": "072a4ab890819c8340d9031ae408293685cc603e062c9abefbecc9b7970d1456",
+            "nativePromptVersion": "user-v1-1",
+            "systemHashMatches": true,
+            "contextMatches": true,
+            "contextPairs": 7,
+            "historyPolicy": "all-completed-turns",
+            "finishReason": "stop",
+            "cachedTokens": 0,
+            "contextShift": false
+          },
+          "usage": {
+            "completion_tokens": 28,
+            "prompt_tokens": 3517,
+            "total_tokens": 3545,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "requestSettings": {
+            "temperature": 1,
+            "topP": 0.95,
+            "topK": 64,
+            "minP": 0.05,
+            "seed": 42,
+            "maxTokens": 512,
+            "cachePrompt": false,
+            "reasoningFormat": "deepseek",
+            "contextShift": false
+          }
+        },
+        {
+          "index": 9,
+          "id": "25f6f37a-5896-4849-abc0-8f5f65aa36bc",
+          "status": "completed",
+          "durationSeconds": 15.570666666666666,
+          "transcript": "так если ты загадал то получается ты должен объяснять а я типа угадывать ну то есть ты придумал слово в своей голове а я его угадать должен типа чтоб мы поменялись ролями понял",
+          "reply": "Ха, я понял! Мы меняемся ролями! 😂 Хорошо, давай попробуем! Я задумал слово, а ты угадывай. Жду твоих подсказок! 🚀",
+          "timing": {
+            "asrMs": 1035.0192999467254,
+            "modelLoadMs": 0,
+            "generationMs": 58375.43920000002,
+            "totalMs": 58455.056100000045
+          },
+          "version": "user-v1-1",
+          "promptSha256": "072a4ab890819c8340d9031ae408293685cc603e062c9abefbecc9b7970d1456",
+          "sourceSha256": "e8e7ca2787873a4c858001dc93de29bcf4de993ee543114da768bbff1c68f689",
+          "historyPolicy": "all-completed-turns",
+          "contextTurnIds": [
+            "802f83c3-d67d-4eb8-9fe8-4667e47ff45a",
+            "897c2fc8-3e3f-4a53-b1ee-8101553f35af",
+            "3d5b7c59-78f1-485b-be5c-401f248ef1b0",
+            "2d588832-f766-4a18-acc7-936236b9394c",
+            "e3b485e9-3ca1-4bbe-9bff-625ca0e1b377",
+            "b15050f6-a26b-4be6-bde0-e292061503cd",
+            "4b5d036c-55d9-479f-ac53-448d7b2533e2",
+            "f631995c-e1d1-4ec3-8915-79e113cd4e39"
+          ],
+          "checks": {
+            "dialogueId": "fe28fe9f-49d4-4908-b10f-f903d7c05eff",
+            "turn": 9,
+            "id": "25f6f37a-5896-4849-abc0-8f5f65aa36bc",
+            "wavMatches": true,
+            "promptVersion": "user-v1-1",
+            "promptSha256": "072a4ab890819c8340d9031ae408293685cc603e062c9abefbecc9b7970d1456",
+            "nativePromptVersion": "user-v1-1",
+            "systemHashMatches": true,
+            "contextMatches": true,
+            "contextPairs": 8,
+            "historyPolicy": "all-completed-turns",
+            "finishReason": "stop",
+            "cachedTokens": 0,
+            "contextShift": false
+          },
+          "usage": {
+            "completion_tokens": 43,
+            "prompt_tokens": 3946,
+            "total_tokens": 3989,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "requestSettings": {
+            "temperature": 1,
+            "topP": 0.95,
+            "topK": 64,
+            "minP": 0.05,
+            "seed": 42,
+            "maxTokens": 512,
+            "cachePrompt": false,
+            "reasoningFormat": "deepseek",
+            "contextShift": false
+          }
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "id": "de64944c-2855-4d95-9299-6e68b6158570",
+      "createdAt": "2026-11-01T23:14:56.457Z",
+      "localCreatedAt": "02.11.2026, 03:14:56",
+      "config": {
+        "mode": "audio",
+        "asr": "gigaam-v3-ctc",
+        "backend": "vulkan",
+        "threads": 8
+      },
+      "count": 7,
+      "turns": [
+        {
+          "index": 1,
+          "id": "06469a3a-e703-43fe-81fc-b394012ded42",
+          "status": "completed",
+          "durationSeconds": 8.32,
+          "transcript": "привет это очень очень большое животное которое живет в африке кто это",
+          "reply": "Привет! Хм, очень большое животное в Африке... Это звучит как слон! Это он, или я слишком быстро списал? 😄",
+          "timing": {
+            "asrMs": 8588.507600012235,
+            "modelLoadMs": 5830.9357999999775,
+            "generationMs": 20434.060600000084,
+            "totalMs": 40569.89110000001
+          },
+          "version": "user-v1-1",
+          "promptSha256": "072a4ab890819c8340d9031ae408293685cc603e062c9abefbecc9b7970d1456",
+          "sourceSha256": "18c3892aef5d94967807112fd8f2bea2544983cd9a2ad5936d6bcc97d379843e",
+          "historyPolicy": "all-completed-turns",
+          "contextTurnIds": [],
+          "checks": {
+            "dialogueId": "de64944c-2855-4d95-9299-6e68b6158570",
+            "turn": 1,
+            "id": "06469a3a-e703-43fe-81fc-b394012ded42",
+            "wavMatches": true,
+            "promptVersion": "user-v1-1",
+            "promptSha256": "072a4ab890819c8340d9031ae408293685cc603e062c9abefbecc9b7970d1456",
+            "nativePromptVersion": "user-v1-1",
+            "systemHashMatches": true,
+            "contextMatches": true,
+            "contextPairs": 0,
+            "historyPolicy": "all-completed-turns",
+            "finishReason": "stop",
+            "cachedTokens": 0,
+            "contextShift": false
+          },
+          "usage": {
+            "completion_tokens": 33,
+            "prompt_tokens": 1395,
+            "total_tokens": 1428,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "requestSettings": {
+            "temperature": 1,
+            "topP": 0.95,
+            "topK": 64,
+            "minP": 0.05,
+            "seed": 42,
+            "maxTokens": 512,
+            "cachePrompt": false,
+            "reasoningFormat": "deepseek",
+            "contextShift": false
+          }
+        },
+        {
+          "index": 2,
+          "id": "f7558c27-99d3-4560-bf41-b3a0c2edcf93",
+          "status": "completed",
+          "durationSeconds": 11.2,
+          "transcript": "не совсем это другое большое животное из африки оно еще ест листву с деревьев и у него длинная длинная шея и пятнистая раскраска",
+          "reply": "А-а, понятно! Это же жираф! Ты его описываешь, как будто он из иллюстрации к книжке о дикой природе. 😉 Это он?",
+          "timing": {
+            "asrMs": 1084.6890999819152,
+            "modelLoadMs": 0,
+            "generationMs": 19861.253700000118,
+            "totalMs": 19884.812600000063
+          },
+          "version": "user-v1-1",
+          "promptSha256": "072a4ab890819c8340d9031ae408293685cc603e062c9abefbecc9b7970d1456",
+          "sourceSha256": "bb05e67687da58854e9c971d687d24e37de637dd2d465dbf89f8f26891dba5ec",
+          "historyPolicy": "all-completed-turns",
+          "contextTurnIds": [
+            "06469a3a-e703-43fe-81fc-b394012ded42"
+          ],
+          "checks": {
+            "dialogueId": "de64944c-2855-4d95-9299-6e68b6158570",
+            "turn": 2,
+            "id": "f7558c27-99d3-4560-bf41-b3a0c2edcf93",
+            "wavMatches": true,
+            "promptVersion": "user-v1-1",
+            "promptSha256": "072a4ab890819c8340d9031ae408293685cc603e062c9abefbecc9b7970d1456",
+            "nativePromptVersion": "user-v1-1",
+            "systemHashMatches": true,
+            "contextMatches": true,
+            "contextPairs": 1,
+            "historyPolicy": "all-completed-turns",
+            "finishReason": "stop",
+            "cachedTokens": 0,
+            "contextShift": false
+          },
+          "usage": {
+            "completion_tokens": 37,
+            "prompt_tokens": 1719,
+            "total_tokens": 1756,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "requestSettings": {
+            "temperature": 1,
+            "topP": 0.95,
+            "topK": 64,
+            "minP": 0.05,
+            "seed": 42,
+            "maxTokens": 512,
+            "cachePrompt": false,
+            "reasoningFormat": "deepseek",
+            "contextShift": false
+          }
+        },
+        {
+          "index": 3,
+          "id": "a515b9a7-91ef-435a-b4c4-fc2a585f4d30",
+          "status": "completed",
+          "durationSeconds": 2.312,
+          "transcript": "да это он",
+          "reply": "Ого, молодец! Я угадал! Животные — это всегда интересно. 😄 Давай, загадывай следующее, я готов!",
+          "timing": {
+            "asrMs": 217.60630002245307,
+            "modelLoadMs": 0,
+            "generationMs": 22273.98259999999,
+            "totalMs": 22295.34810000006
+          },
+          "version": "user-v1-1",
+          "promptSha256": "072a4ab890819c8340d9031ae408293685cc603e062c9abefbecc9b7970d1456",
+          "sourceSha256": "25c0b0499288a2d100c919c2e3548a068af77cce4a68e693a63bd0084100681a",
+          "historyPolicy": "all-completed-turns",
+          "contextTurnIds": [
+            "06469a3a-e703-43fe-81fc-b394012ded42",
+            "f7558c27-99d3-4560-bf41-b3a0c2edcf93"
+          ],
+          "checks": {
+            "dialogueId": "de64944c-2855-4d95-9299-6e68b6158570",
+            "turn": 3,
+            "id": "a515b9a7-91ef-435a-b4c4-fc2a585f4d30",
+            "wavMatches": true,
+            "promptVersion": "user-v1-1",
+            "promptSha256": "072a4ab890819c8340d9031ae408293685cc603e062c9abefbecc9b7970d1456",
+            "nativePromptVersion": "user-v1-1",
+            "systemHashMatches": true,
+            "contextMatches": true,
+            "contextPairs": 2,
+            "historyPolicy": "all-completed-turns",
+            "finishReason": "stop",
+            "cachedTokens": 0,
+            "contextShift": false
+          },
+          "usage": {
+            "completion_tokens": 32,
+            "prompt_tokens": 1825,
+            "total_tokens": 1857,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "requestSettings": {
+            "temperature": 1,
+            "topP": 0.95,
+            "topK": 64,
+            "minP": 0.05,
+            "seed": 42,
+            "maxTokens": 512,
+            "cachePrompt": false,
+            "reasoningFormat": "deepseek",
+            "contextShift": false
+          }
+        },
+        {
+          "index": 4,
+          "id": "70015127-b0d1-4fc2-926e-66eadad67362",
+          "status": "completed",
+          "durationSeconds": 13.52,
+          "transcript": "давай поменяемся ролями теперь ты загадывай а я буду угадывать ну то есть ты говори описание а я буду угадывать",
+          "reply": "Ого, вот это поворот! 😉 Хорошо, договорились!\n\nЯ загадал... Это такая штука, которая очень быстро ест, и может быть как в доме, так и на улице. Она бывает разного размера. 🍽️ Попробуй угадать!",
+          "timing": {
+            "asrMs": 1208.9239999768324,
+            "modelLoadMs": 0,
+            "generationMs": 32060.32209999999,
+            "totalMs": 32093.617899999954
+          },
+          "version": "user-v1-1",
+          "promptSha256": "072a4ab890819c8340d9031ae408293685cc603e062c9abefbecc9b7970d1456",
+          "sourceSha256": "5e2055a7ad202c384b3f016e84363d85d2ee9d6b2840c7a3656d65bf3a80b91a",
+          "historyPolicy": "all-completed-turns",
+          "contextTurnIds": [
+            "06469a3a-e703-43fe-81fc-b394012ded42",
+            "f7558c27-99d3-4560-bf41-b3a0c2edcf93",
+            "a515b9a7-91ef-435a-b4c4-fc2a585f4d30"
+          ],
+          "checks": {
+            "dialogueId": "de64944c-2855-4d95-9299-6e68b6158570",
+            "turn": 4,
+            "id": "70015127-b0d1-4fc2-926e-66eadad67362",
+            "wavMatches": true,
+            "promptVersion": "user-v1-1",
+            "promptSha256": "072a4ab890819c8340d9031ae408293685cc603e062c9abefbecc9b7970d1456",
+            "nativePromptVersion": "user-v1-1",
+            "systemHashMatches": true,
+            "contextMatches": true,
+            "contextPairs": 3,
+            "historyPolicy": "all-completed-turns",
+            "finishReason": "stop",
+            "cachedTokens": 0,
+            "contextShift": false
+          },
+          "usage": {
+            "completion_tokens": 61,
+            "prompt_tokens": 2206,
+            "total_tokens": 2267,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "requestSettings": {
+            "temperature": 1,
+            "topP": 0.95,
+            "topK": 64,
+            "minP": 0.05,
+            "seed": 42,
+            "maxTokens": 512,
+            "cachePrompt": false,
+            "reasoningFormat": "deepseek",
+            "contextShift": false
+          }
+        },
+        {
+          "index": 5,
+          "id": "5b1eebb8-b2ca-4bff-866a-2a6110422786",
+          "status": "completed",
+          "durationSeconds": 3.4506666666666668,
+          "transcript": "нет идеи скажи пожалуйста что это",
+          "reply": "Хех, не сдавайся! 🤔 Может, ты думаешь о... кошке? Она тоже бы быстро съела кусочек!\n\nЕсли нет, дай мне ещё подсказку, я стараюсь! 🐾",
+          "timing": {
+            "asrMs": 262.1684999903664,
+            "modelLoadMs": 0,
+            "generationMs": 28875.803100000136,
+            "totalMs": 28917.242499999935
+          },
+          "version": "user-v1-1",
+          "promptSha256": "072a4ab890819c8340d9031ae408293685cc603e062c9abefbecc9b7970d1456",
+          "sourceSha256": "ec970109598de23bc24fdb4d02868a8cf12b9432026ea844eccc8c4612d59bd9",
+          "historyPolicy": "all-completed-turns",
+          "contextTurnIds": [
+            "06469a3a-e703-43fe-81fc-b394012ded42",
+            "f7558c27-99d3-4560-bf41-b3a0c2edcf93",
+            "a515b9a7-91ef-435a-b4c4-fc2a585f4d30",
+            "70015127-b0d1-4fc2-926e-66eadad67362"
+          ],
+          "checks": {
+            "dialogueId": "de64944c-2855-4d95-9299-6e68b6158570",
+            "turn": 5,
+            "id": "5b1eebb8-b2ca-4bff-866a-2a6110422786",
+            "wavMatches": true,
+            "promptVersion": "user-v1-1",
+            "promptSha256": "072a4ab890819c8340d9031ae408293685cc603e062c9abefbecc9b7970d1456",
+            "nativePromptVersion": "user-v1-1",
+            "systemHashMatches": true,
+            "contextMatches": true,
+            "contextPairs": 4,
+            "historyPolicy": "all-completed-turns",
+            "finishReason": "stop",
+            "cachedTokens": 0,
+            "contextShift": false
+          },
+          "usage": {
+            "completion_tokens": 48,
+            "prompt_tokens": 2365,
+            "total_tokens": 2413,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "requestSettings": {
+            "temperature": 1,
+            "topP": 0.95,
+            "topK": 64,
+            "minP": 0.05,
+            "seed": 42,
+            "maxTokens": 512,
+            "cachePrompt": false,
+            "reasoningFormat": "deepseek",
+            "contextShift": false
+          }
+        },
+        {
+          "index": 6,
+          "id": "58588a87-539c-48c1-b75f-6b5c38f3aab7",
+          "status": "completed",
+          "durationSeconds": 4.541333333333333,
+          "transcript": "я думаю это собака собаки же очень быстро едят",
+          "reply": "Ага, собака! Она тоже может быть быстрой! Но у меня было в голове что-то немного другое... 😉\n\nКстати, это не совсем \"собака\", но тоже что-то, что очень любит поесть и бывает разного размера... Может, это просто *голодный*... *человек*? 😅",
+          "timing": {
+            "asrMs": 299.6310000307858,
+            "modelLoadMs": 0,
+            "generationMs": 35120.83110000007,
+            "totalMs": 35156.119200000074
+          },
+          "version": "user-v1-1",
+          "promptSha256": "072a4ab890819c8340d9031ae408293685cc603e062c9abefbecc9b7970d1456",
+          "sourceSha256": "d3dc24e4693e2f1970e8da16f0ea238675f61a0f1cd4a47db0dba2a8868c4f9f",
+          "historyPolicy": "all-completed-turns",
+          "contextTurnIds": [
+            "06469a3a-e703-43fe-81fc-b394012ded42",
+            "f7558c27-99d3-4560-bf41-b3a0c2edcf93",
+            "a515b9a7-91ef-435a-b4c4-fc2a585f4d30",
+            "70015127-b0d1-4fc2-926e-66eadad67362",
+            "5b1eebb8-b2ca-4bff-866a-2a6110422786"
+          ],
+          "checks": {
+            "dialogueId": "de64944c-2855-4d95-9299-6e68b6158570",
+            "turn": 6,
+            "id": "58588a87-539c-48c1-b75f-6b5c38f3aab7",
+            "wavMatches": true,
+            "promptVersion": "user-v1-1",
+            "promptSha256": "072a4ab890819c8340d9031ae408293685cc603e062c9abefbecc9b7970d1456",
+            "nativePromptVersion": "user-v1-1",
+            "systemHashMatches": true,
+            "contextMatches": true,
+            "contextPairs": 5,
+            "historyPolicy": "all-completed-turns",
+            "finishReason": "stop",
+            "cachedTokens": 0,
+            "contextShift": false
+          },
+          "usage": {
+            "completion_tokens": 72,
+            "prompt_tokens": 2538,
+            "total_tokens": 2610,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "requestSettings": {
+            "temperature": 1,
+            "topP": 0.95,
+            "topK": 64,
+            "minP": 0.05,
+            "seed": 42,
+            "maxTokens": 512,
+            "cachePrompt": false,
+            "reasoningFormat": "deepseek",
+            "contextShift": false
+          }
+        },
+        {
+          "index": 7,
+          "id": "90448c50-1faa-4a3b-bf8b-180858b2c645",
+          "status": "completed",
+          "durationSeconds": 7.338666666666667,
+          "transcript": "может быть так какой правильный ответ о чем ты думаешь ну то есть что ты загадал изначально",
+          "reply": "Хе-хе, ну ты меня подводишь! Правильный ответ — это **повар**! 😊 Он очень быстро готовит, а в некоторых кухнях повара могут быть просто маленькими!\n\nНу что, теперь твоя очередь! Загадывай что-нибудь такое интересное! 🎲",
+          "timing": {
+            "asrMs": 442.5646000308916,
+            "modelLoadMs": 0,
+            "generationMs": 40804.541700000176,
+            "totalMs": 40856.48909999989
+          },
+          "version": "user-v1-1",
+          "promptSha256": "072a4ab890819c8340d9031ae408293685cc603e062c9abefbecc9b7970d1456",
+          "sourceSha256": "cb51a60cff2c1926af4cc13b3a20b83c27e8859c3d06758c5a6a763ed9c41437",
+          "historyPolicy": "all-completed-turns",
+          "contextTurnIds": [
+            "06469a3a-e703-43fe-81fc-b394012ded42",
+            "f7558c27-99d3-4560-bf41-b3a0c2edcf93",
+            "a515b9a7-91ef-435a-b4c4-fc2a585f4d30",
+            "70015127-b0d1-4fc2-926e-66eadad67362",
+            "5b1eebb8-b2ca-4bff-866a-2a6110422786",
+            "58588a87-539c-48c1-b75f-6b5c38f3aab7"
+          ],
+          "checks": {
+            "dialogueId": "de64944c-2855-4d95-9299-6e68b6158570",
+            "turn": 7,
+            "id": "90448c50-1faa-4a3b-bf8b-180858b2c645",
+            "wavMatches": true,
+            "promptVersion": "user-v1-1",
+            "promptSha256": "072a4ab890819c8340d9031ae408293685cc603e062c9abefbecc9b7970d1456",
+            "nativePromptVersion": "user-v1-1",
+            "systemHashMatches": true,
+            "contextMatches": true,
+            "contextPairs": 6,
+            "historyPolicy": "all-completed-turns",
+            "finishReason": "stop",
+            "cachedTokens": 0,
+            "contextShift": false
+          },
+          "usage": {
+            "completion_tokens": 65,
+            "prompt_tokens": 2805,
+            "total_tokens": 2870,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "requestSettings": {
+            "temperature": 1,
+            "topP": 0.95,
+            "topK": 64,
+            "minP": 0.05,
+            "seed": 42,
+            "maxTokens": 512,
+            "cachePrompt": false,
+            "reasoningFormat": "deepseek",
+            "contextShift": false
+          }
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "id": "f8cfad53-f18a-421f-a01e-298f18acae31",
+      "createdAt": "2026-11-01T23:21:40.485Z",
+      "localCreatedAt": "02.11.2026, 03:21:40",
+      "config": {
+        "mode": "audio",
+        "asr": "gigaam-v3-ctc",
+        "backend": "vulkan",
+        "threads": 8
+      },
+      "count": 5,
+      "turns": [
+        {
+          "index": 1,
+          "id": "a9f24a2a-c1c4-415a-ab53-1e2bf2e8c560",
+          "status": "completed",
+          "durationSeconds": 20,
+          "transcript": "в общем смотри это такой принцип работы команд в айди когда типа разработку курируют когда ну в общем менеджер следит за персоналом и разработчики отчитываются",
+          "reply": "Хм, это про управление и координацию, да? Если я не ошибаюсь, ты имеешь в виду Agile? Или что-то вроде Scrum?",
+          "timing": {
+            "asrMs": 6340.543099970091,
+            "modelLoadMs": 4372.06240000017,
+            "generationMs": 19374.735199999996,
+            "totalMs": 33972.26699999999
+          },
+          "version": "user-v1-1",
+          "promptSha256": "072a4ab890819c8340d9031ae408293685cc603e062c9abefbecc9b7970d1456",
+          "sourceSha256": "b4f8ab332f6a07f9482da7c2049dd9b473bf1bc5239c98c323c7f1d8dab78edb",
+          "historyPolicy": "all-completed-turns",
+          "contextTurnIds": [],
+          "checks": {
+            "dialogueId": "f8cfad53-f18a-421f-a01e-298f18acae31",
+            "turn": 1,
+            "id": "a9f24a2a-c1c4-415a-ab53-1e2bf2e8c560",
+            "wavMatches": true,
+            "promptVersion": "user-v1-1",
+            "promptSha256": "072a4ab890819c8340d9031ae408293685cc603e062c9abefbecc9b7970d1456",
+            "nativePromptVersion": "user-v1-1",
+            "systemHashMatches": true,
+            "contextMatches": true,
+            "contextPairs": 0,
+            "historyPolicy": "all-completed-turns",
+            "finishReason": "stop",
+            "cachedTokens": 0,
+            "contextShift": false
+          },
+          "usage": {
+            "completion_tokens": 34,
+            "prompt_tokens": 1687,
+            "total_tokens": 1721,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "requestSettings": {
+            "temperature": 1,
+            "topP": 0.95,
+            "topK": 64,
+            "minP": 0.05,
+            "seed": 42,
+            "maxTokens": 512,
+            "cachePrompt": false,
+            "reasoningFormat": "deepseek",
+            "contextShift": false
+          }
+        },
+        {
+          "index": 2,
+          "id": "910a8c62-32c5-442d-97ac-3b3dc6c27430",
+          "status": "completed",
+          "durationSeconds": 2.490666666666667,
+          "transcript": "да да правильно",
+          "reply": "Ура, я угадал! 🎉 Круто! Ты загадываешь такие интересные темы. \n\nДавай следующую загадку, я готов! Объясняй. 😉",
+          "timing": {
+            "asrMs": 227.33550000702962,
+            "modelLoadMs": 0,
+            "generationMs": 20867.909400000004,
+            "totalMs": 20891.148100000108
+          },
+          "version": "user-v1-1",
+          "promptSha256": "072a4ab890819c8340d9031ae408293685cc603e062c9abefbecc9b7970d1456",
+          "sourceSha256": "dd04d0f411df23d5df4ead4c02a1fc91c1de71c6693453010afe1af576815fe0",
+          "historyPolicy": "all-completed-turns",
+          "contextTurnIds": [
+            "a9f24a2a-c1c4-415a-ab53-1e2bf2e8c560"
+          ],
+          "checks": {
+            "dialogueId": "f8cfad53-f18a-421f-a01e-298f18acae31",
+            "turn": 2,
+            "id": "910a8c62-32c5-442d-97ac-3b3dc6c27430",
+            "wavMatches": true,
+            "promptVersion": "user-v1-1",
+            "promptSha256": "072a4ab890819c8340d9031ae408293685cc603e062c9abefbecc9b7970d1456",
+            "nativePromptVersion": "user-v1-1",
+            "systemHashMatches": true,
+            "contextMatches": true,
+            "contextPairs": 1,
+            "historyPolicy": "all-completed-turns",
+            "finishReason": "stop",
+            "cachedTokens": 0,
+            "contextShift": false
+          },
+          "usage": {
+            "completion_tokens": 41,
+            "prompt_tokens": 1795,
+            "total_tokens": 1836,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "requestSettings": {
+            "temperature": 1,
+            "topP": 0.95,
+            "topK": 64,
+            "minP": 0.05,
+            "seed": 42,
+            "maxTokens": 512,
+            "cachePrompt": false,
+            "reasoningFormat": "deepseek",
+            "contextShift": false
+          }
+        },
+        {
+          "index": 3,
+          "id": "bc6d9c25-b7f4-4ae8-8dab-6c445e03699b",
+          "status": "completed",
+          "durationSeconds": 7.872,
+          "transcript": "давай теперь ты будешь загадывать и а я буду отгадывать",
+          "reply": "Ого, смелый ход! 😈 Ну, раз так, ладно, принимаю вызов! Поехали.\n\nЯ загадал слово, и ты угадывай. Это что-то, что можно найти в лесу, оно зеленое, но не трава, а больше похоже на кустик. Что это может быть?",
+          "timing": {
+            "asrMs": 628.530399990268,
+            "modelLoadMs": 0,
+            "generationMs": 28949.91009999998,
+            "totalMs": 28985.344700000016
+          },
+          "version": "user-v1-1",
+          "promptSha256": "072a4ab890819c8340d9031ae408293685cc603e062c9abefbecc9b7970d1456",
+          "sourceSha256": "481b3f533ef8ecd6b04f0af16e7cf2efeb4df2c47059496bfaa95f9297d35ce6",
+          "historyPolicy": "all-completed-turns",
+          "contextTurnIds": [
+            "a9f24a2a-c1c4-415a-ab53-1e2bf2e8c560",
+            "910a8c62-32c5-442d-97ac-3b3dc6c27430"
+          ],
+          "checks": {
+            "dialogueId": "f8cfad53-f18a-421f-a01e-298f18acae31",
+            "turn": 3,
+            "id": "bc6d9c25-b7f4-4ae8-8dab-6c445e03699b",
+            "wavMatches": true,
+            "promptVersion": "user-v1-1",
+            "promptSha256": "072a4ab890819c8340d9031ae408293685cc603e062c9abefbecc9b7970d1456",
+            "nativePromptVersion": "user-v1-1",
+            "systemHashMatches": true,
+            "contextMatches": true,
+            "contextPairs": 2,
+            "historyPolicy": "all-completed-turns",
+            "finishReason": "stop",
+            "cachedTokens": 0,
+            "contextShift": false
+          },
+          "usage": {
+            "completion_tokens": 73,
+            "prompt_tokens": 2044,
+            "total_tokens": 2117,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "requestSettings": {
+            "temperature": 1,
+            "topP": 0.95,
+            "topK": 64,
+            "minP": 0.05,
+            "seed": 42,
+            "maxTokens": 512,
+            "cachePrompt": false,
+            "reasoningFormat": "deepseek",
+            "contextShift": false
+          }
+        },
+        {
+          "index": 4,
+          "id": "7b051e7b-ad64-4da6-ae8d-a043bde5598d",
+          "status": "completed",
+          "durationSeconds": 2.56,
+          "transcript": "может быть это дерево",
+          "reply": "Нет, дерево слишком большое. Это что-то поменьше, типа куста.",
+          "timing": {
+            "asrMs": 192.8986000129953,
+            "modelLoadMs": 0,
+            "generationMs": 21614.652099999832,
+            "totalMs": 21641.008300000103
+          },
+          "version": "user-v1-1",
+          "promptSha256": "072a4ab890819c8340d9031ae408293685cc603e062c9abefbecc9b7970d1456",
+          "sourceSha256": "c2eca024110d285c365377daa196a82158623d7c518c6f9129451b4ada27d439",
+          "historyPolicy": "all-completed-turns",
+          "contextTurnIds": [
+            "a9f24a2a-c1c4-415a-ab53-1e2bf2e8c560",
+            "910a8c62-32c5-442d-97ac-3b3dc6c27430",
+            "bc6d9c25-b7f4-4ae8-8dab-6c445e03699b"
+          ],
+          "checks": {
+            "dialogueId": "f8cfad53-f18a-421f-a01e-298f18acae31",
+            "turn": 4,
+            "id": "7b051e7b-ad64-4da6-ae8d-a043bde5598d",
+            "wavMatches": true,
+            "promptVersion": "user-v1-1",
+            "promptSha256": "072a4ab890819c8340d9031ae408293685cc603e062c9abefbecc9b7970d1456",
+            "nativePromptVersion": "user-v1-1",
+            "systemHashMatches": true,
+            "contextMatches": true,
+            "contextPairs": 3,
+            "historyPolicy": "all-completed-turns",
+            "finishReason": "stop",
+            "cachedTokens": 0,
+            "contextShift": false
+          },
+          "usage": {
+            "completion_tokens": 19,
+            "prompt_tokens": 2192,
+            "total_tokens": 2211,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "requestSettings": {
+            "temperature": 1,
+            "topP": 0.95,
+            "topK": 64,
+            "minP": 0.05,
+            "seed": 42,
+            "maxTokens": 512,
+            "cachePrompt": false,
+            "reasoningFormat": "deepseek",
+            "contextShift": false
+          }
+        },
+        {
+          "index": 5,
+          "id": "453c3af6-f74b-42bc-a53c-a27f48e1a9f0",
+          "status": "completed",
+          "durationSeconds": 1.8,
+          "transcript": "это куст",
+          "reply": "Да, именно куст. Он довольно распространен в лесах и часто встречается в зарослях. А еще его листья могут быть очень ароматными! 🌿",
+          "timing": {
+            "asrMs": 165.1984000345692,
+            "modelLoadMs": 0,
+            "generationMs": 27868.19339999999,
+            "totalMs": 27900.35360000003
+          },
+          "version": "user-v1-1",
+          "promptSha256": "072a4ab890819c8340d9031ae408293685cc603e062c9abefbecc9b7970d1456",
+          "sourceSha256": "5d3f0b85992b764cf1f424e70963e829b43352b4eb7ef19606f360cd75d2f3eb",
+          "historyPolicy": "all-completed-turns",
+          "contextTurnIds": [
+            "a9f24a2a-c1c4-415a-ab53-1e2bf2e8c560",
+            "910a8c62-32c5-442d-97ac-3b3dc6c27430",
+            "bc6d9c25-b7f4-4ae8-8dab-6c445e03699b",
+            "7b051e7b-ad64-4da6-ae8d-a043bde5598d"
+          ],
+          "checks": {
+            "dialogueId": "f8cfad53-f18a-421f-a01e-298f18acae31",
+            "turn": 5,
+            "id": "453c3af6-f74b-42bc-a53c-a27f48e1a9f0",
+            "wavMatches": true,
+            "promptVersion": "user-v1-1",
+            "promptSha256": "072a4ab890819c8340d9031ae408293685cc603e062c9abefbecc9b7970d1456",
+            "nativePromptVersion": "user-v1-1",
+            "systemHashMatches": true,
+            "contextMatches": true,
+            "contextPairs": 4,
+            "historyPolicy": "all-completed-turns",
+            "finishReason": "stop",
+            "cachedTokens": 0,
+            "contextShift": false
+          },
+          "usage": {
+            "completion_tokens": 33,
+            "prompt_tokens": 2267,
+            "total_tokens": 2300,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "requestSettings": {
+            "temperature": 1,
+            "topP": 0.95,
+            "topK": 64,
+            "minP": 0.05,
+            "seed": 42,
+            "maxTokens": 512,
+            "cachePrompt": false,
+            "reasoningFormat": "deepseek",
+            "contextShift": false
+          }
+        }
+      ]
+    }
+  ]
+}
