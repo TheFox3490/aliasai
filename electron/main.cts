@@ -14,6 +14,7 @@ import type { AsrModel } from '../shared/asr.js';
 import { DialogueStore } from './dialogue-store.cjs';
 import { ConversationController } from './dialogue.cjs';
 import type { DialogueConfig, DialogueSend } from '../shared/dialogue.js';
+import { captureAudioIssue } from '../shared/wav.js';
 
 const pagePath = path.join(__dirname, '../../dist/index.html');
 const pageUrl = pathToFileURL(pagePath).href;
@@ -122,6 +123,8 @@ void app.whenReady().then(async () => {
   });
   ipcMain.handle('recordings:save', async (event, request: SaveRecordingRequest) => {
     assertSender(event);
+    const issue = captureAudioIssue(request?.wav);
+    if (issue) throw new Error(issue);
     return catalog.save(request);
   });
   ipcMain.handle('catalog:list', (event, query?: CatalogQuery) => { assertSender(event); return catalog.list(query); });

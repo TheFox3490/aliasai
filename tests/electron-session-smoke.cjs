@@ -48,7 +48,7 @@ async function run(){
   console.info('PASS: pencil opens prefilled editor; Cancel/Escape/invalid name preserve data; rename/speaker update without changing the current word or historical conditions');
 
   await input('Слово до записи','Новая запись');await click('Включить микрофон');await waitFor(`Array.from(document.querySelectorAll('button')).some(b=>b.textContent.trim()==='Готов к записи'&&!b.disabled)`);await click('Готов к записи');
-  await waitFor(`!!document.querySelector('[data-ptt]')`);await js('document.activeElement?.blur()');win.focus();win.webContents.focus();win.webContents.sendInputEvent({type:'keyDown',keyCode:'Space'});await sleep(300);win.webContents.sendInputEvent({type:'keyUp',keyCode:'Space'});
+  await waitFor(`!!document.querySelector('[data-ptt]')`);await js('document.activeElement?.blur()');win.focus();win.webContents.focus();win.webContents.sendInputEvent({type:'keyDown',keyCode:'Space'});await sleep(700);win.webContents.sendInputEvent({type:'keyUp',keyCode:'Space'});
   await waitFor(`document.querySelector('[data-take-step]').getAttribute('data-take-step')==='review'`);await click('Сохранить запись');await waitFor(`document.querySelector('[data-take-step]').getAttribute('data-take-step')==='saved'`);
   const added=(await js(`window.aliasAI.listRecordings({query:'Новая запись'})`)).items[0];assert.equal(added.conditions,'Вентилятор');assert.equal(added.sessionId,fixture.session.id);
   await click('Каталог');await waitFor(`document.querySelector('[aria-label="Объясняемое слово"]')?.value==='Новая запись'`);

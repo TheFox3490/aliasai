@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { MicrophoneCapture } from './capture';
-import { dialogueAudioIssue } from '../../shared/wav';
+import { captureAudioIssue } from '../../shared/wav';
 import type { CaptureOptions, RecordingMetadata, SavedRecording, StopReason, SaveRecordingRequest } from '../../shared/recording';
 
 export type Phase = 'off' | 'opening' | 'ready' | 'recording' | 'stopping' | 'saving';
@@ -132,7 +132,7 @@ export function useRecorder(enabled = true, dialogue?: { onCaptured: (take: Take
             changePhase(capture.current ? 'ready' : 'off');
             if (!wav || !metadata.current) { setNotice('Слишком короткое нажатие: аудио не получено.'); return; }
             if (reason !== 'released' && reason !== 'max-duration') { setNotice('Запись прервана и не отправлена. Повторите реплику.'); return; }
-            const issue = dialogueAudioIssue(new Uint8Array(wav));
+            const issue = captureAudioIssue(new Uint8Array(wav));
             if (issue) { setNotice(issue); return; }
             setNotice('Реплика отправлена.');
             dialogueRef.current.onCaptured({ wav, metadata: { ...metadata.current, stopReason: reason } });
@@ -142,6 +142,14 @@ export function useRecorder(enabled = true, dialogue?: { onCaptured: (take: Take
             setStep(takeRef.current && !takeRef.current.saved ? 'review' : 'armed');
             setNotice('Слишком короткое нажатие: аудио не получено. Предыдущий дубль, если он был, остался на проверке.');
             changePhase(capture.current ? 'ready' : 'off');
+            return;
+          }
+          const issue = captureAudioIssue(new Uint8Array(wav));
+          if (issue) {
+            const pending = takeRef.current && !takeRef.current.saved;
+            setStep(pending ? 'review' : 'armed');
+            changePhase(capture.current ? 'ready' : 'off');
+            setNotice(issue + (pending ? ' Предыдущий дубль остался на проверке.' : ''));
             return;
           }
           setTake({ wav, metadata: { ...metadata.current, stopReason: reason }, context: contextSnapshot.current ?? undefined });

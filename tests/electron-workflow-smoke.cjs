@@ -49,7 +49,7 @@ async function run() {
   await waitFor(`document.querySelector('[data-ptt]').textContent.includes('Идёт запись')`);
   assert.equal(await js(`!!document.querySelector('[aria-label="Слово до записи"]')`),false);
   assert.equal(await js(`document.querySelector('.take-context-summary').textContent.includes('Проверка до записи')`),true);
-  await sleep(400);win.webContents.sendInputEvent({type:'keyUp',keyCode:'Space'});
+  await sleep(700);win.webContents.sendInputEvent({type:'keyUp',keyCode:'Space'});
   await waitFor(`document.querySelector('[data-take-step]')?.getAttribute('data-take-step')==='review'`);
   assert.equal((await js('window.aliasAI.listRecordings()')).totalAll,2);
   await click('Сохранить запись');await waitFor(`document.querySelector('[data-take-step]')?.getAttribute('data-take-step')==='saved'`);

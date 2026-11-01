@@ -85,6 +85,8 @@ async function run() {
   const bytes = new Uint8Array(readFileSync(path.join(profile, 'recordings', `${takes[0].id}.wav`)));
   const info = inspectWav(bytes);
   assert.ok(info.durationSeconds > 0.8 && info.durationSeconds < 2);
+  const rejected = await js(`(async()=>{const original=await window.aliasAI.readRecordingAudio(${JSON.stringify(takes[0].id)});const count=Math.floor(${info.sampleRate}*.49)*2;const wav=original.slice(0,44+count);const header=new DataView(wav.buffer);header.setUint32(4,wav.length-8,true);header.setUint32(40,count,true);try{await window.aliasAI.saveRecording({wav,metadata:${JSON.stringify(takes[0])}});return '';}catch(error){return error.message;}})()`);
+  assert.match(rejected,/0,5 с/);assert.equal(files().length,1,'IPC must refuse a short new capture without creating files');
   let energy = 0;
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   for (let offset = 44; offset < bytes.length; offset += 2) energy += (view.getInt16(offset, true) / 32768) ** 2;
@@ -97,14 +99,14 @@ async function run() {
   const rect = await js(`(()=>{const r=document.querySelector('[data-ptt]').getBoundingClientRect();return {x:Math.round(r.x+r.width/2),y:Math.round(r.y+r.height/2)}})()`);
   win.webContents.sendInputEvent({ type: 'mouseDown', ...rect, button: 'left', clickCount: 1 });
   await waitFor(`document.querySelector('[data-ptt]').textContent.includes('Идёт запись')`);
-  await sleep(350);
+  await sleep(700);
   win.webContents.sendInputEvent({ type: 'mouseUp', x: 5, y: 5, button: 'left', clickCount: 1 });
   await review();await accept();
   assert.equal(files().length, 2, 'Release outside the button yields a take accepted explicitly');
   console.info('PASS: pointer capture handles release outside the PTT button');
 
   await repeat();await keyDown();
-  await sleep(250);
+  await sleep(700);
   await js(`window.dispatchEvent(new Event('blur'))`);
   await review();await accept();
   keyUp();
@@ -135,7 +137,7 @@ async function run() {
     return store.save(request);
   });
   await repeat();await keyDown();
-  await sleep(250);
+  await sleep(700);
   keyUp();
   await review();await click('Сохранить запись');
   await waitFor(`document.querySelector('[role="status"]').textContent.includes('Не удалось сохранить')`);
