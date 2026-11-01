@@ -11,6 +11,9 @@ import { AsrManager } from './asr.cjs';
 import { EvaluationManager } from './evaluation.cjs';
 import type { EvaluationRequest } from '../shared/evaluation.js';
 import type { AsrModel } from '../shared/asr.js';
+import { DialogueStore } from './dialogue-store.cjs';
+import { ConversationController } from './dialogue.cjs';
+import type { DialogueConfig, DialogueSend } from '../shared/dialogue.js';
 
 const pagePath = path.join(__dirname, '../../dist/index.html');
 const pageUrl = pathToFileURL(pagePath).href;
@@ -18,6 +21,8 @@ let mainWindow: BrowserWindow | null = null;
 let catalog: RecordingCatalog;
 let asr: AsrManager;
 let evaluation: EvaluationManager;
+let dialogues: DialogueStore;
+let conversation: ConversationController;
 let closeRequested = false;
 
 // One owner per profile: avoid duplicate resident CPU models and ambiguous interrupted runs.
@@ -76,6 +81,23 @@ void app.whenReady().then(async () => {
   catalog = await RecordingCatalog.open(app.getPath('userData'));
   asr = new AsrManager(catalog, path.join(__dirname, '../..'));
   evaluation = new EvaluationManager(catalog, asr);
+  dialogues = await DialogueStore.open(app.getPath('userData'));
+  conversation = new ConversationController(dialogues, path.join(__dirname, '../..'));
+  const researchAccess = () => {
+    if (conversation.status().busy) throw new Error('Сначала остановите ответ в диалоге.');
+    conversation.release();
+  };
+  ipcMain.handle('dialogue:list', event => { assertSender(event); return dialogues.list(); });
+  ipcMain.handle('dialogue:get', (event, id: string) => { assertSender(event); return dialogues.get(id); });
+  ipcMain.handle('dialogue:create', async (event, config: DialogueConfig) => { assertSender(event); await conversation.cancel(); conversation.release(); return dialogues.create(config); });
+  ipcMain.handle('dialogue:status', event => { assertSender(event); return conversation.status(); });
+  ipcMain.handle('dialogue:cancel', async event => { assertSender(event); await conversation.cancel(); });
+  ipcMain.handle('dialogue:audio', async (event, id: string, turnId: string) => { assertSender(event); return (await dialogues.audio(id, turnId)).bytes; });
+  ipcMain.handle('dialogue:send', (event, request: DialogueSend) => {
+    assertSender(event);
+    if (asr.status().busy || evaluation.status()) throw new Error('Сначала завершите исследовательский прогон.');
+    asr.stop(); return conversation.send(request);
+  });
   // Only the application's main document may access audio input. No camera or subframes.
   session.defaultSession.setPermissionRequestHandler((contents, permission, callback, details) => {
     const types = 'mediaTypes' in details ? details.mediaTypes : undefined;
@@ -106,7 +128,7 @@ void app.whenReady().then(async () => {
   ipcMain.handle('catalog:get', (event, id: string) => { assertSender(event); return catalog.get(id); });
   ipcMain.handle('catalog:audio', (event, id: string) => { assertSender(event); return catalog.audio(id); });
   ipcMain.handle('catalog:update', (event, update: AnnotationUpdate) => { assertSender(event); return catalog.update(update); });
-  ipcMain.handle('asr:transcribe', (event, id: string, threads: 4 | 8, model?: AsrModel) => { assertSender(event); if (evaluation.status()) throw new Error('Сначала завершите пакетную оценку.'); return asr.transcribe(id, threads, model); });
+  ipcMain.handle('asr:transcribe', (event, id: string, threads: 4 | 8, model?: AsrModel) => { assertSender(event); if (evaluation.status()) throw new Error('Сначала завершите пакетную оценку.'); researchAccess(); return asr.transcribe(id, threads, model); });
   ipcMain.handle('asr:list', (event, id: string, offset?: number) => { assertSender(event); return catalog.listAsr(id, offset); });
   ipcMain.handle('asr:status', (event) => { assertSender(event); return asr.status(); });
   ipcMain.handle('asr:cancel', (event) => { assertSender(event); if (evaluation.status()) evaluation.cancel(); else asr.stop(); });
@@ -118,7 +140,7 @@ void app.whenReady().then(async () => {
     if (asr.status().recordingId === id || evaluation.contains(id)) throw new Error('Сначала остановите распознавание этой записи или её пакет.');
     return catalog.trash(id, trashed);
   });
-  ipcMain.handle('evaluation:start', (event, input: EvaluationRequest) => { assertSender(event); return evaluation.start(input); });
+  ipcMain.handle('evaluation:start', (event, input: EvaluationRequest) => { assertSender(event); researchAccess(); return evaluation.start(input); });
   ipcMain.handle('evaluation:get', (event, id: string) => { assertSender(event); return evaluation.get(id); });
   ipcMain.handle('evaluation:list', (event, offset?: number) => { assertSender(event); return evaluation.list(offset); });
   ipcMain.handle('evaluation:status', event => { assertSender(event); return evaluation.status(); });
@@ -148,4 +170,7 @@ void app.whenReady().then(async () => {
 app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') app.quit();
 });
-app.on('will-quit', () => { evaluation?.dispose(); asr?.dispose(); catalog?.close(); });
+app.on('before-quit', event => {
+  if (conversation?.status().busy) { event.preventDefault(); void conversation.cancel().finally(() => app.quit()); }
+});
+app.on('will-quit', () => { conversation?.release(); dialogues?.close(); evaluation?.dispose(); asr?.dispose(); catalog?.close(); });

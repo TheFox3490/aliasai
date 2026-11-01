@@ -11,7 +11,7 @@
     "start": "npm run build && node scripts/start-electron.cjs",
     "start:built": "node scripts/start-electron.cjs",
     "build:electron": "tsc -p tsconfig.electron.json",
-    "test": "npm run build:electron && node --test tests/audio.test.ts tests/catalog.test.cjs tests/asr.test.cjs tests/evaluation.test.cjs tests/llama.test.cjs",
+    "test": "npm run build:electron && node --test tests/audio.test.ts tests/catalog.test.cjs tests/asr.test.cjs tests/evaluation.test.cjs tests/llama.test.cjs tests/dialogue.test.cjs",
     "test:audio-smoke": "npm run build && node scripts/run-audio-smoke.cjs",
     "test:catalog-smoke": "npm run build && node scripts/run-catalog-smoke.cjs",
     "test:asr-smoke": "npm run build && node scripts/run-asr-smoke.cjs",
@@ -20,7 +20,8 @@
     "test:gemma-smoke": "npm run build && node scripts/run-asr-smoke.cjs --gemma",
     "test:workflow-smoke": "npm run build && node scripts/run-workflow-smoke.cjs",
     "test:take-smoke": "npm run build && node scripts/run-take-smoke.cjs",
-    "test:session-smoke": "npm run build && node scripts/run-session-smoke.cjs"
+    "test:session-smoke": "npm run build && node scripts/run-session-smoke.cjs",
+    "test:dialogue-smoke": "npm run build && node scripts/run-dialogue-smoke.cjs"
   },
   "engines": {
     "node": ">=24.13.0 <25"

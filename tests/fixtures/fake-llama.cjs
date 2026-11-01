@@ -14,6 +14,13 @@ http.createServer(async (req, res) => {
     else if (req.url === '/props') result = { modalities: { audio: true }, chat_template: 'fixture', default_generation_settings: { n_ctx: 65536, params: { temperature: 1, top_k: 64, top_p: .95, min_p: .05 } } };
     else if (req.url === '/apply-template') result = { prompt: thinking ? '<|think|>Тест' : 'Тест' };
     else if (req.url === '/v1/chat/completions') {
+      if (process.env.FAKE_LLAMA_CHAT === '1') {
+        assert.equal(input.messages[0].role, 'system'); assert.ok(input.messages.length >= 2);
+        assert.equal(input.max_tokens, 512); assert.equal(input.cache_prompt, false);
+        if (process.env.FAKE_LLAMA_STALL === '1') return;
+        res.setHeader('Content-Type', 'application/json');
+        res.end(JSON.stringify({ choices: [{ finish_reason: 'stop', message: { content: 'Анна, твой любимый цвет — зелёный.' } }], timings: { cache_n: 0 } })); return;
+      }
       const content = input.messages[0].content;
       assert.equal(input.messages.length, 1); assert.equal(content.length, 2);
       assert.equal(content[1].type, 'input_audio'); assert.equal(content[1].input_audio.format, 'wav');

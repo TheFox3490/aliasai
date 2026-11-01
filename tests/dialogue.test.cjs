@@ -1,0 +1,103 @@
+const test = require('node:test'), assert = require('node:assert/strict');
+const { mkdir, writeFile } = require('node:fs/promises');
+const path = require('node:path');
+const { randomUUID } = require('node:crypto');
+const { DialogueStore } = require('../dist-electron/electron/dialogue-store.cjs');
+const { ConversationController, NullJudge } = require('../dist-electron/electron/dialogue.cjs');
+const { encodeWav } = require('../dist-electron/shared/wav.js');
+const { defaultDialogueConfig, dialogueContextTurns } = require('../dist-electron/shared/dialogue.js');
+const root = path.resolve(__dirname, '..');
+const deferred = () => { let resolve, reject; const promise = new Promise((a,b) => {resolve=a;reject=b}); return {promise,resolve,reject}; };
+const result = text => ({text,modelLoadMs:2,inferenceMs:3,coldModel:false,environment:{fixture:true},segments:[]});
+const request = id => ({dialogueId:id,wav:new Uint8Array(encodeWav([new Float32Array(1600).fill(.1)],16000)),metadata:{schemaVersion:1,startedAt:new Date().toISOString(),stopReason:'released',limitSeconds:20,microphoneLabel:'Fixture',requested:{deviceId:'default',noiseSuppression:false,autoGainControl:false,echoCancellation:false},trackSettings:{sampleRate:16000},audioContextSampleRate:16000}});
+async function fixture(mode = 'asr', options = {}) {
+  const dir = path.join(root,'artifacts',`dialogue-unit-${randomUUID()}`); await mkdir(dir,{recursive:true});
+  const store = await DialogueStore.open(dir), dialogue = store.create({...defaultDialogueConfig,mode});
+  const calls=[], disposal={asr:0,chat:0}, tts=[];
+  const factories = {asr:() => ({transcribe:options.recognize ?? (async()=>result('Привет, меня зовут Анна.')),dispose(){disposal.asr++;}}),chat:() => ({chat:async input=>{calls.push(structuredClone(input));return options.generate ? options.generate(input) : result('Привет, Анна!');},dispose(){disposal.chat++;options.disposed?.();}})};
+  const controller=new ConversationController(store,root,factories,options.judge ?? new NullJudge(),{async speak(text,signal){signal.throwIfAborted();tts.push(text);return 'disabled'},stop(){}},options.timeoutMs ?? 3000);
+  return {dir,store,dialogue,controller,calls,disposal,tts,async close(){await controller.dispose();store.close();}};
+}
+
+test('ASR gate precedes generation; natural replies and successful history persist outside reference catalog', async()=>{
+  const gate=deferred(),entered=deferred(),f=await fixture('asr',{judge:{evaluate:async()=>{entered.resolve();return gate.promise;}}});
+  try {
+    const pending=f.controller.send(request(f.dialogue.id));await entered.promise;
+    assert.equal(f.calls.length,0); assert.equal(f.store.get(f.dialogue.id).turns[0].reply,'');
+    gate.resolve({allow:true,status:'skipped',reason:'Без проверки'});await pending;
+    await f.controller.send(request(f.dialogue.id));
+    const second=f.calls[1].messages;assert.deepEqual(second.map(x=>x.role),['system','user','assistant','user']);
+    assert.equal(second[1].content,'Привет, меня зовут Анна.');assert.equal(second[2].content,'Привет, Анна!');
+    assert.equal(f.store.get(f.dialogue.id).turns[0].tts,'disabled');assert.equal(f.tts.length,2);
+    await f.controller.dispose();f.store.close();
+    const reopened=await DialogueStore.open(f.dir);assert.equal(reopened.get(f.dialogue.id).count,2);reopened.close();
+  } finally { await f.controller.dispose(); /* store already closed on success */ }
+});
+
+test('Omni generates concurrently but withholds response/TTS until judge allows; ASR text never enters its messages', async()=>{
+  const gate=deferred(),generated=deferred();const f=await fixture('audio',{judge:{evaluate:()=>gate.promise},generate:async()=>{generated.resolve();return result('Свободный ответ');}});
+  try {
+    const pending=f.controller.send(request(f.dialogue.id));await generated.promise;
+    await new Promise(r=>setImmediate(r));
+    const turn=f.store.get(f.dialogue.id).turns[0];assert.equal(turn.reply,'');assert.equal(f.tts.length,0);
+    assert.equal(f.calls[0].messages.at(-1).content[0].type,'input_audio');
+    assert.ok(!JSON.stringify(f.calls[0].messages).includes('Анна'));
+    gate.resolve({allow:true,status:'checked',reason:'Разрешено'});await pending;
+    assert.equal(f.store.get(f.dialogue.id).turns[0].reply,'Свободный ответ');assert.equal(f.tts.length,1);
+    await f.controller.send(request(f.dialogue.id));
+    const history=f.calls[1].messages;assert.equal(history[1].content[0].type,'input_audio');assert.equal(history[2].content,'Свободный ответ');
+  } finally {await f.close();}
+});
+
+test('blocked Omni turn kills in-flight generation, publishes no reply and never contaminates later history', async()=>{
+  const generated=deferred(),enginePending=deferred();let allow=false;
+  const f=await fixture('audio',{judge:{evaluate:async()=>{await generated.promise;return {allow,status:'checked',reason:'Нарушение'};}},generate:()=>{generated.resolve();return allow?result('Следующий ответ'):enginePending.promise},disposed:()=>enginePending.reject(Error('stopped'))});
+  try {
+    await f.controller.send(request(f.dialogue.id));const turn=f.store.get(f.dialogue.id).turns[0];
+    assert.equal(turn.status,'blocked');assert.equal(turn.reply,'');assert.equal(f.tts.length,0);assert.ok(f.disposal.chat);
+    allow=true;await f.controller.send(request(f.dialogue.id));assert.equal(f.calls[1].messages.length,2);
+  } finally {await f.close();}
+});
+
+test('ASR denial never calls model; judge failure cancels parallel model and cannot bypass the gate', async()=>{
+  const deny=await fixture('asr',{judge:{evaluate:async()=>({allow:false,status:'checked',reason:'Нельзя'})}});
+  try {await deny.controller.send(request(deny.dialogue.id));assert.equal(deny.calls.length,0);assert.equal(deny.store.get(deny.dialogue.id).turns[0].status,'blocked');} finally {await deny.close();}
+  const fail=await fixture('audio',{judge:{evaluate:async()=>{throw Error('judge unavailable');}}});
+  try {await fail.controller.send(request(fail.dialogue.id));const turn=fail.store.get(fail.dialogue.id).turns[0];assert.equal(turn.status,'failed');assert.match(turn.error,/judge unavailable/);assert.equal(turn.reply,'');assert.equal(fail.tts.length,0);} finally {await fail.close();}
+});
+
+test('cancel and timeout are terminal; late recognition cannot overwrite them; concurrent send is refused',async()=>{
+  for(const timeout of [false,true]) {
+    const started=deferred(),late=deferred();const f=await fixture('audio',{recognize:()=>{started.resolve();return late.promise;},timeoutMs:timeout?60:3000});
+    try {
+      const pending=f.controller.send(request(f.dialogue.id));await started.promise;
+      assert.throws(()=>f.controller.send(request(f.dialogue.id)),/Дождитесь/);
+      const stopped=timeout?new Promise(r=>setTimeout(r,90)):f.controller.cancel();
+      // The real Python engine rejects on dispose; this fixture emulates a late result instead.
+      if(timeout) await stopped;
+      late.resolve(result('поздняя расшифровка'));await pending;await stopped;
+      const turn=f.store.get(f.dialogue.id).turns[0];assert.equal(turn.status,timeout?'failed':'cancelled');assert.equal(turn.transcript,'');assert.equal(turn.reply,'');assert.equal(f.tts.length,0);
+    } finally {await f.close();}
+  }
+});
+
+test('history window uses complete pairs; a new dialogue has no old audio, text or hidden game data',async()=>{
+  const f=await fixture('asr');
+  try {
+    for(let i=0;i<dialogueContextTurns+2;i++) await f.controller.send(request(f.dialogue.id));
+    assert.equal(f.calls.at(-1).messages.length,2+dialogueContextTurns*2);
+    const next=f.store.create({...defaultDialogueConfig,mode:'asr'});await f.controller.send(request(next.id));
+    assert.equal(f.calls.at(-1).messages.length,2);assert.equal(f.store.get(f.dialogue.id).count,8);
+  } finally {await f.close();}
+});
+
+test('WAV hash is immutable, invalid capture/config/IDs are rejected; unfinished turns recover on restart',async()=>{
+  const f=await fixture();
+  try {
+    assert.throws(()=>f.store.create({...defaultDialogueConfig,mode:'bad'}));assert.throws(()=>f.store.get('../catalog.sqlite'));
+    await assert.rejects(f.controller.send({...request(f.dialogue.id),wav:new Uint8Array(10)}));
+    const turn=await f.store.add(request(f.dialogue.id));const source=await f.store.audio(f.dialogue.id,turn.id);
+    await writeFile(source.audioPath,Buffer.alloc(100));await assert.rejects(f.store.audio(f.dialogue.id,turn.id),/изменён/);
+    f.store.close();const store=await DialogueStore.open(f.dir);assert.equal(store.get(f.dialogue.id).turns[0].status,'interrupted');store.close();
+  } finally {await f.controller.dispose();}
+});

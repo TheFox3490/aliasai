@@ -2,6 +2,13 @@ import { contextBridge, ipcRenderer } from 'electron';
 import type { AliasApi } from '../shared/runtime.js';
 
 const api: AliasApi = {
+  listDialogues: () => ipcRenderer.invoke('dialogue:list'),
+  createDialogue: config => ipcRenderer.invoke('dialogue:create', config),
+  getDialogue: id => ipcRenderer.invoke('dialogue:get', id),
+  sendDialogue: request => ipcRenderer.invoke('dialogue:send', request),
+  getDialogueStatus: () => ipcRenderer.invoke('dialogue:status'),
+  cancelDialogue: () => ipcRenderer.invoke('dialogue:cancel'),
+  readDialogueAudio: (dialogueId, turnId) => ipcRenderer.invoke('dialogue:audio', dialogueId, turnId),
   getRuntimeInfo: () => ipcRenderer.invoke('runtime:info'),
   saveRecording: (request) => ipcRenderer.invoke('recordings:save', request),
   openRecordingsFolder: () => ipcRenderer.invoke('recordings:open-folder'),

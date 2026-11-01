@@ -80,3 +80,19 @@ test('asset corruption and source SHA failure are rejected before launch', async
   await writeFile(path.join(dir, 'ml/gemma-model-lock.json'), JSON.stringify(model)); await writeFile(path.join(dir, 'ml/llama-runtime-lock.json'), JSON.stringify(manifests.runtime));
   await assert.rejects(verifyLlamaAssets(dir, new AbortController().signal), /Контрольная сумма/);
 });
+
+test('dialogue API accepts multi-turn text/audio history on a dedicated engine; research API cannot accidentally enter chat', async () => {
+  const { input } = await source(), children = [];
+  const engine = new LlamaServerEngine(root, 'gemma4-e4b-no-thinking', platform(children, { FAKE_LLAMA_CHAT: '1' }), 'cpu');
+  const messages = [{ role: 'system', content: 'Свободный разговор' }, { role: 'user', content: 'Меня зовут Анна.' }, { role: 'assistant', content: 'Привет!' },
+    { role: 'user', content: [{ type: 'input_audio', input_audio: { data: Buffer.from('audio').toString('base64'), format: 'wav' } }] }];
+  try {
+    await assert.rejects(engine.transcribe(input, () => {}), /отдельный API/);
+    const result = await engine.chat({ ...input, messages }, () => {});
+    assert.match(result.text, /Анна/); assert.equal(result.environment.promptVersion, 'ru-dialogue-v1');
+    assert.equal(result.environment.effectiveRequestSettings.maxTokens, 512);
+    assert.equal(children.length, 1);
+  } finally { engine.dispose(); await exited(children[0]); }
+  const research = new LlamaServerEngine(root, 'gemma4-e4b-no-thinking', platform([]));
+  await assert.rejects(research.chat({ ...input, messages }, () => {}), /транскрипции/); research.dispose();
+});

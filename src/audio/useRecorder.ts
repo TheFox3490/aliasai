@@ -6,7 +6,7 @@ export type Phase = 'off' | 'opening' | 'ready' | 'recording' | 'stopping' | 'sa
 export interface Preferences extends CaptureOptions { limitSeconds: 15 | 20 }
 export type TakeStep = 'prepare' | 'armed' | 'review' | 'saved';
 type TakeContext = NonNullable<SaveRecordingRequest['context']>;
-interface Take { wav: ArrayBuffer; metadata: RecordingMetadata; context?: SaveRecordingRequest['context']; saved?: SavedRecording }
+export interface Take { wav: ArrayBuffer; metadata: RecordingMetadata; context?: SaveRecordingRequest['context']; saved?: SavedRecording }
 const preferenceKey = 'aliasai.capture.v1';
 
 function loadPreferences(): Preferences {
@@ -32,7 +32,8 @@ function microphoneError(error: unknown) {
   return error instanceof Error ? error.message : 'Не удалось включить микрофон.';
 }
 
-export function useRecorder(enabled = true) {
+export function useRecorder(enabled = true, dialogue?: { onCaptured: (take: Take) => void }) {
+  const dialogueRef = useRef(dialogue); dialogueRef.current = dialogue;
   const contextSnapshot = useRef<TakeContext | null>(null);
   const [preparedContext, setPreparedContext] = useState<TakeContext | null>(null);
   const [step, setStepState] = useState<TakeStep>('prepare');
@@ -125,6 +126,14 @@ export function useRecorder(enabled = true) {
         onStopped: (wav, reason) => {
           owner.current = null;
           if (closeAfterStop.current) { disconnectNow(); closeAfterStop.current = false; }
+          if (dialogueRef.current) {
+            changePhase(capture.current ? 'ready' : 'off');
+            if (!wav || !metadata.current) { setNotice('Слишком короткое нажатие: аудио не получено.'); return; }
+            if (reason !== 'released' && reason !== 'max-duration') { setNotice('Запись прервана и не отправлена. Повторите реплику.'); return; }
+            setNotice('Реплика отправлена.');
+            dialogueRef.current.onCaptured({ wav, metadata: { ...metadata.current, stopReason: reason } });
+            return;
+          }
           if (!wav || !metadata.current) {
             setStep(takeRef.current && !takeRef.current.saved ? 'review' : 'armed');
             setNotice('Слишком короткое нажатие: аудио не получено. Предыдущий дубль, если он был, остался на проверке.');
@@ -162,7 +171,8 @@ export function useRecorder(enabled = true) {
       capture.current = next;
       setActive({ label: next.label, settings: next.settings, sampleRate: next.sampleRate });
       changePhase('ready');
-      setNotice('Микрофон включён. Подготовьте слово и нажмите «Готов к записи».');
+      if (dialogueRef.current) setStep('armed');
+      setNotice(dialogueRef.current ? 'Удерживайте кнопку или пробел. Отпускание отправит реплику.' : 'Микрофон включён. Подготовьте слово и нажмите «Готов к записи».');
       await refreshDevices();
     } catch (error) {
       if (attempt !== generation.current) return;
