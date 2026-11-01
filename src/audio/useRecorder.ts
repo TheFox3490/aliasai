@@ -34,7 +34,7 @@ function microphoneError(error: unknown) {
   return error instanceof Error ? error.message : 'Не удалось включить микрофон.';
 }
 
-export function useRecorder(enabled = true, dialogue?: { onCaptured: (take: Take) => void }) {
+export function useRecorder(enabled = true, dialogue?: { onCaptured: (take: Take) => void; onBeforeCapture?: () => void }) {
   const ptt = usePttKey();
   const dialogueRef = useRef(dialogue); dialogueRef.current = dialogue;
   const contextSnapshot = useRef<TakeContext | null>(null);
@@ -212,6 +212,7 @@ export function useRecorder(enabled = true, dialogue?: { onCaptured: (take: Take
   const begin = useCallback((inputOwner: string) => {
     const mic = capture.current;
     if (!enabled || document.querySelector('dialog[open]') || stepRef.current !== 'armed' || currentPhase.current !== 'ready' || owner.current || !mic) return;
+    dialogueRef.current?.onBeforeCapture?.();
     audio.current?.pause();
     const { limitSeconds, ...requested } = preferences;
     metadata.current = {

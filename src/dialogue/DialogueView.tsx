@@ -6,6 +6,7 @@ import { useRecorder } from '../audio/useRecorder';
 import type { Take } from '../audio/useRecorder';
 import { errorText } from '../catalog/useCatalog';
 import { PttKeySelect } from '../audio/PttKeySelect';
+import { VoiceMessage } from './VoiceMessage';
 
 const phases = { idle: 'Готов к разговору', saving: 'Сохранение аудио…', preparing: 'Подготовка и распознавание…', generating: 'Gemma готовит ответ…', judging: 'Ожидание судьи…' };
 const labels = { failed: 'Ошибка', cancelled: 'Остановлено', interrupted: 'Прервано при закрытии', blocked: 'Ход остановлен судьёй', pending: 'Обработка', completed: 'Готово' };
@@ -15,8 +16,8 @@ export function DialogueView() {
   const [status, setStatus] = useState<DialogueStatus>({ busy: false, dialogueId: null, turnId: null, phase: 'idle' });
   const [pending, setPending] = useState(false), [error, setError] = useState('');
   const current = useRef<Dialogue | null>(null), mounted = useRef(true), submitting = useRef(false), changing = useRef(false);
-  const list = useRef<HTMLDivElement>(null), player = useRef<HTMLAudioElement | null>(null), audioUrl = useRef('');
-  const playbackAttempt = useRef(0), refreshAttempt = useRef(0);
+  const list = useRef<HTMLDivElement>(null), playback = useRef<{ id: string; stop: () => void } | null>(null);
+  const refreshAttempt = useRef(0);
   const setCurrent = useCallback((value: Dialogue) => { current.current = value; setDialogue(value); setConfig(value.config); }, []);
   const busy = pending || status.busy;
 
@@ -40,7 +41,7 @@ export function DialogueView() {
       if (mounted.current) { setPending(false); void refresh().catch(err => setError(errorText(err))); }
     }
   }
-  const recorder = useRecorder(!!dialogue && !busy, { onCaptured: take => void send(take) });
+  const recorder = useRecorder(!!dialogue && !busy, { onCaptured: take => void send(take), onBeforeCapture: stopPlayback });
   const captureBusy = ['opening', 'recording', 'stopping'].includes(recorder.phase);
   useEffect(() => { if (recorder.phase === 'recording') stopPlayback(); }, [recorder.phase]);
 
@@ -62,17 +63,7 @@ export function DialogueView() {
   const last = dialogue?.turns.at(-1);
   useEffect(() => { if (list.current) list.current.scrollTop = list.current.scrollHeight; }, [dialogue?.id, dialogue?.count, last?.status, last?.transcript]);
 
-  function stopPlayback() { playbackAttempt.current++; player.current?.pause(); player.current = null; if (audioUrl.current) URL.revokeObjectURL(audioUrl.current); audioUrl.current = ''; }
-  async function play(turnId: string) {
-    if (!dialogue || captureBusy) return;
-    stopPlayback(); const id = dialogue.id, attempt = playbackAttempt.current;
-    try {
-      const bytes = await window.aliasAI.readDialogueAudio(id, turnId);
-      if (!mounted.current || attempt !== playbackAttempt.current || id !== current.current?.id) return;
-      audioUrl.current = URL.createObjectURL(new Blob([new Uint8Array(bytes).buffer], { type: 'audio/wav' }));
-      player.current = new Audio(audioUrl.current); await player.current.play();
-    } catch (err) { setError(errorText(err)); }
-  }
+  function stopPlayback() { playback.current?.stop(); playback.current = null; }
   async function change(id?: string) {
     if (changing.current || captureBusy) return;
     changing.current = true; setPending(true); stopPlayback(); setError('');
@@ -140,11 +131,16 @@ export function DialogueView() {
         {!dialogue?.count && <div className="dialogue-empty"><p>Можно объяснять слова, задавать вопросы и уточнять ответы.</p><p className="mt-2 text-xs">{dialogue ? `Включите микрофон и удерживайте кнопку или ${recorder.pttKeyLabel}.` : 'Выберите режим слева и нажмите «Новый диалог».'}</p></div>}
         {dialogue?.turns.map(turn => <article className="dialogue-turn" key={turn.id} data-turn-status={turn.status}>
           <div className="dialogue-user">
-            <div className="flex items-center gap-3 text-xs text-stone-500"><b>Вы · {turn.durationSeconds.toFixed(1)} с</b><button className="text-teal-800 hover:underline" disabled={captureBusy} onClick={() => void play(turn.id)}>Прослушать</button></div>
-            {dialogue.config.mode === 'asr' ? <p className="dialogue-text">{turn.transcript || (turn.status === 'pending' ? 'Распознавание…' : 'Речь не распознана')}</p> : <><p className="dialogue-text">Аудиореплика</p>{turn.transcript && <details><summary>ASR для судьи · не передаётся Gemma</summary><p className="dialogue-text">{turn.transcript}</p></details>}</>}
+            <b className="text-xs text-stone-500">Вы</b>
+            <VoiceMessage id={`${dialogue.id}:${turn.id}:user`} label="Голосовое сообщение пользователя" duration={turn.durationSeconds}
+              loadAudio={() => window.aliasAI.readDialogueAudio(dialogue.id, turn.id)} blocked={captureBusy} playback={playback} />
+            {turn.transcript && <details className="dialogue-transcript"><summary>{dialogue.config.mode === 'audio' ? 'ASR для судьи · не передаётся Gemma' : 'Распознанный текст ASR'}</summary><p className="dialogue-text">{turn.transcript}</p></details>}
             <p className="dialogue-turn-meta">{turn.judge?.reason || (turn.status === 'pending' ? 'Ожидание судьи' : 'Судейство не выполнено')} · {labels[turn.status]}</p>
           </div>
-          {turn.status === 'completed' && <div className="dialogue-assistant"><b className="text-xs text-teal-800">Gemma</b><p className="dialogue-text">{turn.reply}</p><p className="dialogue-turn-meta">Озвучка отключена · {((turn.timing.totalMs ?? 0) / 1000).toFixed(1)} с целиком · генерация {((turn.timing.generationMs ?? 0) / 1000).toFixed(1)} с</p></div>}
+          {turn.status === 'completed' && <div className="dialogue-assistant"><b className="text-xs text-teal-800">Gemma</b>
+            <VoiceMessage id={`${dialogue.id}:${turn.id}:assistant`} label="Голосовой ответ Gemma" duration={0} blocked={captureBusy} playback={playback} unavailableText="Озвучка пока отключена" />
+            <details className="dialogue-transcript" data-reply-text><summary>Текст ответа</summary><p className="dialogue-text">{turn.reply}</p></details>
+            <p className="dialogue-turn-meta">{((turn.timing.totalMs ?? 0) / 1000).toFixed(1)} с целиком · генерация {((turn.timing.generationMs ?? 0) / 1000).toFixed(1)} с</p></div>}
           {turn.error && <p role="status" className="text-xs text-red-700">{turn.error}</p>}
         </article>)}
       </div>

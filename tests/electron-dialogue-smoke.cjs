@@ -1,5 +1,5 @@
 // Real Electron IPC, capture and SQLite; deterministic adapters exercise UI lifecycle.
-const {app}=require('electron');
+const {app,ipcMain}=require('electron');
 const {writeFileSync,readFileSync}=require('node:fs');
 const path=require('node:path'),assert=require('node:assert/strict');
 const profile=process.argv[2],stage=process.argv[3];
@@ -8,6 +8,7 @@ app.commandLine.appendSwitch('use-fake-device-for-media-stream');
 app.commandLine.appendSwitch('use-file-for-fake-audio-capture',path.join(profile,'input.wav'));
 const moduleUnderTest=require('../dist-electron/electron/dialogue.cjs');
 const calls=[];let delay=40,allowed=true;
+let audioDelay=0,audioFailures=0,dialogueStore;
 const result=text=>({text,modelLoadMs:1,inferenceMs:2,coldModel:false,environment:{fixture:true},segments:[]});
 const OriginalController=moduleUnderTest.ConversationController;
 moduleUnderTest.ConversationController=class extends OriginalController {
@@ -15,6 +16,7 @@ moduleUnderTest.ConversationController=class extends OriginalController {
     asr:()=>({transcribe:async()=>result('Привет, меня зовут Анна.'),dispose(){}}),
     chat:()=>{let timer,reject;return {chat:input=>{calls.push(input);return new Promise((a,b)=>{reject=b;timer=setTimeout(()=>a(result('Привет, Анна! Можем поговорить.')),delay);});},dispose(){clearTimeout(timer);reject?.(Error('Fixture cancelled'));}};}
   },{evaluate:async()=>({allow:allowed,status:allowed?'skipped':'checked',reason:allowed?'Судья отключён — пропущено без проверки.':'Тестовое нарушение'})});
+    dialogueStore=store;
     if(stage==='restart') { const latest=store.list()[0]; if(latest){const turn=store.get(latest.id).turns.find(t=>t.status==='completed');turn.environment.promptVersion='ru-dialogue-v1';store.update(turn);} }
   }
 };
@@ -28,6 +30,8 @@ async function snapshot(name){await sleep(100);const layout=await js(`(()=>{cons
 app.on('browser-window-created',(_event,window)=>{win=window;win.webContents.once('did-finish-load',()=>run().catch(error=>{console.error(error);app.exit(1);}));});
 async function run(){
   await waitFor(`document.querySelector('[role="tab"]')`);await click('Диалог');await waitFor(`document.querySelector('.dialogue-workspace')`);
+  ipcMain.removeHandler('dialogue:audio');
+  ipcMain.handle('dialogue:audio',async(_event,id,turnId)=>{if(audioDelay)await sleep(audioDelay);if(audioFailures){audioFailures--;throw Error('Fixture audio unavailable');}return(await dialogueStore.audio(id,turnId)).bytes;});
   await js(`window.__pttKeys=[];window.addEventListener('keydown',e=>window.__pttKeys.push({code:e.code,key:e.key,location:e.location,ctrl:e.ctrlKey,alt:e.altKey,shift:e.shiftKey}),true)`);
   if(stage==='restart'){
     const state=JSON.parse(readFileSync(path.join(profile,'state.json'),'utf8'));
@@ -39,12 +43,15 @@ async function run(){
     assert.equal(await js(`document.body.innerText.includes('Включить микрофон')`),true);
     assert.equal(await js(`document.querySelector('[aria-label="Клавиша разговора"]').value`),'F8');
     assert.equal(await js(`document.body.innerText.includes('Начните новый диалог, чтобы старые ответы не влияли на игру')`),true);
+    assert.equal(await js(`document.querySelector('[data-reply-text]').open`),false);
+    assert.equal(await js(`document.querySelector('.dialogue-user audio').hasAttribute('src')`),false,'Audio is lazy after restart');
     await snapshot('restart');console.info('PASS: dialogue history, failures and selected mode survive real restart; microphone stays off');app.quit();return;
   }
   await choose('Вход диалога','asr');await click('Новый диалог');await waitFor(`document.querySelector('[data-dialogue-id]').dataset.dialogueId`);
   const asrId=await js(`document.querySelector('[data-dialogue-id]').dataset.dialogueId`);
   assert.equal(await js(`document.querySelector('[aria-label="Клавиша разговора"]').value`),'ControlRight');
   await click('Включить микрофон');await waitFor(`!document.querySelector('[data-ptt]').disabled`);
+  await waitFor(`document.querySelector('[aria-label="Уровень микрофона диалога"]').value>.02`);
   await js(`Array.from(document.querySelectorAll('button')).find(b=>b.textContent.trim()==='Выключить микрофон').focus()`);
   await press(true);await waitFor(`document.querySelectorAll('[data-turn-status="completed"]').length===1 && !document.querySelector('[data-ptt]').disabled`);
   assert.equal(await js(`document.querySelector('[aria-label="Микрофон диалога"]').disabled`),true,'Right Ctrl must not activate the focused microphone button');
@@ -64,12 +71,48 @@ async function run(){
   await press();await waitFor(`document.querySelectorAll('[data-turn-status="completed"]').length===2 && !document.querySelector('[data-ptt]').disabled`);
   assert.equal(calls[1].messages.length,4);assert.equal(calls[1].messages.at(-1).content,'Привет, меня зовут Анна.');
   assert.equal((await js('window.aliasAI.listRecordings()')).total,0);
+  // Voice controls use the real captured WAV, media clock and decoder.
+  assert.equal(await js(`document.querySelector('[data-reply-text]').open`),false);
+  assert.equal(await js(`document.querySelector('[data-reply-text] p').checkVisibility()`),false);
+  assert.equal(await js(`document.querySelector('.dialogue-assistant .voice-play').disabled`),true,'No fabricated TTS audio');
+  await js(`document.querySelector('[data-reply-text] summary').click()`);
+  assert.ok(await js(`document.querySelector('[data-reply-text] p').checkVisibility()`));
+  await js(`document.querySelector('[data-reply-text] summary').click()`);
+  await js(`document.querySelector('.dialogue-user .voice-play').click()`);
+  await waitFor(`!document.querySelector('.dialogue-user audio').paused && document.querySelector('.dialogue-user audio').currentTime>0`);
+  await js(`document.querySelector('.dialogue-user .voice-play').click()`);
+  await waitFor(`document.querySelector('.dialogue-user audio').paused`);
+  await js(`window.__voiceNode=document.querySelector('.dialogue-user audio');window.__voiceSrc=window.__voiceNode.src;{const e=document.querySelector('.dialogue-user .voice-seek');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(e,String(window.__voiceNode.duration/2));e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));}`);
+  await waitFor(`Math.abs(document.querySelector('.dialogue-user audio').currentTime-document.querySelector('.dialogue-user audio').duration/2)<.06`);
+  await sleep(750);assert.equal(await js(`document.querySelector('.dialogue-user audio')===window.__voiceNode && window.__voiceNode.src===window.__voiceSrc`),true,'Polling must not replace/reload the player');
+  assert.equal(await js(`Math.abs(window.__voiceNode.currentTime-window.__voiceNode.duration/2)<.06`),true,'Polling must preserve the seek position');
+  await js(`document.querySelector('.dialogue-user .voice-restart').click()`);
+  await waitFor(`!document.querySelector('.dialogue-user audio').paused && document.querySelector('.dialogue-user audio').currentTime<.3`);
+  await js(`document.querySelectorAll('.dialogue-user .voice-play')[1].click()`);
+  await waitFor(`!document.querySelectorAll('.dialogue-user audio')[1].paused`);
+  assert.equal(await js(`document.querySelector('.dialogue-user audio').paused`),true,'Only one voice plays');
+  await ptt('keyDown');await waitFor(`document.querySelector('[data-ptt]').textContent.includes('Идёт запись')`);
+  assert.equal(await js(`Array.from(document.querySelectorAll('.voice-message audio')).every(a=>a.paused)`),true,'PTT stops playback before capturing');
+  await ptt('keyUp');await waitFor(`!document.querySelector('[data-ptt]').disabled && document.body.innerText.includes('Слишком короткое')`);
+  assert.equal((await js(`window.aliasAI.getDialogue(${JSON.stringify(asrId)})`)).count,2);
+  console.info('PASS: voice play/pause/seek/replay, exclusive playback, PTT stop, stable polling and collapsed model text');
   await snapshot('asr-desktop');
+  await js(`document.querySelector('.dialogue-user .voice-play').click()`);await waitFor(`!document.querySelector('.dialogue-user audio').paused`);
   await choose('Вход диалога','audio');await click('Новый диалог');await waitFor(`document.querySelector('[data-dialogue-id]').dataset.dialogueId!==${JSON.stringify(asrId)}`);
+  assert.equal(await js(`window.__voiceNode.paused`),true,'Changing dialogue stops and unmounts old playback');
   const audioId=await js(`document.querySelector('[data-dialogue-id]').dataset.dialogueId`);
   await press();await waitFor(`document.querySelectorAll('[data-turn-status="completed"]').length===1 && !document.querySelector('[data-ptt]').disabled`);
   assert.equal(calls.at(-1).messages.length,2);assert.equal(calls.at(-1).messages.at(-1).content[0].type,'input_audio');assert.ok(!JSON.stringify(calls.at(-1).messages).includes('Анна'));
   assert.ok(await js(`document.body.innerText.includes('ASR для судьи')`));
+  // An error is retryable; a late load after PTT cannot start playing by itself.
+  audioFailures=1;await js(`document.querySelector('.dialogue-user .voice-play').click()`);
+  await waitFor(`document.body.innerText.includes('Не удалось открыть аудио')`);
+  audioDelay=450;await js(`document.querySelector('.dialogue-user .voice-play').click()`);
+  await ptt('keyDown');await waitFor(`document.querySelector('[data-ptt]').textContent.includes('Идёт запись')`);await ptt('keyUp');
+  await sleep(550);assert.equal(await js(`Array.from(document.querySelectorAll('.voice-message audio')).every(a=>a.paused)`),true);
+  await waitFor(`!document.querySelector('[data-ptt]').disabled`);audioDelay=0;
+  await js(`document.querySelector('.dialogue-user .voice-play').click()`);await waitFor(`!document.querySelector('.dialogue-user audio').paused`);await js(`document.querySelector('.dialogue-user .voice-play').click()`);
+  assert.equal(await js(`document.querySelectorAll('.voice-error').length`),0,'Retry clears audio error');
   await js(`document.querySelector('.dialogue-turn summary').focus()`);
   const expanded=await js(`document.querySelector('.dialogue-turn details').open`);
   win.webContents.sendInputEvent({type:'keyDown',keyCode:'Space'});win.webContents.sendInputEvent({type:'keyUp',keyCode:'Space'});await sleep(80);
