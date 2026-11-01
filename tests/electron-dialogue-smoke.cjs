@@ -14,7 +14,9 @@ moduleUnderTest.ConversationController=class extends OriginalController {
   constructor(store,root){super(store,root,{
     asr:()=>({transcribe:async()=>result('Привет, меня зовут Анна.'),dispose(){}}),
     chat:()=>{let timer,reject;return {chat:input=>{calls.push(input);return new Promise((a,b)=>{reject=b;timer=setTimeout(()=>a(result('Привет, Анна! Можем поговорить.')),delay);});},dispose(){clearTimeout(timer);reject?.(Error('Fixture cancelled'));}};}
-  },{evaluate:async()=>({allow:allowed,status:allowed?'skipped':'checked',reason:allowed?'Судья отключён — пропущено без проверки.':'Тестовое нарушение'})});}
+  },{evaluate:async()=>({allow:allowed,status:allowed?'skipped':'checked',reason:allowed?'Судья отключён — пропущено без проверки.':'Тестовое нарушение'})});
+    if(stage==='restart') { const latest=store.list()[0]; if(latest){const turn=store.get(latest.id).turns.find(t=>t.status==='completed');turn.environment.promptVersion='ru-dialogue-v1';store.update(turn);} }
+  }
 };
 let win;const sleep=ms=>new Promise(r=>setTimeout(r,ms)),js=code=>win.webContents.executeJavaScript(code,true);
 async function waitFor(code,timeout=15000){const until=Date.now()+timeout;while(Date.now()<until){if(await js(`Boolean(${code})`))return;await sleep(40);}throw Error(`Timeout: ${code}\n${await js('JSON.stringify(window.__pttKeys)')}\n${await js('document.body.innerText')}`);}
@@ -36,6 +38,7 @@ async function run(){
     assert.equal(await js(`document.querySelector('[aria-label="Микрофон диалога"]').disabled`),false);
     assert.equal(await js(`document.body.innerText.includes('Включить микрофон')`),true);
     assert.equal(await js(`document.querySelector('[aria-label="Клавиша разговора"]').value`),'F8');
+    assert.equal(await js(`document.body.innerText.includes('Начните новый диалог, чтобы старые ответы не влияли на игру')`),true);
     await snapshot('restart');console.info('PASS: dialogue history, failures and selected mode survive real restart; microphone stays off');app.quit();return;
   }
   await choose('Вход диалога','asr');await click('Новый диалог');await waitFor(`document.querySelector('[data-dialogue-id]').dataset.dialogueId`);

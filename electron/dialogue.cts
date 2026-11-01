@@ -3,7 +3,7 @@ import { PythonAsrEngine } from './asr.cjs';
 import { LlamaServerEngine } from './llama.cjs';
 import type { AsrResult } from '../shared/asr.js';
 import type { ChatMessage, DialogueAsr, DialogueConfig, DialogueSend, DialogueStatus, DialogueTurn, JudgeDecision } from '../shared/dialogue.js';
-import { dialogueContextTurns, dialoguePrompt } from '../shared/dialogue.js';
+import { dialogueContextTurns, dialoguePrompt, dialoguePromptVersion } from '../shared/dialogue.js';
 import { DialogueStore } from './dialogue-store.cjs';
 import { captureAudioIssue } from '../shared/wav.js';
 
@@ -52,7 +52,7 @@ export class ConversationController {
       const configKey = JSON.stringify(config);
       if (configKey !== this.residentConfig) { this.release(); this.residentConfig = configKey; }
       const source = await this.store.audio(dialogue.id, turn.id); signal.throwIfAborted();
-      turn.environment = { sourceSha256: source.sha256, prompt: dialoguePrompt, promptVersion: 'ru-dialogue-v1', config };
+      turn.environment = { sourceSha256: source.sha256, prompt: dialoguePrompt, promptVersion: dialoguePromptVersion, config };
       this.store.update(turn);
       const history = dialogue.turns.filter(item => item.status === 'completed').slice(-dialogueContextTurns);
       const messages: ChatMessage[] = [{ role: 'system', content: dialoguePrompt }];

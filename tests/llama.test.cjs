@@ -89,7 +89,8 @@ test('dialogue API accepts multi-turn text/audio history on a dedicated engine; 
   try {
     await assert.rejects(engine.transcribe(input, () => {}), /отдельный API/);
     const result = await engine.chat({ ...input, messages }, () => {});
-    assert.match(result.text, /Анна/); assert.equal(result.environment.promptVersion, 'ru-dialogue-v1');
+    assert.match(result.text, /Анна/); assert.equal(result.environment.promptVersion, 'custom-dialogue');
+    assert.match(result.environment.systemPromptSha256, /^[a-f0-9]{64}$/);
     assert.equal(result.environment.effectiveRequestSettings.maxTokens, 512);
     assert.equal(children.length, 1);
   } finally { engine.dispose(); await exited(children[0]); }

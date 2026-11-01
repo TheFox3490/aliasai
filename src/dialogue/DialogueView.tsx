@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Dialogue, DialogueConfig, DialogueStatus, DialogueSummary } from '../../shared/dialogue';
-import { defaultDialogueConfig, dialogueContextTurns } from '../../shared/dialogue';
+import { defaultDialogueConfig, dialogueContextTurns, dialoguePromptVersion } from '../../shared/dialogue';
 import { asrModels } from '../../shared/asr';
 import { useRecorder } from '../audio/useRecorder';
 import type { Take } from '../audio/useRecorder';
@@ -86,6 +86,8 @@ export function DialogueView() {
   async function cancel() { try { await window.aliasAI.cancelDialogue(); await refresh(); } catch (err) { setError(errorText(err)); } }
   const micLocked = recorder.phase !== 'off';
   const ready = recorder.phase === 'ready' && !!dialogue && !busy;
+  const previousPromptInContext = dialogue?.turns.filter(turn => turn.status === 'completed').slice(-dialogueContextTurns)
+    .some(turn => turn.environment.promptVersion !== dialoguePromptVersion);
 
   return <section className="dialogue-workspace" aria-label="Голосовой диалог" data-dialogue-id={dialogue?.id ?? ''}>
     <aside className="dialogue-settings">
@@ -131,7 +133,9 @@ export function DialogueView() {
       <p className="text-xs text-stone-500">Озвучка отключена.<br />Судья пропускает без проверки.</p>
     </aside>
     <div className="dialogue-main">
-      <div className="dialogue-heading"><h2 className="text-sm font-semibold">Свободный диалог</h2><span className="text-xs text-stone-500">{!dialogue ? 'Выберите режим и начните разговор' : dialogue.config.mode === 'audio' ? 'Gemma слышит исходное аудио' : 'Gemma читает результат ASR'}</span></div>
+      <div className="dialogue-heading"><h2 className="text-sm font-semibold">Свободный диалог</h2><span className="text-xs text-stone-500">{!dialogue ? 'Выберите режим и начните разговор' : dialogue.config.mode === 'audio' ? 'Gemma слышит исходное аудио' : 'Gemma читает результат ASR'}</span>
+        {previousPromptInContext && <p className="w-full text-xs text-amber-800" role="status">Обновлён собеседник. Начните новый диалог, чтобы старые ответы не влияли на игру.</p>}
+      </div>
       <div className="dialogue-messages" ref={list} tabIndex={0} aria-label="История диалога">
         {!dialogue?.count && <div className="dialogue-empty"><p>Можно объяснять слова, задавать вопросы и уточнять ответы.</p><p className="mt-2 text-xs">{dialogue ? `Включите микрофон и удерживайте кнопку или ${recorder.pttKeyLabel}.` : 'Выберите режим слева и нажмите «Новый диалог».'}</p></div>}
         {dialogue?.turns.map(turn => <article className="dialogue-turn" key={turn.id} data-turn-status={turn.status}>

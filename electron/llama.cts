@@ -9,6 +9,7 @@ import type { AsrResult, AsrStatus, GemmaConfig, GemmaModel } from '../shared/as
 import type { AsrEngine } from './asr.cjs';
 import { inspectWav } from '../shared/wav.js';
 import type { ChatMessage } from '../shared/dialogue.js';
+import { dialoguePrompt, dialoguePromptVersion } from '../shared/dialogue.js';
 
 type Manifest = { repository: string; revision?: string; version?: string; directory?: string; server?: string; files: Record<string, { bytes: number; sha256: string }> };
 export const gemmaPrompt = 'Дословно расшифруй русскую речь на аудиозаписи. Сохрани повторы, оговорки и слова-паразиты. Не пересказывай, не исправляй речь и не добавляй пояснения. Выведи только расшифровку.';
@@ -159,7 +160,7 @@ export class LlamaServerEngine implements AsrEngine {
         if (this.dialogueBackend) this.environment = { ...this.environment,
           runtimeLockSha256: hashFileText(path.join(this.root, this.dialogueBackend === 'vulkan' ? 'ml/llama-vulkan-runtime-lock.json' : 'ml/llama-runtime-lock.json')),
           effectiveComputeType: this.dialogueBackend === 'vulkan' ? 'Vulkan0 GGUF + Vulkan0 BF16 mmproj (requested)' : 'CPU GGUF + CPU BF16 mmproj',
-          dialogueBackend: this.dialogueBackend, promptVersion: 'ru-dialogue-v1' };
+          dialogueBackend: this.dialogueBackend, promptVersion: 'custom-dialogue' };
       }
       const signal = this.controller!.signal; signal.throwIfAborted(); phase('recognizing');
       const body = input.messages ? { ...gemmaRequest(config, audio), messages: input.messages, max_tokens: 512 } : gemmaRequest(config, audio);
@@ -167,7 +168,10 @@ export class LlamaServerEngine implements AsrEngine {
       const parsed = parseGemmaResponse(response);
       if (response.timings?.cache_n > 0 || response.usage?.prompt_tokens_details?.cached_tokens > 0) throw new Error('Gemma повторно использовала кэш промпта; такой прогон не сравнивается с полным replay.');
       return { text: parsed.text, modelLoadMs: loadMs, inferenceMs: elapsed, coldModel: cold, segments: [],
-        environment: { ...this.environment, serverTimings: response.timings, usage: response.usage, reasoningCharacters: parsed.reasoningCharacters,
+        environment: { ...this.environment,
+          ...(input.messages ? { promptVersion: input.messages[0]?.role === 'system' && input.messages[0].content === dialoguePrompt ? dialoguePromptVersion : 'custom-dialogue',
+            systemPromptSha256: createHash('sha256').update(JSON.stringify(input.messages.filter(message => message.role === 'system'))).digest('hex') } : {}),
+          serverTimings: response.timings, usage: response.usage, reasoningCharacters: parsed.reasoningCharacters,
           finishReason: response.choices[0].finish_reason, effectiveRequestSettings: { temperature: 1, topP: .95, topK: 64, minP: .05, seed: 42, maxTokens: input.messages ? 512 : 4096, cachePrompt: false, reasoningFormat: 'deepseek' } } };
     } finally { this.busy = false; }
   }
