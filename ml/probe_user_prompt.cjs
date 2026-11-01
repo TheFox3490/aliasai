@@ -3,7 +3,8 @@
 const fs = require('node:fs'), path = require('node:path'), crypto = require('node:crypto');
 const assert = require('node:assert/strict');
 const { LlamaServerEngine } = require('../dist-electron/electron/llama.cjs');
-const { dialoguePrompt, dialoguePromptVersion, dialogueContextTurns } = require('../dist-electron/shared/dialogue.js');
+const { dialoguePrompt, dialoguePromptVersion } = require('../dist-electron/shared/dialogue.js');
+const dialogueContextTurns = 6; // Frozen historical protocol; new comparison uses full history.
 const { inspectWav } = require('../dist-electron/shared/wav.js');
 const root = path.resolve(__dirname, '..'), sha = value => crypto.createHash('sha256').update(value).digest('hex');
 const directory = path.join(root, 'artifacts', `user-prompt-${Date.now()}`);

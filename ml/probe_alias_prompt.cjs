@@ -3,7 +3,8 @@ const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypt
 const assert=require('node:assert/strict');
 const {DatabaseSync}=require('node:sqlite');
 const {LlamaServerEngine}=require('../dist-electron/electron/llama.cjs');
-const {dialoguePrompt,dialoguePromptVersion,dialogueContextTurns}=require('../dist-electron/shared/dialogue.js');
+const {dialoguePrompt,dialoguePromptVersion}=require('../dist-electron/shared/dialogue.js');
+const dialogueContextTurns=6; // Frozen historical protocol, not the application's current history policy.
 const {encodeWav,inspectWav}=require('../dist-electron/shared/wav.js');
 const root=path.resolve(__dirname,'..'),sha=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');
 const directory=path.join(root,'artifacts',`alias-prompt-${Date.now()}`);fs.mkdirSync(directory,{recursive:true});

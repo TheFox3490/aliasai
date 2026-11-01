@@ -11,6 +11,8 @@ export interface DialogueTurn {
   judge: JudgeDecision | null; tts: 'disabled' | null;
   timing: { totalMs?: number; asrMs?: number; modelLoadMs?: number; generationMs?: number };
   environment: Record<string, unknown>;
+  failure?: { kind: 'context' | 'generation' | 'timeout' | 'processing'; details: string };
+  tokens?: { input: number; output: number; limit: number };
 }
 export interface DialogueSummary { id: string; createdAt: string; config: DialogueConfig; count: number }
 export interface Dialogue extends DialogueSummary { turns: DialogueTurn[] }
@@ -20,7 +22,8 @@ export interface DialogueStatus {
 }
 export interface DialogueSend { dialogueId: string; wav: Uint8Array; metadata: RecordingMetadata }
 export type ChatMessage = { role: 'system' | 'assistant' | 'user'; content: string | { type: 'input_audio'; input_audio: { data: string; format: 'wav' } }[] };
-export const dialogueContextTurns = 6;
+export const dialogueContextSize = 65536;
+export const dialogueMaxReplyTokens = 512;
 export const dialoguePromptVersion = 'ru-alias-dialogue-v2';
 export const dialoguePrompt = [
   'Ты — русскоязычный собеседник. С человеком можно свободно разговаривать и играть в Alias.',

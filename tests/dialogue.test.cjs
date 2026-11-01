@@ -5,7 +5,8 @@ const { randomUUID } = require('node:crypto');
 const { DialogueStore } = require('../dist-electron/electron/dialogue-store.cjs');
 const { ConversationController, NullJudge } = require('../dist-electron/electron/dialogue.cjs');
 const { encodeWav } = require('../dist-electron/shared/wav.js');
-const { defaultDialogueConfig, dialogueContextTurns } = require('../dist-electron/shared/dialogue.js');
+const { defaultDialogueConfig } = require('../dist-electron/shared/dialogue.js');
+const { GemmaGenerationError } = require('../dist-electron/electron/llama.cjs');
 const root = path.resolve(__dirname, '..');
 const deferred = () => { let resolve, reject; const promise = new Promise((a,b) => {resolve=a;reject=b}); return {promise,resolve,reject}; };
 const result = text => ({text,modelLoadMs:2,inferenceMs:3,coldModel:false,environment:{fixture:true},segments:[]});
@@ -81,14 +82,43 @@ test('cancel and timeout are terminal; late recognition cannot overwrite them; c
   }
 });
 
-test('history window uses complete pairs; a new dialogue has no old audio, text or hidden game data',async()=>{
-  const f=await fixture('asr');
+test('all completed pairs survive beyond six turns in both input modes; new dialogue is isolated',async()=>{
+ for (const mode of ['asr','audio']) {
+  let count=0; const f=await fixture(mode,{recognize:async()=>result(`Подсказка ${++count}`)});
   try {
-    for(let i=0;i<dialogueContextTurns+2;i++) await f.controller.send(request(f.dialogue.id));
-    assert.equal(f.calls.at(-1).messages.length,2+dialogueContextTurns*2);
+    for(let i=0;i<10;i++) await f.controller.send(request(f.dialogue.id));
+    assert.equal(f.calls.at(-1).messages.length,20);
+    assert.equal(f.store.get(f.dialogue.id).turns.at(-1).environment.contextTurnIds.length,9);
+    if(mode==='asr') assert.equal(f.calls.at(-1).messages[1].content,'Подсказка 1');
+    else assert.equal(f.calls.at(-1).messages[1].content[0].type,'input_audio');
     const next=f.store.create({...defaultDialogueConfig,mode:'asr'});await f.controller.send(request(next.id));
-    assert.equal(f.calls.at(-1).messages.length,2);assert.equal(f.store.get(f.dialogue.id).count,8);
+    assert.equal(f.calls.at(-1).messages.length,2);assert.equal(f.store.get(f.dialogue.id).count,10);
   } finally {await f.close();}
+ }
+});
+
+test('generation/context errors preserve WAV and details across restart, do not publish replies or enter later history',async()=>{
+ for (const kind of ['generation','context']) {
+  let fail=false;const f=await fixture('audio',{generate:async()=>{if(fail)throw new GemmaGenerationError(kind,'Native diagnostic');return result('Успешный ответ')}});
+  try {
+    await f.controller.send(request(f.dialogue.id));fail=true;
+    await f.controller.send(request(f.dialogue.id));
+    const failed=f.store.get(f.dialogue.id).turns[1];assert.equal(failed.status,'failed');assert.equal(failed.reply,'');
+    assert.equal(failed.failure.kind,kind);assert.equal(failed.failure.details,'Native diagnostic');assert.match(failed.error,/сохранен/);
+    assert.ok((await f.store.audio(f.dialogue.id,failed.id)).bytes.length>0);assert.equal(f.tts.length,1);
+    fail=false;await f.controller.send(request(f.dialogue.id));assert.equal(f.calls.at(-1).messages.length,4);
+    assert.equal(f.controller.status().busy,false);
+    const reopened=await DialogueStore.open(f.dir);assert.equal(reopened.get(f.dialogue.id).turns[1].failure.kind,kind);reopened.close();
+  } finally {await f.close();}
+ }
+});
+
+test('store accepts more than 200 turns instead of imposing an arbitrary context limit',async()=>{
+ const f=await fixture();try {
+  const first=await f.store.add(request(f.dialogue.id));first.status='failed';f.store.update(first);
+  for(let i=1;i<200;i++) { const id=randomUUID();f.store.db.prepare('INSERT INTO turns VALUES (?,?,?)').run(id,f.dialogue.id,JSON.stringify({...first,id})); }
+  const added=await f.store.add(request(f.dialogue.id));assert.ok(added.id);assert.equal(f.store.get(f.dialogue.id).count,201);
+ } finally {await f.close();}
 });
 
 test('WAV hash is immutable, invalid capture/config/IDs are rejected; unfinished turns recover on restart',async()=>{

@@ -18,6 +18,11 @@ http.createServer(async (req, res) => {
         assert.equal(input.messages[0].role, 'system'); assert.ok(input.messages.length >= 2);
         assert.equal(input.max_tokens, 512); assert.equal(input.cache_prompt, false);
         if (process.env.FAKE_LLAMA_STALL === '1') return;
+        if (process.env.FAKE_LLAMA_EXIT === '1') { process.exit(9); return; }
+        if (process.env.FAKE_LLAMA_CHAT_ERROR) {
+          res.statusCode=process.env.FAKE_LLAMA_CHAT_ERROR==='context'?400:500;
+          res.end(JSON.stringify({error:{type:process.env.FAKE_LLAMA_CHAT_ERROR==='context'?'exceed_context_size_error':'server_error',message:'Fixture failure'}}));return;
+        }
         res.setHeader('Content-Type', 'application/json');
         res.end(JSON.stringify({ choices: [{ finish_reason: 'stop', message: { content: 'Анна, твой любимый цвет — зелёный.' } }], timings: { cache_n: 0 } })); return;
       }

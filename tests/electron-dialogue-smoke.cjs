@@ -7,14 +7,15 @@ app.setPath('userData',profile);
 app.commandLine.appendSwitch('use-fake-device-for-media-stream');
 app.commandLine.appendSwitch('use-file-for-fake-audio-capture',path.join(profile,'input.wav'));
 const moduleUnderTest=require('../dist-electron/electron/dialogue.cjs');
-const calls=[];let delay=40,allowed=true;
+const calls=[];let delay=40,allowed=true,failureKind=null;
+const {GemmaGenerationError}=require('../dist-electron/electron/llama.cjs');
 let audioDelay=0,audioFailures=0,dialogueStore;
-const result=text=>({text,modelLoadMs:1,inferenceMs:2,coldModel:false,environment:{fixture:true},segments:[]});
+const result=text=>({text,modelLoadMs:1,inferenceMs:2,coldModel:false,environment:{fixture:true,usage:{prompt_tokens:100,completion_tokens:20}},segments:[]});
 const OriginalController=moduleUnderTest.ConversationController;
 moduleUnderTest.ConversationController=class extends OriginalController {
   constructor(store,root){super(store,root,{
     asr:()=>({transcribe:async()=>result('Привет, меня зовут Анна.'),dispose(){}}),
-    chat:()=>{let timer,reject;return {chat:input=>{calls.push(input);return new Promise((a,b)=>{reject=b;timer=setTimeout(()=>a(result('Привет, Анна! Можем поговорить.')),delay);});},dispose(){clearTimeout(timer);reject?.(Error('Fixture cancelled'));}};}
+    chat:()=>{let timer,reject;return {chat:input=>{calls.push(input);return new Promise((a,b)=>{reject=b;timer=setTimeout(()=>failureKind?b(new GemmaGenerationError(failureKind,'Native diagnostic')):a(result('Привет, Анна! Можем поговорить.')),delay);});},dispose(){clearTimeout(timer);reject?.(Error('Fixture cancelled'));}};}
   },{evaluate:async()=>({allow:allowed,status:allowed?'skipped':'checked',reason:allowed?'Судья отключён — пропущено без проверки.':'Тестовое нарушение'})});
     dialogueStore=store;
     if(stage==='restart') { const latest=store.list()[0]; if(latest){const turn=store.get(latest.id).turns.find(t=>t.status==='completed');turn.environment.promptVersion='ru-dialogue-v1';store.update(turn);} }
@@ -37,7 +38,9 @@ async function run(){
     const state=JSON.parse(readFileSync(path.join(profile,'state.json'),'utf8'));
     await waitFor(`document.querySelector('[data-dialogue-id]').dataset.dialogueId===${JSON.stringify(state.audioId)}`);
     const restored=await js(`window.aliasAI.getDialogue(${JSON.stringify(state.audioId)})`);
-    assert.deepEqual(restored.turns.map(x=>x.status),['completed','completed','blocked','cancelled']);
+    assert.deepEqual(restored.turns.map(x=>x.status),['completed','completed','blocked','cancelled',...Array(5).fill('completed'),'failed','failed','completed']);
+    assert.deepEqual(restored.turns.filter(x=>x.failure).map(x=>x.failure.kind),['generation','context']);
+    assert.equal(await js(`document.querySelectorAll('[data-dialogue-error]').length`),2);
     assert.equal(await js(`document.querySelector('.dialogue-assistant').textContent.includes('Привет, Анна!')`),true);
     assert.equal(await js(`document.querySelector('[aria-label="Микрофон диалога"]').disabled`),false);
     assert.equal(await js(`document.body.innerText.includes('Включить микрофон')`),true);
@@ -45,7 +48,9 @@ async function run(){
     assert.equal(await js(`document.body.innerText.includes('Начните новый диалог, чтобы старые ответы не влияли на игру')`),true);
     assert.equal(await js(`document.querySelector('[data-reply-text]').open`),false);
     assert.equal(await js(`document.querySelector('.dialogue-user audio').hasAttribute('src')`),false,'Audio is lazy after restart');
-    await snapshot('restart');console.info('PASS: dialogue history, failures and selected mode survive real restart; microphone stays off');app.quit();return;
+    await snapshot('restart');
+    await js(`document.querySelector('[data-dialogue-error="context"]').scrollIntoView({block:'center'})`);await snapshot('restart-context-error');
+    console.info('PASS: dialogue history, failures and selected mode survive real restart; microphone stays off');app.quit();return;
   }
   await choose('Вход диалога','asr');await click('Новый диалог');await waitFor(`document.querySelector('[data-dialogue-id]').dataset.dialogueId`);
   const asrId=await js(`document.querySelector('[data-dialogue-id]').dataset.dialogueId`);
@@ -131,6 +136,18 @@ async function run(){
   const count=await js(`window.aliasAI.getDialogue(${JSON.stringify(audioId)}).then(x=>x.count)`);
   await js('document.activeElement?.blur()');await ptt('keyDown');await sleep(200);await js(`window.dispatchEvent(new Event('blur'))`);await ptt('keyUp');await sleep(200);
   assert.equal(await js(`window.aliasAI.getDialogue(${JSON.stringify(audioId)}).then(x=>x.count)`),count,'blur must not auto-send a partial recording');
+  delay=40;allowed=true;
+  for(let i=0;i<5;i++) {await press();await waitFor(`document.querySelectorAll('[data-turn-status="completed"]').length===${i+3} && !document.querySelector('[data-ptt]').disabled`);}
+  assert.equal(calls.at(-1).messages.length,14,'Seventh completed turn still includes all six prior pairs');
+  for(const kind of ['generation','context']) {
+    failureKind=kind;await press();await waitFor(`document.querySelector('[data-dialogue-error="${kind}"]') && !document.querySelector('[data-ptt]').disabled`);
+    assert.equal(await js(`document.querySelector('[data-dialogue-error="${kind}"]').getAttribute('role')`),'alert');
+    assert.ok(await js(`window.aliasAI.getDialogue(${JSON.stringify(audioId)}).then(async d=>(await window.aliasAI.readDialogueAudio(d.id,d.turns.at(-1).id)).length>0)`));
+  }
+  failureKind=null;await press();await waitFor(`document.querySelectorAll('[data-turn-status="completed"]').length===8 && !document.querySelector('[data-ptt]').disabled`);
+  assert.equal(calls.at(-1).messages.length,16,'Eighth completed turn retains first pair and excludes errors');
+  assert.equal(await js(`document.querySelector('.dialogue-controls').textContent.includes('без обрезки')`),true);
+  assert.equal(await js(`document.body.textContent.includes('Контекст запроса:')`),true);
   win.setContentSize(700,560);await snapshot('audio-compact');
   await click('Запись');await waitFor(`document.querySelector('[data-take-step]')`);assert.equal(await js(`document.querySelector('[aria-label="Клавиша разговора"]').value`),'F8');await click('Диалог');await waitFor(`document.querySelector('[data-dialogue-id]').dataset.dialogueId===${JSON.stringify(audioId)}`);
   writeFileSync(path.join(profile,'state.json'),JSON.stringify({asrId,audioId}));

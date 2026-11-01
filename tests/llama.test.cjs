@@ -5,7 +5,7 @@ const { spawn } = require('node:child_process');
 const { once } = require('node:events');
 const { randomUUID, createHash } = require('node:crypto');
 const path = require('node:path');
-const { LlamaServerEngine, gemmaConfiguration, gemmaPrompt, llamaArguments, gemmaRequest, parseGemmaResponse, verifyLlamaAssets } = require('../dist-electron/electron/llama.cjs');
+const { LlamaServerEngine, GemmaGenerationError, llamaHttpError, gemmaConfiguration, gemmaPrompt, llamaArguments, gemmaRequest, parseGemmaResponse, verifyLlamaAssets } = require('../dist-electron/electron/llama.cjs');
 const { encodeWav } = require('../dist-electron/shared/wav.js');
 const root = path.resolve(__dirname, '..');
 const manifests = { model: require('../ml/gemma-model-lock.json'), runtime: require('../ml/llama-runtime-lock.json') };
@@ -28,10 +28,28 @@ test('Gemma preserves the requested quant/context/sampling; Windows JSON is pass
   const args = llamaArguments('C:\\path with spaces', off, 12345, 'private-key');
   assert.equal(args[args.indexOf('--chat-template-kwargs') + 1], '{"enable_thinking":false}');
   assert.equal(args[args.indexOf('--host') + 1], '127.0.0.1'); assert.equal(args[args.indexOf('-ngl') + 1], '0');
+  assert.ok(args.includes('--no-context-shift'));
   assert.ok(!llamaArguments(root, on, 12345, 'key').includes('--chat-template-kwargs'));
   const request = gemmaRequest(off, Buffer.from('audio'));
   assert.deepEqual(request.messages, [{ role: 'user', content: [{ type: 'text', text: gemmaPrompt }, { type: 'input_audio', input_audio: { data: Buffer.from('audio').toString('base64'), format: 'wav' } }] }]);
   assert.equal(request.cache_prompt, false); assert.equal(request.seed, 42);
+});
+
+test('context exhaustion is distinguished from other native HTTP failures',()=>{
+ for(const body of ['{"error":{"type":"exceed_context_size_error","message":"request too large"}}','request (70000 tokens) exceeds the available context size (65536 tokens)']) {
+  const error=llamaHttpError(400,body);assert.ok(error instanceof GemmaGenerationError);assert.equal(error.kind,'context');assert.match(error.message,/переполнен/);assert.match(error.details,/HTTP 400/);
+ }
+ const other=llamaHttpError(503,'Server unavailable');assert.ok(!(other instanceof GemmaGenerationError));assert.match(other.message,/503/);
+});
+
+test('chat preserves typed context failure and reports HTTP/process generation crashes',async()=>{
+ const {input}=await source();
+ for(const env of [{FAKE_LLAMA_CHAT_ERROR:'context'},{FAKE_LLAMA_CHAT_ERROR:'generation'},{FAKE_LLAMA_EXIT:'1'}]) {
+  const children=[],engine=new LlamaServerEngine(root,'gemma4-e4b-no-thinking',platform(children,{FAKE_LLAMA_CHAT:'1',...env}),'cpu');
+  try {await assert.rejects(engine.chat({...input,messages:[{role:'system',content:'Тест'},{role:'user',content:'Привет'}]},()=>{}),error=>{
+    assert.ok(error instanceof GemmaGenerationError);assert.equal(error.kind,env.FAKE_LLAMA_CHAT_ERROR==='context'?'context':'generation');assert.ok(error.details);return true;
+  });} finally {engine.dispose();await exited(children[0]);}
+ }
 });
 
 test('only a completed final answer is scored; thoughts, truncated answers and tool calls cannot silently become a transcript', () => {

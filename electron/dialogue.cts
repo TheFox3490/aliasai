@@ -1,9 +1,9 @@
 import type { AsrEngine } from './asr.cjs';
 import { PythonAsrEngine } from './asr.cjs';
-import { LlamaServerEngine } from './llama.cjs';
+import { GemmaGenerationError, LlamaServerEngine } from './llama.cjs';
 import type { AsrResult } from '../shared/asr.js';
 import type { ChatMessage, DialogueAsr, DialogueConfig, DialogueSend, DialogueStatus, DialogueTurn, JudgeDecision } from '../shared/dialogue.js';
-import { dialogueContextTurns, dialoguePrompt, dialoguePromptVersion } from '../shared/dialogue.js';
+import { dialogueContextSize, dialoguePrompt, dialoguePromptVersion } from '../shared/dialogue.js';
 import { DialogueStore } from './dialogue-store.cjs';
 import { captureAudioIssue } from '../shared/wav.js';
 
@@ -21,6 +21,7 @@ interface ChatEngine {
   dispose(): void;
 }
 type Job = { dialogueId: string; turn: DialogueTurn | null; controller: AbortController; phase: DialogueStatus['phase']; done: Promise<void>; timer?: ReturnType<typeof setTimeout> };
+class DialogueTimeoutError extends Error {}
 
 export class ConversationController {
   private active: Job | null = null;
@@ -40,7 +41,7 @@ export class ConversationController {
     if (issue) throw new Error(issue);
     const job: Job = { dialogueId: dialogue.id, turn: null, controller: new AbortController(), phase: 'saving', done: Promise.resolve() };
     this.active = job;
-    job.timer = setTimeout(() => this.abort(new Error('Превышено время ожидания ответа (240 с).')), this.timeoutMs);
+    job.timer = setTimeout(() => this.abort(new DialogueTimeoutError(`Превышено время ожидания ответа (${this.timeoutMs / 1000} с). Запись и история сохранены.`)), this.timeoutMs);
     job.done = this.run(job, request).finally(() => { clearTimeout(job.timer); if (this.active === job) this.active = null; });
     return job.done;
   }
@@ -54,7 +55,7 @@ export class ConversationController {
       const source = await this.store.audio(dialogue.id, turn.id); signal.throwIfAborted();
       turn.environment = { sourceSha256: source.sha256, prompt: dialoguePrompt, promptVersion: dialoguePromptVersion, config };
       this.store.update(turn);
-      const history = dialogue.turns.filter(item => item.status === 'completed').slice(-dialogueContextTurns);
+      const history = dialogue.turns.filter(item => item.status === 'completed');
       const messages: ChatMessage[] = [{ role: 'system', content: dialoguePrompt }];
       for (const previous of history) {
         const content = config.mode === 'asr' ? previous.transcript : [{ type: 'input_audio' as const, input_audio: { data: (await this.store.audio(dialogue.id, previous.id)).bytes.toString('base64'), format: 'wav' as const } }];
@@ -62,6 +63,7 @@ export class ConversationController {
       }
       signal.throwIfAborted();
       turn.environment.contextTurnIds = history.map(item => item.id);
+      turn.environment.historyPolicy = 'all-completed-turns';
       job.phase = 'preparing';
       this.asr ??= this.factories.asr(config.asr);
       const input = { requestId: turn.id, audioPath: source.audioPath, sha256: source.sha256, threads: config.threads };
@@ -81,7 +83,8 @@ export class ConversationController {
       void judgement.catch(() => {});
       const generate = async () => {
         signal.throwIfAborted(); this.gemma ??= this.factories.chat(config); job.phase = 'generating';
-        return this.gemma.chat({ ...input, messages }, () => {});
+        try { return await this.gemma.chat({ ...input, messages }, () => {}); }
+        catch (error) { throw error instanceof GemmaGenerationError ? error : new GemmaGenerationError('generation', String(error instanceof Error ? error.message : error)); }
       };
       let result: AsrResult;
       if (config.mode === 'asr') {
@@ -101,6 +104,11 @@ export class ConversationController {
       signal.throwIfAborted();
       turn.reply = result.text; turn.timing.modelLoadMs = result.modelLoadMs; turn.timing.generationMs = result.inferenceMs;
       turn.environment.gemma = result.environment;
+      const usage = result.environment.usage as { prompt_tokens?: number; completion_tokens?: number } | undefined;
+      if (Number.isInteger(usage?.prompt_tokens) && Number.isInteger(usage?.completion_tokens)
+          && usage!.prompt_tokens! >= 0 && usage!.completion_tokens! >= 0) {
+        turn.tokens = { input: usage!.prompt_tokens!, output: usage!.completion_tokens!, limit: dialogueContextSize };
+      }
       turn.tts = await this.tts.speak(result.text, signal); signal.throwIfAborted(); turn.status = 'completed';
     } catch (error) {
       // Abort the sibling branch too; never publish its late result.
@@ -108,7 +116,10 @@ export class ConversationController {
       this.release();
       if (!job.turn) throw error;
       job.turn.reply = ''; job.turn.status = signal.reason === 'user' ? 'cancelled' : 'failed';
-      job.turn.error = signal.reason === 'user' ? 'Ответ остановлен.' : (signal.reason instanceof Error ? signal.reason.message : String(error));
+      const reason = signal.reason instanceof Error ? signal.reason : error;
+      job.turn.error = signal.reason === 'user' ? 'Ответ остановлен.' : (reason instanceof Error ? reason.message : String(reason));
+      if (signal.reason !== 'user') job.turn.failure = { kind: reason instanceof GemmaGenerationError ? reason.kind : reason instanceof DialogueTimeoutError ? 'timeout' : 'processing',
+        details: reason instanceof GemmaGenerationError ? reason.details : job.turn.error };
     } finally {
       if (job.turn) { job.turn.timing.totalMs = performance.now() - started; this.store.update(job.turn); }
     }

@@ -43,7 +43,6 @@ export class DialogueStore {
   }
   async add(request: DialogueSend): Promise<DialogueTurn> {
     const dialogue = this.get(request.dialogueId);
-    if (dialogue.count >= 200) throw new Error('В диалоге уже 200 ходов. Начните новый диалог.');
     const saved = await saveRecording(this.directory, request);
     const turn: DialogueTurn = { id: randomUUID(), createdAt: request.metadata.startedAt, status: 'pending', audioId: saved.id,
       durationSeconds: saved.durationSeconds, transcript: '', reply: '', error: '', judge: null, tts: null, timing: {},

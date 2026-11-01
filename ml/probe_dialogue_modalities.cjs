@@ -7,7 +7,8 @@ const crypto = require('node:crypto');
 const assert = require('node:assert/strict');
 const { DatabaseSync } = require('node:sqlite');
 const { LlamaServerEngine } = require('../dist-electron/electron/llama.cjs');
-const { dialoguePrompt, dialoguePromptVersion, dialogueContextTurns } = require('../dist-electron/shared/dialogue.js');
+const { dialoguePrompt, dialoguePromptVersion } = require('../dist-electron/shared/dialogue.js');
+const dialogueContextTurns = 6; // Frozen historical protocol.
 const { inspectWav } = require('../dist-electron/shared/wav.js');
 const root = path.resolve(__dirname, '..');
 const sha = bytes => crypto.createHash('sha256').update(bytes).digest('hex');

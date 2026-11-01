@@ -9,7 +9,22 @@ import type { AsrResult, AsrStatus, GemmaConfig, GemmaModel } from '../shared/as
 import type { AsrEngine } from './asr.cjs';
 import { inspectWav } from '../shared/wav.js';
 import type { ChatMessage } from '../shared/dialogue.js';
-import { dialoguePrompt, dialoguePromptVersion } from '../shared/dialogue.js';
+import { dialogueContextSize, dialogueMaxReplyTokens, dialoguePrompt, dialoguePromptVersion } from '../shared/dialogue.js';
+
+export class GemmaGenerationError extends Error {
+  constructor(readonly kind: 'context' | 'generation', readonly details: string) {
+    super(kind === 'context'
+      ? `Контекст диалога переполнен: лимит ${dialogueContextSize.toLocaleString('ru-RU')} токенов. История не сокращалась. Запись сохранена; начните новый диалог.`
+      : 'Не удалось получить завершённый ответ Gemma. Запись и история сохранены. Подробности доступны ниже.');
+    this.name = 'GemmaGenerationError';
+  }
+}
+
+export function llamaHttpError(status: number, body: string) {
+  const detail = `llama.cpp HTTP ${status}: ${body.slice(0, 700)}`;
+  return /exceed_context_size|context_length_exceeded|context.{0,80}(?:exceed|too (?:large|long)|overflow)|(?:exceed|too (?:large|long)).{0,80}context|too many tokens/i.test(body)
+    ? new GemmaGenerationError('context', detail) : new Error(detail);
+}
 
 type Manifest = { repository: string; revision?: string; version?: string; directory?: string; server?: string; files: Record<string, { bytes: number; sha256: string }> };
 export const gemmaPrompt = 'Дословно расшифруй русскую речь на аудиозаписи. Сохрани повторы, оговорки и слова-паразиты. Не пересказывай, не исправляй речь и не добавляй пояснения. Выведи только расшифровку.';
@@ -21,7 +36,7 @@ export function gemmaConfiguration(root: string, model: GemmaModel, threads: 4 |
   return { pipeline: 'gemma4-e4b-llama-cpu-v1', model, repository: 'unsloth/gemma-4-E4B-it-qat-GGUF', revision,
     device: 'cpu', computeType: 'mixed-gguf', quantization: 'UD-Q4_K_XL', projector: 'mmproj-BF16.gguf', cpuThreads: threads,
     language: 'ru', runtime: 'llama.cpp-b12032-win-cpu-x64', runtimeLockSha256: runtimeHash, modelLockSha256: modelHash,
-    contextSize: 65536, temperature: 1, topP: .95, topK: 64, minP: .05, seed: 42, maxTokens: 4096,
+    contextSize: dialogueContextSize, temperature: 1, topP: .95, topK: 64, minP: .05, seed: 42, maxTokens: 4096,
     enableThinking: model === 'gemma4-e4b-thinking', prompt: gemmaPrompt, promptVersion: 'ru-verbatim-v1',
     cachePrompt: false, parallel: 1, reasoningFormat: 'deepseek', timeoutMs };
 }
@@ -51,7 +66,7 @@ export function llamaArguments(root: string, config: GemmaConfig, port: number, 
   const args = ['-m', path.join(root, '.models/gemma-4-e4b-qat/gemma-4-E4B-it-qat-UD-Q4_K_XL.gguf'), '--mmproj', path.join(root, '.models/gemma-4-e4b-qat/mmproj-BF16.gguf'),
     '-c', String(config.contextSize), '--jinja', '--temp', '1.0', '--top-p', '0.95', '--top-k', '64',
     '--host', '127.0.0.1', '--port', String(port), '--api-key', key, '--threads', String(config.cpuThreads), '--parallel', '1',
-    '-ngl', '0', '--no-mmproj-offload', '--no-ui', '--no-cache-prompt'];
+    '-ngl', '0', '--no-mmproj-offload', '--no-ui', '--no-cache-prompt', '--no-context-shift'];
   if (!config.enableThinking) args.push('--chat-template-kwargs', JSON.stringify({ enable_thinking: false }));
   return args;
 }
@@ -97,7 +112,7 @@ export class LlamaServerEngine implements AsrEngine {
       headers: { Authorization: `Bearer ${this.key}`, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined, signal });
     const text = await response.text();
     if (text.length > 2_000_000) throw new Error('Слишком большой ответ llama.cpp.');
-    if (!response.ok) throw new Error(`llama.cpp HTTP ${response.status}: ${text.slice(0, 700)}`);
+    if (!response.ok) throw llamaHttpError(response.status, text);
     return JSON.parse(text);
   }
 
@@ -163,7 +178,7 @@ export class LlamaServerEngine implements AsrEngine {
           dialogueBackend: this.dialogueBackend, promptVersion: 'custom-dialogue' };
       }
       const signal = this.controller!.signal; signal.throwIfAborted(); phase('recognizing');
-      const body = input.messages ? { ...gemmaRequest(config, audio), messages: input.messages, max_tokens: 512 } : gemmaRequest(config, audio);
+      const body = input.messages ? { ...gemmaRequest(config, audio), messages: input.messages, max_tokens: dialogueMaxReplyTokens } : gemmaRequest(config, audio);
       const start = performance.now(), response = await this.request('/v1/chat/completions', signal, body), elapsed = performance.now() - start;
       const parsed = parseGemmaResponse(response);
       if (response.timings?.cache_n > 0 || response.usage?.prompt_tokens_details?.cached_tokens > 0) throw new Error('Gemma повторно использовала кэш промпта; такой прогон не сравнивается с полным replay.');
@@ -172,17 +187,21 @@ export class LlamaServerEngine implements AsrEngine {
           ...(input.messages ? { promptVersion: input.messages[0]?.role === 'system' && input.messages[0].content === dialoguePrompt ? dialoguePromptVersion : 'custom-dialogue',
             systemPromptSha256: createHash('sha256').update(JSON.stringify(input.messages.filter(message => message.role === 'system'))).digest('hex') } : {}),
           serverTimings: response.timings, usage: response.usage, reasoningCharacters: parsed.reasoningCharacters,
-          finishReason: response.choices[0].finish_reason, effectiveRequestSettings: { temperature: 1, topP: .95, topK: 64, minP: .05, seed: 42, maxTokens: input.messages ? 512 : 4096, cachePrompt: false, reasoningFormat: 'deepseek' } } };
+          finishReason: response.choices[0].finish_reason, effectiveRequestSettings: { temperature: 1, topP: .95, topK: 64, minP: .05, seed: 42, maxTokens: input.messages ? dialogueMaxReplyTokens : 4096, cachePrompt: false, reasoningFormat: 'deepseek', contextShift: false } } };
     } finally { this.busy = false; }
   }
 
   async chat(input: { requestId: string; audioPath: string; sha256: string; threads: 4 | 8; messages: ChatMessage[] }, phase: (value: AsrStatus['phase']) => void) {
     if (this.dialogueBackend === undefined) throw new Error('Этот экземпляр Gemma предназначен для транскрипции.');
-    const result = await this.transcribe(input, phase).catch((error: Error) => {
-      throw new Error(error.message.replaceAll('частичная расшифровка не принята', 'частичный ответ не добавлен в диалог').replaceAll('расшифровка Gemma', 'реплика Gemma'));
-    });
-    if (!result.text) throw new Error('Gemma вернула пустой ответ.');
-    return result;
+    try {
+      const result = await this.transcribe(input, phase);
+      if (!result.text) throw new Error('Gemma вернула пустой ответ.');
+      return result;
+    } catch (error) {
+      if (error instanceof GemmaGenerationError) throw error;
+      throw new GemmaGenerationError('generation', (error instanceof Error ? error.message : String(error))
+        .replaceAll('частичная расшифровка не принята', 'частичный ответ не добавлен в диалог').replaceAll('расшифровка Gemma', 'реплика Gemma'));
+    }
   }
 
   private stopServer() { this.controller?.abort(new Error('Процесс Gemma остановлен.')); this.controller = null; const child = this.child; this.child = null; child?.kill(); this.threads = null; }

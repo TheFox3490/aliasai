@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Dialogue, DialogueConfig, DialogueStatus, DialogueSummary } from '../../shared/dialogue';
-import { defaultDialogueConfig, dialogueContextTurns, dialoguePromptVersion } from '../../shared/dialogue';
+import { defaultDialogueConfig, dialogueContextSize, dialoguePromptVersion } from '../../shared/dialogue';
 import { asrModels } from '../../shared/asr';
 import { useRecorder } from '../audio/useRecorder';
 import type { Take } from '../audio/useRecorder';
@@ -77,7 +77,7 @@ export function DialogueView() {
   async function cancel() { try { await window.aliasAI.cancelDialogue(); await refresh(); } catch (err) { setError(errorText(err)); } }
   const micLocked = recorder.phase !== 'off';
   const ready = recorder.phase === 'ready' && !!dialogue && !busy;
-  const previousPromptInContext = dialogue?.turns.filter(turn => turn.status === 'completed').slice(-dialogueContextTurns)
+  const previousPromptInContext = dialogue?.turns.filter(turn => turn.status === 'completed')
     .some(turn => turn.environment.promptVersion !== dialoguePromptVersion);
 
   return <section className="dialogue-workspace" aria-label="Голосовой диалог" data-dialogue-id={dialogue?.id ?? ''}>
@@ -141,7 +141,12 @@ export function DialogueView() {
             <VoiceMessage id={`${dialogue.id}:${turn.id}:assistant`} label="Голосовой ответ Gemma" duration={0} blocked={captureBusy} playback={playback} unavailableText="Озвучка пока отключена" />
             <details className="dialogue-transcript" data-reply-text><summary>Текст ответа</summary><p className="dialogue-text">{turn.reply}</p></details>
             <p className="dialogue-turn-meta">{((turn.timing.totalMs ?? 0) / 1000).toFixed(1)} с целиком · генерация {((turn.timing.generationMs ?? 0) / 1000).toFixed(1)} с</p></div>}
-          {turn.error && <p role="status" className="text-xs text-red-700">{turn.error}</p>}
+          {turn.tokens && <p className="text-[10px] text-stone-500">Контекст запроса: {turn.tokens.input.toLocaleString('ru-RU')} вход + {turn.tokens.output.toLocaleString('ru-RU')} ответ / {turn.tokens.limit.toLocaleString('ru-RU')} токенов.</p>}
+          {turn.error && <div role={turn.status === 'failed' ? 'alert' : 'status'} className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-800" data-dialogue-error={turn.failure?.kind}>
+            {turn.failure && <b className="block mb-1">{({ context: 'Контекст переполнен', generation: 'Ошибка генерации', timeout: 'Ответ не получен вовремя', processing: 'Ошибка обработки реплики' })[turn.failure.kind]}</b>}
+            <p>{turn.error}</p>
+            {turn.failure?.details && turn.failure.details !== turn.error && <details className="mt-1"><summary>Подробности ошибки</summary><p className="whitespace-pre-wrap break-words mt-1">{turn.failure.details}</p></details>}
+          </div>}
         </article>)}
       </div>
       <div className="dialogue-controls">
@@ -153,7 +158,7 @@ export function DialogueView() {
           {recorder.phase === 'recording' ? 'Идёт запись · отпустите, чтобы отправить' : busy ? phases[status.phase] === phases.idle ? 'Обработка реплики…' : phases[status.phase] : 'Удерживайте, чтобы говорить'}<span className="ptt-key">{recorder.pttKeyLabel}</span>
         </button>
         <p className={`dialogue-notice ${error ? 'text-red-700' : 'text-stone-500'}`} role="status">{error || recorder.notice}</p>
-        <p className="text-[10px] text-stone-400">В контексте последние {dialogueContextTurns} завершённых ходов. Вся история и WAV сохраняются локально. Прерванные ходы в контекст не входят.</p>
+        <p className="text-[10px] text-stone-400">В контексте вся завершённая история диалога, без обрезки. Лимит модели — {dialogueContextSize.toLocaleString('ru-RU')} токенов. Ошибки и прерванные ходы в контекст не входят; история и WAV сохраняются.</p>
       </div>
     </div>
   </section>;
