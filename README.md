@@ -8,12 +8,14 @@ Desktop-приложение для сравнения качества восп
 
 - Electron + React + Vite + TypeScript + Tailwind CSS.
 - Захват звука в Electron/Chromium; исходное аудио — PCM/WAV.
-- Отдельный Python-процесс для сменных ML-пайплайнов.
+- Отдельные ML-процессы: Python для ASR, нативный llama-server для Gemma.
 - SQLite для метаданных и результатов, WAV-файлы отдельно.
 
 ASR — faster-whisper small и GigaAM v3 CTC ONNX на CPU/INT8,
-Qwen3-ASR-0.6B через Transformers/PyTorch на CPU/FP32. Инструменты упаковки
-ещё выбираются. Локальный ML-процесс общается с Electron через JSONL stdin/stdout.
+Qwen3-ASR-0.6B через Transformers/PyTorch на CPU/FP32; прямой аудиовход Gemma4 E4B
+через llama.cpp CPU и выбранный пользователем Unsloth QAT UD-Q4_K_XL.
+Инструменты упаковки ещё выбираются. Python общается через JSONL stdin/stdout,
+llama-server — через локальный HTTP; процессами управляет Electron.
 Реализованы захват звука, выбор микрофона, WAV, воспроизведение и каталог SQLite
 с сессиями сбора, корзиной, редактированием эталонных расшифровок, ASR-черновиками,
 пакетными прогонами и отчётами WER/CER.
@@ -122,7 +124,8 @@ HTTP-загрузку Hugging Face (`HF_HUB_DISABLE_XET=1`). Проверка TL
 ## Распознавание в каталоге
 
 1. В «Каталоге» выберите запись и переключите редактор с «Эталон» на **ASR**.
-2. Выберите **Whisper small**, **GigaAM v3 CTC** или **Qwen3-ASR 0.6B** и нажмите **«Распознать»**.
+2. Выберите модель (Whisper, GigaAM, Qwen3-ASR или один из двух режимов Gemma)
+   и нажмите **«Распознать»**.
    По умолчанию 8 потоков CPU; доступны также 4.
 3. ASR-черновик, параметры, версии, сегменты, контрольная сумма исходника и время
    сохраняются в отдельной истории. Ручной эталон не изменяется.
@@ -207,6 +210,47 @@ runtime lock (с нормализацией CRLF/LF).
 ```powershell
 uv run --frozen python ml/benchmark.py --recordings-dir "$env:APPDATA\aliasai\recordings" --threads 4 8 --repeats 2
 ```
+
+## Gemma4 E4B с прямым аудиовходом
+
+Electron запускает отдельный **`llama-server.exe`**, а не Python-привязку.
+Скрытая консоль, CPU, один слот, случайный порт на127.0.0.1 и временный API-ключ.
+Веса и сервер загружаются только при подготовке:
+
+```powershell
+.\.venv\Scripts\python.exe ml\prepare_gemma.py
+.\.venv\Scripts\python.exe ml\prepare_llama.py
+```
+
+`ml/gemma-model-lock.json` фиксирует [Unsloth Gemma4 E4B QAT GGUF](https://huggingface.co/unsloth/gemma-4-E4B-it-qat-GGUF)
+ревизии8c5a9e4fd5482e2be20fe0bf013b4c262a8f4265: UD-Q4_K_XL и mmproj-BF16,
+вместе5,21ГБ. `ml/llama-runtime-lock.json` фиксирует официальный Windows CPU
+buildb12032 (commitdde879bc4), SHA опубликованного ZIP и всех EXE/DLL.
+Файлы остаются в игнорируемых `.models` и `.runtime`; перед холодным запуском
+проверяются размеры и SHA-256. Python нужен для подготовки весов, инференс нативный.
+
+Оба профиля сохраняют заданные пользователем параметры: context65536, `--jinja`,
+temperature1.0/top_p0.95/top_k64. «Без мышления» добавляет
+`--chat-template-kwargs '{"enable_thinking":false}'` отдельным argv-аргументом,
+«мышление вкл.» не передаёт этот флаг. Реальный шаблон проверяется через сервер
+перед первым запросом. Включённое мышление разрешает рассуждения, но модель
+может сразу выдать расшифровку без reasoning_content.
+
+Дополнительно: seed42 для фиксированного сравнения,4/8 CPU-потоков, max_tokens4096,
+без кэша промпта. Сохранён min_p0.05 — фактический default этого build; параметры
+не заменены на greedy. Шаблон, версия prompt, конфиги и SHA manifest сохраняются
+в истории. Режимы мышления имеют отдельные конфиги/«Последние попытки».
+
+На `/v1/chat/completions` отправляются только исходный PCM/WAV и постоянная
+просьба о дословной русской расшифровке. Карточка, эталон, сессия и условия
+в запрос не попадают. Обработку аудио выполняет нативный libmtmd llama.cpp.
+`reasoning_format=deepseek` отделяет рассуждения от финального текста: в метрики
+попадает только финал, время и токены учитывают полный запрос. Неполный ответ
+или неразобранные маркеры мышления дают ошибку, частичный текст не оценивается.
+Отмена/тайм-аут180с/смена модели/закрытие завершают принадлежащий приложению сервер.
+
+В этой версии llama.cpp аудиоподдержка помечена экспериментальной: измеряем
+именно этот runtime+квант, а не предельное качество исходной Gemma в других runtime.
 
 ## Каталог и эталонная расшифровка
 
@@ -333,8 +377,8 @@ Whisper и GigaAM можно оценивать на тех же WAV и преж
 уже выполнено: на этих20 WAV WER5,84% против6,47%, прогретая медиана0,77с против4,35с.
 Добавлена и [сравнена третья модель Qwen3-ASR](docs/research/2026-10-31-three-asr-comparison.md):
 общий WER6,78%, с музыкой3,58%, warm median10,94с в официальном CPU FP32-варианте.
-Это предварительная выборка одного говорящего. Следующий предложенный этап —
-модель с прямым аудиовходом на тех же источниках; конкретная модель ещё не выбрана.
+Это предварительная выборка одного говорящего. Для следующего сравнения подключена
+Gemma4 E4B с прямым аудиовходом и двумя отдельными режимами мышления.
 
 ## Команды и проверки
 
@@ -350,6 +394,7 @@ npm.cmd run test:catalog-smoke
 npm.cmd run test:asr-smoke
 npm.cmd run test:gigaam-smoke
 npm.cmd run test:qwen-smoke
+npm.cmd run test:gemma-smoke
 npm.cmd run test:workflow-smoke
 npm.cmd run test:take-smoke
 npm.cmd run test:session-smoke
@@ -359,7 +404,7 @@ npm.cmd run test:session-smoke
 при изменении исходников пока не настроено. Это запуск из исходников;
 автономный установщик с Python и весами — отдельный следующий этап.
 
-`test` запускает 28 проверок PCM/WAV, AudioWorklet, SQLite-каталога, ASR и оценки:
+`test` запускает 35 проверок PCM/WAV, AudioWorklet, SQLite-каталога, ASR и оценки:
 перенос старых файлов, повторное открытие, неизменность источников, поиск,
 фильтры, версии разметки и откат неудачного сохранения. `test:audio-smoke`
 открывает отдельный Electron с синтетическим микрофоном и отдельным профилем
@@ -395,6 +440,13 @@ Python, сменой Qwen→Whisper→Qwen, неизменностью этал�
 Дополнительные две проверки границы worker (SHA, формат/длительность WAV,
 повреждённый manifest) без моделей: `.\.venv\Scripts\python.exe tests/worker_common_test.py`.
 
+`test:gemma-smoke` использует изолированные копии активного WAV и отдельный профиль
+`artifacts/gemma-smoke-*`: настоящая Gemma cold/warm, отмена, SHA-ошибка, защита
+эталонов, Gemma→Whisper→Gemma→Gemma с мышлением, model-specific latest, минимальное
+окно и второй процесс Electron для проверки истории. Нужны Gemma/runtime/Whisper.
+Unit-тесты native HTTP boundary обходятся без весов: отдельный fixture-процесс
+проверяет авторизацию, WAV-транспорт, разбор финала и отмену до/после spawn.
+
 `test:workflow-smoke` проверяет сессию/слово до PTT, автосохранение без постоянной
 кнопки, корзину/восстановление, последовательный пакет настоящей Whisper на двух
 копиях короткого WAV, защиту от параллельного ASR/удаления, снимок эталона,
@@ -426,6 +478,7 @@ Cancel/Escape, валидацию, сохранение текущего сло�
 - `src/catalog/AsrView.tsx`, `useAsr.ts` — ASR-черновик, управление и история.
 - `electron/catalog.cts` — SQLite, перенос WAV/JSON, чтение по ID и контроль SHA-256.
 - `electron/asr.cts`, `ml/asr_worker.py` — управление worker и CPU-инференс.
+- `electron/llama.cts` — управляемый llama-server и два аудиопрофиля Gemma.
 - `pyproject.toml`, `uv.lock`, `ml/model-lock.json` — воспроизводимое окружение и веса.
 - `shared/` — типы границы процессов.
 - `scripts/` — запуск Electron из Node.js.

@@ -59,6 +59,24 @@ test('Qwen FP32 runtime is separate, model selection is explicit, and stale runt
   } finally {manager.dispose();catalog.close();}
 });
 
+test('Gemma modes replace the native engine and reject changed model/runtime manifests', async () => {
+  const { catalog, sample } = await fixture(); const created = [], disposed = []; let corrupt = ''; let manager;
+  manager = new AsrManager(catalog, root, model => {
+    created.push(model); return { transcribe: async input => {
+      const config = manager.configuration(input.threads, model);
+      return { ...result(), environment: { modelRevision: config.revision, runtimeLockSha256: corrupt === 'runtime' ? 'bad' : config.runtimeLockSha256, modelLockSha256: corrupt === 'model' ? 'bad' : config.modelLockSha256 } };
+    }, dispose() { disposed.push(model); } };
+  });
+  try {
+    for (const model of ['gemma4-e4b-no-thinking', 'gemma4-e4b-no-thinking', 'gemma4-e4b-thinking']) {
+      const run = await manager.transcribe(sample.id, 8, model); assert.equal(run.status, 'succeeded'); assert.equal(run.config.enableThinking, model === 'gemma4-e4b-thinking');
+    }
+    assert.deepEqual(created, ['gemma4-e4b-no-thinking', 'gemma4-e4b-thinking']); assert.deepEqual(disposed, ['gemma4-e4b-no-thinking']);
+    for (const kind of ['runtime', 'model']) { corrupt = kind; const bad = await manager.transcribe(sample.id, 8, 'gemma4-e4b-thinking'); assert.equal(bad.status, 'failed'); assert.match(bad.error, /Файлы Gemma/); }
+    assert.equal(catalog.get(sample.id).referenceText, '');
+  } finally { manager.dispose(); catalog.close(); }
+});
+
 test('ASR runs are separate from verified references; only audio identity/settings reach the resident worker', async () => {
   const { catalog, sample } = await fixture();
   catalog.update({ id: sample.id, expectedRevision: 0, word: 'Секретный ответ', conditions: 'Шум', referenceText: 'Ручной эталон', referenceStatus: 'verified' });

@@ -1,13 +1,14 @@
 # AliasAI — передача контекста
 
-Обновлено: 31 октября 2026 года (Europe/Saratov).
+Обновлено: 1 ноября 2026 года (Europe/Saratov).
 
 Документ сохраняет обсуждение и результат перехода из WSL в Windows-native среду.
 Требования пользователя, утверждённый стек, предложения ассистента и незакрытые
 вопросы разделены. Реализованы выбор микрофона, PTT, WAV, воспроизведение,
 SQLite-каталог, редактор эталона и локальные CPU-ASR faster-whisper small INT8
 и GigaAM v3 CTC ONNX INT8, Qwen3-ASR-0.6B CPU FP32 в отдельном окружении,
-выбор модели и пакетное сравнение на20 WAV.
+выбор модели и пакетное сравнение на20 WAV. Подключена Gemma4 E4B QAT
+UD-Q4_K_XL через управляемый нативный llama-server CPU, два режима мышления.
 Не создавать другой чат автоматически.
 
 ## 1. Задача и приоритеты пользователя
@@ -955,17 +956,79 @@ Audit после завершения подтвердил неизменнос�
 (21 активная),2 сессии,89 runs,5 reports. Proof: `artifacts/qwen-userdata-before.json`
 и `after.json` (не Git). README обновлён, задача фиксируется отдельным коммитом.
 
+### 7.14. Gemma4 E4B Unsloth QAT и нативный llama-server — 2026-11-01
+
+Пользователь задал конкретный запуск: `unsloth/gemma-4-E4B-it-qat-GGUF:UD-Q4_K_XL`,
+context65536, jinja, temp1.0/top_p0.95/top_k64. Без мышления — startup kwargs
+`{"enable_thinking":false}`, с мышлением — отсутствие этого флага. Это утверждённый
+выбор пользователя; преимущество качества этого кванта над Google Q4_0 отдельно
+не проверялось. Выбран отдельный нативный EXE, не llama-cpp-python: Electron
+управляет процессом и обращается по loopback HTTP. Python ASR остаются прежними.
+
+- `ml/prepare_gemma.py` и `ml/gemma-model-lock.json`: revision
+  8c5a9e4fd5482e2be20fe0bf013b4c262a8f4265,4215695776байт main GGUF +991552320байт
+  mmproj-BF16, вместе5207248096байт. SHA закреплены в lock. Веса уже скачаны.
+- `ml/prepare_llama.py` / `ml/llama-runtime-lock.json`: официальный GitHub CPU
+  Windows x64 buildb12032 (0.8.0-dev, commitdde879bc4, Clang20.1.8), ZIP24,58МБ,
+  SHA опубликованного архива и51EXE/DLL. `.runtime/llama-b12032` игнорируется Git.
+  GitHub `/releases/latest` указывал на semanticv0.8.0 без assets, поэтому выбрана
+  настоящая releaseb12032 из списка. Не подменять её непроверенным latest.
+- `electron/llama.cts`: проверка SHA обоих GGUF и runtime перед cold load,
+  снимка WAV/monoPCM16≤20с;4/8CPU threads,ngl0/no-mmproj-offload,parallel1,
+  host127.0.0.1/свободный порт/случайный ключ/no-ui. Смена модели/потоков,
+  отмена/тайм-аут180с/закрытие завершают только свой child. Отмена до spawn
+  проверяется после async read/hash/port, не допускает позднего запуска.
+- Оба профиля сохраняют пользовательские65536/T1/p.95/k64. Дополнительно seed42,
+  max_tokens4096, cache_prompt=false. min_p0.05 — сохранённый default этого build,
+  записан явно и проверяется через /props; не заменён молча на0. /apply-template
+  проверяет фактическое наличие thinking-prefix в соответствии с режимом.
+- В HTTP запросе только исходный base64WAV и постоянный ru-verbatim-v1 prompt
+  о дословной расшифровке с оговорками/повторами. Карточка/эталон/условия/сессия
+  не передаются. Нативная аудиообработка libmtmd; Python preprocessing нет.
+  reasoning_format=deepseek отделяет мысли; только final content оценивается,
+  reasoningCharacters/все токены/тайминги сохраняются. finish_reason!=stop,
+  необработанные маркеры, tool calls, неожиданный prompt cache дают ошибку.
+  При включённом мышлении модель вправе сразу отвечать без reasoning_content.
+- Два AsrModel/config: gemma4-e4b-no-thinking и gemma4-e4b-thinking. Отдельные
+  histories/latest по полному config; prompt/runtime/modelmanifest hashes в identity.
+  Старые Whisper/Giga/Qwen config JSON и schema3 не менялись. Параметры/precision
+  в UI для Gemma — UD-Q4_K_XL, не INT8/FP32. Подготовительный статус теперь
+  «Подготовка модели», без ложного «Запуск Python» для native engine.
+- Build/typecheck и35Node-тестов прошли. Новые проверки покрывают argv JSON,
+  неизменность параметров/аудиотранспорт, final/reasoning/partial границы,
+  отдельный настоящий HTTP fixture-child, warm reuse, отмену до spawn и в HTTP,
+  SHA, guards manifest, latest между режимами и restart.
+- Реальный `test:gemma-smoke` прошёл: `artifacts/gemma-smoke-1793527705030`.
+  Оба режима, cold/warm UTF8, cancel/hash failure, защита эталонов/явная draft-copy,
+  Gemma→Whisper→Gemma→thinking, latest, минимальное окно и настоящий второй
+  Electron. Оба PNG просмотрены, общей прокрутки нет. Warm21,56с на9,05с WAV,
+  cold34,13с; смена модели после Whisper дала43,15с всего (hash/load включены).
+  Первичная отдельная read-only проба на9,35с API тоже прошла в обоих режимах:
+  HTTP~21–24с, старт~7–8с. Мышление разрешено/шаблон проверен, на этой пробе
+  reasoning_content был пуст. Это не означает принудительно выключенный thinking.
+- llama.cpp помечает audio experimental с возможным снижением качества;
+  выводы относятся к данному runtime+кванту, не к пределу оригинальной модели.
+  Приложение обновлено после проверки prepare-stage/микрофонoff/нет pendingtake.
+  До обновления audit:28WAV(21active),2sessions,89runs,5reports.
+  `artifacts/gemma-userdata-before.json` хранит старые строки и SHA WAV/JSON.
+  Начат new-пакет именно20старых IDs/refs/revisions/SHA из Whisper087d1329…,
+  extra20с draft без сессии не включён. Первый Gemma report
+  187c45a2-2e3c-463c-9b01-8e2c6ca9375c (без мышления). Полное сравнение продолжается;
+  не выдавать промежуточные метрики за результат20/20.
+
 ## 8. Предложенное продолжение
 
 1. Три ASR (Whisper/GigaAM/Qwen3-ASR-0.6B) уже подключены и сравнены на20 WAV
    (см.7.13). Приоритет Qwen перед Omni был уточнён пользователем и выполнен.
-   Следующий шаг — выбор модели с прямым аудиовходом и способа запуска;
-   Gemma4 E4B была предложена, но ещё не утверждена для реализации.
+   Gemma4 E4B утверждена пользователем и подключена через нативный llama-server
+   с выбранным Unsloth QAT UD-Q4_K_XL и двумя режимами мышления (7.14).
+   Завершить сравнение на прежних20источниках и audit, сохранить исследовательскую
+   заметку. Не смешивать результаты thinking/no-thinking и не менять refs под модель.
    Вариант Qwen1.7B/ускорение CPU Qwen потребовали бы отдельного исследования,
    не считать их уже подключёнными. Baseline всех трёх сохраняются. Дополнительные
    говорящие/контролируемый шум расширят набор позже.
 2. Уточнить серверный транспорт и спорные игровые правила перед их реализацией.
-   Локальный ASR использует stdio; модели следующих сравнений ещё не утверждены.
+   Python ASR используют stdio; Gemma — локальный HTTP к управляемому EXE.
 3. Рано проверить Windows-дистрибутив на машине без Python и Node.js.
 4. При необходимости добавить автоматическое распознавание после PTT;
    основной исследовательский приоритет — качество восприятия речи ASR против Omni.

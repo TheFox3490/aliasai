@@ -1,0 +1,14 @@
+{
+  "repository": "unsloth/gemma-4-E4B-it-qat-GGUF",
+  "revision": "8c5a9e4fd5482e2be20fe0bf013b4c262a8f4265",
+  "files": {
+    "gemma-4-E4B-it-qat-UD-Q4_K_XL.gguf": {
+      "bytes": 4215695776,
+      "sha256": "df0fd4ee07072c607c29a0a1cb4f98918426cca12f45a2776bdd6ee6d09a4de3"
+    },
+    "mmproj-BF16.gguf": {
+      "bytes": 991552320,
+      "sha256": "7c9bafa27f82d658eda805c1d82ef62bb0368e1ff75f64f77de58ad318beaaf9"
+    }
+  }
+}

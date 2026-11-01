@@ -5,10 +5,11 @@ import path from 'node:path';
 import os from 'node:os';
 import { createHash } from 'node:crypto';
 import type { RecordingCatalog } from './catalog.cjs';
-import { isAsrModel } from '../shared/asr.js';
+import { isAsrModel, isGemmaModel } from '../shared/asr.js';
+import { gemmaConfiguration, LlamaServerEngine } from './llama.cjs';
 import type { AsrConfig, AsrModel, AsrResult, AsrRun, AsrStatus } from '../shared/asr.js';
 
-const engineFiles: Record<AsrModel, { venv: string; directory: string; file: string; worker: string; lock: string }> = {
+const engineFiles: Record<Exclude<AsrModel, import('../shared/asr.js').GemmaModel>, { venv: string; directory: string; file: string; worker: string; lock: string }> = {
   'whisper-small': { venv: '.venv', directory: '.models/faster-whisper-small', file: 'model.bin', worker: 'ml/asr_worker.py', lock: 'ml/model-lock.json' },
   'gigaam-v3-ctc': { venv: '.venv', directory: '.models/gigaam-v3-ctc-int8', file: 'v3_ctc.int8.onnx', worker: 'ml/gigaam_worker.py', lock: 'ml/gigaam-model-lock.json' },
   'qwen3-asr-0.6b': { venv: 'ml/qwen/.venv', directory: '.models/qwen3-asr-0.6b', file: 'model.safetensors', worker: 'ml/qwen_worker.py', lock: 'ml/qwen-model-lock.json' },
@@ -24,7 +25,7 @@ export class PythonAsrEngine implements AsrEngine {
   private ready: Promise<void> | null = null;
   private pending: { id: string; resolve: (value: AsrResult) => void; reject: (error: Error) => void; phase: (value: AsrStatus['phase']) => void } | null = null;
   private rejectReady: ((error: Error) => void) | null = null;
-  constructor(private root: string, private model: AsrModel = 'whisper-small') {}
+  constructor(private root: string, private model: Exclude<AsrModel, import('../shared/asr.js').GemmaModel> = 'whisper-small') {}
 
   private start() {
     if (this.ready) return this.ready;
@@ -103,13 +104,14 @@ export class AsrManager {
   private active: { id: string; recordingId: string; started: number; timer: ReturnType<typeof setTimeout>; resolve: (run: AsrRun) => void; reject: (error: unknown) => void } | null = null;
   private phase: AsrStatus['phase'] = 'idle';
   constructor(private catalog: RecordingCatalog, private root: string,
-    private createEngine: (model: AsrModel) => AsrEngine = model => new PythonAsrEngine(root, model), private timeoutMs = 180000) { catalog.recoverAsr(); }
+    private createEngine: (model: AsrModel) => AsrEngine = model => isGemmaModel(model) ? new LlamaServerEngine(root, model) : new PythonAsrEngine(root, model), private timeoutMs = 180000) { catalog.recoverAsr(); }
 
   status(): AsrStatus { return { busy: !!this.active, phase: this.phase, recordingId: this.active?.recordingId ?? null, runId: this.active?.id ?? null }; }
 
   configuration(threads: 4 | 8, model: AsrModel = 'whisper-small'): AsrConfig {
     if (![4, 8].includes(threads)) throw new Error('Можно выбрать 4 или 8 потоков CPU.');
     if (!isAsrModel(model)) throw new Error('Неизвестная модель ASR.');
+    if (isGemmaModel(model)) return gemmaConfiguration(this.root, model, threads, this.timeoutMs);
     let revision = 'not-prepared';
     try { revision = JSON.parse(readFileSync(path.join(this.root, engineFiles[model].lock), 'utf8')).revision; } catch { /* A failed setup attempt will still be recorded. */ }
     if (model === 'qwen3-asr-0.6b') {
@@ -148,6 +150,7 @@ export class AsrManager {
         if (this.active !== job) return;
         if (result.environment.modelRevision !== config.revision) throw new Error('Ревизия модели изменилась во время работы. Перезапустите ASR перед следующим прогоном.');
         if (config.model === 'qwen3-asr-0.6b' && result.environment.runtimeLockSha256 !== config.runtimeLockSha256) throw new Error('Окружение Qwen изменилось. Перезапустите ASR перед следующим прогоном.');
+        if (config.pipeline === 'gemma4-e4b-llama-cpu-v1' && (result.environment.runtimeLockSha256 !== config.runtimeLockSha256 || result.environment.modelLockSha256 !== config.modelLockSha256)) throw new Error('Файлы Gemma/llama.cpp изменились. Перезапустите модель.');
         result.environment = { ...result.environment, hostCpu: os.cpus()[0]?.model, logicalCpus: os.cpus().length, hostPlatform: process.platform, hostArch: process.arch };
         this.finish('succeeded', '', result);
       })().catch(error => {

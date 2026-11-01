@@ -4,6 +4,7 @@ dist-electron/
 artifacts/
 .venv/
 .models/
+.runtime/
 .pytest_cache/
 *.pyc
 __pycache__/

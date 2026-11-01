@@ -1,14 +1,16 @@
 export type AsrRunStatus = 'running' | 'succeeded' | 'failed' | 'cancelled' | 'timeout' | 'interrupted';
-export type AsrModel = 'whisper-small' | 'gigaam-v3-ctc' | 'qwen3-asr-0.6b';
-export const asrModels: Record<AsrModel, string> = { 'whisper-small': 'Whisper small', 'gigaam-v3-ctc': 'GigaAM v3 CTC', 'qwen3-asr-0.6b': 'Qwen3-ASR 0.6B' };
-export const asrPrecision: Record<AsrModel, string> = { 'whisper-small': 'INT8', 'gigaam-v3-ctc': 'INT8', 'qwen3-asr-0.6b': 'FP32' };
-export const asrDecoder: Record<AsrModel, string> = { 'whisper-small': 'beam 1', 'gigaam-v3-ctc': 'CTC greedy', 'qwen3-asr-0.6b': 'greedy' };
+export type GemmaModel = 'gemma4-e4b-no-thinking' | 'gemma4-e4b-thinking';
+export type AsrModel = 'whisper-small' | 'gigaam-v3-ctc' | 'qwen3-asr-0.6b' | GemmaModel;
+export const asrModels: Record<AsrModel, string> = { 'whisper-small': 'Whisper small', 'gigaam-v3-ctc': 'GigaAM v3 CTC', 'qwen3-asr-0.6b': 'Qwen3-ASR 0.6B', 'gemma4-e4b-no-thinking': 'Gemma 4 E4B · без мышления', 'gemma4-e4b-thinking': 'Gemma 4 E4B · мышление вкл.' };
+export const asrPrecision: Record<AsrModel, string> = { 'whisper-small': 'INT8', 'gigaam-v3-ctc': 'INT8', 'qwen3-asr-0.6b': 'FP32', 'gemma4-e4b-no-thinking': 'UD-Q4_K_XL', 'gemma4-e4b-thinking': 'UD-Q4_K_XL' };
+export const asrDecoder: Record<AsrModel, string> = { 'whisper-small': 'beam 1', 'gigaam-v3-ctc': 'CTC greedy', 'qwen3-asr-0.6b': 'greedy', 'gemma4-e4b-no-thinking': 'T1 p0.95 k64', 'gemma4-e4b-thinking': 'T1 p0.95 k64' };
 export const isAsrModel = (value: unknown): value is AsrModel => typeof value === 'string' && Object.hasOwn(asrModels, value);
-export const configModel = (config: AsrConfig): AsrModel => config.pipeline === 'qwen3-asr-0.6b-transformers-cpu-fp32-v1' ? 'qwen3-asr-0.6b' : config.pipeline === 'gigaam-v3-ctc-onnx-int8-v1' ? 'gigaam-v3-ctc' : 'whisper-small';
+export const isGemmaModel = (model: AsrModel): model is GemmaModel => model === 'gemma4-e4b-no-thinking' || model === 'gemma4-e4b-thinking';
+export const configModel = (config: AsrConfig): AsrModel => config.pipeline === 'gemma4-e4b-llama-cpu-v1' ? config.model : config.pipeline === 'qwen3-asr-0.6b-transformers-cpu-fp32-v1' ? 'qwen3-asr-0.6b' : config.pipeline === 'gigaam-v3-ctc-onnx-int8-v1' ? 'gigaam-v3-ctc' : 'whisper-small';
 interface CpuConfig {
   repository: string;
   revision: string;
-  computeType: 'int8' | 'float32';
+  computeType: 'int8' | 'float32' | 'mixed-gguf';
   device: 'cpu';
   cpuThreads: 4 | 8;
   language: 'ru';
@@ -47,7 +49,30 @@ export interface QwenConfig extends CpuConfig {
   attention: 'sdpa';
   forcedAligner: false;
 }
-export type AsrConfig = WhisperConfig | GigaamConfig | QwenConfig;
+export interface GemmaConfig extends CpuConfig {
+  pipeline: 'gemma4-e4b-llama-cpu-v1';
+  model: GemmaModel;
+  computeType: 'mixed-gguf';
+  quantization: 'UD-Q4_K_XL';
+  projector: 'mmproj-BF16.gguf';
+  runtime: 'llama.cpp-b12032-win-cpu-x64';
+  runtimeLockSha256: string;
+  modelLockSha256: string;
+  contextSize: 65536;
+  temperature: 1;
+  topP: 0.95;
+  topK: 64;
+  minP: 0.05;
+  seed: 42;
+  maxTokens: 4096;
+  enableThinking: boolean;
+  prompt: string;
+  promptVersion: 'ru-verbatim-v1';
+  cachePrompt: false;
+  parallel: 1;
+  reasoningFormat: 'deepseek';
+}
+export type AsrConfig = WhisperConfig | GigaamConfig | QwenConfig | GemmaConfig;
 export interface AsrSegment { start: number; end: number; text: string; avgLogprob: number; noSpeechProbability: number }
 export interface AsrRun {
   id: string;

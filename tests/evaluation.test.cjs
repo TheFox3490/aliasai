@@ -120,6 +120,25 @@ test('model-specific latest and new batches never substitute another model; repo
   finally {reports.dispose();asr.dispose();reopened.close();}
 });
 
+test('Gemma thinking profiles have separate latest histories and survive restart', async () => {
+  const { catalog, dir, ids, update } = await fixture(); update(ids[0], 'эталон'); let manager;
+  manager = new AsrManager(catalog, root, model => ({ transcribe: async () => {
+    const config = manager.configuration(8, model); return { ...result('эталон'), environment: { modelRevision: config.revision, runtimeLockSha256: config.runtimeLockSha256, modelLockSha256: config.modelLockSha256 } };
+  }, dispose() {} }));
+  const evaluation = new EvaluationManager(catalog, manager), saved = [];
+  try {
+    for (const model of ['gemma4-e4b-no-thinking', 'gemma4-e4b-thinking']) {
+      const missing = evaluation.start({ ids: [ids[0]], profile: 'ru-basic-v1', threads: 8, mode: 'latest', model }); await wait(() => !evaluation.status()); assert.equal(evaluation.get(missing.id).items[0].status, 'skipped');
+      const run = await manager.transcribe(ids[0], 8, model);
+      const found = evaluation.start({ ids: [ids[0]], profile: 'ru-basic-v1', threads: 8, mode: 'latest', model }); await wait(() => !evaluation.status());
+      const report = evaluation.get(found.id); assert.equal(report.items[0].runId, run.id); assert.equal(report.config.enableThinking, model === 'gemma4-e4b-thinking'); saved.push(report);
+    }
+    const off = evaluation.start({ ids: [ids[0]], profile: 'ru-basic-v1', threads: 8, mode: 'latest', model: 'gemma4-e4b-no-thinking' }); await wait(() => !evaluation.status()); assert.equal(evaluation.get(off.id).items[0].runId, saved[0].items[0].runId);
+  } finally { evaluation.dispose(); manager.dispose(); catalog.close(); }
+  const reopened = await RecordingCatalog.open(dir), asr = new AsrManager(reopened, root), reports = new EvaluationManager(reopened, asr);
+  try { for (const report of saved) assert.deepEqual(reports.get(report.id), report); } finally { reports.dispose(); asr.dispose(); reopened.close(); }
+});
+
 test('latest mode includes the latest failed matching attempt, and reports missing settings explicitly', async () => {
   const { catalog, ids, update } = await fixture(); update(ids[0], 'эталон');
   let fail = false;

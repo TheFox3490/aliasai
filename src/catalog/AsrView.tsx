@@ -11,7 +11,7 @@ export function AsrView({ detail, canUseDraft, onUseDraft }: { detail: Recording
   const asr = useAsr(detail.id);
   const run = asr.selected;
   const displayedModel = run ? configModel(run.config) : asr.model;
-  const phase = asr.status.phase === 'starting' ? 'Запуск Python…' : asr.status.phase === 'loading' ? 'Загрузка модели в память…' : 'Распознавание…';
+  const phase = asr.status.phase === 'starting' ? 'Подготовка модели…' : asr.status.phase === 'loading' ? 'Загрузка модели в память…' : 'Распознавание…';
   return <div className="asr-panel">
     <select aria-label="Модель ASR" value={asr.model} disabled={asr.busy} onChange={event => asr.setModel(event.target.value as AsrModel)} className="desktop-select w-full">
       {Object.entries(asrModels).map(([id, label]) => <option key={id} value={id}>{label} · CPU {asrPrecision[id as AsrModel]}</option>)}
