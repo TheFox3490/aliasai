@@ -1070,6 +1070,69 @@ profile/rules совпали со всеми3baseline. Proof: `artifacts/gemma-u
   не отвечает вместо расшифровки. Догадки Alias и влияние ошибок на них ещё
   не измерялись. Не считать качественное чтение доказательством общего победителя.
 
+### 7.16. Изолированная проба OpenVINO / Gemma4 audio — 2026-11-01
+
+Пользователь попросил попробовать Intel-оптимизации OpenVINO для ускорения Gemma.
+Реальная проба выполнена, но рабочего улучшения нет. Код приложения/основная
+Python-среда/модели прежние; OpenVINO не добавлен в selector. Подробности:
+`docs/research/2026-11-01-openvino-gemma-probe.md`, команды: `ml/openvino/README.md`.
+
+- Отдельные pyproject/uv.lock/.venv в `ml/openvino`. OpenVINO2026.4.1,
+  GenAI2026.4.1.0, Transformers5.5.4, torch2.10.0+cpu. Optimum release2.2.0
+  отклоняет Gemma4 audio; использован официальный dev commit
+  0100bb36ea09fe8613008ee74cb796dc5e1c379d, без правок библиотечного кода.
+- Скачан официальный OpenVINO/gemma-4-E4B-it-int4-ov,
+  revision9e0659b961752791d2d1325ddb1edf35057c3d2d,22файла~6,54ГБ, SHA проверены.
+  Фактический квант AWQ INT4 asymmetric/group64/ratio1/textvqa. Это другие
+  веса/квант, чем Unsloth QAT GGUF: не приписывать разницу только runtime.
+- В IR отсутствовал audio graph. Из Google revision
+  ee0ef6023621cff504d758262d4e04895a5af4a2 через HTTP Range скачаны только752
+  audio_tower/embed_audio тензора,617514496байт данных; не весь16ГБcheckpoint.
+  Проверены206/диапазон/размер, собственный SHA подмножества закреплён;
+  опубликованного независимого SHA именно диапазона нет. Официальным Optimum
+  адаптером экспортирован FP32 аудиоблок~1,19ГБ. С настоящим PyTorch на API9,35с
+  и Git16,73с maxAbs0,00012791/0,00010681, маски совпадают.
+- `probe_audio_path.py` через настоящий generate до language forward проверил
+  на API:302tokens/1BOS/234audio placeholders/1audio forward/234validvectors,
+  вставленные в языковой вход векторы идентичны выходу аудиоблока. Это диагностика
+  доставки аудио, не ASR-ответ и не доказательство совместимости всего IR.
+- CPU8/LATENCY/f32hint, ru-verbatim prompt, T1/p.95/k64/min_p.05/seed42,
+  thinkingfalse/max4096/180с, динамическийKV в пределах65536. Четыре копии
+  прежних WAV (APIкомната, Нейросетьмузыка, Dockerмузыка, Gitкомната) завершились
+  с EOS. generate31,04/31,88/31,55/44,13с, peak14434MiB. Тексты заметно плохие:
+  Нейросеть→«такая камера… на какую-то камеру», теряются JSON/библиотеки/ветки.
+  Полный пакет20 после первичной пробы не запускался; новых WER/CER нет.
+- Свежий llama.cpp контроль на тех же копиях: native inference22,70/27,51/
+  26,54/34,71с и warm API21,24с. Все5текстов совпали с прежней Gemma-off.
+  API cold total44,53с; эти inferenceMs исключают cold setup. Начальная загрузка
+  OpenVINO24,21с отдельно, не cold total. Дополнительный CPU-повтор остановлен
+  RAMguard до первого завершённого ответа, не считать успешной репликой.
+- Обнаружены CPU и Iris Xe, без NPU. GPU text-only smoke ответил «Голубой»,
+  загрузка116,99с/peak10604MiB, несмотря на compiler diagnostic dump.
+  Полная GPU-аудиозагрузка остановлена нашим guard при availableRAM<2ГиБ.
+  Аудиоскорость/качество GPU не измерены; не объявлять аппаратно невозможными.
+- GenAI native CPU: Jinja отвергнут на строке259 (соседние строковые литералы),
+  set_chat_template также отклонён выбранным backend. С отключённым шаблоном
+  audios формально принят при max_new_tokens1, но с/без него одинаковые2input
+  tokens и первый текст; доказанной доставки аудио/ASR нет. Не считать это
+  успешным распознаванием и не переносить обещания master на стабильный release.
+- `prepare_fixture.cjs` read-only копирует WAV из Gemma-off report187c45a2…;
+  `benchmark.py` — только Optimum; `benchmark_llama.cjs` — свежий контроль;
+  `probe_genai.py` — только диагностика. `run_bounded.py` ограничивает только
+  своё дерево по времени/RAM, сохраняет log+guardJSON, убирает child при interrupt.
+  Два настоящих process-теста прошли: UTF8/exit status; timeout убивает потомков,
+  посторонний контрольный процесс остаётся жив. Основной app suite не требовался:
+  production-код не менялся.
+
+Сырые результаты: `artifacts/openvino-probe-1793532424215` (20копий+fixture,
+optimum-cpu-1793533607.json, незавершённый optimum-gpu-1793533932.json,
+llama-fresh.json, audio-path-check.json, genai-capability.json). Модели,
+кэши и результаты игнорируются Git. Перед пробой выгружен только проверенный
+простаивавший управляемый llama-server для освобождения RAM; следующий запрос
+его поднимет снова. Audit before/after:28WAV/JSON, аннотации,2сессии,129runs,
+7reports неизменны, новых строк нет. Неудачный эксперимент зафиксирован отдельно,
+причина ухудшения текста не локализована; текущий llama.cpp остаётся рабочим.
+
 ## 8. Предложенное продолжение
 
 1. Три ASR (Whisper/GigaAM/Qwen3-ASR-0.6B) уже подключены и сравнены на20 WAV

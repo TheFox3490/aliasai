@@ -1,0 +1,51 @@
+{
+  "sourceSha256": "b3de32b250efe24c552b949996434141a94e66a090d234f225ab5a27d8e5bce9",
+  "optimumCommit": "0100bb36ea09fe8613008ee74cb796dc5e1c379d",
+  "openvinoVersion": "2026.4.1-22982-e213a147257-releases/2026/4",
+  "transformersVersion": "5.5.4",
+  "exportPrecision": "FP32 from original BF16",
+  "validation": [
+    {
+      "sourceSha256": "e8b4e454425229efcbf880c5d7a0a26c71b89328058938d0baf3b2efd6604e0c",
+      "samples": 149589,
+      "inputShape": [
+        1,
+        935,
+        128
+      ],
+      "outputShape": [
+        1,
+        234,
+        2560
+      ],
+      "maxAbs": 0.00012791156768798828,
+      "meanAbs": 1.8218610193798668e-06
+    },
+    {
+      "sourceSha256": "8c281ac042436d55c1e4689d6b665a34ab2784111cded3f4cc483d79df15bc5a",
+      "samples": 267691,
+      "inputShape": [
+        1,
+        1673,
+        128
+      ],
+      "outputShape": [
+        1,
+        419,
+        2560
+      ],
+      "maxAbs": 0.0001068115234375,
+      "meanAbs": 1.6369062905141618e-06
+    }
+  ],
+  "files": {
+    "openvino_audio_embeddings_model.xml": {
+      "bytes": 2158366,
+      "sha256": "44d5f81149f2aa320008da3be3afe3bf8fd3fd60aeade63ae828c1e1db290ddd"
+    },
+    "openvino_audio_embeddings_model.bin": {
+      "bytes": 1185335426,
+      "sha256": "cedabcf2a4e4e1177d0a7feabae2d3102f0cac9d58f71709a478d91b3195ab6f"
+    }
+  }
+}

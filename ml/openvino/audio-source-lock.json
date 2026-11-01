@@ -1,0 +1,14 @@
+{
+  "repository": "google/gemma-4-E4B-it",
+  "revision": "ee0ef6023621cff504d758262d4e04895a5af4a2",
+  "sourceFile": "model.safetensors",
+  "originalHeaderSha256": "3d3bfac0fbdf7bd65981df4033efb7690240a8fe6f92eb2f3e3846b289a6f994",
+  "range": [
+    281048,
+    617795543
+  ],
+  "tensorCount": 752,
+  "tensorBytes": 617514496,
+  "bytes": 617610568,
+  "sha256": "b3de32b250efe24c552b949996434141a94e66a090d234f225ab5a27d8e5bce9"
+}

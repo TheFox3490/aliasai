@@ -1,0 +1,123 @@
+{
+  "repository": "OpenVINO/gemma-4-E4B-it-int4-ov",
+  "revision": "9e0659b961752791d2d1325ddb1edf35057c3d2d",
+  "files": {
+    ".gitattributes": {
+      "bytes": 1570,
+      "gitBlobId": "52373fe24473b1aa44333d318f578ae6bf04b49b",
+      "sha256": "34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930"
+    },
+    "README.md": {
+      "bytes": 3798,
+      "gitBlobId": "52b80d05e1c3fe5884289556b5e18b421366ded2",
+      "sha256": "9632bb8b01c2b9c3838a2d161ae30ce27256e39cd3ea49e9febc0d643b620ee1"
+    },
+    "chat_template.jinja": {
+      "bytes": 18569,
+      "gitBlobId": "fbe3b59b625cd1b8850ea592d4203df6ec04684b",
+      "sha256": "0a2c8073c878ab1da004bee933a998606537bbb62016310352c7285c3f01c5b5"
+    },
+    "config.json": {
+      "bytes": 5174,
+      "gitBlobId": "fd1a183a1c15c6d82c741b65a141a44cdabf2a47",
+      "sha256": "4861dd6c98eeea978f97d871ffc5313eafd456d663b2c4f723b5fa9373914c4d"
+    },
+    "generation_config.json": {
+      "bytes": 203,
+      "gitBlobId": "3110a9b48870623bd8c401021f4578766fea3975",
+      "sha256": "4c2d18c072dc54cc2ee8f4a29e63525f56bc97a14a0e93c9a30755ba7b6b9014"
+    },
+    "openvino_config.json": {
+      "bytes": 1160,
+      "gitBlobId": "ed05d9c1bbea918b257cb5ef0f39a9aadd307a73",
+      "sha256": "451fc3603d08c3a1fb00bb42ffab4e00fc8e6e6b6621e60be883e8113712ea66"
+    },
+    "openvino_detokenizer.bin": {
+      "bytes": 4413547,
+      "publishedSha256": "461919bda7b546453e903052588c578e3e94e9e8215b7cec07cb00cb97459d13",
+      "gitBlobId": "b3be3f533cdab9aa6f894014f84045678d255c5e",
+      "sha256": "461919bda7b546453e903052588c578e3e94e9e8215b7cec07cb00cb97459d13"
+    },
+    "openvino_detokenizer.xml": {
+      "bytes": 29792,
+      "gitBlobId": "d02c5545b3853f852cea982fc529e2f25888a8da",
+      "sha256": "fd0aa647e2acce4e54c01128a03f99e4a2840f52efe8a3ab5454aa5803c745ab"
+    },
+    "openvino_language_model.bin": {
+      "bytes": 2815657513,
+      "publishedSha256": "ad62540973a8d53e853e68bfb3f6bf6d917893d1612b9c67b2612d8d6e55067d",
+      "gitBlobId": "b7ac097046f7b7896bc1b5b72b92c73cbe0baa70",
+      "sha256": "ad62540973a8d53e853e68bfb3f6bf6d917893d1612b9c67b2612d8d6e55067d"
+    },
+    "openvino_language_model.xml": {
+      "bytes": 5142009,
+      "gitBlobId": "40cd1eeda6078cd716b5c4243fbba4ecd14ecf1f",
+      "sha256": "754b7572bbec879afb3098423ddf021ebbf292f45b75cb3fe10ac87c90d9811d"
+    },
+    "openvino_text_embeddings_model.bin": {
+      "bytes": 671612936,
+      "publishedSha256": "f4ba107d403f58e4190d0bfef396c9e4eda6762021e4f429c10a53bb4f87aee2",
+      "gitBlobId": "7ed1e1ba3984d6e2da593c75bfa0fe06553789f5",
+      "sha256": "f4ba107d403f58e4190d0bfef396c9e4eda6762021e4f429c10a53bb4f87aee2"
+    },
+    "openvino_text_embeddings_model.xml": {
+      "bytes": 7079,
+      "gitBlobId": "e08c426611f4d78abddd608c15f6eea30d2f0468",
+      "sha256": "03ffa3e546653e344394a04688456c7fc3036919d0340ad07ff2e0463c8d7a54"
+    },
+    "openvino_text_embeddings_per_layer_model.bin": {
+      "bytes": 2819096656,
+      "publishedSha256": "e666691fa271c8b6e26aa6eff33f3030148c0bfe43d3a1514b9b997a9a594c5e",
+      "gitBlobId": "c379ec76440ea0b4293ed0646cd6b440cc5f18ae",
+      "sha256": "e666691fa271c8b6e26aa6eff33f3030148c0bfe43d3a1514b9b997a9a594c5e"
+    },
+    "openvino_text_embeddings_per_layer_model.xml": {
+      "bytes": 17900,
+      "gitBlobId": "b84485afce78d2d837c13aab947177b1d8ce5698",
+      "sha256": "310e3a42d76f726145871fed9ff8ed8c1bc6ff85e3ba8d205a3351b7a9a5ee7b"
+    },
+    "openvino_tokenizer.bin": {
+      "bytes": 17270350,
+      "publishedSha256": "72cc61385a142c29a1ea37125b9d7a4c5775fe8386a5f6db1dd1108ea5ec1361",
+      "gitBlobId": "210c9f4c0d4ba02774da7eeb03bf46ef4a7d492f",
+      "sha256": "72cc61385a142c29a1ea37125b9d7a4c5775fe8386a5f6db1dd1108ea5ec1361"
+    },
+    "openvino_tokenizer.xml": {
+      "bytes": 46761,
+      "gitBlobId": "db3eb865a2c7efd01e3cab6152c8fb9cc8584889",
+      "sha256": "fdd24f36dd1604fd646586edee1daee4f62916dadcdf2d267446f93a707d4b47"
+    },
+    "openvino_vision_embeddings_model.bin": {
+      "bytes": 169812532,
+      "publishedSha256": "6c7609d984db75c39461f74b418cf3eac65b90da8678a08bc4e158e2f4524c3d",
+      "gitBlobId": "085a72778fab1e9d8aff025025058f575960755a",
+      "sha256": "6c7609d984db75c39461f74b418cf3eac65b90da8678a08bc4e158e2f4524c3d"
+    },
+    "openvino_vision_embeddings_model.xml": {
+      "bytes": 1932063,
+      "gitBlobId": "e8484fbf1455d32b190b19218ed8671736d28d2e",
+      "sha256": "4120821825d31bb690c2ddeb4e39c961a4a1b0a395160a326bbaf03e67cc3c17"
+    },
+    "preprocessor_config.json": {
+      "bytes": 403,
+      "gitBlobId": "1b1350e0e5b403afff731268757135c2fb1c1423",
+      "sha256": "12476d626b89e273a9b2c6a493a6319ab02427ebfcd3635d92b29584b27c7249"
+    },
+    "processor_config.json": {
+      "bytes": 1689,
+      "gitBlobId": "5465974d23e1eca2c46c2809b26c997946ce0d90",
+      "sha256": "32bdf45d2ad4cc29a0822ddd157a182de76644f0419a6228d151495256e9813c"
+    },
+    "tokenizer.json": {
+      "bytes": 32169626,
+      "publishedSha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f",
+      "gitBlobId": "1ff9f3e3439a939b971f9919e821bf87e835a503",
+      "sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f"
+    },
+    "tokenizer_config.json": {
+      "bytes": 3700,
+      "gitBlobId": "02ed6fb805b5351225132f7787df11acbe40579a",
+      "sha256": "aa2f4089111e7c2f23ee3064153267ad8d72bf67378bed3d89c62b20a0c96f88"
+    }
+  }
+}
