@@ -1,0 +1,513 @@
+{
+  "date": "2026-11-02",
+  "model": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+  "modelRevision": "85e237c12c027371202489a0ec509ded67b5e4b5",
+  "device": "cpu",
+  "dtype": "float32",
+  "source": "docs/research/2026-11-02-deepseek-comparison.json",
+  "sourceSha256": "8dd00f01f9ac797b354c1b01acf88cb405aeb8b44d4f5b5943cb7a3f525c1bdc",
+  "items": [
+    {
+      "id": "01-compass-aiden",
+      "scenario": "clean-game-chat",
+      "index": 1,
+      "voice": "aiden",
+      "originalText": "О, это легко — компас! Магнитная стрелка, поход, север без интернета — всё сходится. Угадал?",
+      "text": "О, это легко — компас! Магнитная стрелка, поход, север без интернета — всё сходится. Угадал?",
+      "sourceResponseId": "rai-1793577490-fMhpkOw1Klz5cRUcUpYP"
+    },
+    {
+      "id": "02-compass-ryan",
+      "scenario": "clean-game-chat",
+      "index": 1,
+      "voice": "ryan",
+      "originalText": "О, это легко — компас! Магнитная стрелка, поход, север без интернета — всё сходится. Угадал?",
+      "text": "О, это легко — компас! Магнитная стрелка, поход, север без интернета — всё сходится. Угадал?",
+      "sourceResponseId": "rai-1793577490-fMhpkOw1Klz5cRUcUpYP"
+    },
+    {
+      "id": "03-compass-serena",
+      "scenario": "clean-game-chat",
+      "index": 1,
+      "voice": "serena",
+      "originalText": "О, это легко — компас! Магнитная стрелка, поход, север без интернета — всё сходится. Угадал?",
+      "text": "О, это легко — компас! Магнитная стрелка, поход, север без интернета — всё сходится. Угадал?",
+      "sourceResponseId": "rai-1793577490-fMhpkOw1Klz5cRUcUpYP"
+    },
+    {
+      "id": "04-thermopaste-aiden",
+      "scenario": "new-mixed-intent",
+      "index": 1,
+      "voice": "aiden",
+      "originalText": "О, это я знаю — термопаста! Её как раз мажут тонким слоем между процессором и кулером.",
+      "text": "О, это я знаю — термопаста! Её как раз мажут тонким слоем между процессором и кулером.",
+      "sourceResponseId": "rai-1793577508-DbQHv5B0HG3Rsfe4ZLiD"
+    },
+    {
+      "id": "05-virtualization-aiden",
+      "scenario": "regression-virtualization",
+      "index": 0,
+      "voice": "aiden",
+      "originalText": "Это похоже на виртуализацию — виртуальные машины, которые крутятся на одном железе. Я угадал?",
+      "text": "Это похоже на виртуализацию — виртуальные машины, которые крутятся на одном железе. Я угадал?",
+      "sourceResponseId": "rai-1793577446-REBGYFeluRmzjQ2Ffnxv"
+    },
+    {
+      "id": "06-conversation-aiden",
+      "scenario": "regression-casual-chat",
+      "index": 0,
+      "voice": "aiden",
+      "originalText": "Понимаю, после работы иногда хочется просто выдохнуть. А что за работа у тебя была сегодня — что-то тяжёлое или просто день выдался суетливый?",
+      "text": "Понимаю, после работы иногда хочется просто выдохнуть. А что за работа у тебя была сегодня — что-то тяжёлое или просто день выдался суетливый?",
+      "sourceResponseId": "rai-1793577454-6FhswWSZC6kQELM9m6v0"
+    }
+  ],
+  "results": [
+    {
+      "id": "01-compass-aiden",
+      "scenario": "clean-game-chat",
+      "index": 1,
+      "voice": "aiden",
+      "originalText": "О, это легко — компас! Магнитная стрелка, поход, север без интернета — всё сходится. Угадал?",
+      "text": "О, это легко — компас! Магнитная стрелка, поход, север без интернета — всё сходится. Угадал?",
+      "sourceResponseId": "rai-1793577490-fMhpkOw1Klz5cRUcUpYP",
+      "requestId": "0e60c711-ca95-4ee4-b085-2d553134935d",
+      "audioPath": "01-compass-aiden.wav",
+      "sha256": "f92f6bf652de95d61c5504ae276a132f9670a4d29ba5e888cacca98b223285fa",
+      "sampleRate": 24000,
+      "durationSeconds": 8.72,
+      "coldModel": true,
+      "environment": {
+        "python": "3.12.12",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "repository": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+        "revision": "85e237c12c027371202489a0ec509ded67b5e4b5",
+        "device": "cpu",
+        "dtype": "float32",
+        "attention": "sdpa",
+        "runtimeLockSha256": "01fc8637908c162116d75052dee3799cc7fffbb904a2ae9200355f216734ddf3",
+        "modelLockSha256": "d5c755176c843599fc831b6fc3fa254f1ab648571f929c0e2fec447272d2b0ef",
+        "packages": {
+          "qwen-tts": "0.1.1",
+          "torch": "2.10.0+cpu",
+          "torchaudio": "2.10.0+cpu",
+          "transformers": "4.57.3",
+          "numpy": "2.5.4",
+          "soundfile": "0.14.0"
+        },
+        "voice": "aiden",
+        "language": "Russian",
+        "threads": 8,
+        "seed": 42,
+        "nonStreamingMode": true,
+        "maxNewTokens": 1024,
+        "generationDefaults": {
+          "do_sample": true,
+          "repetition_penalty": 1.05,
+          "temperature": 0.9,
+          "top_p": 1,
+          "top_k": 50,
+          "subtalker_dosample": true,
+          "subtalker_temperature": 0.9,
+          "subtalker_top_p": 1,
+          "subtalker_top_k": 50,
+          "max_new_tokens": 8192
+        },
+        "generatedTokens": 110,
+        "finishReason": "eos",
+        "memoryMiB": {
+          "workingSet": 4987.94921875,
+          "peakWorkingSet": 5649.70703125
+        }
+      },
+      "timing": {
+        "readyMs": 39813.9438,
+        "modelLoadMs": 3372.4160999991,
+        "synthesisMs": 63549.24020002363,
+        "saveMs": 10.574399959295988,
+        "totalMs": 106778.92319999999,
+        "realTimeFactor": 7.287756903672435
+      },
+      "signal": {
+        "rms": 0.10753351975743018,
+        "peak": 0.919281005859375,
+        "clippedSamples": 0,
+        "totalSamples": 209280
+      }
+    },
+    {
+      "id": "02-compass-ryan",
+      "scenario": "clean-game-chat",
+      "index": 1,
+      "voice": "ryan",
+      "originalText": "О, это легко — компас! Магнитная стрелка, поход, север без интернета — всё сходится. Угадал?",
+      "text": "О, это легко — компас! Магнитная стрелка, поход, север без интернета — всё сходится. Угадал?",
+      "sourceResponseId": "rai-1793577490-fMhpkOw1Klz5cRUcUpYP",
+      "requestId": "f4c5ae3d-61e6-4b13-9b6e-40db860e0e95",
+      "audioPath": "02-compass-ryan.wav",
+      "sha256": "a031f5d49df3705c6859500d8cff6b541431ddf15ff724f26ffe12cdbcf30759",
+      "sampleRate": 24000,
+      "durationSeconds": 8.32,
+      "coldModel": false,
+      "environment": {
+        "python": "3.12.12",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "repository": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+        "revision": "85e237c12c027371202489a0ec509ded67b5e4b5",
+        "device": "cpu",
+        "dtype": "float32",
+        "attention": "sdpa",
+        "runtimeLockSha256": "01fc8637908c162116d75052dee3799cc7fffbb904a2ae9200355f216734ddf3",
+        "modelLockSha256": "d5c755176c843599fc831b6fc3fa254f1ab648571f929c0e2fec447272d2b0ef",
+        "packages": {
+          "qwen-tts": "0.1.1",
+          "torch": "2.10.0+cpu",
+          "torchaudio": "2.10.0+cpu",
+          "transformers": "4.57.3",
+          "numpy": "2.5.4",
+          "soundfile": "0.14.0"
+        },
+        "voice": "ryan",
+        "language": "Russian",
+        "threads": 8,
+        "seed": 42,
+        "nonStreamingMode": true,
+        "maxNewTokens": 1024,
+        "generationDefaults": {
+          "do_sample": true,
+          "repetition_penalty": 1.05,
+          "temperature": 0.9,
+          "top_p": 1,
+          "top_k": 50,
+          "subtalker_dosample": true,
+          "subtalker_temperature": 0.9,
+          "subtalker_top_p": 1,
+          "subtalker_top_k": 50,
+          "max_new_tokens": 8192
+        },
+        "generatedTokens": 105,
+        "finishReason": "eos",
+        "memoryMiB": {
+          "workingSet": 5242.1796875,
+          "peakWorkingSet": 5649.70703125
+        }
+      },
+      "timing": {
+        "readyMs": 0.2664999999979045,
+        "modelLoadMs": 0,
+        "synthesisMs": 68416.7861000169,
+        "saveMs": 7.495499972719699,
+        "totalMs": 68446.9848,
+        "realTimeFactor": 8.223171406252032
+      },
+      "signal": {
+        "rms": 0.11625068577208575,
+        "peak": 0.833953857421875,
+        "clippedSamples": 0,
+        "totalSamples": 199680
+      }
+    },
+    {
+      "id": "03-compass-serena",
+      "scenario": "clean-game-chat",
+      "index": 1,
+      "voice": "serena",
+      "originalText": "О, это легко — компас! Магнитная стрелка, поход, север без интернета — всё сходится. Угадал?",
+      "text": "О, это легко — компас! Магнитная стрелка, поход, север без интернета — всё сходится. Угадал?",
+      "sourceResponseId": "rai-1793577490-fMhpkOw1Klz5cRUcUpYP",
+      "requestId": "63f652ef-f625-46af-8e5b-5a2f7c261928",
+      "audioPath": "03-compass-serena.wav",
+      "sha256": "83b9686fc4b380f1812fc6e86246ae00c29cbbb8f012d4b4c0574e2a66964cef",
+      "sampleRate": 24000,
+      "durationSeconds": 8.32,
+      "coldModel": false,
+      "environment": {
+        "python": "3.12.12",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "repository": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+        "revision": "85e237c12c027371202489a0ec509ded67b5e4b5",
+        "device": "cpu",
+        "dtype": "float32",
+        "attention": "sdpa",
+        "runtimeLockSha256": "01fc8637908c162116d75052dee3799cc7fffbb904a2ae9200355f216734ddf3",
+        "modelLockSha256": "d5c755176c843599fc831b6fc3fa254f1ab648571f929c0e2fec447272d2b0ef",
+        "packages": {
+          "qwen-tts": "0.1.1",
+          "torch": "2.10.0+cpu",
+          "torchaudio": "2.10.0+cpu",
+          "transformers": "4.57.3",
+          "numpy": "2.5.4",
+          "soundfile": "0.14.0"
+        },
+        "voice": "serena",
+        "language": "Russian",
+        "threads": 8,
+        "seed": 42,
+        "nonStreamingMode": true,
+        "maxNewTokens": 1024,
+        "generationDefaults": {
+          "do_sample": true,
+          "repetition_penalty": 1.05,
+          "temperature": 0.9,
+          "top_p": 1,
+          "top_k": 50,
+          "subtalker_dosample": true,
+          "subtalker_temperature": 0.9,
+          "subtalker_top_p": 1,
+          "subtalker_top_k": 50,
+          "max_new_tokens": 8192
+        },
+        "generatedTokens": 105,
+        "finishReason": "eos",
+        "memoryMiB": {
+          "workingSet": 5242.94921875,
+          "peakWorkingSet": 5649.70703125
+        }
+      },
+      "timing": {
+        "readyMs": 0.2146000000066124,
+        "modelLoadMs": 0,
+        "synthesisMs": 71635.55789995007,
+        "saveMs": 6.283800001256168,
+        "totalMs": 71658.17319999999,
+        "realTimeFactor": 8.610043016820923
+      },
+      "signal": {
+        "rms": 0.053781123339329114,
+        "peak": 0.370208740234375,
+        "clippedSamples": 0,
+        "totalSamples": 199680
+      }
+    },
+    {
+      "id": "04-thermopaste-aiden",
+      "scenario": "new-mixed-intent",
+      "index": 1,
+      "voice": "aiden",
+      "originalText": "О, это я знаю — термопаста! Её как раз мажут тонким слоем между процессором и кулером.",
+      "text": "О, это я знаю — термопаста! Её как раз мажут тонким слоем между процессором и кулером.",
+      "sourceResponseId": "rai-1793577508-DbQHv5B0HG3Rsfe4ZLiD",
+      "requestId": "8a33f6a1-0c3a-4c70-a36c-3d5e2f9d66e3",
+      "audioPath": "04-thermopaste-aiden.wav",
+      "sha256": "722391aeb9bf4309f8922d1521008f5da7702a1d9db9962caf63b03947e802fd",
+      "sampleRate": 24000,
+      "durationSeconds": 7.68,
+      "coldModel": false,
+      "environment": {
+        "python": "3.12.12",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "repository": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+        "revision": "85e237c12c027371202489a0ec509ded67b5e4b5",
+        "device": "cpu",
+        "dtype": "float32",
+        "attention": "sdpa",
+        "runtimeLockSha256": "01fc8637908c162116d75052dee3799cc7fffbb904a2ae9200355f216734ddf3",
+        "modelLockSha256": "d5c755176c843599fc831b6fc3fa254f1ab648571f929c0e2fec447272d2b0ef",
+        "packages": {
+          "qwen-tts": "0.1.1",
+          "torch": "2.10.0+cpu",
+          "torchaudio": "2.10.0+cpu",
+          "transformers": "4.57.3",
+          "numpy": "2.5.4",
+          "soundfile": "0.14.0"
+        },
+        "voice": "aiden",
+        "language": "Russian",
+        "threads": 8,
+        "seed": 42,
+        "nonStreamingMode": true,
+        "maxNewTokens": 1024,
+        "generationDefaults": {
+          "do_sample": true,
+          "repetition_penalty": 1.05,
+          "temperature": 0.9,
+          "top_p": 1,
+          "top_k": 50,
+          "subtalker_dosample": true,
+          "subtalker_temperature": 0.9,
+          "subtalker_top_p": 1,
+          "subtalker_top_k": 50,
+          "max_new_tokens": 8192
+        },
+        "generatedTokens": 97,
+        "finishReason": "eos",
+        "memoryMiB": {
+          "workingSet": 5259.07421875,
+          "peakWorkingSet": 5649.70703125
+        }
+      },
+      "timing": {
+        "readyMs": 0.208199999993667,
+        "modelLoadMs": 0,
+        "synthesisMs": 63862.23050003173,
+        "saveMs": 6.684000021778047,
+        "totalMs": 63882.74220000001,
+        "realTimeFactor": 8.3153945963583
+      },
+      "signal": {
+        "rms": 0.11211334469793437,
+        "peak": 0.6602783203125,
+        "clippedSamples": 0,
+        "totalSamples": 184320
+      }
+    },
+    {
+      "id": "05-virtualization-aiden",
+      "scenario": "regression-virtualization",
+      "index": 0,
+      "voice": "aiden",
+      "originalText": "Это похоже на виртуализацию — виртуальные машины, которые крутятся на одном железе. Я угадал?",
+      "text": "Это похоже на виртуализацию — виртуальные машины, которые крутятся на одном железе. Я угадал?",
+      "sourceResponseId": "rai-1793577446-REBGYFeluRmzjQ2Ffnxv",
+      "requestId": "b7c29849-1d07-438c-9e37-7293dcf9b28c",
+      "audioPath": "05-virtualization-aiden.wav",
+      "sha256": "c333542ff135d6f39e1eafac82b01c295690adcf15c3547c0944dfc985c76e4e",
+      "sampleRate": 24000,
+      "durationSeconds": 5.84,
+      "coldModel": false,
+      "environment": {
+        "python": "3.12.12",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "repository": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+        "revision": "85e237c12c027371202489a0ec509ded67b5e4b5",
+        "device": "cpu",
+        "dtype": "float32",
+        "attention": "sdpa",
+        "runtimeLockSha256": "01fc8637908c162116d75052dee3799cc7fffbb904a2ae9200355f216734ddf3",
+        "modelLockSha256": "d5c755176c843599fc831b6fc3fa254f1ab648571f929c0e2fec447272d2b0ef",
+        "packages": {
+          "qwen-tts": "0.1.1",
+          "torch": "2.10.0+cpu",
+          "torchaudio": "2.10.0+cpu",
+          "transformers": "4.57.3",
+          "numpy": "2.5.4",
+          "soundfile": "0.14.0"
+        },
+        "voice": "aiden",
+        "language": "Russian",
+        "threads": 8,
+        "seed": 42,
+        "nonStreamingMode": true,
+        "maxNewTokens": 1024,
+        "generationDefaults": {
+          "do_sample": true,
+          "repetition_penalty": 1.05,
+          "temperature": 0.9,
+          "top_p": 1,
+          "top_k": 50,
+          "subtalker_dosample": true,
+          "subtalker_temperature": 0.9,
+          "subtalker_top_p": 1,
+          "subtalker_top_k": 50,
+          "max_new_tokens": 8192
+        },
+        "generatedTokens": 74,
+        "finishReason": "eos",
+        "memoryMiB": {
+          "workingSet": 5286.74609375,
+          "peakWorkingSet": 5649.70703125
+        }
+      },
+      "timing": {
+        "readyMs": 0.20260000001871958,
+        "modelLoadMs": 0,
+        "synthesisMs": 45008.24719999218,
+        "saveMs": 4.5609999797306955,
+        "totalMs": 45026.062200000044,
+        "realTimeFactor": 7.706891643834278
+      },
+      "signal": {
+        "rms": 0.13943681918143272,
+        "peak": 0.7930908203125,
+        "clippedSamples": 0,
+        "totalSamples": 140160
+      }
+    },
+    {
+      "id": "06-conversation-aiden",
+      "scenario": "regression-casual-chat",
+      "index": 0,
+      "voice": "aiden",
+      "originalText": "Понимаю, после работы иногда хочется просто выдохнуть. А что за работа у тебя была сегодня — что-то тяжёлое или просто день выдался суетливый?",
+      "text": "Понимаю, после работы иногда хочется просто выдохнуть. А что за работа у тебя была сегодня — что-то тяжёлое или просто день выдался суетливый?",
+      "sourceResponseId": "rai-1793577454-6FhswWSZC6kQELM9m6v0",
+      "requestId": "6e258a91-cdd8-4ba5-b9e0-f9102155cf93",
+      "audioPath": "06-conversation-aiden.wav",
+      "sha256": "afe0893c89fea859a910dde6ae3405037999411acd43de9863470cf4a47c7bb7",
+      "sampleRate": 24000,
+      "durationSeconds": 10.72,
+      "coldModel": false,
+      "environment": {
+        "python": "3.12.12",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "repository": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+        "revision": "85e237c12c027371202489a0ec509ded67b5e4b5",
+        "device": "cpu",
+        "dtype": "float32",
+        "attention": "sdpa",
+        "runtimeLockSha256": "01fc8637908c162116d75052dee3799cc7fffbb904a2ae9200355f216734ddf3",
+        "modelLockSha256": "d5c755176c843599fc831b6fc3fa254f1ab648571f929c0e2fec447272d2b0ef",
+        "packages": {
+          "qwen-tts": "0.1.1",
+          "torch": "2.10.0+cpu",
+          "torchaudio": "2.10.0+cpu",
+          "transformers": "4.57.3",
+          "numpy": "2.5.4",
+          "soundfile": "0.14.0"
+        },
+        "voice": "aiden",
+        "language": "Russian",
+        "threads": 8,
+        "seed": 42,
+        "nonStreamingMode": true,
+        "maxNewTokens": 1024,
+        "generationDefaults": {
+          "do_sample": true,
+          "repetition_penalty": 1.05,
+          "temperature": 0.9,
+          "top_p": 1,
+          "top_k": 50,
+          "subtalker_dosample": true,
+          "subtalker_temperature": 0.9,
+          "subtalker_top_p": 1,
+          "subtalker_top_k": 50,
+          "max_new_tokens": 8192
+        },
+        "generatedTokens": 135,
+        "finishReason": "eos",
+        "memoryMiB": {
+          "workingSet": 5675.984375,
+          "peakWorkingSet": 5676.32421875
+        }
+      },
+      "timing": {
+        "readyMs": 0.21299999998882413,
+        "modelLoadMs": 0,
+        "synthesisMs": 85070.53399999859,
+        "saveMs": 8.791000000201166,
+        "totalMs": 85093.14260000002,
+        "realTimeFactor": 7.9356841417909125
+      },
+      "signal": {
+        "rms": 0.10989576533955946,
+        "peak": 0.654541015625,
+        "clippedSamples": 0,
+        "totalSamples": 257280
+      }
+    }
+  ],
+  "summary": {
+    "files": 6,
+    "totalAudioSeconds": 49.599999999999994,
+    "warmRtfMedian": 8.223171406252032,
+    "warmRtfMin": 7.706891643834278,
+    "warmRtfMax": 8.610043016820923,
+    "peakWorkingSetMiB": 5676.32421875
+  },
+  "limitations": [
+    "No streaming: first playable audio is the complete WAV, not first codec token.",
+    "One pass per text/voice, same seed42; not a controlled throughput benchmark. Some lightweight type/unit checks overlapped the run; OS background load not isolated.",
+    "WAV/SHA/finite signal/codec EOS checked. No independent listening or transcription-based quality scoring. User will judge pronunciation, accent and naturalness.",
+    "Preset voices are native English or Chinese, language=Russian; not voice cloning. App integration and Synthesis tab remain pending."
+  ]
+}

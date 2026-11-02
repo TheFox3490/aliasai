@@ -100,7 +100,7 @@ export class PythonTtsEngine implements SynthesisEngine {
       const wav = new Uint8Array(await readFile(result.audioPath)); signal.throwIfAborted();
       if (this.disposed) throw new Error('TTS остановлен.');
       if (createHash('sha256').update(wav).digest('hex') !== result.sha256) throw new Error('WAV синтеза изменён.');
-      const info = inspectWav(wav);
+      const info = inspectWav(wav, 80);
       if (info.sampleRate !== result.sampleRate || Math.abs(info.durationSeconds - result.durationSeconds) > .001 || info.durationSeconds <= 0 || info.durationSeconds >= 80) throw new Error('WAV не соответствует результату TTS.');
       return { requestId: request.requestId, audioPath: result.audioPath, sha256: result.sha256, wav, sampleRate: result.sampleRate, durationSeconds: result.durationSeconds,
         coldModel: result.coldModel, environment: result.environment,

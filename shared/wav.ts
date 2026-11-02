@@ -34,9 +34,10 @@ export function encodeWav(chunks: Float32Array[], sampleRate: number): ArrayBuff
   return buffer;
 }
 
-/** Validate our own fixed WAV format before accepting it across IPC. */
-export function inspectWav(bytes: Uint8Array) {
-  if (bytes.byteLength < 46 || bytes.byteLength > 44 + 192000 * 20 * 2) throw new Error('Invalid WAV size');
+/** Validate our fixed WAV format. Capture defaults to 20 s; TTS supplies its own bound. */
+export function inspectWav(bytes: Uint8Array, maxDurationSeconds = 20) {
+  if (!Number.isFinite(maxDurationSeconds) || maxDurationSeconds <= 0 || maxDurationSeconds > 300) throw new Error('Invalid WAV duration limit');
+  if (bytes.byteLength < 46 || bytes.byteLength > 44 + 192000 * maxDurationSeconds * 2) throw new Error('Invalid WAV size');
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   const tag = (offset: number) => String.fromCharCode(...bytes.subarray(offset, offset + 4));
   const sampleRate = view.getUint32(24, true);
@@ -46,7 +47,7 @@ export function inspectWav(bytes: Uint8Array) {
       || view.getUint16(20, true) !== 1 || view.getUint16(22, true) !== 1
       || view.getUint16(34, true) !== 16 || view.getUint16(32, true) !== 2
       || sampleRate < 8000 || sampleRate > 192000 || view.getUint32(28, true) !== sampleRate * 2
-      || dataSize !== bytes.byteLength - 44 || dataSize % 2 !== 0 || dataSize > sampleRate * 20 * 2) {
+      || dataSize !== bytes.byteLength - 44 || dataSize % 2 !== 0 || dataSize > sampleRate * maxDurationSeconds * 2) {
     throw new Error('Invalid PCM16 mono WAV');
   }
   return { sampleRate, samples: dataSize / 2, durationSeconds: dataSize / 2 / sampleRate };

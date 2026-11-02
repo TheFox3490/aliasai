@@ -1,10 +1,16 @@
 const test=require('node:test'),assert=require('node:assert/strict'),path=require('node:path'),{randomUUID}=require('node:crypto'),{spawn}=require('node:child_process');
 const {PythonTtsEngine}=require('../dist-electron/electron/tts.cjs');
 const {validateSynthesisRequest}=require('../dist-electron/shared/tts.js');
+const {inspectWav,encodeWav}=require('../dist-electron/shared/wav.js');
 const root=path.resolve(__dirname,'..'),request=text=>({requestId:randomUUID(),text,voice:'aiden',language:'Russian',threads:8,seed:42});
 function fixture(timeoutMs=3000){const directory=path.join(root,'artifacts','tts-unit-'+randomUUID());let launches=0;
  const engine=new PythonTtsEngine(root,directory,{timeoutMs,launch:()=>{launches++;return spawn(process.execPath,[path.join(__dirname,'fixtures/tts-worker.cjs'),directory],{stdio:'pipe',windowsHide:true});}});
  return{engine,get launches(){return launches;}};}
+test('TTS can read replies longer than capture limit; recording WAV limit stays twenty seconds',()=>{
+ const wav=Buffer.alloc(44+16000*21*2);Buffer.from(encodeWav([new Float32Array(1600).fill(.1)],16000)).copy(wav,0,0,44);
+ wav.writeUInt32LE(wav.length-8,4);wav.writeUInt32LE(wav.length-44,40);
+ assert.throws(()=>inspectWav(wav),/Invalid/);assert.equal(inspectWav(wav,80).durationSeconds,21);assert.throws(()=>inspectWav(wav,301),/Invalid/);
+});
 test('standalone TTS reuses resident worker, verifies WAV, reports cold/warm and recovers request errors',async()=>{
  const f=fixture(),phases=[];try{const a=await f.engine.synthesize(request('Привет'),{phase:p=>phases.push(p)}),b=await f.engine.synthesize(request('Ещё'));
  assert.equal(f.launches,1);assert(a.coldModel);assert(!b.coldModel);assert.equal(b.durationSeconds,.1);assert(b.wav.length>44);assert.deepEqual(phases,['synthesizing']);
