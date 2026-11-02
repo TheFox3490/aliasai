@@ -1,0 +1,3 @@
+# Unified diff context lines require a literal space, even when otherwise empty.
+# Keep patch bytes stable on Windows for the recorded SHA/build provenance.
+ml/tts/*.patch text eol=lf whitespace=-blank-at-eol
