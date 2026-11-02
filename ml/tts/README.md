@@ -93,3 +93,11 @@ totalMs — полный вызов клиента. RTF=synthesisSeconds/audioSe
 
 Источники: [Qwen](https://github.com/QwenLM/Qwen3-TTS),
 [model card](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice).
+
+## Эксперимент с llama.cpp
+
+convert_llamacpp.py — отдельный исследовательский экспорт для b12032,
+не интегрированный backend. Talker Q8_0 и predictor/decoder F16/F32 созданы,
+но штатный llama-tts пока не запускает этот CustomVoice pipeline.
+Причины, точные команды и ресурсы: docs/research/2026-11-02-qwen-tts-gguf.md.
+Исходный PyTorch backend остаётся рабочим; сравнения скорости GGUF пока нет.

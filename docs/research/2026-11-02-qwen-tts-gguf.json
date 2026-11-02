@@ -1,0 +1,160 @@
+{
+  "date": "2026-11-02",
+  "checkpoint": {
+    "repository": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+    "revision": "85e237c12c027371202489a0ec509ded67b5e4b5"
+  },
+  "llamaCpp": {
+    "tag": "b12032",
+    "commit": "dde879bc4f954b809892fd0d660515f42536394a"
+  },
+  "machine": {
+    "cpu": "Intel Core i7-1355U",
+    "ramGiB": 32,
+    "gpu": "Intel Iris Xe integrated"
+  },
+  "artifacts": [
+    {
+      "path": ".models\\qwen3-tts-0.6b-customvoice-llamacpp\\talker-Q8_0.gguf",
+      "bytes": 646210912,
+      "sha256": "16caec65272bf0749e08f8384ee450283d1318b1da4eaaf754ac0a13c04c5a34",
+      "tensorCount": 311,
+      "tensorTypes": {
+        "Q8_0": 198,
+        "F32": 113
+      },
+      "unquantizedTensorsFinite": true,
+      "metadata": {
+        "general.architecture": "qwen3tts",
+        "general.file_type": 7
+      },
+      "preservedSpeakerTokens": {
+        "serena": {
+          "tokenId": 155002,
+          "tokenText": "<|spk_serena|>"
+        },
+        "vivian": {
+          "tokenId": 155001,
+          "tokenText": "<|spk_vivian|>"
+        },
+        "uncle_fu": {
+          "tokenId": 154946,
+          "tokenText": "<|spk_uncle_fu|>"
+        },
+        "ryan": {
+          "tokenId": 154997,
+          "tokenText": "<|spk_ryan|>"
+        },
+        "aiden": {
+          "tokenId": 154797,
+          "tokenText": "<|spk_aiden|>"
+        },
+        "ono_anna": {
+          "tokenId": 154809,
+          "tokenText": "<|spk_ono_anna|>"
+        },
+        "sohee": {
+          "tokenId": 154800,
+          "tokenText": "<|spk_sohee|>"
+        },
+        "eric": {
+          "tokenId": 154811,
+          "tokenText": "<|spk_eric|>"
+        },
+        "dylan": {
+          "tokenId": 154814,
+          "tokenText": "<|spk_dylan|>"
+        }
+      }
+    },
+    {
+      "path": ".models\\qwen3-tts-0.6b-customvoice-llamacpp\\mmproj-customvoice-F16.gguf",
+      "bytes": 603103360,
+      "sha256": "51bc7b9889772819be5f0473e75b7d78a21b6f6f4131394a7b12902d5045788e",
+      "tensorCount": 300,
+      "tensorTypes": {
+        "F16": 130,
+        "F32": 170
+      },
+      "unquantizedTensorsFinite": true,
+      "metadata": {
+        "general.architecture": "clip",
+        "general.file_type": 1,
+        "clip.has_audio_encoder": false,
+        "clip.has_gen_audio_encoder": true,
+        "clip.gen.audio.projector_type": "qwen3tts_gen",
+        "clip.gen.audio.projection_dim": 1024,
+        "clip.gen.audio.embedding_length": 1024,
+        "clip.gen.audio.feed_forward_length": 3072,
+        "clip.gen.audio.block_count": 5,
+        "clip.gen.audio.attention.head_count": 16,
+        "clip.gen.audio.attention.head_count_kv": 8,
+        "clip.gen.audio.attention.layer_norm_epsilon": 9.999999974752427e-07
+      }
+    }
+  ],
+  "conversions": {
+    "talker": {
+      "exitCode": 0,
+      "elapsedSeconds": 53.74,
+      "measurement": "PowerShell Stopwatch; successful upstream converter attempt, excludes missing-dependency failed attempt",
+      "sampledWorkingSetMiB": 4025,
+      "sampledPeakWorkingSetMiB": 4618,
+      "memoryMeasurement": "one Get-Process sample; not a complete peak measurement"
+    },
+    "mmproj": {
+      "sourceRevision": "dde879bc4f954b809892fd0d660515f42536394a",
+      "scriptSha256": "2b98f2b60f2578880ccc7bbe17bd67c502b21653e6fc694021d95daf8bec37a6",
+      "modelLockSha256": "d5c755176c843599fc831b6fc3fa254f1ab648571f929c0e2fec447272d2b0ef",
+      "part": "mmproj",
+      "customVoiceAdapter": true,
+      "packages": {
+        "torch": "2.10.0+cpu",
+        "numpy": "2.5.4",
+        "transformers": "4.57.3",
+        "sentencepiece": "0.2.1"
+      },
+      "argv": [
+        "D:\\Projects\\aliasai\\.runtime\\llama-source-b12032\\convert_hf_to_gguf.py",
+        "D:\\Projects\\aliasai\\.models\\qwen3-tts-0.6b-customvoice",
+        "--outfile",
+        "D:\\Projects\\aliasai\\.models\\qwen3-tts-0.6b-customvoice-llamacpp\\mmproj-customvoice-F16.gguf",
+        "--outtype",
+        "f16",
+        "--mmproj"
+      ],
+      "exitCode": 0,
+      "elapsedSeconds": 5.688688200025354,
+      "peakWorkingSetBytes": 889176064,
+      "output": {
+        "path": ".models\\qwen3-tts-0.6b-customvoice-llamacpp\\mmproj-customvoice-F16.gguf",
+        "bytes": 603103360,
+        "sha256": "51bc7b9889772819be5f0473e75b7d78a21b6f6f4131394a7b12902d5045788e"
+      }
+    }
+  },
+  "nativeProbe": {
+    "exitCode": 1,
+    "elapsedSeconds": 1.41,
+    "prompt": "Это компас.",
+    "requestedVoice": "aiden",
+    "lang": "ru",
+    "context": 512,
+    "frameLimit": 16,
+    "threads": 8,
+    "gpuLayers": 0,
+    "mmprojGpu": false,
+    "generatedAudio": false,
+    "logSha256": "66f9860d9d67de754b74332d4f28b2e2a60731045bbd84cca3984188ce079b9d",
+    "loadedPredictorDecoderTensors": 300,
+    "failure": "mtmd_init_from_file: Failed to load CLIP model",
+    "sourceCause": "mtmd.cpp only allows gen-only mmproj when projector type is SOPRANO; Qwen CustomVoice has no speaker encoder",
+    "additionalLimitation": "qwen3tts_gen_audio_pipeline::set_input ignores inp->voice, despite preserved speaker tokens"
+  },
+  "conclusion": {
+    "conversionFitsMachine": true,
+    "customVoiceInferenceWorking": false,
+    "speedComparisonAvailable": false,
+    "applicationIntegrated": false
+  }
+}
