@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "voice": "aiden",
+  "language": "Russian",
+  "seed": 42,
+  "threads": 8,
+  "maxNewTokens": 1024,
+  "cases": [
+    {"id":"short","text":"Это компас? Он помогает определить стороны света.","source":"Previously verified parity control"},
+    {"id":"docker","text":"О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Docker (контейнеризация).","source":"docs/research/2026-11-02-deepseek-comparison.json","scenario":"regression-docker-correction","index":0},
+    {"id":"gaming","text":"Ага, теперь пазл сложился: Half-Life — это же Valve! А портативная консоль, которая сейчас очень популярна, — это Steam Deck, ну и VR-шлем Index у них тоже есть. Так что мой ответ — Valve.","source":"docs/research/2026-11-02-deepseek-comparison.json","scenario":"live-2","index":4},
+    {"id":"iphone","text":"На iPhone можно открыть GitHub и посмотреть проект на TypeScript.","source":"Prepared pronunciation probe, not a DeepSeek response"},
+    {"id":"short-repeat","text":"Это компас? Он помогает определить стороны света.","source":"Same-seed repeat after other cases, not another independent text"}
+  ]
+}

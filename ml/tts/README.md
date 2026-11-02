@@ -100,7 +100,17 @@ convert_llamacpp.py — отдельный исследовательский э
 не интегрированный backend. Talker Q8_0 и predictor/decoder F16/F32 созданы,
 но штатный llama-tts пока не запускает этот CustomVoice pipeline.
 Причины, точные команды и ресурсы: docs/research/2026-11-02-qwen-tts-gguf.md.
-Исходный PyTorch backend остаётся рабочим; сравнения скорости GGUF пока нет.
+Исходный PyTorch backend остаётся рабочим.
+
+Обновление: CustomVoice исправлен отдельным патчем, расхождение голоса разобрано
+в docs/research/2026-11-02-qwen-tts-voice-parity.md. Последовательное сравнение
+Python/CPU/Vulkan и английские названия — в
+docs/research/2026-11-02-qwen-tts-performance.md.
+Плеер: audio-examples/qwen3-tts-benchmark-20261102/index.html.
+Изолированный пакет для новых опытов:
+.runtime/llama-qwen-tts-corrected-release-ggml/bin/llama-tts.exe.
+Подготовка: build_voice_vulkan.ps1, затем prepare_vulkan_bundle.ps1;
+команды измерений/ограничения описаны в отчёте. В приложение не подключено.
 
 Отдельная экспериментальная CPU-сборка с патчем уже получила одну проверенную
 фразу Aiden. Отчёт — docs/research/2026-11-02-qwen-tts-native-cpu.md,
