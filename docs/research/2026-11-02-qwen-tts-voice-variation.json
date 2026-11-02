@@ -1,0 +1,288 @@
+{
+  "speakerEmbedding": {
+    "sourceCodecId": 2861,
+    "ggufTokenId": 154797,
+    "cosineToOriginalAiden": 0.999922513961792,
+    "closestOriginalCodecId": 2861,
+    "relativeL2Error": 0.012466881424188614
+  },
+  "audio": [
+    {
+      "path": "audio-examples\\qwen3-tts-0.6b-customvoice\\01-compass-aiden.wav",
+      "sha256": "f92f6bf652de95d61c5504ae276a132f9670a4d29ba5e888cacca98b223285fa",
+      "sampleRate": 24000,
+      "durationSeconds": 8.72,
+      "roughF0MedianHz": 146.34146341463415,
+      "roughF0QuartilesHz": [
+        121.9828032735937,
+        190.10123734533184
+      ],
+      "voicedFrames": 462
+    },
+    {
+      "path": "audio-examples\\qwen3-tts-0.6b-customvoice-llamacpp-cpu\\02-aiden.wav",
+      "sha256": "56fea9ccf6b521f5c711c69cf1b567401a743c31fb7de919f6cc1358f7a836e0",
+      "sampleRate": 24000,
+      "durationSeconds": 3.76,
+      "roughF0MedianHz": 200.0,
+      "roughF0QuartilesHz": [
+        167.83216783216784,
+        216.21621621621622
+      ],
+      "voicedFrames": 222
+    },
+    {
+      "path": "audio-examples\\qwen3-tts-0.6b-customvoice-llamacpp-cpu\\03-aiden.wav",
+      "sha256": "56fea9ccf6b521f5c711c69cf1b567401a743c31fb7de919f6cc1358f7a836e0",
+      "sampleRate": 24000,
+      "durationSeconds": 3.76,
+      "roughF0MedianHz": 200.0,
+      "roughF0QuartilesHz": [
+        167.83216783216784,
+        216.21621621621622
+      ],
+      "voicedFrames": 222
+    },
+    {
+      "path": "audio-examples\\qwen3-tts-voice-check\\01-python-short-aiden.wav",
+      "sha256": "cb06c092d8d79acdf7dd9b8ebcb99042d6c49cf39700d9b7ea18c82419e547b5",
+      "sampleRate": 24000,
+      "durationSeconds": 4.4,
+      "roughF0MedianHz": 126.3157894736842,
+      "roughF0QuartilesHz": [
+        112.67605633802818,
+        143.7125748502994
+      ],
+      "voicedFrames": 201
+    },
+    {
+      "path": "audio-examples\\qwen3-tts-voice-check\\python-short-aiden-seed43.wav",
+      "sha256": "17b9e041ecc504c81d2d911443d7c5ec60899ef404dea55b8dae8d22eb0182ea",
+      "sampleRate": 24000,
+      "durationSeconds": 4.32,
+      "roughF0MedianHz": 181.8181818181818,
+      "roughF0QuartilesHz": [
+        146.34146341463415,
+        205.12820512820514
+      ],
+      "voicedFrames": 257
+    },
+    {
+      "path": "audio-examples\\qwen3-tts-voice-check\\native-short-aiden-seed43.wav",
+      "sha256": "9f6a5d81bd1d1d830ea08fccdffc247a390e1673bf20d7c85c53bfc8a13052f1",
+      "sampleRate": 24000,
+      "durationSeconds": 4.24,
+      "roughF0MedianHz": 169.01408450704224,
+      "roughF0QuartilesHz": [
+        143.7125748502994,
+        184.26306517909572
+      ],
+      "voicedFrames": 238
+    }
+  ],
+  "date": "2026-11-02",
+  "method": {
+    "frameSamples": 1440,
+    "hopSamples": 240,
+    "f0RangeHz": [
+      60,
+      400
+    ],
+    "rmsFloor": 0.015,
+    "minAutocorrelation": 0.5,
+    "description": "Hann-window autocorrelation, first local peak within 90% of the strongest admissible peak. Rough voiced-frame diagnostic; octave errors and voicing errors possible. Not a speaker identity test."
+  },
+  "matchedText": "Это компас? Он помогает определить стороны света.",
+  "pythonSeed42": {
+    "requestId": "92b86fbb-8375-4067-9e02-eff76442d62b",
+    "audioPath": "D:\\Projects\\aliasai\\artifacts\\tts-cli\\92b86fbb-8375-4067-9e02-eff76442d62b.wav",
+    "sha256": "cb06c092d8d79acdf7dd9b8ebcb99042d6c49cf39700d9b7ea18c82419e547b5",
+    "sampleRate": 24000,
+    "durationSeconds": 4.4,
+    "coldModel": true,
+    "environment": {
+      "python": "3.12.12",
+      "platform": "Windows-11-10.0.26200-SP0",
+      "repository": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+      "revision": "85e237c12c027371202489a0ec509ded67b5e4b5",
+      "device": "cpu",
+      "dtype": "float32",
+      "attention": "sdpa",
+      "runtimeLockSha256": "01fc8637908c162116d75052dee3799cc7fffbb904a2ae9200355f216734ddf3",
+      "modelLockSha256": "d5c755176c843599fc831b6fc3fa254f1ab648571f929c0e2fec447272d2b0ef",
+      "packages": {
+        "qwen-tts": "0.1.1",
+        "torch": "2.10.0+cpu",
+        "torchaudio": "2.10.0+cpu",
+        "transformers": "4.57.3",
+        "numpy": "2.5.4",
+        "soundfile": "0.14.0"
+      },
+      "voice": "aiden",
+      "language": "Russian",
+      "threads": 8,
+      "seed": 42,
+      "nonStreamingMode": true,
+      "maxNewTokens": 1024,
+      "generationDefaults": {
+        "do_sample": true,
+        "repetition_penalty": 1.05,
+        "temperature": 0.9,
+        "top_p": 1,
+        "top_k": 50,
+        "subtalker_dosample": true,
+        "subtalker_temperature": 0.9,
+        "subtalker_top_p": 1,
+        "subtalker_top_k": 50,
+        "max_new_tokens": 8192
+      },
+      "generatedTokens": 56,
+      "finishReason": "eos",
+      "memoryMiB": {
+        "workingSet": 4761.7890625,
+        "peakWorkingSet": 5616.69921875
+      }
+    },
+    "timing": {
+      "readyMs": 11809.6626,
+      "modelLoadMs": 2855.5883000371978,
+      "synthesisMs": 32475.380900024902,
+      "saveMs": 3.853700007312,
+      "totalMs": 47207.528699999995,
+      "realTimeFactor": 7.380768386369295
+    }
+  },
+  "seed43": {
+    "text": "Это компас? Он помогает определить стороны света.",
+    "seed": 43,
+    "voice": "aiden",
+    "python": {
+      "path": "audio-examples\\qwen3-tts-voice-check\\python-short-aiden-seed43.wav",
+      "requestId": "voice-aiden-seed43",
+      "audioPath": "D:\\Projects\\aliasai\\artifacts\\tts-voice-variation\\voice-aiden-seed43.wav",
+      "sha256": "17b9e041ecc504c81d2d911443d7c5ec60899ef404dea55b8dae8d22eb0182ea",
+      "sampleRate": 24000,
+      "durationSeconds": 4.32,
+      "coldModel": true,
+      "environment": {
+        "python": "3.12.12",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "repository": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+        "revision": "85e237c12c027371202489a0ec509ded67b5e4b5",
+        "device": "cpu",
+        "dtype": "float32",
+        "attention": "sdpa",
+        "runtimeLockSha256": "01fc8637908c162116d75052dee3799cc7fffbb904a2ae9200355f216734ddf3",
+        "modelLockSha256": "d5c755176c843599fc831b6fc3fa254f1ab648571f929c0e2fec447272d2b0ef",
+        "packages": {
+          "qwen-tts": "0.1.1",
+          "torch": "2.10.0+cpu",
+          "torchaudio": "2.10.0+cpu",
+          "transformers": "4.57.3",
+          "numpy": "2.5.4",
+          "soundfile": "0.14.0"
+        },
+        "voice": "aiden",
+        "language": "Russian",
+        "threads": 8,
+        "seed": 43,
+        "nonStreamingMode": true,
+        "maxNewTokens": 1024,
+        "generationDefaults": {
+          "do_sample": true,
+          "repetition_penalty": 1.05,
+          "temperature": 0.9,
+          "top_p": 1,
+          "top_k": 50,
+          "subtalker_dosample": true,
+          "subtalker_temperature": 0.9,
+          "subtalker_top_p": 1,
+          "subtalker_top_k": 50,
+          "max_new_tokens": 8192
+        },
+        "generatedTokens": 55,
+        "finishReason": "eos",
+        "memoryMiB": {
+          "workingSet": 4762.1015625,
+          "peakWorkingSet": 5616.08984375
+        }
+      },
+      "timing": {
+        "readyMs": 15689.5973,
+        "modelLoadMs": 4730.8585999999195,
+        "synthesisMs": 43495.760099962354,
+        "saveMs": 6.196799979079515,
+        "totalMs": 63942.346600000004,
+        "realTimeFactor": 10.068462986102396
+      }
+    },
+    "native": {
+      "command": [
+        "D:\\Projects\\aliasai\\.runtime\\llama-qwen-tts-customvoice-cpu\\bin\\llama-tts.exe",
+        "-m",
+        "D:\\Projects\\aliasai\\.models\\qwen3-tts-0.6b-customvoice-llamacpp\\talker-Q8_0.gguf",
+        "--mmproj",
+        "D:\\Projects\\aliasai\\.models\\qwen3-tts-0.6b-customvoice-llamacpp\\mmproj-customvoice-F16.gguf",
+        "-p",
+        "Это компас? Он помогает определить стороны света.",
+        "--tts-lang",
+        "ru",
+        "--tts-voice",
+        "aiden",
+        "-c",
+        "2048",
+        "-b",
+        "512",
+        "-ub",
+        "512",
+        "-n",
+        "512",
+        "-t",
+        "8",
+        "-tb",
+        "8",
+        "-ngl",
+        "0",
+        "--no-mmproj-offload",
+        "--temp",
+        "0.9",
+        "--top-k",
+        "50",
+        "--top-p",
+        "1",
+        "--min-p",
+        "0",
+        "--repeat-penalty",
+        "1.05",
+        "--repeat-last-n",
+        "2048",
+        "--seed",
+        "43",
+        "-fit",
+        "off",
+        "--verbose",
+        "--output",
+        "D:\\Projects\\aliasai\\audio-examples\\qwen3-tts-voice-check\\native-short-aiden-seed43.wav"
+      ],
+      "exitCode": 0,
+      "valid": true,
+      "wallSeconds": 33.0095652,
+      "path": "audio-examples\\qwen3-tts-voice-check\\native-short-aiden-seed43.wav",
+      "sha256": "9f6a5d81bd1d1d830ea08fccdffc247a390e1673bf20d7c85c53bfc8a13052f1",
+      "logSha256": "75e80eb3bf8977af9a6ba8497aa34b6e7e85a81cc3eb0ba7e8471c423bc9a27c"
+    },
+    "caveat": "Same text/voice/requested seed. RNG and native predictor temperature differ; this is a variation check, not equivalent sampling or a speed benchmark."
+  },
+  "nativeSeed42": {
+    "source": "audio-examples/qwen3-tts-0.6b-customvoice-llamacpp-cpu/03-aiden.json",
+    "sha256": "d03d175206ff751288c35efe33c0a1e94237c07606b436a251aedc34d3654841"
+  },
+  "conclusion": {
+    "correctSpeakerRowSelected": true,
+    "native02Equals03": true,
+    "nativeAlwaysHigherObserved": false,
+    "rootCauseEstablished": false,
+    "nativeVoiceFidelityValidated": false,
+    "limitations": "Two seeds, different RNG and predictor temperature, different tensor precision. Pitch does not prove timbre/speaker identity. No human listening by the agent."
+  }
+}
