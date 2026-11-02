@@ -52,10 +52,18 @@ def peak_memory():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--part", choices=("talker", "mmproj"), required=True)
+    parser.add_argument("--output-dir", type=Path)
+    parser.add_argument("--outtype", choices=("f32", "f16", "q8_0"))
+    parser.add_argument("--float32-text-projection", action="store_true")
     args = parser.parse_args()
+    if args.float32_text_projection and args.part != "talker":
+        parser.error("--float32-text-projection applies only to the talker")
     source = ROOT / ".runtime/llama-source-b12032"
     model = ROOT / ".models/qwen3-tts-0.6b-customvoice"
-    output = ROOT / ".models/qwen3-tts-0.6b-customvoice-llamacpp"
+    output = args.output_dir.resolve() if args.output_dir else ROOT / ".models/qwen3-tts-0.6b-customvoice-llamacpp"
+    if not output.is_relative_to(ROOT):
+        raise ValueError("Conversion output must stay inside the project")
+    outtype = args.outtype or ("q8_0" if args.part == "talker" else "f16")
     actual_revision = subprocess.check_output(
         ["git", "-C", str(source), "rev-parse", "HEAD"], text=True
     ).strip()
@@ -73,7 +81,7 @@ def main():
         if path.stat().st_size != item["bytes"] or sha256(path) != item["sha256"]:
             raise RuntimeError(f"Original checkpoint hash mismatch: {path.name}")
     output.mkdir(parents=True, exist_ok=True)
-    name = "talker-Q8_0.gguf" if args.part == "talker" else "mmproj-customvoice-F16.gguf"
+    name = ("talker-" + outtype.upper() + ("-fp32-fold" if args.float32_text_projection else "") + ".gguf") if args.part == "talker" else "mmproj-customvoice-" + outtype.upper() + ".gguf"
     destination = output / name
     if destination.exists():
         raise FileExistsError(destination)
@@ -88,12 +96,22 @@ def main():
         "scriptSha256": sha256(Path(__file__)),
         "modelLockSha256": sha256(ROOT / "ml/tts/model-lock.json"),
         "part": args.part,
+        "float32TextProjection": args.float32_text_projection,
         "customVoiceAdapter": args.part == "mmproj",
         "packages": {name: importlib.metadata.version(name) for name in ("torch", "numpy", "transformers", "sentencepiece")},
     }
     result = 1
     with log_path.open("x", encoding="utf-8") as log, contextlib.redirect_stdout(log), contextlib.redirect_stderr(log):
-        from conversion.qwen3tts import Qwen3TTSSpeakerEncoderModel
+        from conversion.qwen3tts import Qwen3TTSSpeakerEncoderModel, Qwen3TTSTalkerModel
+        if args.float32_text_projection:
+            original_modify = Qwen3TTSTalkerModel.modify_tensors
+
+            def modify_fp32(self, data_torch, name, bid):
+                if name in self._TEXT_PROJ_KEYS:
+                    data_torch = data_torch.float()
+                yield from original_modify(self, data_torch, name, bid)
+
+            Qwen3TTSTalkerModel.modify_tensors = modify_fp32
 
         original_get_config = Qwen3TTSSpeakerEncoderModel.get_audio_config
         original_set_parameters = Qwen3TTSSpeakerEncoderModel.set_gguf_parameters
@@ -123,7 +141,7 @@ def main():
 
         Qwen3TTSSpeakerEncoderModel.get_audio_config = get_config
         Qwen3TTSSpeakerEncoderModel.set_gguf_parameters = set_parameters
-        sys.argv = [str(source / "convert_hf_to_gguf.py"), str(model), "--outfile", str(destination), "--outtype", "q8_0" if args.part == "talker" else "f16"]
+        sys.argv = [str(source / "convert_hf_to_gguf.py"), str(model), "--outfile", str(destination), "--outtype", outtype]
         if args.part == "mmproj":
             sys.argv.append("--mmproj")
         report["argv"] = sys.argv

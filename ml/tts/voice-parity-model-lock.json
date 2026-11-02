@@ -1,0 +1,89 @@
+{
+  "sourceModelLockSha256": "d5c755176c843599fc831b6fc3fa254f1ab648571f929c0e2fec447272d2b0ef",
+  "converterSourceRevision": "dde879bc4f954b809892fd0d660515f42536394a",
+  "sourceConversion": {
+    "sourceRevision": "dde879bc4f954b809892fd0d660515f42536394a",
+    "scriptSha256": "804f4b0fb64796785a5ac0e32f2d5c41e389d4a8548c1c3bba33e8d9e13ead38",
+    "modelLockSha256": "d5c755176c843599fc831b6fc3fa254f1ab648571f929c0e2fec447272d2b0ef",
+    "part": "talker",
+    "float32TextProjection": true,
+    "customVoiceAdapter": false,
+    "packages": {
+      "torch": "2.10.0+cpu",
+      "numpy": "2.5.4",
+      "transformers": "4.57.3",
+      "sentencepiece": "0.2.1"
+    },
+    "argv": [
+      "D:\\Projects\\aliasai\\.runtime\\llama-source-b12032\\convert_hf_to_gguf.py",
+      "D:\\Projects\\aliasai\\.models\\qwen3-tts-0.6b-customvoice",
+      "--outfile",
+      "D:\\Projects\\aliasai\\.models\\qwen3-tts-parity-f32\\talker-F32-fp32-fold.gguf",
+      "--outtype",
+      "f32"
+    ],
+    "exitCode": 0,
+    "elapsedSeconds": 36.33229589997791,
+    "peakWorkingSetBytes": 4239728640,
+    "output": {
+      "path": ".models\\qwen3-tts-parity-f32\\talker-F32-fp32-fold.gguf",
+      "bytes": 2415396192,
+      "sha256": "1758cebf20e14675902cbb2bdaf5a0206de24ecf1a2e2aa0a8df1f9c5a059080"
+    }
+  },
+  "quantizer": {
+    "path": ".runtime/llama-b12032/llama-quantize.exe",
+    "sha256": "c14fbc8aee238158eba84f5cec294408b0dc3e84b373762593b7d31ef6abc3dd",
+    "threads": 8,
+    "commands": [
+      [
+        "llama-quantize.exe",
+        ".models/qwen3-tts-parity-f32/talker-F32-fp32-fold.gguf",
+        ".models/qwen3-tts-parity-q8/talker-Q8_0-fp32-fold.gguf",
+        "Q8_0",
+        "8"
+      ],
+      [
+        "llama-quantize.exe",
+        "--token-embedding-type",
+        "f32",
+        ".models/qwen3-tts-parity-f32/talker-F32-fp32-fold.gguf",
+        ".models/qwen3-tts-parity-embf32/talker-Q8_0-embF32.gguf",
+        "Q8_0",
+        "8"
+      ]
+    ]
+  },
+  "artifacts": [
+    {
+      "path": ".models/qwen3-tts-parity-f32/talker-F32-fp32-fold.gguf",
+      "bytes": 2415396192,
+      "sha256": "1758cebf20e14675902cbb2bdaf5a0206de24ecf1a2e2aa0a8df1f9c5a059080",
+      "tensorTypes": {
+        "F32": 311
+      },
+      "embeddingType": "F32"
+    },
+    {
+      "path": ".models/qwen3-tts-parity-q8/talker-Q8_0-fp32-fold.gguf",
+      "bytes": 646210912,
+      "sha256": "27265d5274575a4b5bfc67632b00644df189e3774ecf2066189c5df528fc9e21",
+      "tensorTypes": {
+        "Q8_0": 198,
+        "F32": 113
+      },
+      "embeddingType": "Q8_0"
+    },
+    {
+      "path": ".models/qwen3-tts-parity-embf32/talker-Q8_0-embF32.gguf",
+      "bytes": 1112474976,
+      "sha256": "339b32ce802cd6d02f06f4814988a4ece1ad525998881f45bfe21e49f726d9d3",
+      "tensorTypes": {
+        "Q8_0": 197,
+        "F32": 114
+      },
+      "embeddingType": "F32"
+    }
+  ],
+  "note": "Separate experiments; original GGUF/HF weights unchanged. Corrected listening uses Q8 transformer plus F32 embedding table."
+}

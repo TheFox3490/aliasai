@@ -1,0 +1,988 @@
+{
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47
+  ],
+  "rows": [
+    {
+      "seed": 42,
+      "python": {
+        "path": "audio-examples\\qwen3-tts-voice-parity\\python-control42.wav",
+        "wavSha256": "ecb62f3f6114f0bc84b31c9dfc64653fa9a71cb0626223fd8b960b91efa0f263",
+        "codecSha256": "db18de5a5f3ec4f8984e381688e971b01867f5853e520d563409499fcae3f1f9",
+        "durationSeconds": 4.08,
+        "roughF0MedianHz": 179.1044776119403,
+        "roughF0QuartilesHz": [
+          158.94039735099338,
+          197.5342094567132
+        ],
+        "voicedFrames": 215,
+        "metadata": {
+          "id": "python-control42",
+          "text": "Это компас? Он помогает определить стороны света.",
+          "seed": 42,
+          "mode": "generate",
+          "modelRevision": "85e237c12c027371202489a0ec509ded67b5e4b5",
+          "dtype": "float32",
+          "threads": 8,
+          "rngBeforeGenerationSha256": "5feb54a46230d321d888e9b43cf5a57492665f199e4377408d79ee460e36679c",
+          "seedResetPoint": "after module imports, before model construction (same as worker)",
+          "inputs_embedsShape": [
+            1,
+            26,
+            1024
+          ],
+          "tts_pad_embedShape": [
+            1,
+            1,
+            1024
+          ],
+          "trailing_text_hiddenShape": [
+            1,
+            1,
+            1024
+          ],
+          "lastToken": 2150,
+          "eos": true,
+          "frames": 51,
+          "codeShape": [
+            51,
+            16
+          ],
+          "hiddenShape": [
+            51,
+            1024
+          ],
+          "generationDefaults": {
+            "do_sample": true,
+            "repetition_penalty": 1.05,
+            "temperature": 0.9,
+            "top_p": 1.0,
+            "top_k": 50,
+            "subtalker_dosample": true,
+            "subtalker_temperature": 0.9,
+            "subtalker_top_p": 1.0,
+            "subtalker_top_k": 50,
+            "max_new_tokens": 8192
+          },
+          "elapsedSeconds": 50.09457690001,
+          "sampleRate": 24000,
+          "samples": 97920,
+          "durationSeconds": 4.08,
+          "audioSha256": "ba6cb59b2ab12115f20facc3730c41e76798c12474564cf50295159ace2392b1",
+          "wavSha256": "ecb62f3f6114f0bc84b31c9dfc64653fa9a71cb0626223fd8b960b91efa0f263",
+          "codecSha256": "db18de5a5f3ec4f8984e381688e971b01867f5853e520d563409499fcae3f1f9"
+        }
+      },
+      "native": {
+        "path": "audio-examples\\qwen3-tts-voice-parity\\native-corrected42.wav",
+        "wavSha256": "a2001171dfe036291615d57595029190119b3c415574677140170c62bbbf921e",
+        "codecSha256": "29b126a8e4ba7dc10dac50821d30df41bfce8ec36c718b4371385b33e2bbba35",
+        "durationSeconds": 3.76,
+        "roughF0MedianHz": 157.89473684210526,
+        "roughF0QuartilesHz": [
+          134.0782122905028,
+          187.5
+        ],
+        "voicedFrames": 213,
+        "metadata": {
+          "id": "native-corrected42",
+          "mode": "generate",
+          "command": [
+            "D:\\Projects\\aliasai\\.runtime\\llama-qwen-tts-corrected-cpu\\bin\\llama-tts.exe",
+            "-m",
+            "D:\\Projects\\aliasai\\.models\\qwen3-tts-parity-embf32\\talker-Q8_0-embF32.gguf",
+            "--mmproj",
+            "D:\\Projects\\aliasai\\.models\\qwen3-tts-0.6b-customvoice-llamacpp\\mmproj-customvoice-F16.gguf",
+            "-p",
+            "Это компас? Он помогает определить стороны света.",
+            "--tts-lang",
+            "ru",
+            "--tts-voice",
+            "aiden",
+            "-c",
+            "2048",
+            "-b",
+            "512",
+            "-ub",
+            "512",
+            "-n",
+            "512",
+            "-t",
+            "8",
+            "-tb",
+            "8",
+            "-ngl",
+            "0",
+            "--no-mmproj-offload",
+            "--temp",
+            "0.9",
+            "--top-k",
+            "50",
+            "--top-p",
+            "1",
+            "--min-p",
+            "0",
+            "--repeat-penalty",
+            "1.05",
+            "--repeat-last-n",
+            "2048",
+            "--seed",
+            "42",
+            "-fit",
+            "off",
+            "--verbose",
+            "--output",
+            "D:\\Projects\\aliasai\\audio-examples\\qwen3-tts-voice-parity\\native-corrected42.wav"
+          ],
+          "seed": 42,
+          "exitCode": 0,
+          "elapsedSeconds": 33.822327799978666,
+          "binarySha256": "950a2cffa621cb96f4ca632d66958290b6be8701e28fdacb0603881f9f5fbf68",
+          "patchSha256": "d5b425908c121bd6db556814602364ba709a516b0cb2cdad39e8f309c3008eb6",
+          "logSha256": "dacc87f5920f8cb42129b4636e02c5f963c4a0669bdfc3809bb3903e69399e29",
+          "talkerSha256": "339b32ce802cd6d02f06f4814988a4ece1ad525998881f45bfe21e49f726d9d3",
+          "mmprojSha256": "51bc7b9889772819be5f0473e75b7d78a21b6f6f4131394a7b12902d5045788e",
+          "eos": true,
+          "speaker": true,
+          "frames": 47,
+          "codeShape": [
+            47,
+            16
+          ],
+          "codecSha256": "29b126a8e4ba7dc10dac50821d30df41bfce8ec36c718b4371385b33e2bbba35",
+          "sampleRate": 24000,
+          "samples": 90240,
+          "durationSeconds": 3.76,
+          "wavSha256": "a2001171dfe036291615d57595029190119b3c415574677140170c62bbbf921e"
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "python": {
+        "path": "audio-examples\\qwen3-tts-voice-parity\\python-control43.wav",
+        "wavSha256": "17b9e041ecc504c81d2d911443d7c5ec60899ef404dea55b8dae8d22eb0182ea",
+        "codecSha256": "5e7d931e7cbbb4bf37740bb521e30a3e0c6f509f93efc485f79282db6b0fc585",
+        "durationSeconds": 4.32,
+        "roughF0MedianHz": 181.8181818181818,
+        "roughF0QuartilesHz": [
+          146.34146341463415,
+          205.12820512820514
+        ],
+        "voicedFrames": 257,
+        "metadata": {
+          "id": "python-control43",
+          "text": "Это компас? Он помогает определить стороны света.",
+          "seed": 43,
+          "mode": "generate",
+          "modelRevision": "85e237c12c027371202489a0ec509ded67b5e4b5",
+          "dtype": "float32",
+          "threads": 8,
+          "effectiveMaxNewTokens": 512,
+          "processTimeoutSeconds": 600,
+          "scriptSha256": "0c4facd34efc00d108e37445f0c92279d353add096cea1f262ad11c55ec98f6b",
+          "rngBeforeGenerationSha256": "5d898ff0719d3cff95ebfa4424bcc53134ef38bca55e960f0e4a730f5120a3bf",
+          "seedResetPoint": "after module imports, before model construction (same as worker)",
+          "inputs_embedsShape": [
+            1,
+            26,
+            1024
+          ],
+          "tts_pad_embedShape": [
+            1,
+            1,
+            1024
+          ],
+          "trailing_text_hiddenShape": [
+            1,
+            1,
+            1024
+          ],
+          "lastToken": 2150,
+          "eos": true,
+          "frames": 54,
+          "codeShape": [
+            54,
+            16
+          ],
+          "hiddenShape": [
+            54,
+            1024
+          ],
+          "generationDefaults": {
+            "do_sample": true,
+            "repetition_penalty": 1.05,
+            "temperature": 0.9,
+            "top_p": 1.0,
+            "top_k": 50,
+            "subtalker_dosample": true,
+            "subtalker_temperature": 0.9,
+            "subtalker_top_p": 1.0,
+            "subtalker_top_k": 50,
+            "max_new_tokens": 8192
+          },
+          "elapsedSeconds": 106.07877279998502,
+          "sampleRate": 24000,
+          "samples": 103680,
+          "durationSeconds": 4.32,
+          "audioSha256": "8a158a57ac03e0ac07eec9b798130ce176fd8d0096ec7ca07d36088860dc39dc",
+          "wavSha256": "17b9e041ecc504c81d2d911443d7c5ec60899ef404dea55b8dae8d22eb0182ea",
+          "codecSha256": "5e7d931e7cbbb4bf37740bb521e30a3e0c6f509f93efc485f79282db6b0fc585"
+        }
+      },
+      "native": {
+        "path": "audio-examples\\qwen3-tts-voice-parity\\native-corrected43.wav",
+        "wavSha256": "b1ea9962a78e096f986a2b0b0e3f29e209dfb6546d2766456bc69238d0c4fd82",
+        "codecSha256": "4a646ce3a5734f87e695af5944b3db63beeccc008b19e6fc9685b5209cd8445e",
+        "durationSeconds": 4.24,
+        "roughF0MedianHz": 169.01408450704224,
+        "roughF0QuartilesHz": [
+          142.85714285714286,
+          189.7262842144732
+        ],
+        "voicedFrames": 227,
+        "metadata": {
+          "id": "native-corrected43",
+          "mode": "generate",
+          "command": [
+            "D:\\Projects\\aliasai\\.runtime\\llama-qwen-tts-corrected-cpu\\bin\\llama-tts.exe",
+            "-m",
+            "D:\\Projects\\aliasai\\.models\\qwen3-tts-parity-embf32\\talker-Q8_0-embF32.gguf",
+            "--mmproj",
+            "D:\\Projects\\aliasai\\.models\\qwen3-tts-0.6b-customvoice-llamacpp\\mmproj-customvoice-F16.gguf",
+            "-p",
+            "Это компас? Он помогает определить стороны света.",
+            "--tts-lang",
+            "ru",
+            "--tts-voice",
+            "aiden",
+            "-c",
+            "2048",
+            "-b",
+            "512",
+            "-ub",
+            "512",
+            "-n",
+            "512",
+            "-t",
+            "8",
+            "-tb",
+            "8",
+            "-ngl",
+            "0",
+            "--no-mmproj-offload",
+            "--temp",
+            "0.9",
+            "--top-k",
+            "50",
+            "--top-p",
+            "1",
+            "--min-p",
+            "0",
+            "--repeat-penalty",
+            "1.05",
+            "--repeat-last-n",
+            "2048",
+            "--seed",
+            "43",
+            "-fit",
+            "off",
+            "--verbose",
+            "--output",
+            "D:\\Projects\\aliasai\\audio-examples\\qwen3-tts-voice-parity\\native-corrected43.wav"
+          ],
+          "seed": 43,
+          "exitCode": 0,
+          "elapsedSeconds": 56.90296009997837,
+          "binarySha256": "950a2cffa621cb96f4ca632d66958290b6be8701e28fdacb0603881f9f5fbf68",
+          "patchSha256": "d5b425908c121bd6db556814602364ba709a516b0cb2cdad39e8f309c3008eb6",
+          "logSha256": "dc806582471515f24eb29300fb6dd72dd51280580c1121f887f8a0907b69a04d",
+          "talkerSha256": "339b32ce802cd6d02f06f4814988a4ece1ad525998881f45bfe21e49f726d9d3",
+          "mmprojSha256": "51bc7b9889772819be5f0473e75b7d78a21b6f6f4131394a7b12902d5045788e",
+          "eos": true,
+          "speaker": true,
+          "frames": 53,
+          "codeShape": [
+            53,
+            16
+          ],
+          "codecSha256": "4a646ce3a5734f87e695af5944b3db63beeccc008b19e6fc9685b5209cd8445e",
+          "sampleRate": 24000,
+          "samples": 101760,
+          "durationSeconds": 4.24,
+          "wavSha256": "b1ea9962a78e096f986a2b0b0e3f29e209dfb6546d2766456bc69238d0c4fd82"
+        }
+      }
+    },
+    {
+      "seed": 44,
+      "python": {
+        "path": "audio-examples\\qwen3-tts-voice-parity\\python-control44.wav",
+        "wavSha256": "2f9e596d5dd1c48966a60d31f3056faa16203f72e31e21713352aea15204b916",
+        "codecSha256": "725e4415249eb034d84fb1e74f1cb73631e13e285252f5dc0c0800e36c08328a",
+        "durationSeconds": 4.0,
+        "roughF0MedianHz": 181.8181818181818,
+        "roughF0QuartilesHz": [
+          150.0,
+          222.22222222222223
+        ],
+        "voicedFrames": 238,
+        "metadata": {
+          "id": "python-control44",
+          "text": "Это компас? Он помогает определить стороны света.",
+          "seed": 44,
+          "mode": "generate",
+          "modelRevision": "85e237c12c027371202489a0ec509ded67b5e4b5",
+          "dtype": "float32",
+          "threads": 8,
+          "effectiveMaxNewTokens": 512,
+          "processTimeoutSeconds": 600,
+          "scriptSha256": "0c4facd34efc00d108e37445f0c92279d353add096cea1f262ad11c55ec98f6b",
+          "rngBeforeGenerationSha256": "b2f36a18038683e72466b1567b29e951c85c1e7f9e2a9ea57d0cf3e2b9642867",
+          "seedResetPoint": "after module imports, before model construction (same as worker)",
+          "inputs_embedsShape": [
+            1,
+            26,
+            1024
+          ],
+          "tts_pad_embedShape": [
+            1,
+            1,
+            1024
+          ],
+          "trailing_text_hiddenShape": [
+            1,
+            1,
+            1024
+          ],
+          "lastToken": 2150,
+          "eos": true,
+          "frames": 50,
+          "codeShape": [
+            50,
+            16
+          ],
+          "hiddenShape": [
+            50,
+            1024
+          ],
+          "generationDefaults": {
+            "do_sample": true,
+            "repetition_penalty": 1.05,
+            "temperature": 0.9,
+            "top_p": 1.0,
+            "top_k": 50,
+            "subtalker_dosample": true,
+            "subtalker_temperature": 0.9,
+            "subtalker_top_p": 1.0,
+            "subtalker_top_k": 50,
+            "max_new_tokens": 8192
+          },
+          "elapsedSeconds": 35.531215899973176,
+          "sampleRate": 24000,
+          "samples": 96000,
+          "durationSeconds": 4.0,
+          "audioSha256": "42a90fbd13e3df203bc6c495372c49cf35cc6d8e5fcb53b522a3cd730ee50a13",
+          "wavSha256": "2f9e596d5dd1c48966a60d31f3056faa16203f72e31e21713352aea15204b916",
+          "codecSha256": "725e4415249eb034d84fb1e74f1cb73631e13e285252f5dc0c0800e36c08328a"
+        }
+      },
+      "native": {
+        "path": "audio-examples\\qwen3-tts-voice-parity\\native-corrected44.wav",
+        "wavSha256": "02aca06ac966f083874cca04b9a8cdadf4ed127767289c7da01cc6522fc6aec1",
+        "codecSha256": "e911c44930757b68243bf664c713d18d0e57c222e6818ed3635f61bcc8cc94d1",
+        "durationSeconds": 3.76,
+        "roughF0MedianHz": 187.5,
+        "roughF0QuartilesHz": [
+          167.83216783216784,
+          200.0
+        ],
+        "voicedFrames": 234,
+        "metadata": {
+          "id": "native-corrected44",
+          "mode": "generate",
+          "command": [
+            "D:\\Projects\\aliasai\\.runtime\\llama-qwen-tts-corrected-cpu\\bin\\llama-tts.exe",
+            "-m",
+            "D:\\Projects\\aliasai\\.models\\qwen3-tts-parity-embf32\\talker-Q8_0-embF32.gguf",
+            "--mmproj",
+            "D:\\Projects\\aliasai\\.models\\qwen3-tts-0.6b-customvoice-llamacpp\\mmproj-customvoice-F16.gguf",
+            "-p",
+            "Это компас? Он помогает определить стороны света.",
+            "--tts-lang",
+            "ru",
+            "--tts-voice",
+            "aiden",
+            "-c",
+            "2048",
+            "-b",
+            "512",
+            "-ub",
+            "512",
+            "-n",
+            "512",
+            "-t",
+            "8",
+            "-tb",
+            "8",
+            "-ngl",
+            "0",
+            "--no-mmproj-offload",
+            "--temp",
+            "0.9",
+            "--top-k",
+            "50",
+            "--top-p",
+            "1",
+            "--min-p",
+            "0",
+            "--repeat-penalty",
+            "1.05",
+            "--repeat-last-n",
+            "2048",
+            "--seed",
+            "44",
+            "-fit",
+            "off",
+            "--verbose",
+            "--output",
+            "D:\\Projects\\aliasai\\audio-examples\\qwen3-tts-voice-parity\\native-corrected44.wav"
+          ],
+          "seed": 44,
+          "exitCode": 0,
+          "elapsedSeconds": 79.6911226999946,
+          "binarySha256": "950a2cffa621cb96f4ca632d66958290b6be8701e28fdacb0603881f9f5fbf68",
+          "patchSha256": "d5b425908c121bd6db556814602364ba709a516b0cb2cdad39e8f309c3008eb6",
+          "logSha256": "d9e381517b5f2afa21dc71e5c7194b82adcb82d589a52703f64366a7cf4b0f3e",
+          "talkerSha256": "339b32ce802cd6d02f06f4814988a4ece1ad525998881f45bfe21e49f726d9d3",
+          "mmprojSha256": "51bc7b9889772819be5f0473e75b7d78a21b6f6f4131394a7b12902d5045788e",
+          "eos": true,
+          "speaker": true,
+          "frames": 47,
+          "codeShape": [
+            47,
+            16
+          ],
+          "codecSha256": "e911c44930757b68243bf664c713d18d0e57c222e6818ed3635f61bcc8cc94d1",
+          "sampleRate": 24000,
+          "samples": 90240,
+          "durationSeconds": 3.76,
+          "wavSha256": "02aca06ac966f083874cca04b9a8cdadf4ed127767289c7da01cc6522fc6aec1"
+        }
+      }
+    },
+    {
+      "seed": 45,
+      "python": {
+        "path": "audio-examples\\qwen3-tts-voice-parity\\python-control45.wav",
+        "wavSha256": "69905f44e682f3e6f925a1762837b0ccfe34db206ccba245cb7debb675faa9d9",
+        "codecSha256": "d4a9791d52d810556d707380b70376a0e4743989621ef2ffba2b306f583e99a1",
+        "durationSeconds": 4.0,
+        "roughF0MedianHz": 143.7125748502994,
+        "roughF0QuartilesHz": [
+          133.33333333333334,
+          161.0738255033557
+        ],
+        "voicedFrames": 233,
+        "metadata": {
+          "id": "python-control45",
+          "text": "Это компас? Он помогает определить стороны света.",
+          "textUtf8Sha256": "a89ea920024ff02d392d47dc82d5dd1cdfce8cea8736ff3408acff96fe90370d",
+          "seed": 45,
+          "mode": "generate",
+          "modelRevision": "85e237c12c027371202489a0ec509ded67b5e4b5",
+          "dtype": "float32",
+          "threads": 8,
+          "effectiveMaxNewTokens": 512,
+          "processTimeoutSeconds": 600,
+          "scriptSha256": "7091010a0a444cadbd12261c07e6798c80e483c8816428009a139bf4d6805d9d",
+          "rngBeforeGenerationSha256": "e4d4dfc191a90b6dfed6139b01caf3dcd28b59d3be22ac3a1d0212d32438d844",
+          "seedResetPoint": "after module imports, before model construction (same as worker)",
+          "inputs_embedsShape": [
+            1,
+            26,
+            1024
+          ],
+          "tts_pad_embedShape": [
+            1,
+            1,
+            1024
+          ],
+          "trailing_text_hiddenShape": [
+            1,
+            1,
+            1024
+          ],
+          "lastToken": 2150,
+          "eos": true,
+          "frames": 50,
+          "codeShape": [
+            50,
+            16
+          ],
+          "hiddenShape": [
+            50,
+            1024
+          ],
+          "generationDefaults": {
+            "do_sample": true,
+            "repetition_penalty": 1.05,
+            "temperature": 0.9,
+            "top_p": 1.0,
+            "top_k": 50,
+            "subtalker_dosample": true,
+            "subtalker_temperature": 0.9,
+            "subtalker_top_p": 1.0,
+            "subtalker_top_k": 50,
+            "max_new_tokens": 8192
+          },
+          "elapsedSeconds": 87.07096949999686,
+          "sampleRate": 24000,
+          "samples": 96000,
+          "durationSeconds": 4.0,
+          "audioSha256": "75df212be791a39c0e861b4197ea4441e89c5b5b2f7f7ac319025e6416598b33",
+          "wavSha256": "69905f44e682f3e6f925a1762837b0ccfe34db206ccba245cb7debb675faa9d9",
+          "codecSha256": "d4a9791d52d810556d707380b70376a0e4743989621ef2ffba2b306f583e99a1"
+        }
+      },
+      "native": {
+        "path": "audio-examples\\qwen3-tts-voice-parity\\native-corrected45.wav",
+        "wavSha256": "ed4153a3b42aeb4e4244b9c3ab6eddd5f72b426015f3ec1f4e0c906e2c9114bb",
+        "codecSha256": "c5fed9924605c7f537ed72e970829b4dc0065abdc781415005503ad192c52b9f",
+        "durationSeconds": 3.6,
+        "roughF0MedianHz": 148.14814814814815,
+        "roughF0QuartilesHz": [
+          136.94805194805195,
+          171.42857142857142
+        ],
+        "voicedFrames": 200,
+        "metadata": {
+          "id": "native-corrected45",
+          "mode": "generate",
+          "command": [
+            "D:\\Projects\\aliasai\\.runtime\\llama-qwen-tts-corrected-cpu\\bin\\llama-tts.exe",
+            "-m",
+            "D:\\Projects\\aliasai\\.models\\qwen3-tts-parity-embf32\\talker-Q8_0-embF32.gguf",
+            "--mmproj",
+            "D:\\Projects\\aliasai\\.models\\qwen3-tts-0.6b-customvoice-llamacpp\\mmproj-customvoice-F16.gguf",
+            "-p",
+            "Это компас? Он помогает определить стороны света.",
+            "--tts-lang",
+            "ru",
+            "--tts-voice",
+            "aiden",
+            "-c",
+            "2048",
+            "-b",
+            "512",
+            "-ub",
+            "512",
+            "-n",
+            "512",
+            "-t",
+            "8",
+            "-tb",
+            "8",
+            "-ngl",
+            "0",
+            "--no-mmproj-offload",
+            "--temp",
+            "0.9",
+            "--top-k",
+            "50",
+            "--top-p",
+            "1",
+            "--min-p",
+            "0",
+            "--repeat-penalty",
+            "1.05",
+            "--repeat-last-n",
+            "2048",
+            "--seed",
+            "45",
+            "-fit",
+            "off",
+            "--verbose",
+            "--output",
+            "D:\\Projects\\aliasai\\audio-examples\\qwen3-tts-voice-parity\\native-corrected45.wav"
+          ],
+          "seed": 45,
+          "exitCode": 0,
+          "elapsedSeconds": 34.76614199997857,
+          "binarySha256": "950a2cffa621cb96f4ca632d66958290b6be8701e28fdacb0603881f9f5fbf68",
+          "patchSha256": "d5b425908c121bd6db556814602364ba709a516b0cb2cdad39e8f309c3008eb6",
+          "logSha256": "33dc75334fea95c1c9a1a96f05982ba12b286f7591272c3b548bbbe61b8807e2",
+          "talkerSha256": "339b32ce802cd6d02f06f4814988a4ece1ad525998881f45bfe21e49f726d9d3",
+          "mmprojSha256": "51bc7b9889772819be5f0473e75b7d78a21b6f6f4131394a7b12902d5045788e",
+          "eos": true,
+          "speaker": true,
+          "frames": 45,
+          "codeShape": [
+            45,
+            16
+          ],
+          "codecSha256": "c5fed9924605c7f537ed72e970829b4dc0065abdc781415005503ad192c52b9f",
+          "sampleRate": 24000,
+          "samples": 86400,
+          "durationSeconds": 3.6,
+          "wavSha256": "ed4153a3b42aeb4e4244b9c3ab6eddd5f72b426015f3ec1f4e0c906e2c9114bb"
+        }
+      }
+    },
+    {
+      "seed": 46,
+      "python": {
+        "path": "audio-examples\\qwen3-tts-voice-parity\\python-control46.wav",
+        "wavSha256": "bece068195be59e537af3183286428849e0390f9317c0842a1812c241e080aeb",
+        "codecSha256": "760821cd08daef757f2fccb68ab94de3f71bfc243f928c8367a8976bf1ae45ff",
+        "durationSeconds": 3.84,
+        "roughF0MedianHz": 160.0,
+        "roughF0QuartilesHz": [
+          145.45454545454547,
+          173.91304347826087
+        ],
+        "voicedFrames": 213,
+        "metadata": {
+          "id": "python-control46",
+          "text": "Это компас? Он помогает определить стороны света.",
+          "textUtf8Sha256": "a89ea920024ff02d392d47dc82d5dd1cdfce8cea8736ff3408acff96fe90370d",
+          "seed": 46,
+          "mode": "generate",
+          "modelRevision": "85e237c12c027371202489a0ec509ded67b5e4b5",
+          "dtype": "float32",
+          "threads": 8,
+          "effectiveMaxNewTokens": 512,
+          "processTimeoutSeconds": 600,
+          "scriptSha256": "7091010a0a444cadbd12261c07e6798c80e483c8816428009a139bf4d6805d9d",
+          "rngBeforeGenerationSha256": "2cda5d401032e9daa8fe04dfd4ebde0036a9d5ae819d8a5c9e7c82c2e5ec9bd4",
+          "seedResetPoint": "after module imports, before model construction (same as worker)",
+          "inputs_embedsShape": [
+            1,
+            26,
+            1024
+          ],
+          "tts_pad_embedShape": [
+            1,
+            1,
+            1024
+          ],
+          "trailing_text_hiddenShape": [
+            1,
+            1,
+            1024
+          ],
+          "lastToken": 2150,
+          "eos": true,
+          "frames": 48,
+          "codeShape": [
+            48,
+            16
+          ],
+          "hiddenShape": [
+            48,
+            1024
+          ],
+          "generationDefaults": {
+            "do_sample": true,
+            "repetition_penalty": 1.05,
+            "temperature": 0.9,
+            "top_p": 1.0,
+            "top_k": 50,
+            "subtalker_dosample": true,
+            "subtalker_temperature": 0.9,
+            "subtalker_top_p": 1.0,
+            "subtalker_top_k": 50,
+            "max_new_tokens": 8192
+          },
+          "elapsedSeconds": 92.89088669995544,
+          "sampleRate": 24000,
+          "samples": 92160,
+          "durationSeconds": 3.84,
+          "audioSha256": "a583c328a241c6379e9ebc0f8054202122c4eb46fe7f7afb0f3122d89ecdf5db",
+          "wavSha256": "bece068195be59e537af3183286428849e0390f9317c0842a1812c241e080aeb",
+          "codecSha256": "760821cd08daef757f2fccb68ab94de3f71bfc243f928c8367a8976bf1ae45ff"
+        }
+      },
+      "native": {
+        "path": "audio-examples\\qwen3-tts-voice-parity\\native-corrected46.wav",
+        "wavSha256": "19c2cbf8ac12e9781ee2ea50c1ac38de574df952b45616daa7928e3cc33189ed",
+        "codecSha256": "56dbc12c49498284d8a07a3c82dbb851fcb6ad21bf971a449449cb8f46bdb864",
+        "durationSeconds": 4.64,
+        "roughF0MedianHz": 122.44897959183673,
+        "roughF0QuartilesHz": [
+          114.69583048530417,
+          131.14754098360655
+        ],
+        "voicedFrames": 252,
+        "metadata": {
+          "id": "native-corrected46",
+          "mode": "generate",
+          "command": [
+            "D:\\Projects\\aliasai\\.runtime\\llama-qwen-tts-corrected-cpu\\bin\\llama-tts.exe",
+            "-m",
+            "D:\\Projects\\aliasai\\.models\\qwen3-tts-parity-embf32\\talker-Q8_0-embF32.gguf",
+            "--mmproj",
+            "D:\\Projects\\aliasai\\.models\\qwen3-tts-0.6b-customvoice-llamacpp\\mmproj-customvoice-F16.gguf",
+            "-p",
+            "Это компас? Он помогает определить стороны света.",
+            "--tts-lang",
+            "ru",
+            "--tts-voice",
+            "aiden",
+            "-c",
+            "2048",
+            "-b",
+            "512",
+            "-ub",
+            "512",
+            "-n",
+            "512",
+            "-t",
+            "8",
+            "-tb",
+            "8",
+            "-ngl",
+            "0",
+            "--no-mmproj-offload",
+            "--temp",
+            "0.9",
+            "--top-k",
+            "50",
+            "--top-p",
+            "1",
+            "--min-p",
+            "0",
+            "--repeat-penalty",
+            "1.05",
+            "--repeat-last-n",
+            "2048",
+            "--seed",
+            "46",
+            "-fit",
+            "off",
+            "--verbose",
+            "--output",
+            "D:\\Projects\\aliasai\\audio-examples\\qwen3-tts-voice-parity\\native-corrected46.wav"
+          ],
+          "seed": 46,
+          "exitCode": 0,
+          "elapsedSeconds": 102.15538920002291,
+          "binarySha256": "950a2cffa621cb96f4ca632d66958290b6be8701e28fdacb0603881f9f5fbf68",
+          "patchSha256": "d5b425908c121bd6db556814602364ba709a516b0cb2cdad39e8f309c3008eb6",
+          "logSha256": "f2cd33447d34bb869a7e4528ecf474af5cc69f3a5c6a15932326ec40e980031a",
+          "talkerSha256": "339b32ce802cd6d02f06f4814988a4ece1ad525998881f45bfe21e49f726d9d3",
+          "mmprojSha256": "51bc7b9889772819be5f0473e75b7d78a21b6f6f4131394a7b12902d5045788e",
+          "eos": true,
+          "speaker": true,
+          "frames": 58,
+          "codeShape": [
+            58,
+            16
+          ],
+          "codecSha256": "56dbc12c49498284d8a07a3c82dbb851fcb6ad21bf971a449449cb8f46bdb864",
+          "sampleRate": 24000,
+          "samples": 111360,
+          "durationSeconds": 4.64,
+          "wavSha256": "19c2cbf8ac12e9781ee2ea50c1ac38de574df952b45616daa7928e3cc33189ed"
+        }
+      }
+    },
+    {
+      "seed": 47,
+      "python": {
+        "path": "audio-examples\\qwen3-tts-voice-parity\\python-control47.wav",
+        "wavSha256": "6314a0dc9bc29d095b7f6a1b3dfe8ce3e301964eb997b625f9b8febe7ec65fe2",
+        "codecSha256": "6a754cfaf2369e8c9cfb7e5ac63d0c788ef35f0e14f285607aaf293d816a1f44",
+        "durationSeconds": 4.08,
+        "roughF0MedianHz": 128.3422459893048,
+        "roughF0QuartilesHz": [
+          113.4758114995976,
+          155.84415584415584
+        ],
+        "voicedFrames": 239,
+        "metadata": {
+          "id": "python-control47",
+          "text": "Это компас? Он помогает определить стороны света.",
+          "textUtf8Sha256": "a89ea920024ff02d392d47dc82d5dd1cdfce8cea8736ff3408acff96fe90370d",
+          "seed": 47,
+          "mode": "generate",
+          "modelRevision": "85e237c12c027371202489a0ec509ded67b5e4b5",
+          "dtype": "float32",
+          "threads": 8,
+          "effectiveMaxNewTokens": 512,
+          "processTimeoutSeconds": 600,
+          "scriptSha256": "7091010a0a444cadbd12261c07e6798c80e483c8816428009a139bf4d6805d9d",
+          "rngBeforeGenerationSha256": "970392b4e462ae6923a1aea64a45a3db604b258d99e23cf09fb76d54284dec8f",
+          "seedResetPoint": "after module imports, before model construction (same as worker)",
+          "inputs_embedsShape": [
+            1,
+            26,
+            1024
+          ],
+          "tts_pad_embedShape": [
+            1,
+            1,
+            1024
+          ],
+          "trailing_text_hiddenShape": [
+            1,
+            1,
+            1024
+          ],
+          "lastToken": 2150,
+          "eos": true,
+          "frames": 51,
+          "codeShape": [
+            51,
+            16
+          ],
+          "hiddenShape": [
+            51,
+            1024
+          ],
+          "generationDefaults": {
+            "do_sample": true,
+            "repetition_penalty": 1.05,
+            "temperature": 0.9,
+            "top_p": 1.0,
+            "top_k": 50,
+            "subtalker_dosample": true,
+            "subtalker_temperature": 0.9,
+            "subtalker_top_p": 1.0,
+            "subtalker_top_k": 50,
+            "max_new_tokens": 8192
+          },
+          "elapsedSeconds": 62.54112270002952,
+          "sampleRate": 24000,
+          "samples": 97920,
+          "durationSeconds": 4.08,
+          "audioSha256": "5642f4fd1ee47a64958e72a4b7060c040135e7c60311b6bf542e4fe9e35d6a97",
+          "wavSha256": "6314a0dc9bc29d095b7f6a1b3dfe8ce3e301964eb997b625f9b8febe7ec65fe2",
+          "codecSha256": "6a754cfaf2369e8c9cfb7e5ac63d0c788ef35f0e14f285607aaf293d816a1f44"
+        }
+      },
+      "native": {
+        "path": "audio-examples\\qwen3-tts-voice-parity\\native-corrected47.wav",
+        "wavSha256": "8fea6dd7364e8d8be39479b601717dbae5f4e23848184668d6b6f48e29bc62e6",
+        "codecSha256": "5e0f0a7f31fcb7e6b78262414dea5004ee1624c5120ae051a3a43116a99d2e15",
+        "durationSeconds": 4.0,
+        "roughF0MedianHz": 187.5,
+        "roughF0QuartilesHz": [
+          134.0782122905028,
+          208.69565217391303
+        ],
+        "voicedFrames": 245,
+        "metadata": {
+          "id": "native-corrected47",
+          "mode": "generate",
+          "command": [
+            "D:\\Projects\\aliasai\\.runtime\\llama-qwen-tts-corrected-cpu\\bin\\llama-tts.exe",
+            "-m",
+            "D:\\Projects\\aliasai\\.models\\qwen3-tts-parity-embf32\\talker-Q8_0-embF32.gguf",
+            "--mmproj",
+            "D:\\Projects\\aliasai\\.models\\qwen3-tts-0.6b-customvoice-llamacpp\\mmproj-customvoice-F16.gguf",
+            "-p",
+            "Это компас? Он помогает определить стороны света.",
+            "--tts-lang",
+            "ru",
+            "--tts-voice",
+            "aiden",
+            "-c",
+            "2048",
+            "-b",
+            "512",
+            "-ub",
+            "512",
+            "-n",
+            "512",
+            "-t",
+            "8",
+            "-tb",
+            "8",
+            "-ngl",
+            "0",
+            "--no-mmproj-offload",
+            "--temp",
+            "0.9",
+            "--top-k",
+            "50",
+            "--top-p",
+            "1",
+            "--min-p",
+            "0",
+            "--repeat-penalty",
+            "1.05",
+            "--repeat-last-n",
+            "2048",
+            "--seed",
+            "47",
+            "-fit",
+            "off",
+            "--verbose",
+            "--output",
+            "D:\\Projects\\aliasai\\audio-examples\\qwen3-tts-voice-parity\\native-corrected47.wav"
+          ],
+          "seed": 47,
+          "exitCode": 0,
+          "elapsedSeconds": 102.34801620000508,
+          "binarySha256": "950a2cffa621cb96f4ca632d66958290b6be8701e28fdacb0603881f9f5fbf68",
+          "patchSha256": "d5b425908c121bd6db556814602364ba709a516b0cb2cdad39e8f309c3008eb6",
+          "logSha256": "0e4748c1694bbcdeac36ec4a52099ca410d1d0e33b328d507aae9b08b04fdddf",
+          "talkerSha256": "339b32ce802cd6d02f06f4814988a4ece1ad525998881f45bfe21e49f726d9d3",
+          "mmprojSha256": "51bc7b9889772819be5f0473e75b7d78a21b6f6f4131394a7b12902d5045788e",
+          "eos": true,
+          "speaker": true,
+          "frames": 50,
+          "codeShape": [
+            50,
+            16
+          ],
+          "codecSha256": "5e0f0a7f31fcb7e6b78262414dea5004ee1624c5120ae051a3a43116a99d2e15",
+          "sampleRate": 24000,
+          "samples": 96000,
+          "durationSeconds": 4.0,
+          "wavSha256": "8fea6dd7364e8d8be39479b601717dbae5f4e23848184668d6b6f48e29bc62e6"
+        }
+      }
+    }
+  ],
+  "rule": "All consecutive preselected seeds, same literal text, no regenerated or selected winners; RNG algorithms differ.",
+  "text": "Это компас? Он помогает определить стороны света.",
+  "textUtf8Sha256": "a89ea920024ff02d392d47dc82d5dd1cdfce8cea8736ff3408acff96fe90370d",
+  "summary": {
+    "python": {
+      "roughF0MediansHz": [
+        179.1044776119403,
+        181.8181818181818,
+        181.8181818181818,
+        143.7125748502994,
+        160.0,
+        128.3422459893048
+      ],
+      "rangeHz": [
+        128.3422459893048,
+        181.8181818181818
+      ]
+    },
+    "native": {
+      "roughF0MediansHz": [
+        157.89473684210526,
+        169.01408450704224,
+        187.5,
+        148.14814814814815,
+        122.44897959183673,
+        187.5
+      ],
+      "rangeHz": [
+        122.44897959183673,
+        187.5
+      ]
+    }
+  },
+  "limitations": "Six seeds are descriptive controls, not a statistical speaker-identity benchmark. F0 can have octave/voicing errors and does not establish timbre. No developer human listening. No claim of equal RNG or bit-identical stochastic output."
+}

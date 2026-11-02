@@ -1,0 +1,290 @@
+diff --git a/tools/mtmd/clip.cpp b/tools/mtmd/clip.cpp
+index d723432..57f3211 100644
+--- a/tools/mtmd/clip.cpp
++++ b/tools/mtmd/clip.cpp
+@@ -6316,6 +6316,10 @@ bool clip_encode(struct clip_ctx * ctx, struct clip_encode_params * params) {
+                     std::vector<int32_t> code0 = { params->code0 };
+                     set_input_i32("inp_code0", code0);
+ 
++                    // Match the official predictor's temperature before top-k/top-p.
++                    const float temp = params->temp > 0.0f ? params->temp : 0.9f;
++                    set_input_f32("inp_subtalker_inv_temp", std::vector<float>{ 1.0f / temp });
++
+                     // one uniform(0,1) draw per codebook, used by do_sampling()
+                     std::uniform_real_distribution<float> dist(0.0f, 1.0f);
+                     const int64_t n_acoustic = model.gen_code_head_w->ne[2];
+diff --git a/tools/mtmd/models/models.h b/tools/mtmd/models/models.h
+index c75004d..69f3981 100644
+--- a/tools/mtmd/models/models.h
++++ b/tools/mtmd/models/models.h
+@@ -297,12 +297,13 @@ struct clip_graph_qwen3tts_gen : clip_graph {
+     // MTP-style code predictor, one token per codebook
+     //
+     struct code_gen : clip_graph {
+-        code_gen(const clip_graph & parent, int top_k, float top_p)
+-            : clip_graph(parent), top_k(top_k), top_p(top_p) {}
++        code_gen(const clip_graph & parent, int top_k, float top_p, ggml_tensor * inv_temp)
++            : clip_graph(parent), top_k(top_k), top_p(top_p), inv_temp(inv_temp) {}
+         ggml_cgraph * build() override { GGML_ABORT("call prefill()/step() instead"); }
+ 
+         int   top_k;
+         float top_p;
++        ggml_tensor * inv_temp;
+ 
+         ggml_tensor * cache_set(ggml_tensor * cache, int row_idx, ggml_tensor * value) const;
+         ggml_tensor * do_sampling(ggml_tensor * logits, ggml_tensor * inp_rand) const;
+diff --git a/tools/mtmd/models/qwen3tts-gen.cpp b/tools/mtmd/models/qwen3tts-gen.cpp
+index 9826190..5bc5d6f 100644
+--- a/tools/mtmd/models/qwen3tts-gen.cpp
++++ b/tools/mtmd/models/qwen3tts-gen.cpp
+@@ -13,7 +13,7 @@ ggml_tensor * clip_graph_qwen3tts_gen::code_gen::do_sampling(ggml_tensor * logit
+         return ggml_reshape_1d(ctx0, ggml_get_rows(ctx0, a2d, idx), idx->ne[0]);
+     };
+ 
+-    ggml_tensor * cur        = logits;
++    ggml_tensor * cur        = ggml_mul(ctx0, logits, inv_temp);
+     ggml_tensor * candidates = nullptr; // maps row index back to vocab id
+ 
+     if (top_k > 0 && top_k < n_vocab) {
+@@ -527,7 +527,7 @@ ggml_tensor * clip_graph_qwen3tts_gen::code2wav::convnext_block(ggml_tensor * x,
+ 
+     ggml_tensor * g = ggml_mul_mat(ctx0, blk.pw1_w, hc);
+     g = ggml_add(ctx0, g, blk.pw1_b);
+-    g = ggml_gelu(ctx0, g);
++    g = ggml_gelu_erf(ctx0, g); // Python nn.GELU default: approximate="none"
+     g = ggml_mul_mat(ctx0, blk.pw2_w, g);
+     g = ggml_add(ctx0, g, blk.pw2_b);
+     g = ggml_mul(ctx0, g, blk.gamma);
+@@ -700,7 +700,10 @@ ggml_cgraph * clip_graph_qwen3tts_gen::build() {
+         v_cache[il] = ggml_fill(ctx0, ggml_new_tensor_2d(ctx0, GGML_TYPE_F32, d_head * n_head_kv, n_kv_pad), 0.0f);
+     }
+ 
+-    code_gen cg(*this, top_k, top_p);
++    ggml_tensor * inv_temp = ggml_new_tensor_1d(ctx0, GGML_TYPE_F32, 1);
++    ggml_set_name(inv_temp, "inp_subtalker_inv_temp");
++    ggml_set_input(inv_temp);
++    code_gen cg(*this, top_k, top_p, inv_temp);
+ 
+     ggml_tensor * out_code_cache = ggml_new_tensor_2d(ctx0, GGML_TYPE_I32, 1, n_codes);
+     out_code_cache = cg.cache_set(out_code_cache, 0, code0);
+diff --git a/tools/mtmd/mtmd-helper-gen.cpp b/tools/mtmd/mtmd-helper-gen.cpp
+index d0342b9..0c8363d 100644
+--- a/tools/mtmd/mtmd-helper-gen.cpp
++++ b/tools/mtmd/mtmd-helper-gen.cpp
+@@ -143,6 +143,7 @@ public:
+         seq_id = 0;
+         pos = 0;
+         codes_buf.clear();
++        parity_codes.clear();
+         gen_state.reset();
+         audio_pcm.clear();
+         overlay.clear();
+@@ -184,6 +185,25 @@ public:
+             return std::vector<float>(tok_embd.begin() + (size_t) t * n_e,
+                                        tok_embd.begin() + (size_t) (t + 1) * n_e);
+         };
++        if (inp->voice && inp->voice[0]) {
++            if (inp->speaker_ref) {
++                LOG_ERR("mtmd_helper_gen_audio: choose a built-in voice OR a speaker reference\n");
++                return 1;
++            }
++            std::string voice(inp->voice);
++            std::transform(voice.begin(), voice.end(), voice.begin(),
++                           [](unsigned char c) { return (char) std::tolower(c); });
++            const llama_token speaker = find_special_token(vocab, "<|spk_" + voice + "|>");
++            if (speaker == LLAMA_TOKEN_NULL) {
++                LOG_ERR("mtmd_helper_gen_audio: unknown built-in Qwen voice '%s'\n", voice.c_str());
++                return 1;
++            }
++            speaker_embd = row(speaker);
++            LOG_INF("mtmd_helper_gen_audio: built-in Qwen voice '%s', token %d\n", voice.c_str(), speaker);
++        } else if (!inp->speaker_ref && !mtmd_support_audio(mctx)) {
++            LOG_ERR("mtmd_helper_gen_audio: Qwen CustomVoice requires --tts-voice\n");
++            return 1;
++        }
+         auto sum_row = [&](llama_token a, llama_token b) {
+             std::vector<float> va = row(a), vb = row(b);
+             for (int i = 0; i < n_e; i++) va[(size_t) i] += vb[(size_t) i];
+@@ -230,6 +250,14 @@ public:
+         for (int i = 0; i < n_prompt; i++) {
+             memcpy(prompt_embd_buf.data() + (size_t) i * n_e, prompt[(size_t) i].data(), (size_t) n_e * sizeof(float));
+         }
++        if (const char * prefix = std::getenv("ALIASAI_TTS_TRACE_PREFIX")) {
++            const std::string path = std::string(prefix) + ".prompt.f32le";
++            FILE * trace = std::fopen(path.c_str(), "wbx");
++            if (!trace) return 1;
++            const size_t written = std::fwrite(prompt_embd_buf.data(), sizeof(float), prompt_embd_buf.size(), trace);
++            std::fclose(trace);
++            if (written != prompt_embd_buf.size()) return 1;
++        }
+ 
+         prompt_batch.reset(new decode_embd_batch(prompt_embd_buf.data(), n_prompt, n_pos_per_embd, n_e));
+         if (mrope) prompt_batch->set_position_mrope_1d(0, seq_id);
+@@ -290,6 +318,17 @@ public:
+ 
+         // backbone signals end-of-speech with a token, no frame for this step
+         if (sampled == codec_eos || llama_vocab_is_eog(vocab, sampled)) {
++            if (sampled == codec_eos) {
++                LOG_INF("mtmd_helper_gen_audio: Qwen codec EOS reached: token %d\n", sampled);
++                if (const char * prefix = std::getenv("ALIASAI_TTS_TRACE_PREFIX")) {
++                    const std::string path = std::string(prefix) + ".codes.i32le";
++                    FILE * trace = std::fopen(path.c_str(), "wbx");
++                    if (!trace) return 1;
++                    const size_t written = std::fwrite(parity_codes.data(), sizeof(int32_t), parity_codes.size(), trace);
++                    std::fclose(trace);
++                    if (written != parity_codes.size()) return 1;
++                }
++            }
+             *out_stop    = true;
+             *h_state_out = nullptr;
+             return 0;
+@@ -308,6 +347,7 @@ public:
+         }
+ 
+         codes_buf.insert(codes_buf.end(), out.codes, out.codes + out.n_codes);
++        parity_codes.insert(parity_codes.end(), out.codes, out.codes + out.n_codes);
+         if (out.n_codes > 0 && codes_buf.size() / out.n_codes >= window_frames) {
+             if (!flush_gen_wav()) {
+                 return 1;
+@@ -509,6 +549,7 @@ private:
+     int32_t  top_k = 50;
+     float    top_p = 1.0f;
+     std::vector<int32_t> codes_buf;
++    std::vector<int32_t> parity_codes;
+     std::vector<float>   audio_pcm;
+     std::vector<float> overlay;
+     std::vector<float> h_state_buf;
+diff --git a/tools/mtmd/mtmd.cpp b/tools/mtmd/mtmd.cpp
+index 410881b..be00051 100644
+--- a/tools/mtmd/mtmd.cpp
++++ b/tools/mtmd/mtmd.cpp
+@@ -660,8 +660,11 @@ struct mtmd_context {
+         ctx_v = res.ctx_v;
+         ctx_a = res.ctx_a;
+         ctx_gen_a = res.ctx_gen_a;
+-        // soprano has no speaker encoder, its mmproj only holds the decoder
+-        const bool gen_only = ctx_gen_a && clip_get_projector_type(ctx_gen_a) == PROJECTOR_TYPE_SOPRANO;
++        // Soprano and Qwen3-TTS CustomVoice have no input/speaker encoder.
++        // CustomVoice selects a built-in speaker row in the talker instead.
++        const bool gen_only = ctx_gen_a && (
++            clip_get_projector_type(ctx_gen_a) == PROJECTOR_TYPE_SOPRANO ||
++            clip_get_projector_type(ctx_gen_a) == PROJECTOR_TYPE_QWEN3TTS_GEN);
+         if (!ctx_v && !ctx_a && !gen_only) {
+             throw std::runtime_error(string_format("Failed to load CLIP model from %s\n", mmproj_fname));
+         }
+@@ -2275,7 +2278,7 @@ mtmd_gen_inp mtmd_gen_inp_default(const mtmd_context * ctx) {
+             // https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base/blob/main/generation_config.json
+             inp.top_k = 50;
+             inp.top_p = 1.0f;
+-            inp.temp  = 0.9f; // TODO: handle this on graph
++            inp.temp  = 0.9f;
+             break;
+         case PROJECTOR_TYPE_POCKETTTS_GEN:
+             // https://github.com/kyutai-labs/pocket-tts/blob/main/pocket_tts/default_parameters.py
+diff --git a/tools/tts/tts.cpp b/tools/tts/tts.cpp
+index 8949373..a63ee96 100644
+--- a/tools/tts/tts.cpp
++++ b/tools/tts/tts.cpp
+@@ -10,6 +10,45 @@
+ #include <cstdio>
+ #include <cstring>
+ #include <string>
++#include <fstream>
++#include <vector>
++
++// Research decoder-only entry. Raw LE int32 IDs [T,16] -> raw LE float32 PCM.
++// The host records full-EOS provenance and supplies a fresh exclusive output.
++static int parity_decode(mtmd_context * mctx, const char * input, const std::string & output) {
++    std::ifstream stream(input, std::ios::binary | std::ios::ate);
++    if (!stream) return 3;
++    const auto bytes = stream.tellg();
++    if (bytes <= 0 || bytes % (16 * sizeof(int32_t)) || bytes > 512 * 16 * sizeof(int32_t)) return 3;
++    std::vector<int32_t> codes((size_t) bytes / sizeof(int32_t));
++    stream.seekg(0);
++    stream.read((char *) codes.data(), bytes);
++    if (!stream) return 3;
++    auto * state = mtmd_gen_state_init(mctx, mtmd_gen_state_params_default());
++    if (!state) return 3;
++    std::vector<float> pcm;
++    const size_t frames = codes.size() / 16;
++    for (size_t offset = 0; offset < frames; offset += 72) {
++        const size_t count = std::min((size_t) 72, frames - offset);
++        auto inp = mtmd_gen_inp_default(mctx);
++        inp.type = MTMD_GEN_PROCESS_TYPE_GEN_WAV;
++        inp.codes = codes.data() + offset * 16;
++        inp.n_codes = count * 16;
++        mtmd_gen_out out{};
++        if (mtmd_gen_audio_process(mctx, state, &inp, &out) || out.n_samples != count * 1920) {
++            mtmd_gen_state_free(state);
++            return 3;
++        }
++        pcm.insert(pcm.end(), out.audio, out.audio + out.n_samples);
++    }
++    mtmd_gen_state_free(state);
++    FILE * file = fopen(output.c_str(), "wbx");
++    if (!file) return 3;
++    const size_t written = fwrite(pcm.data(), sizeof(float), pcm.size(), file);
++    fclose(file);
++    LOG_INF("parity decode: %zu frames, %zu float32 PCM samples\n", frames, written);
++    return written == pcm.size() ? 0 : 3;
++}
+ 
+ /**
+  * Please note that this is NOT a production-ready binary.
+@@ -88,6 +127,7 @@ int main(int argc, char ** argv) {
+     mtmd_context_params mtmd_params = mtmd_context_params_default();
+     mtmd_params.use_gpu = params.mmproj_use_gpu;
+     mtmd_params.device  = params.mmproj_device;
++    mtmd_params.n_threads = params.cpuparams.n_threads;
+     mtmd::context_ptr mctx(mtmd_init_from_file(params.mmproj.path.c_str(), model, mtmd_params));
+     if (!mctx) {
+         LOG_ERR("failed to load mmproj %s\n", params.mmproj.path.c_str());
+@@ -97,6 +137,9 @@ int main(int argc, char ** argv) {
+         LOG_ERR("mmproj does not support audio generation\n");
+         return 1;
+     }
++    if (const char * source = std::getenv("ALIASAI_TTS_DECODE_INPUT")) {
++        return parity_decode(mctx.get(), source, params.out_file);
++    }
+ 
+     //
+     // stage 0: process speaker reference file, if any
+@@ -154,6 +197,23 @@ int main(int argc, char ** argv) {
+         }
+     }
+ 
++    if (const char * prefix = std::getenv("ALIASAI_TTS_TRACE_PREFIX")) {
++        const std::string base(prefix);
++        FILE * hidden = fopen((base + ".prefill-hidden.f32le").c_str(), "wbx");
++        FILE * logits = fopen((base + ".prefill-logits.f32le").c_str(), "wbx");
++        if (!hidden || !logits) return 3;
++        const int n_embd = llama_model_n_embd(model);
++        const int n_vocab = llama_vocab_n_tokens(llama_model_get_vocab(model));
++        fwrite(llama_get_embeddings_ith(lctx, -1), sizeof(float), n_embd, hidden);
++        fwrite(llama_get_logits_ith(lctx, -1), sizeof(float), n_vocab, logits);
++        fclose(hidden);
++        fclose(logits);
++    }
++    if (std::getenv("ALIASAI_TTS_PREFILL_ONLY")) {
++        LOG_INF("parity prefill-only complete; no waveform generated\n");
++        return 0;
++    }
++
+     // note: some pipelines ignore this token and use the hidden state instead
+     auto sample_semantic_code = [&]() -> llama_token {
+         llama_token t = common_sampler_sample(smpl, lctx, -1);
+@@ -190,6 +250,14 @@ int main(int argc, char ** argv) {
+     }
+     const double t_gen_s = (ggml_time_us() - t_gen_start_us) / 1e6;
+ 
++    // Research safeguard: do not publish an interrupted/empty utterance as a WAV.
++    if (!stop || n_frames == 0) {
++        LOG_ERR("incomplete speech: frames=%d, frame limit=%d, stop=%d; no WAV written\n",
++                n_frames, max_new, (int) stop);
++        return 2;
++    }
++    LOG_INF("speech termination: model stop after %d frames\n", n_frames);
++
+     int32_t      sample_rate = 0;
+     const char * data        = nullptr;
+     size_t       data_len    = 0;

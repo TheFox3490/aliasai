@@ -108,3 +108,19 @@ convert_llamacpp.py — отдельный исследовательский э
 Воспроизведение: prepare_native_toolchain.ps1 → build_native_cpu.ps1 →
 probe_native_cpu.py --id <новый-ID>. Системные инструменты не устанавливаются,
 рабочий runtime не заменяется. Подробности/ограничения/команды указаны в отчёте.
+
+## Расхождение Aiden и исправленная исследовательская версия
+
+Новые пары для прослушивания: audio-examples/qwen3-tts-voice-parity/controls.html.
+Причины/контроли/исправления: docs/research/2026-11-02-qwen-tts-voice-parity.md.
+Старый matched Python42 содержал CRLF из TXT; его нельзя сравнивать с native42
+как побитово одинаковый текст. CLI теперь обрезает внешние пробелы/переводы строк,
+нормализует CRLF/CR и сохраняет raw/effective text+SHA в sidecar.
+Внутренние переводы строки сохраняются; worker/приложение не менялись.
+
+Отдельные build_voice_corrected.ps1 / llamacpp-voice-corrected.patch исправляют
+игнорирование predictor temperature0.9 и GELU. Новый GGUF для прослушивания
+сохраняет embedding table в F32 при Q8 остальных матриц; старые веса не заменены.
+SHA/quantize-команды — voice-parity-model-lock.json. Конвертер поддерживает
+opt-in --float32-text-projection / --outtype / --output-dir для этих контролей.
+Три/шесть seed, F0 и ASR не доказывают идентичность тембра: требуется прослушивание.
