@@ -178,7 +178,7 @@ export function App() {
 
       <footer className="app-statusbar">
         <span className="truncate">{view === 'dialogue' ? 'Свободный разговор · TTS и судья пока заглушки' : view === 'evaluation' ? 'WER/CER по проверенным эталонам · отчёты сохраняются в SQLite' : view === 'catalog' ? catalog.saving ? 'Сохранение разметки…' : 'Разметка хранится в SQLite · WAV остаётся исходным' : recorder.hasPendingTake() ? 'Дубль ожидает сохранения или перезаписи' : active ? 'Вход подключён' : 'Ожидание подключения микрофона'}</span>
-        <span className="shrink-0">{view === 'dialogue' ? 'Gemma 4 E4B · локально' : 'Локальные ASR · CPU'}</span>
+        <span className="shrink-0">{view === 'dialogue' ? 'Собеседники: Gemma · DeepSeek' : 'Локальные ASR · CPU'}</span>
       </footer>
       {takeNavigation.intent && <TakeDecisionDialog intent={takeNavigation.intent} word={recorder.preparedContext?.word ?? ''}
         hasTake={!!take} saved={!!take?.saved} busy={takeNavigation.busy || captureBusy} error={takeNavigation.error}

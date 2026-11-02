@@ -54,10 +54,20 @@ async function run(){
     for(let i=stage==='remote'?0:2;i<target;i++){await press();await waitFor(`document.querySelectorAll('[data-turn-status="completed"]').length===${i+1} && !document.querySelector('[data-ptt]').disabled`);}
     const last=calls.at(-1);assert.ok(last.messages.every(m=>typeof m.content==='string'));
     const assistants=last.messages.filter(m=>m.role==='assistant');assert.equal(assistants.length,target-1);assert.equal(assistants[0].reasoning_content,'\nRemote thinking 1  ');
-    assert.equal(await js(`document.body.innerText.includes('Remote thinking')`),false,'Thinking is neither displayed nor substituted for final text');
+    assert.equal(await js(`document.querySelectorAll('[data-reasoning-text]').length`),target);
+    assert.equal(await js(`document.querySelector('[data-reasoning-text]').open`),false,'Thinking is collapsed, including after restart');
+    assert.equal(await js(`document.querySelector('[data-reasoning-text] p').checkVisibility()`),false);
+    assert.equal(await js(`document.body.innerText.includes('Remote thinking')`),false,'Collapsed thoughts do not enter visible chat text');
+    await js(`document.querySelector('[data-reasoning-text] summary').click()`);
+    assert.equal(await js(`document.querySelector('[data-reasoning-text] p').textContent`),'\nRemote thinking 1  ');
+    assert.equal(await js(`document.querySelector('[data-reasoning-text] p').checkVisibility()`),true);
+    assert.equal(await js(`document.querySelector('[data-reply-text]').open`),false,'Reasoning and final answer expand independently');
+    await sleep(750);assert.equal(await js(`document.querySelector('[data-reasoning-text]').open`),true,'Status polling preserves disclosure state');
+    win.setContentSize(700,560);await js(`document.querySelector('[data-reasoning-text]').scrollIntoView({block:'center'})`);await snapshot(stage+'-reasoning-open');win.setContentSize(1000,720);
+    await js(`document.querySelector('[data-reasoning-text] summary').click()`);
     assert.equal(await js(`document.querySelector('.dialogue-assistant b').textContent`),'DeepSeek V4.1 Flash');
     await snapshot(stage);win.setContentSize(700,560);await snapshot(stage+'-compact');
-    console.info('PASS: remote ASR-only UI, exact reasoning_content persistence/replay, hidden thoughts, model labels and restart');app.quit();return;
+    console.info('PASS: remote ASR-only UI, exact reasoning_content replay, independent collapsed reasoning disclosure, model labels and restart');app.quit();return;
   }
   if(stage==='restart'){
     const state=JSON.parse(readFileSync(path.join(profile,'state.json'),'utf8'));
@@ -103,6 +113,7 @@ async function run(){
   assert.equal((await js('window.aliasAI.listRecordings()')).total,0);
   // Voice controls use the real captured WAV, media clock and decoder.
   assert.equal(await js(`document.querySelector('[data-reply-text]').open`),false);
+  assert.equal(await js(`document.querySelector('[data-reasoning-text]')`),null,'No reasoning disclosure for models/turns without saved thoughts');
   assert.equal(await js(`document.querySelector('[data-reply-text] p').checkVisibility()`),false);
   assert.equal(await js(`document.querySelector('.dialogue-assistant .voice-play').disabled`),true,'No fabricated TTS audio');
   await js(`document.querySelector('[data-reply-text] summary').click()`);

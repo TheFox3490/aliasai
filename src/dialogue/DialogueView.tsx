@@ -151,6 +151,7 @@ export function DialogueView() {
           {turn.status === 'completed' && <div className="dialogue-assistant"><b className="text-xs text-teal-800">{modelName}</b>
             <VoiceMessage id={`${dialogue.id}:${turn.id}:assistant`} label={`Голосовой ответ ${modelName}`} duration={0} blocked={captureBusy} playback={playback} unavailableText="Озвучка пока отключена" />
             <details className="dialogue-transcript" data-reply-text><summary>Текст ответа</summary><p className="dialogue-text">{turn.reply}</p></details>
+            {turn.reasoning_content?.trim() && <details className="dialogue-transcript" data-reasoning-text><summary>Рассуждения модели</summary><p className="dialogue-text">{turn.reasoning_content}</p></details>}
             <p className="dialogue-turn-meta">{((turn.timing.totalMs ?? 0) / 1000).toFixed(1)} с целиком · генерация {((turn.timing.generationMs ?? 0) / 1000).toFixed(1)} с</p></div>}
           {turn.tokens && <p className="text-[10px] text-stone-500">Контекст запроса: {turn.tokens.input.toLocaleString('ru-RU')} вход + {turn.tokens.output.toLocaleString('ru-RU')} ответ / {turn.tokens.limit.toLocaleString('ru-RU')} токенов.</p>}
           {turn.error && <div role={turn.status === 'failed' ? 'alert' : 'status'} className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-800" data-dialogue-error={turn.failure?.kind}>
