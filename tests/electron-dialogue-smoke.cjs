@@ -9,13 +9,14 @@ app.commandLine.appendSwitch('use-file-for-fake-audio-capture',path.join(profile
 const moduleUnderTest=require('../dist-electron/electron/dialogue.cjs');
 const calls=[];let delay=40,allowed=true,failureKind=null;
 const {GemmaGenerationError}=require('../dist-electron/electron/llama.cjs');
+const {deepseekModelId,isRemoteDialogue}=require('../dist-electron/shared/dialogue.js');
 let audioDelay=0,audioFailures=0,dialogueStore;
 const result=text=>({text,modelLoadMs:1,inferenceMs:2,coldModel:false,environment:{fixture:true,usage:{prompt_tokens:100,completion_tokens:20}},segments:[]});
 const OriginalController=moduleUnderTest.ConversationController;
 moduleUnderTest.ConversationController=class extends OriginalController {
   constructor(store,root){super(store,root,{
     asr:()=>({transcribe:async()=>result('Привет, меня зовут Анна.'),dispose(){}}),
-    chat:()=>{let timer,reject;return {chat:input=>{calls.push(input);return new Promise((a,b)=>{reject=b;timer=setTimeout(()=>failureKind?b(new GemmaGenerationError(failureKind,'Native diagnostic')):a(result('Привет, Анна! Можем поговорить.')),delay);});},dispose(){clearTimeout(timer);reject?.(Error('Fixture cancelled'));}};}
+    chat:config=>{let timer,reject;return {chat:input=>{calls.push(input);return new Promise((a,b)=>{reject=b;timer=setTimeout(()=>failureKind?b(new GemmaGenerationError(failureKind,'Native diagnostic')):a({...result('Привет, Анна! Можем поговорить.'),...(isRemoteDialogue(config)?{reasoning_content:'\nRemote thinking '+calls.length+'  '}:{})}),delay);});},dispose(){clearTimeout(timer);reject?.(Error('Fixture cancelled'));}};}
   },{evaluate:async()=>({allow:allowed,status:allowed?'skipped':'checked',reason:allowed?'Судья отключён — пропущено без проверки.':'Тестовое нарушение'})});
     dialogueStore=store;
     if(stage==='restart') { const latest=store.list()[0]; if(latest){const turn=store.get(latest.id).turns.find(t=>t.status==='completed');turn.environment.promptVersion='ru-dialogue-v1';store.update(turn);} }
@@ -34,6 +35,30 @@ async function run(){
   ipcMain.removeHandler('dialogue:audio');
   ipcMain.handle('dialogue:audio',async(_event,id,turnId)=>{if(audioDelay)await sleep(audioDelay);if(audioFailures){audioFailures--;throw Error('Fixture audio unavailable');}return(await dialogueStore.audio(id,turnId)).bytes;});
   await js(`window.__pttKeys=[];window.addEventListener('keydown',e=>window.__pttKeys.push({code:e.code,key:e.key,location:e.location,ctrl:e.ctrlKey,alt:e.altKey,shift:e.shiftKey}),true)`);
+  if(stage==='remote'||stage==='remote-restart'){
+    const state=JSON.parse(readFileSync(path.join(profile,'state.json'),'utf8'));
+    await waitFor(`document.querySelector('[data-dialogue-id]').dataset.dialogueId`);
+    if(stage==='remote'){
+      await choose('Модель собеседника',deepseekModelId);assert.equal(await js(`document.querySelector('[aria-label="Вход диалога"]').value`),'asr');
+      assert.equal(await js(`document.querySelector('[aria-label="Вход диалога"] option[value="audio"]').disabled`),true);
+      assert.equal(await js(`document.querySelector('[aria-label="Устройство Gemma"]')===null`),true);
+      const old=await js(`document.querySelector('[data-dialogue-id]').dataset.dialogueId`);await click('Новый диалог');await waitFor(`document.querySelector('[data-dialogue-id]').dataset.dialogueId!==${JSON.stringify(old)}`);
+      state.remoteId=await js(`document.querySelector('[data-dialogue-id]').dataset.dialogueId`);writeFileSync(path.join(profile,'state.json'),JSON.stringify(state));
+    }else{
+      await waitFor(`document.querySelector('[data-dialogue-id]').dataset.dialogueId===${JSON.stringify(state.remoteId)}`);
+      assert.equal(await js(`document.querySelector('[aria-label="Модель собеседника"]').value`),deepseekModelId);
+      const restored=await js(`window.aliasAI.getDialogue(${JSON.stringify(state.remoteId)})`);assert.equal(restored.turns.length,2);assert.equal(restored.turns[1].reasoning_content,'\nRemote thinking 2  ');
+    }
+    await click('Включить микрофон');await waitFor(`!document.querySelector('[data-ptt]').disabled && document.querySelector('[aria-label="Уровень микрофона диалога"]').value>.02`);
+    const target=stage==='remote'?2:3;
+    for(let i=stage==='remote'?0:2;i<target;i++){await press();await waitFor(`document.querySelectorAll('[data-turn-status="completed"]').length===${i+1} && !document.querySelector('[data-ptt]').disabled`);}
+    const last=calls.at(-1);assert.ok(last.messages.every(m=>typeof m.content==='string'));
+    const assistants=last.messages.filter(m=>m.role==='assistant');assert.equal(assistants.length,target-1);assert.equal(assistants[0].reasoning_content,'\nRemote thinking 1  ');
+    assert.equal(await js(`document.body.innerText.includes('Remote thinking')`),false,'Thinking is neither displayed nor substituted for final text');
+    assert.equal(await js(`document.querySelector('.dialogue-assistant b').textContent`),'DeepSeek V4.1 Flash');
+    await snapshot(stage);win.setContentSize(700,560);await snapshot(stage+'-compact');
+    console.info('PASS: remote ASR-only UI, exact reasoning_content persistence/replay, hidden thoughts, model labels and restart');app.quit();return;
+  }
   if(stage==='restart'){
     const state=JSON.parse(readFileSync(path.join(profile,'state.json'),'utf8'));
     await waitFor(`document.querySelector('[data-dialogue-id]').dataset.dialogueId===${JSON.stringify(state.audioId)}`);

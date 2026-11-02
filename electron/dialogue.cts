@@ -1,9 +1,10 @@
 import type { AsrEngine } from './asr.cjs';
 import { PythonAsrEngine } from './asr.cjs';
 import { GemmaGenerationError, LlamaServerEngine } from './llama.cjs';
+import { RemoteChatError, RouterChatEngine } from './remote-chat.cjs';
 import type { AsrResult } from '../shared/asr.js';
-import type { ChatMessage, DialogueAsr, DialogueConfig, DialogueSend, DialogueStatus, DialogueTurn, JudgeDecision } from '../shared/dialogue.js';
-import { dialogueContextSize, dialoguePrompt, dialoguePromptVersion } from '../shared/dialogue.js';
+import type { ChatMessage, DialogueAsr, DialogueConfig, DialogueGenerationResult, DialogueSend, DialogueStatus, DialogueTurn, JudgeDecision } from '../shared/dialogue.js';
+import { deepseekContextSize, dialogueContextSize, dialoguePrompt, dialoguePromptVersion, isRemoteDialogue } from '../shared/dialogue.js';
 import { DialogueStore } from './dialogue-store.cjs';
 import { captureAudioIssue } from '../shared/wav.js';
 
@@ -17,7 +18,7 @@ export class NullTts implements SpeechSynthesizer {
   stop() {}
 }
 interface ChatEngine {
-  chat(input: { requestId: string; audioPath: string; sha256: string; threads: 4 | 8; messages: ChatMessage[] }, phase: (value: string) => void): Promise<AsrResult>;
+  chat(input: { requestId: string; audioPath: string; sha256: string; threads: 4 | 8; messages: ChatMessage[] }, phase: (value: string) => void): Promise<DialogueGenerationResult>;
   dispose(): void;
 }
 type Job = { dialogueId: string; turn: DialogueTurn | null; controller: AbortController; phase: DialogueStatus['phase']; done: Promise<void>; timer?: ReturnType<typeof setTimeout> };
@@ -26,11 +27,11 @@ class DialogueTimeoutError extends Error {}
 export class ConversationController {
   private active: Job | null = null;
   private asr: AsrEngine | null = null;
-  private gemma: ChatEngine | null = null;
+  private chatEngine: ChatEngine | null = null;
   private residentConfig = '';
   constructor(readonly store: DialogueStore, private root: string,
     private factories = { asr: (model: DialogueAsr): AsrEngine => new PythonAsrEngine(root, model),
-      chat: (config: DialogueConfig): ChatEngine => new LlamaServerEngine(root, 'gemma4-e4b-no-thinking', undefined, config.backend) },
+      chat: (config: DialogueConfig): ChatEngine => isRemoteDialogue(config) ? new RouterChatEngine(root) : new LlamaServerEngine(root, 'gemma4-e4b-no-thinking', undefined, config.backend) },
     private judge: Judge = new NullJudge(), private tts: SpeechSynthesizer = new NullTts(), private timeoutMs = 240_000) {}
 
   status(): DialogueStatus { return { busy: !!this.active, dialogueId: this.active?.dialogueId ?? null, turnId: this.active?.turn?.id ?? null, phase: this.active?.phase ?? 'idle' }; }
@@ -59,7 +60,12 @@ export class ConversationController {
       const messages: ChatMessage[] = [{ role: 'system', content: dialoguePrompt }];
       for (const previous of history) {
         const content = config.mode === 'asr' ? previous.transcript : [{ type: 'input_audio' as const, input_audio: { data: (await this.store.audio(dialogue.id, previous.id)).bytes.toString('base64'), format: 'wav' as const } }];
-        messages.push({ role: 'user', content }, { role: 'assistant', content: previous.reply });
+        const assistant: ChatMessage = { role: 'assistant', content: previous.reply };
+        if (isRemoteDialogue(config)) {
+          if (typeof previous.reasoning_content !== 'string') throw new RemoteChatError('generation', 'В завершённой истории DeepSeek отсутствует сохранённый reasoning_content. Начните новый диалог; thinking не будет отброшен незаметно.');
+          assistant.reasoning_content = previous.reasoning_content;
+        }
+        messages.push({ role: 'user', content }, assistant);
       }
       signal.throwIfAborted();
       turn.environment.contextTurnIds = history.map(item => item.id);
@@ -76,17 +82,21 @@ export class ConversationController {
         if (!decision || typeof decision.allow !== 'boolean' || !['checked', 'skipped'].includes(decision.status)
             || typeof decision.reason !== 'string' || decision.reason.length > 4000) throw new Error('Судья вернул некорректный результат.');
         turn.judge = decision; this.store.update(turn);
-        if (!decision.allow) { this.gemma?.dispose(); this.gemma = null; }
+        if (!decision.allow) { this.chatEngine?.dispose(); this.chatEngine = null; }
         return decision;
       });
       // Register rejection handlers before starting the parallel branch.
       void judgement.catch(() => {});
       const generate = async () => {
-        signal.throwIfAborted(); this.gemma ??= this.factories.chat(config); job.phase = 'generating';
-        try { return await this.gemma.chat({ ...input, messages }, () => {}); }
-        catch (error) { throw error instanceof GemmaGenerationError ? error : new GemmaGenerationError('generation', String(error instanceof Error ? error.message : error)); }
+        signal.throwIfAborted(); this.chatEngine ??= this.factories.chat(config); job.phase = 'generating';
+        try { return await this.chatEngine.chat({ ...input, messages }, () => {}); }
+        catch (error) {
+          if (error instanceof GemmaGenerationError || error instanceof RemoteChatError) throw error;
+          const details = String(error instanceof Error ? error.message : error);
+          throw isRemoteDialogue(config) ? new RemoteChatError('generation', details) : new GemmaGenerationError('generation', details);
+        }
       };
-      let result: AsrResult;
+      let result: DialogueGenerationResult;
       if (config.mode === 'asr') {
         const decision = await judgement; signal.throwIfAborted();
         if (!decision.allow) { turn.status = 'blocked'; turn.error = decision.reason; return; }
@@ -102,12 +112,16 @@ export class ConversationController {
         job.phase = 'generating'; result = await generation;
       }
       signal.throwIfAborted();
+      if (isRemoteDialogue(config)) {
+        if (typeof result.reasoning_content !== 'string') throw new RemoteChatError('generation', 'DeepSeek не вернул reasoning_content; ответ не принят.');
+        turn.reasoning_content = result.reasoning_content;
+      }
       turn.reply = result.text; turn.timing.modelLoadMs = result.modelLoadMs; turn.timing.generationMs = result.inferenceMs;
-      turn.environment.gemma = result.environment;
+      turn.environment[isRemoteDialogue(config) ? 'remote' : 'gemma'] = result.environment;
       const usage = result.environment.usage as { prompt_tokens?: number; completion_tokens?: number } | undefined;
       if (Number.isInteger(usage?.prompt_tokens) && Number.isInteger(usage?.completion_tokens)
           && usage!.prompt_tokens! >= 0 && usage!.completion_tokens! >= 0) {
-        turn.tokens = { input: usage!.prompt_tokens!, output: usage!.completion_tokens!, limit: dialogueContextSize };
+        turn.tokens = { input: usage!.prompt_tokens!, output: usage!.completion_tokens!, limit: isRemoteDialogue(config) ? deepseekContextSize : dialogueContextSize };
       }
       turn.tts = await this.tts.speak(result.text, signal); signal.throwIfAborted(); turn.status = 'completed';
     } catch (error) {
@@ -116,16 +130,17 @@ export class ConversationController {
       this.release();
       if (!job.turn) throw error;
       job.turn.reply = ''; job.turn.status = signal.reason === 'user' ? 'cancelled' : 'failed';
+      delete job.turn.reasoning_content;
       const reason = signal.reason instanceof Error ? signal.reason : error;
       job.turn.error = signal.reason === 'user' ? 'Ответ остановлен.' : (reason instanceof Error ? reason.message : String(reason));
-      if (signal.reason !== 'user') job.turn.failure = { kind: reason instanceof GemmaGenerationError ? reason.kind : reason instanceof DialogueTimeoutError ? 'timeout' : 'processing',
-        details: reason instanceof GemmaGenerationError ? reason.details : job.turn.error };
+      if (signal.reason !== 'user') job.turn.failure = { kind: reason instanceof GemmaGenerationError || reason instanceof RemoteChatError ? reason.kind : reason instanceof DialogueTimeoutError ? 'timeout' : 'processing',
+        details: reason instanceof GemmaGenerationError || reason instanceof RemoteChatError ? reason.details : job.turn.error };
     } finally {
       if (job.turn) { job.turn.timing.totalMs = performance.now() - started; this.store.update(job.turn); }
     }
   }
   private abort(reason: unknown) { this.active?.controller.abort(reason); this.release(); }
   async cancel() { this.abort('user'); await this.active?.done.catch(() => {}); }
-  release() { this.asr?.dispose(); this.asr = null; this.gemma?.dispose(); this.gemma = null; this.tts.stop(); this.residentConfig = ''; }
+  release() { this.asr?.dispose(); this.asr = null; this.chatEngine?.dispose(); this.chatEngine = null; this.tts.stop(); this.residentConfig = ''; }
   async dispose() { await this.cancel(); this.release(); }
 }

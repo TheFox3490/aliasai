@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { Dialogue, DialogueConfig, DialogueStatus, DialogueSummary } from '../../shared/dialogue';
-import { defaultDialogueConfig, dialogueContextSize, dialoguePromptVersion } from '../../shared/dialogue';
+import type { Dialogue, DialogueConfig, DialogueModel, DialogueStatus, DialogueSummary } from '../../shared/dialogue';
+import { deepseekContextSize, deepseekModelId, defaultDialogueConfig, dialogueContextSize, dialogueModelName, dialoguePromptVersion, isRemoteDialogue } from '../../shared/dialogue';
 import { asrModels } from '../../shared/asr';
 import { useRecorder } from '../audio/useRecorder';
 import type { Take } from '../audio/useRecorder';
@@ -8,7 +8,7 @@ import { errorText } from '../catalog/useCatalog';
 import { PttKeySelect } from '../audio/PttKeySelect';
 import { VoiceMessage } from './VoiceMessage';
 
-const phases = { idle: 'Готов к разговору', saving: 'Сохранение аудио…', preparing: 'Подготовка и распознавание…', generating: 'Gemma готовит ответ…', judging: 'Ожидание судьи…' };
+const phases = { idle: 'Готов к разговору', saving: 'Сохранение аудио…', preparing: 'Подготовка и распознавание…', generating: 'Модель готовит ответ…', judging: 'Ожидание судьи…' };
 const labels = { failed: 'Ошибка', cancelled: 'Остановлено', interrupted: 'Прервано при закрытии', blocked: 'Ход остановлен судьёй', pending: 'Обработка', completed: 'Готово' };
 export function DialogueView() {
   const [dialogue, setDialogue] = useState<Dialogue | null>(null), [items, setItems] = useState<DialogueSummary[]>([]);
@@ -79,20 +79,30 @@ export function DialogueView() {
   const ready = recorder.phase === 'ready' && !!dialogue && !busy;
   const previousPromptInContext = dialogue?.turns.filter(turn => turn.status === 'completed')
     .some(turn => turn.environment.promptVersion !== dialoguePromptVersion);
+  const remote = isRemoteDialogue(config), activeRemote = dialogue ? isRemoteDialogue(dialogue.config) : remote;
+  const modelName = dialogueModelName(dialogue?.config ?? config);
 
   return <section className="dialogue-workspace" aria-label="Голосовой диалог" data-dialogue-id={dialogue?.id ?? ''}>
     <aside className="dialogue-settings">
-      <h2 className="text-sm font-semibold">Разговор с Gemma</h2>
+      <h2 className="text-sm font-semibold">Разговор с {modelName}</h2>
       <label className="annotation-label">Сохранённый диалог
         <select className="desktop-select" aria-label="Сохранённый диалог" value={dialogue?.id ?? ''} disabled={captureBusy || pending} onChange={e => void change(e.target.value)}>
           {!dialogue && <option value="">Начните новый диалог</option>}
-          {items.map(item => <option key={item.id} value={item.id}>{new Date(item.createdAt).toLocaleString('ru-RU')} · {item.config.mode === 'audio' ? 'Аудио' : 'ASR'} · {item.count}</option>)}
+          {items.map(item => <option key={item.id} value={item.id}>{new Date(item.createdAt).toLocaleString('ru-RU')} · {dialogueModelName(item.config)} · {item.config.mode === 'audio' ? 'Аудио' : 'ASR'} · {item.count}</option>)}
         </select>
       </label>
       <fieldset disabled={captureBusy || busy} className="dialogue-config">
+        <label className="annotation-label">Модель следующего диалога
+          <select aria-label="Модель собеседника" className="desktop-select" value={config.model ?? 'gemma4-e4b'} onChange={e => {
+            const model = e.target.value as DialogueModel; setConfig({ ...config, model, ...(model === deepseekModelId ? { mode: 'asr' as const } : {}) });
+          }}>
+            <option value="gemma4-e4b">Gemma 4 E4B · локально</option>
+            <option value={deepseekModelId}>DeepSeek V4.1 Flash · RouterAI</option>
+          </select>
+        </label>
         <label className="annotation-label">Вход следующего диалога
           <select aria-label="Вход диалога" className="desktop-select" value={config.mode} onChange={e => setConfig({ ...config, mode: e.target.value as DialogueConfig['mode'] })}>
-            <option value="audio">Аудио → Gemma</option><option value="asr">ASR → текст → Gemma</option>
+            <option value="audio" disabled={remote}>Аудио → Gemma</option><option value="asr">ASR → текст → модель</option>
           </select>
         </label>
         <label className="annotation-label">ASR {config.mode === 'audio' ? 'для судьи' : 'для собеседника и судьи'}
@@ -100,14 +110,15 @@ export function DialogueView() {
             {(['gigaam-v3-ctc', 'whisper-small', 'qwen3-asr-0.6b'] as const).map(model => <option key={model} value={model}>{asrModels[model]}</option>)}
           </select>
         </label>
-        <label className="annotation-label">Gemma · без мышления
+        {!remote && <label className="annotation-label">Gemma · без мышления
           <select aria-label="Устройство Gemma" className="desktop-select" value={config.backend} onChange={e => setConfig({ ...config, backend: e.target.value as DialogueConfig['backend'] })}>
             <option value="vulkan">Vulkan · встроенная GPU</option><option value="cpu">CPU</option>
           </select>
-        </label>
+        </label>}
       </fieldset>
       <button className="desktop-button px-3" disabled={captureBusy || busy} onClick={() => void change()}>Новый диалог</button>
-      <p className="text-xs text-stone-500">Настройки применяются к новому диалогу. Текущий: {dialogue ? `${dialogue.config.mode === 'audio' ? 'аудио' : 'ASR'} · ${dialogue.config.backend}` : 'не создан'}.</p>
+      <p className="text-xs text-stone-500">Настройки применяются к новому диалогу. Текущий: {dialogue ? `${modelName} · ${dialogue.config.mode === 'audio' ? 'аудио' : 'ASR'}${activeRemote ? '' : ` · ${dialogue.config.backend}`}` : 'не создан'}.</p>
+      {(activeRemote || remote) && <p className="text-xs text-stone-500">RouterAI получает текст ASR и историю. Аудио остаётся локально. Reasoning сохраняется между ходами.</p>}
       <div className="dialogue-microphone">
         <label className="annotation-label">Микрофон
           <select aria-label="Микрофон диалога" className="desktop-select" value={recorder.preferences.deviceId} disabled={micLocked} onChange={e => recorder.setPreferences({ ...recorder.preferences, deviceId: e.target.value })}>
@@ -124,7 +135,7 @@ export function DialogueView() {
       <p className="text-xs text-stone-500">Озвучка отключена.<br />Судья пропускает без проверки.</p>
     </aside>
     <div className="dialogue-main">
-      <div className="dialogue-heading"><h2 className="text-sm font-semibold">Свободный диалог</h2><span className="text-xs text-stone-500">{!dialogue ? 'Выберите режим и начните разговор' : dialogue.config.mode === 'audio' ? 'Gemma слышит исходное аудио' : 'Gemma читает результат ASR'}</span>
+      <div className="dialogue-heading"><h2 className="text-sm font-semibold">Свободный диалог</h2><span className="text-xs text-stone-500">{!dialogue ? 'Выберите режим и начните разговор' : dialogue.config.mode === 'audio' ? 'Gemma слышит исходное аудио' : `${modelName} читает результат ASR`}</span>
         {previousPromptInContext && <p className="w-full text-xs text-amber-800" role="status">Обновлён собеседник. Начните новый диалог, чтобы старые ответы не влияли на игру.</p>}
       </div>
       <div className="dialogue-messages" ref={list} tabIndex={0} aria-label="История диалога">
@@ -137,8 +148,8 @@ export function DialogueView() {
             {turn.transcript && <details className="dialogue-transcript"><summary>{dialogue.config.mode === 'audio' ? 'ASR для судьи · не передаётся Gemma' : 'Распознанный текст ASR'}</summary><p className="dialogue-text">{turn.transcript}</p></details>}
             <p className="dialogue-turn-meta">{turn.judge?.reason || (turn.status === 'pending' ? 'Ожидание судьи' : 'Судейство не выполнено')} · {labels[turn.status]}</p>
           </div>
-          {turn.status === 'completed' && <div className="dialogue-assistant"><b className="text-xs text-teal-800">Gemma</b>
-            <VoiceMessage id={`${dialogue.id}:${turn.id}:assistant`} label="Голосовой ответ Gemma" duration={0} blocked={captureBusy} playback={playback} unavailableText="Озвучка пока отключена" />
+          {turn.status === 'completed' && <div className="dialogue-assistant"><b className="text-xs text-teal-800">{modelName}</b>
+            <VoiceMessage id={`${dialogue.id}:${turn.id}:assistant`} label={`Голосовой ответ ${modelName}`} duration={0} blocked={captureBusy} playback={playback} unavailableText="Озвучка пока отключена" />
             <details className="dialogue-transcript" data-reply-text><summary>Текст ответа</summary><p className="dialogue-text">{turn.reply}</p></details>
             <p className="dialogue-turn-meta">{((turn.timing.totalMs ?? 0) / 1000).toFixed(1)} с целиком · генерация {((turn.timing.generationMs ?? 0) / 1000).toFixed(1)} с</p></div>}
           {turn.tokens && <p className="text-[10px] text-stone-500">Контекст запроса: {turn.tokens.input.toLocaleString('ru-RU')} вход + {turn.tokens.output.toLocaleString('ru-RU')} ответ / {turn.tokens.limit.toLocaleString('ru-RU')} токенов.</p>}
@@ -158,7 +169,7 @@ export function DialogueView() {
           {recorder.phase === 'recording' ? 'Идёт запись · отпустите, чтобы отправить' : busy ? phases[status.phase] === phases.idle ? 'Обработка реплики…' : phases[status.phase] : 'Удерживайте, чтобы говорить'}<span className="ptt-key">{recorder.pttKeyLabel}</span>
         </button>
         <p className={`dialogue-notice ${error ? 'text-red-700' : 'text-stone-500'}`} role="status">{error || recorder.notice}</p>
-        <p className="text-[10px] text-stone-400">В контексте вся завершённая история диалога, без обрезки. Лимит модели — {dialogueContextSize.toLocaleString('ru-RU')} токенов. Ошибки и прерванные ходы в контекст не входят; история и WAV сохраняются.</p>
+        <p className="text-[10px] text-stone-400">В контексте вся завершённая история диалога, без обрезки. Лимит модели — {(activeRemote ? deepseekContextSize : dialogueContextSize).toLocaleString('ru-RU')} токенов. Ошибки и прерванные ходы в контекст не входят; история и WAV сохраняются.</p>
       </div>
     </div>
   </section>;

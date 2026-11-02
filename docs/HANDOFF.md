@@ -28,6 +28,9 @@ TTS отключён, Judge разрешает без проверки. Gemma д
 Все шесть текстов теперь собраны в корневой папке prompts, см. §7.32 и её README.
 Живой тест после установки показал смешение ролей и другие противоречия:
 все4сохранённых диалога/30ходов разобраны в §7.34. Новых правок модели не делали.
+Добавлен удалённый DeepSeek V4.1 Flash через RouterAI и локальный ASR (§7.35).
+Канонический reasoning_content сохраняется в SQLite и возвращается на каждом ходе,
+включая после перезапуска. Gemma остаётся доступна; промпт user-v1-1 прежний.
 
 ## 1. Задача и приоритеты пользователя
 
@@ -1876,6 +1879,55 @@ cachedtokens0, finishstop. Максимальный новый input3946/ctx6553
 Эти живые переходы добавить в регрессии; затем сравнить WAV/ASR при одинаковой
 истории. Пользователь ещё не поручал такой прогон/правки. Только разбор,
 промпт/код/настройки/история/WAV не менялись, inference не запускался.
+
+## 7.35. RouterAI / DeepSeek и сохранение thinking
+
+Пользователь предоставил remote-api.txt (ключ на1-йстроке, endpoint на2-й),
+поручил использовать deepseek/deepseek-v4.1-flash-1017 через локальный ASR и
+проверить прежние/новые диалоги. Отдельно настоял: в assistant-сообщениях
+отправлять именно reasoning_content, как у DeepSeek; он проверил это эмпирически.
+Это требование реализовано, без дополнительных согласований/смены промпта.
+
+remote-api.txt исключён из Git, не печатать его и не коммитить. Читает только
+main-процесс перед HTTPS-запросом, Authorization header, redirects запрещены.
+Endpoint https://routerai.ru/api/v1/chat/completions; ключ в renderer не передаётся.
+RouterChatEngine — отдельный адаптер, существующий llama-server не заменён.
+В config добавлен необязательный model; старые config без него означают Gemma.
+В UI модель следующего диалога: Gemma/DeepSeek; DeepSeek принудительно ASR,
+прямой аудиовход/выбор GPU для него недоступны. Изменения применяются через
+«Новый диалог», старые истории и WAV сохраняют исходный config.
+
+Настройки удалённого запроса: exact model ID, reasoning:{effort:'high'},
+include_reasoning:true,max_tokens4096 (вместе с thinking),temperature1,top_p1,
+seed42,streamfalse. Это requested settings, не доказательство детерминизма.
+GET/models подтвердил контекст1048576; каталог сохранён artifacts/routerai/model.json.
+Реальный ответ RouterAI возвращал message.reasoning (provider BytePlus).
+Строка без trim/пересказа копируется в turn.reasoning_content и SQLite.
+Вся завершённая история идёт обратно в assistant.reasoning_content с исходным
+текстом. Canonical reasoning_content имеет приоритет, если ответ содержит оба поля.
+Для Gemma поле не передаётся. В чате/TTS только финальный content; мысли не видны.
+В environment.remote — usage/provider/settings и SHA/длины мыслей, без их текста.
+Отсутствие мыслей завершённого remote-хода — ошибка, без молчаливой потери thinking.
+HTTP acceptance доказывает клиентский roundtrip, а не внутренний parser провайдера.
+
+WAV остаётся локально; remote получает ASR-текст, system и историю. Судья до HTTP,
+пустой ASR/blocked не вызывают remote. Отмена прерывает fetch; HTTP timeout180с,
+общий240с; автоматических оплачиваемых повторов/fallback нет. Пустой/частичный
+ответ, tool_calls, неожиданная модель, нет reasoning, HTTP/JSON дают явную ошибку,
+WAV/история сохраняются, неуспешный ход исключается из следующих запросов.
+Context overflow выделяется отдельно. Judge/TTS всё ещё заглушки.
+
+Проверки: build/typecheck;58unit/integration tests. Дополнительно настоящий Electron
+edit→restart→remote→remote-restart, artifacts/dialogue-ui-1793577010742:
+3завершённых remote-хода, точные пробелы/newline мыслей пережили restart,
+в UI их нет; ASR-only selector и desktop/compact layout проверены на снимках.
+Сеть/ASR в UI-smoke детерминированные, микрофон синтетический.
+Реальный путь WAV→GigaAM→controller→RouterAI→SQLite выполнен отдельно:
+ml/probe_remote_dialogue.cjs, artifacts/remote-real-1793577505637,3хода.
+Перед3-мходом store/controller закрыты/созданы заново; исходные SHA мыслей и
+input hashes всех прошлых ходов совпали. Исходные рабочие БД не изменяются.
+Запуск из sandbox не смог вызвать внешний uv Python; повтор вне sandbox успешен.
+Скрипт делает3платных запроса, не запускать автоматически при npm test.
 
 ## 8. Согласованное направление и следующий этап
 

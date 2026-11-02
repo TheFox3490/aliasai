@@ -1,8 +1,13 @@
-import type { AsrModel } from './asr.js';
+import type { AsrModel, AsrResult } from './asr.js';
 import type { RecordingMetadata } from './recording.js';
 
 export type DialogueAsr = Exclude<AsrModel, 'gemma4-e4b-no-thinking' | 'gemma4-e4b-thinking'>;
-export interface DialogueConfig { mode: 'asr' | 'audio'; asr: DialogueAsr; backend: 'cpu' | 'vulkan'; threads: 4 | 8 }
+export const deepseekModelId = 'deepseek/deepseek-v4.1-flash-1017';
+export const deepseekContextSize = 1048576;
+export type DialogueModel = 'gemma4-e4b' | typeof deepseekModelId;
+export interface DialogueConfig { mode: 'asr' | 'audio'; asr: DialogueAsr; backend: 'cpu' | 'vulkan'; threads: 4 | 8; model?: DialogueModel }
+export const isRemoteDialogue = (config: DialogueConfig) => config.model === deepseekModelId;
+export const dialogueModelName = (config: DialogueConfig) => isRemoteDialogue(config) ? 'DeepSeek V4.1 Flash' : 'Gemma';
 export const defaultDialogueConfig: DialogueConfig = { mode: 'audio', asr: 'gigaam-v3-ctc', backend: 'vulkan', threads: 8 };
 export interface JudgeDecision { allow: boolean; status: 'skipped' | 'checked'; reason: string }
 export interface DialogueTurn {
@@ -13,6 +18,7 @@ export interface DialogueTurn {
   environment: Record<string, unknown>;
   failure?: { kind: 'context' | 'generation' | 'timeout' | 'processing'; details: string };
   tokens?: { input: number; output: number; limit: number };
+  reasoning_content?: string;
 }
 export interface DialogueSummary { id: string; createdAt: string; config: DialogueConfig; count: number }
 export interface Dialogue extends DialogueSummary { turns: DialogueTurn[] }
@@ -21,7 +27,8 @@ export interface DialogueStatus {
   phase: 'idle' | 'saving' | 'preparing' | 'generating' | 'judging';
 }
 export interface DialogueSend { dialogueId: string; wav: Uint8Array; metadata: RecordingMetadata }
-export type ChatMessage = { role: 'system' | 'assistant' | 'user'; content: string | { type: 'input_audio'; input_audio: { data: string; format: 'wav' } }[] };
+export type ChatMessage = { role: 'system' | 'assistant' | 'user'; content: string | { type: 'input_audio'; input_audio: { data: string; format: 'wav' } }[]; reasoning_content?: string };
+export type DialogueGenerationResult = AsrResult & { reasoning_content?: string };
 export const dialogueContextSize = 65536;
 export const dialogueMaxReplyTokens = 512;
 export const dialoguePromptVersion = 'user-v1-1';
@@ -121,4 +128,6 @@ export const dialoguePrompt = [
 export function validateDialogueConfig(value: DialogueConfig) {
   if (!value || !['audio', 'asr'].includes(value.mode) || !['cpu', 'vulkan'].includes(value.backend)
       || !['whisper-small', 'gigaam-v3-ctc', 'qwen3-asr-0.6b'].includes(value.asr) || ![4, 8].includes(value.threads)) throw new Error('Некорректные настройки диалога.');
+  if (value.model !== undefined && !['gemma4-e4b', deepseekModelId].includes(value.model)) throw new Error('Неизвестная модель собеседника.');
+  if (isRemoteDialogue(value) && value.mode !== 'asr') throw new Error('DeepSeek принимает только текст ASR. Выберите ASR → текст → модель.');
 }
