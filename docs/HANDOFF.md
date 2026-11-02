@@ -35,6 +35,8 @@ TTS отключён, Judge разрешает без проверки. Gemma д
 единичное дописывание за игрока остаются; универсального исправления пока нет.
 По просьбе пользователя мысли теперь можно открыть в отдельном спойлере
 «Рассуждения модели» (§7.37); их возврат в историю не менялся.
+Qwen3-TTS0.6B CustomVoice подготовлена отдельно от приложения (§7.38),
+контракт/адаптер готовы. Интеграция и вкладка «Синтез» ждут прослушивания примеров.
 
 ## 1. Задача и приоритеты пользователя
 
@@ -2032,6 +2034,60 @@ Exact reasoning_content по-прежнему возвращается DeepSeek 
 прежний PTT-тест прервался по blur/потере фокуса, до remote-сценария;
 целевой сценарий выполнен отдельно успешно. Изменения ASR/LLM/TTS не делались,
 повторять исследовательский инференс для добавления details не нужно.
+
+## 7.38. Отдельная локальная Qwen3-TTS 0.6B и интерфейсы для будущего синтеза
+
+После обзора TTS пользователь послушал облачную Qwen-Audio-3.0-TTS-Flash в RouterAI,
+но явно выбрал **локальную0.6B**, не облачный TTS. Поручил сейчас НЕ интегрировать
+озвучку в приложение: развернуть модель, подготовить интерфейсы и папку примеров
+с подпапкой модели, озвучить ответы DeepSeek, измерить скорость. После прослушивания
+он отдельно поручит интеграцию. Также хочет вкладку «Синтез»: ввод текста,
+озвучка, сравнение моделей. Направление записано в docs/synthesis-design.md,
+сама вкладка/IPC/хранилище синтезов сейчас не реализуются.
+
+Поднят Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice,
+revision85e237c12c027371202489a0ec509ded67b5e4b5.12файлов/2498386873байта,
+включая speech tokenizer, локально .models/qwen3-tts-0.6b-customvoice.
+SHA/revision закреплены ml/tts/model-lock.json, повторная подготовка сверяет их.
+Изолированный ml/tts/.venv, pyproject/uv.lock: Python3.12.12,
+qwen-tts0.1.1,torch/torchaudio2.10.0+cpu,Transformers4.57.3.
+Запуск worker offline CPU FP32/SDPA, CUDA выключена, interop1,threads4/8.
+Окружения ASR/Gemma не менялись, нет вызовов RouterAI/записи в рабочие БД.
+
+shared/tts.ts: типы SynthesisRequest/Result/Phase/Engine, голоса и валидация.
+electron/tts.cts: PythonTtsEngine.synthesize(request,{signal,phase}), dispose;
+модуль **не импортирован main/dialogue**, NullTts прежний. Один активный запрос,
+worker/model резидентны между запросами; abort/timeout убивают свой worker,
+следующий запрос создаёт новый. Dispose окончательный. Timeout600с для CPU-пробы.
+Проверяются ID/текст/голос/язык/threads/seed до запуска, JSONL/readyversion,
+выходной путь/SHA/WAV/sampleRate/длительность перед выдачей bytes.
+Worker создаёт только requestId.wav внутри outputDirectory, не перезаписывает файлы.
+Кодек должен закончить EOS; незавершённое аудио не принимается.
+
+ml/tts/worker.py — JSONL ready/phase/result/error/fatal, stdout только протокол.
+Официальный generate_custom_voice, Russian, non_streaming_modeTrue,
+max_new_tokens1024, seed42; sampler из model generation defaults.
+Пример model card обещает instruct, но установленный код для0b6 его игнорирует;
+не предлагать управление эмоциями инструкциями для этого варианта.
+CustomVoice не клонирует голос: Base — отдельные веса, сейчас не скачаны.
+У готовых голосов нет русского носителя: Aiden/Ryan английские,Serena китайский.
+Нужна оценка пользователем акцента/ударений, успешный inference не равно качество.
+
+CLI ml/tts/synthesize.cjs принимает UTF-8 TXT/output.wav/voice.
+ml/tts/make_examples.cjs — последовательная серия в одном worker,
+точные финальные ответы прежнего DeepSeek-прогона,3голоса для одного компаса,
+ещё термопаста/виртуализация/свободная беседа. Удаляются только emoji/Markdown **;
+originalText/sourceResponseId/sourceSHA сохранены. Мысли не озвучиваются.
+Выход audio-examples/qwen3-tts-0.6b-customvoice: WAV/TXT/results.json/README/index.html.
+Вся audio-examples игнорируется Git как воспроизводимый бинарный результат.
+Resume проверяет SHA существующих WAV, не перегенерирует их.
+Полная инструкция — ml/tts/README.md.
+
+Проверки: typecheck,60unit/integration tests (2новых TTS).
+Fixture без моделей проверяет reuse/warm,requesterror/recovery,path/SHA,
+abort-before-start/во время старта,timeout,busy,dispose. Тест обнаружил гонку
+dispose после ready, исправлена явной проверкой перед stdin. App/UI не менялись,
+пользовательское окно не перезапускалось.
 
 ## 8. Согласованное направление и следующий этап
 

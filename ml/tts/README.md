@@ -1,0 +1,95 @@
+# Локальная проба Qwen3-TTS 0.6B
+
+Подготовка для интеграции; приложение пока использует NullTts.
+Вкладка «Синтез» и автоматическая озвучка диалога ещё не подключены.
+
+Модель: `Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice`, revision
+`85e237c12c027371202489a0ec509ded67b5e4b5`, Apache-2.0.
+Это локальные веса, не облачная Qwen-Audio-3.0-TTS-Flash.
+CustomVoice использует готовые голоса; клонирование требует отдельного Base.
+В qwen-tts0.1.1 у0.6B instruct игнорируется: интерфейс не обещает управление
+эмоциями инструкцией, несмотря на неоднозначное описание model card.
+
+Окружение отдельно от ASR: Python3.12, qwen-tts0.1.1,
+PyTorch/torchaudio2.10.0+cpu, Transformers4.57.3. Полный dependency lock — uv.lock.
+Веса и speech tokenizer находятся в .models/qwen3-tts-0.6b-customvoice,
+12файлов/2 498 386 873байта; SHA и upstream revision — model-lock.json.
+
+## Подготовка и примеры
+
+Из корня проекта в Windows PowerShell:
+
+```powershell
+uv sync --project ml/tts --frozen
+.\ml\tts\.venv\Scripts\python.exe ml/tts/prepare.py
+npm.cmd run build:electron
+node ml/tts/make_examples.cjs
+```
+
+prepare.py — единственный этап, скачивающий веса. Повторная подготовка проверяет
+совпадение с закреплённым manifest. Worker работает offline, CUDA выключена,
+CPU FP32/SDPA, torch interop1,8потоков по умолчанию.
+Старые Python/ASR/Gemma окружения и конфиги не меняются.
+
+Примеры сохраняются в **audio-examples/qwen3-tts-0.6b-customvoice/**:
+WAV, точный озвученный TXT, results.json с метаданными, README с таблицей замеров
+и index.html с локальными плеерами. Первые3файла — компас голосами Aiden/Ryan/Serena,
+ещё3 — термопаста, виртуализация и свободный разговор, голос Aiden.
+Тексты взяты из сохранённых DeepSeek-ответов в docs/research/2026-11-02-deepseek-comparison.json;
+исходный content и sourceResponseId записаны рядом с нормализованным TTS-текстом.
+Убираются только emoji и Markdown **, reasoning не читается и не озвучивается.
+Remote API не вызывается, пользовательские БД не открываются.
+Готовые примеры при повторном запуске не генерируются заново: проверяется SHA WAV.
+
+Готовые голоса не являются русскими носителями: Aiden/Ryan — английские,
+Serena — китайский; язык синтеза задан Russian. Послушать акцент/ударения нужно
+отдельно, сам успешный вызов не доказывает качество звучания.
+
+Для своего текста (UTF-8 файл):
+
+```powershell
+node ml/tts/synthesize.cjs text.txt output.wav aiden
+```
+
+CLI сохраняет WAV и output.wav.json, не перезаписывает существующий WAV.
+Каждый запуск CLI холодный. Для нескольких запросов без перезагрузки используйте
+PythonTtsEngine или make_examples.cjs: один worker на последовательную серию.
+
+## Контракт для будущей интеграции
+
+Типы — shared/tts.ts, не связаны с ASR и текущим NullTts.
+Адаптер — electron/tts.cts, **не импортирован main/dialogue**.
+
+```javascript
+const {PythonTtsEngine}=require('./dist-electron/electron/tts.cjs');
+const engine=new PythonTtsEngine(process.cwd(), 'artifacts/my-tts');
+try {
+  const result=await engine.synthesize({
+    requestId:crypto.randomUUID(), text:'Это компас? Угадал?',
+    voice:'aiden', language:'Russian', threads:8, seed:42
+  }, {signal:abortController.signal, phase:console.log});
+  // result.wav: Uint8Array PCM16 WAV; audioPath, SHA, duration, timings, environment.
+} finally { engine.dispose(); }
+```
+
+Один активный запрос; параллельный отклоняется. После первого запуска модель
+остаётся в памяти. Abort/timeout завершают worker, следующий запрос запускает новый;
+dispose закрывает адаптер окончательно. Ошибка валидации отклоняется до запуска.
+Фазы loading/synthesizing/saving. Timeout600с для исследовательской CPU-пробы.
+ID определяет только basename WAV внутри заданного outputDirectory; произвольного
+outputPath в JSONL нет. Файлы создаются эксклюзивно, SHA/формат/длительность
+проверяются клиентом перед возвратом. Оборванная генерация без codec EOS не принимается.
+
+Worker протокол: JSONL ready(protocolVersion1), запрос SynthesisRequest,
+phase/result/error/fatal. stdout только JSONL, сообщения библиотек уходят в stderr.
+Синтез возвращает полный WAV: **streaming пока нет**, TTFA streaming не измеряется.
+readyMs — подготовка процесса/проверка файлов/импорты, modelLoadMs — загрузка модели,
+synthesisMs — генерация кодов и декодирование waveform, saveMs — запись WAV,
+totalMs — полный вызов клиента. RTF=synthesisSeconds/audioSeconds, меньше1 быстрее
+воспроизведения. Cold/warm и память worker фиксируются в каждом результате.
+
+Проверки без моделей/скачивания: npm test (tests/tts.test.cjs).
+Они проверяют reuse, WAV/SHA/path, отмену, timeout, dispose, busy и ошибки.
+
+Источники: [Qwen](https://github.com/QwenLM/Qwen3-TTS),
+[model card](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice).
