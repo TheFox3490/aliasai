@@ -2153,6 +2153,62 @@ prompt с official generate_custom_voice, проверить EOS/слух/CPU/Vu
 Компилятор/CMake на PATH не обнаружены, native toolchain не устанавливался.
 Gemma EXE/DLL и интерфейс приложения не менялись; PyTorch TTS продолжает работать.
 
+## 7.40. Отдельная CPU-сборка llama.cpp: CustomVoice Aiden заработал
+
+Пользователь разрешил ограниченную попытку native CPU и явно попросил субагента.
+Этап выполнен отдельно от приложения: одна проверенная фраза Aiden, без Vulkan,
+интеграции и широкого benchmark. Рабочие Gemma runtime/исходные модели/прежние6WAV
+не менялись. Штатный b12032 по-прежнему имеет ограничения §7.39; работает именно
+экспериментальная сборка с сохранённым патчем.
+
+ml/tts/llamacpp-customvoice.patch:3C++файла,36добавлений/2удаления. Разрешает
+Qwen gen-only mmproj, выбирает speaker embedding по <|spk_aiden|> и аналогичным
+токенам, отклоняет неизвестный/отсутствующий voice и конфликт с reference audio,
+передаёт -t в аудиочасть (штатно оставалось4), не сохраняет WAV без model stop.
+Лог отдельно подтверждает codec EOS. Порядок non_streaming prompt сверен с
+official qwen-tts0.1.1 по коду; побитовое равенство embeddings не утверждается.
+
+Source .runtime/llama-qwen-tts-customvoice-src, b12032/dde879bc4f954b809892fd0d660515f42536394a.
+Чистый исходный converter .runtime/llama-source-b12032 сохранён.
+Build .runtime/llama-qwen-tts-customvoice-cpu/bin/llama-tts.exe,15159296байт,
+SHA80a08915df3bff7c3ae6c350410248d771de1e8cea95c2898354e8e4a3b596e6.
+Release static CPU AVX2/FMA/F16C,8потоков backbone/audio,OpenMP/GPU выключены.
+Native tools переносимые .runtime/qwen-tts-native-tools:LLVM-MinGW20261020/
+Clang23.1.4,CMake4.4.5,Ninja1.13.2,~1.14ГБ вместе с архивами. SHA/URL закреплены
+ml/tts/native-toolchain-lock.json, подготовка prepare_native_toolchain.ps1,
+build_native_cpu.ps1. Visual Studio/SDK глобально не ставились, PATH только
+в дочернем процессе. Для httplib/CreateFile2 потребовался _WIN32_WINNT=0x0A00.
+Успешный configure/build172.66с, затем инкрементальное добавление EOS-лога6.50с.
+
+Проверенный WAV audio-examples/qwen3-tts-0.6b-customvoice-llamacpp-cpu/03-aiden.wav,
+рядом index.html/README/TXT/JSON/log. Текст «Это компас? Он помогает определить
+стороны света.» Aiden token154797, codec EOS154086,47кадров,3.76с,PCM16mono24кГц,
+SHA56fea9ccf6b521f5c711c69cf1b567401a743c31fb7de919f6cc1358f7a836e0.
+RMS0.13737,peak0.85559. Whisper-small CPU int8 независимо распознал все слова
+точно, с пунктуацией «Это компас. Он помогает определить стороны света.»
+Агент не проводил человеческое прослушивание: естественность/тембр оценит пользователь.
+
+Native prompt0.25с,generation25.09с,finalvocoder8.02с,total33.36с,
+wall36.53с,peakworking3146977280байт,wallRTF9.71. Ускорение не доказано:
+один cold smoke с другим текстом, не matched benchmark. Ещё native code predictor
+пока игнорирует temp0.9 (в upstream TODO), фактически1.0, Python default0.9;
+RNG различается. По временам нельзя строго сравнивать качество/скорость.
+Generation уже включает оконный vocoder; finalvocoder только остаток послеEOS.
+
+probe_native_cpu.py проверяет SHA, контролирует speaker/EOS/WAV, запускает
+существующий ASR, не пишет в appDB/API. Timeout600сnative/180сASR, уникальные ID,
+результаты не перезаписываются. Пробы01/02 сохранены как ранняя диагностика:
+01CLIотверг repeat-last-n=-1,02безverboseнепойманлогspeaker;03проверенныйрезультат.
+В драйвере03 ошибка печати CP1251 произошла уже после сохранения успешного JSON;
+stdout исправлен наUTF8, native и ASR сами завершилисьexit0. Повторять модель
+из-за консольной кодировки не требуется.
+
+Реальные negative tests:unknownvoice/missingvoice→exit1/noWAV,
+frameLimit1→exit2/noWAV. SHA/команды/ASR/build metadata и проверки записаны
+docs/research/2026-11-02-qwen-tts-native-cpu.json, объяснение в соседнем.md.
+Дальше — прослушивание, обсуждение профилирования/сопоставимых замеров и Vulkan.
+TTS в приложении всё ещё заглушка, вкладку «Синтез» пока не добавляли.
+
 ## 8. Согласованное направление и следующий этап
 
 1. Свободный голосовой диалог по §7.21 реализован:
@@ -2165,7 +2221,8 @@ Gemma EXE/DLL и интерфейс приложения не менялись; 
    Пользователь оценил DeepSeek положительно в живом разговоре; единичный сбой
    из исследования у него не проявился. Следом — прослушивание Qwen TTS и решение
    о качестве/ускорении/интеграции. Пробный GGUF экспорт успешен, штатный llama-tts
-   CustomVoice пока не запускает (§7.39); ускорение не измерено.
+   CustomVoice пока не запускает (§7.39); отдельная CPU-сборка с патчем дала
+   проверенную фразу Aiden (§7.40), ускорение пока не доказано.
    Вкладка «Синтез» желательна, но пока только
    спецификация. Полную надёжность модели/промпта не утверждать.
    Алгоритм судейства ещё открыт. Оптимизация KV cache/

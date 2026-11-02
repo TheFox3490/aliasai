@@ -1,0 +1,85 @@
+diff --git a/tools/mtmd/mtmd-helper-gen.cpp b/tools/mtmd/mtmd-helper-gen.cpp
+index d0342b9..0f50d22 100644
+--- a/tools/mtmd/mtmd-helper-gen.cpp
++++ b/tools/mtmd/mtmd-helper-gen.cpp
+@@ -184,6 +184,25 @@ public:
+             return std::vector<float>(tok_embd.begin() + (size_t) t * n_e,
+                                        tok_embd.begin() + (size_t) (t + 1) * n_e);
+         };
++        if (inp->voice && inp->voice[0]) {
++            if (inp->speaker_ref) {
++                LOG_ERR("mtmd_helper_gen_audio: choose a built-in voice OR a speaker reference\n");
++                return 1;
++            }
++            std::string voice(inp->voice);
++            std::transform(voice.begin(), voice.end(), voice.begin(),
++                           [](unsigned char c) { return (char) std::tolower(c); });
++            const llama_token speaker = find_special_token(vocab, "<|spk_" + voice + "|>");
++            if (speaker == LLAMA_TOKEN_NULL) {
++                LOG_ERR("mtmd_helper_gen_audio: unknown built-in Qwen voice '%s'\n", voice.c_str());
++                return 1;
++            }
++            speaker_embd = row(speaker);
++            LOG_INF("mtmd_helper_gen_audio: built-in Qwen voice '%s', token %d\n", voice.c_str(), speaker);
++        } else if (!inp->speaker_ref && !mtmd_support_audio(mctx)) {
++            LOG_ERR("mtmd_helper_gen_audio: Qwen CustomVoice requires --tts-voice\n");
++            return 1;
++        }
+         auto sum_row = [&](llama_token a, llama_token b) {
+             std::vector<float> va = row(a), vb = row(b);
+             for (int i = 0; i < n_e; i++) va[(size_t) i] += vb[(size_t) i];
+@@ -290,6 +309,9 @@ public:
+ 
+         // backbone signals end-of-speech with a token, no frame for this step
+         if (sampled == codec_eos || llama_vocab_is_eog(vocab, sampled)) {
++            if (sampled == codec_eos) {
++                LOG_INF("mtmd_helper_gen_audio: Qwen codec EOS reached: token %d\n", sampled);
++            }
+             *out_stop    = true;
+             *h_state_out = nullptr;
+             return 0;
+diff --git a/tools/mtmd/mtmd.cpp b/tools/mtmd/mtmd.cpp
+index 410881b..ceaece4 100644
+--- a/tools/mtmd/mtmd.cpp
++++ b/tools/mtmd/mtmd.cpp
+@@ -660,8 +660,11 @@ struct mtmd_context {
+         ctx_v = res.ctx_v;
+         ctx_a = res.ctx_a;
+         ctx_gen_a = res.ctx_gen_a;
+-        // soprano has no speaker encoder, its mmproj only holds the decoder
+-        const bool gen_only = ctx_gen_a && clip_get_projector_type(ctx_gen_a) == PROJECTOR_TYPE_SOPRANO;
++        // Soprano and Qwen3-TTS CustomVoice have no input/speaker encoder.
++        // CustomVoice selects a built-in speaker row in the talker instead.
++        const bool gen_only = ctx_gen_a && (
++            clip_get_projector_type(ctx_gen_a) == PROJECTOR_TYPE_SOPRANO ||
++            clip_get_projector_type(ctx_gen_a) == PROJECTOR_TYPE_QWEN3TTS_GEN);
+         if (!ctx_v && !ctx_a && !gen_only) {
+             throw std::runtime_error(string_format("Failed to load CLIP model from %s\n", mmproj_fname));
+         }
+diff --git a/tools/tts/tts.cpp b/tools/tts/tts.cpp
+index 8949373..702406b 100644
+--- a/tools/tts/tts.cpp
++++ b/tools/tts/tts.cpp
+@@ -88,6 +88,7 @@ int main(int argc, char ** argv) {
+     mtmd_context_params mtmd_params = mtmd_context_params_default();
+     mtmd_params.use_gpu = params.mmproj_use_gpu;
+     mtmd_params.device  = params.mmproj_device;
++    mtmd_params.n_threads = params.cpuparams.n_threads;
+     mtmd::context_ptr mctx(mtmd_init_from_file(params.mmproj.path.c_str(), model, mtmd_params));
+     if (!mctx) {
+         LOG_ERR("failed to load mmproj %s\n", params.mmproj.path.c_str());
+@@ -190,6 +191,14 @@ int main(int argc, char ** argv) {
+     }
+     const double t_gen_s = (ggml_time_us() - t_gen_start_us) / 1e6;
+ 
++    // Research safeguard: do not publish an interrupted/empty utterance as a WAV.
++    if (!stop || n_frames == 0) {
++        LOG_ERR("incomplete speech: frames=%d, frame limit=%d, stop=%d; no WAV written\n",
++                n_frames, max_new, (int) stop);
++        return 2;
++    }
++    LOG_INF("speech termination: model stop after %d frames\n", n_frames);
++
+     int32_t      sample_rate = 0;
+     const char * data        = nullptr;
+     size_t       data_len    = 0;

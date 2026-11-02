@@ -101,3 +101,10 @@ convert_llamacpp.py — отдельный исследовательский э
 но штатный llama-tts пока не запускает этот CustomVoice pipeline.
 Причины, точные команды и ресурсы: docs/research/2026-11-02-qwen-tts-gguf.md.
 Исходный PyTorch backend остаётся рабочим; сравнения скорости GGUF пока нет.
+
+Отдельная экспериментальная CPU-сборка с патчем уже получила одну проверенную
+фразу Aiden. Отчёт — docs/research/2026-11-02-qwen-tts-native-cpu.md,
+аудио — audio-examples/qwen3-tts-0.6b-customvoice-llamacpp-cpu/index.html.
+Воспроизведение: prepare_native_toolchain.ps1 → build_native_cpu.ps1 →
+probe_native_cpu.py --id <новый-ID>. Системные инструменты не устанавливаются,
+рабочий runtime не заменяется. Подробности/ограничения/команды указаны в отчёте.
