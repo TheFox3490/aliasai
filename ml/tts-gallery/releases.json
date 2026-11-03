@@ -1,0 +1,71 @@
+{
+  "checkedOn": "2026-11-04",
+  "policy": "Дата конкретной проверенной версии. Для анонса используется дата автора; если точный анонс не найден, дата публикации весов в официальной истории отмечена отдельно. Даты статей, семейства и движка не подменяют дату версии.",
+  "models": {
+    "cosy": {
+      "date": "2025-12-15", "version": "Fun-CosyVoice3-0.5B-2512",
+      "event": "Публикация полного комплекта весов",
+      "source": "https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512/commit/3db198ffa7ff6fece1bc96a1147499f56adf7eb4",
+      "sourceTitle": "Официальная история весов: загрузка flow.pt, 15 декабря 2025",
+      "note": "LLM и токенизатор загружены ранее; последний основной компонент flow.pt — 15 декабря. README проекта относит релиз 2512 к декабрю 2025. Дата статьи о CosyVoice3 в мае 2025 не используется.",
+      "secondarySources": ["https://github.com/FunAudioLLM/CosyVoice#roadmap"]
+    },
+    "qwen06": {
+      "date": "2026-01-22", "version": "Qwen3-TTS-12Hz-0.6B-CustomVoice",
+      "event": "Официальный анонс открытых моделей",
+      "source": "https://github.com/QwenLM/Qwen3-TTS#news",
+      "sourceTitle": "Qwen3-TTS: News, 22 января 2026",
+      "note": "0.6B и 1.7B выпущены вместе. Это локальная CustomVoice, не облачная Qwen Audio TTS Flash.",
+      "secondarySources": []
+    },
+    "qwen17": {
+      "date": "2026-01-22", "version": "Qwen3-TTS-12Hz-1.7B-CustomVoice",
+      "event": "Официальный анонс открытых моделей",
+      "source": "https://github.com/QwenLM/Qwen3-TTS#news",
+      "sourceTitle": "Qwen3-TTS: News, 22 января 2026",
+      "note": "Одна дата выпуска с 0.6B; эти две точки не являются независимыми семействами.",
+      "secondarySources": []
+    },
+    "omni": {
+      "date": "2026-03-30", "version": "OmniVoice (k2-fsa)",
+      "event": "Первая загрузка весов в официальной истории",
+      "source": "https://huggingface.co/k2-fsa/OmniVoice/commit/18db15024ce4b7e15638be6ef0e283d99d282f39",
+      "sourceTitle": "OmniVoice: первая загрузка комплекта весов, 30 марта 2026",
+      "note": "Дата из истории загрузки, не отдельный датированный пресс-анонс. Первая версия статьи опубликована 1 апреля 2026; она не подменяет дату весов.",
+      "secondarySources": ["https://arxiv.org/abs/2604.00688"]
+    },
+    "vox": {
+      "date": "2026-04-06", "version": "VoxCPM2 / 2.0.0",
+      "event": "Официальный GitHub release 2.0.0",
+      "source": "https://github.com/OpenBMB/VoxCPM/releases/tag/2.0.0",
+      "sourceTitle": "VoxCPM 2 Released: релиз 2.0.0, 6 апреля 2026",
+      "note": "Использована явная дата релиза 2.0.0. В changelog есть обобщённый заголовок March 2026; он не используется вместо даты release. VoxCPM 1.x — другая версия.",
+      "secondarySources": ["https://github.com/OpenBMB/VoxCPM#news"]
+    },
+    "moss": {
+      "date": "2026-04-10", "version": "MOSS-TTS-Nano / 100M ONNX",
+      "event": "Официальный анонс MOSS-TTS-Nano",
+      "source": "https://github.com/OpenMOSS/MOSS-TTS-Nano#news",
+      "sourceTitle": "MOSS-TTS-Nano: News, 10 апреля 2026",
+      "note": "Сама модель — 10 апреля. Проверенная ONNX CPU-версия объявлена 17 апреля 2026; это отдельная дата движка, не модели.",
+      "runtimeDate": "2026-04-17",
+      "secondarySources": ["https://openmoss.ai/MOSS-TTS-Nano-Demo/"]
+    },
+    "chatter": {
+      "date": "2026-06-10", "version": "Chatterbox Multilingual V3",
+      "event": "Официальный анонс Multilingual V3",
+      "source": "https://www.resemble.ai/resources/chatterbox-multilingual-v3-tts-with-embedded-watermarking-for-25-languages",
+      "sourceTitle": "Resemble AI: анонс Chatterbox Multilingual v3, 10 июня 2026",
+      "note": "Именно Multilingual V3. Первые T3 V3-веса появились в истории 22 апреля, а проверенный S3Gen V3 обновлён 10 июня. Дата оригинального англоязычного Chatterbox 2025 года не используется.",
+      "secondarySources": ["https://huggingface.co/ResembleAI/chatterbox/commit/5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18"]
+    },
+    "silero": {
+      "date": "2026-10-15", "version": "Silero v5_6_ru",
+      "event": "Анонс автора и добавление модели в каталог",
+      "source": "https://habr.com/ru/articles/1094196/",
+      "sourceTitle": "snakers4: анонс с v5_6_ru, 15 октября 2026",
+      "note": "Версия v5_6_ru добавлена в models.yml 15 октября; предыдущая редакция каталога её не содержит. GitHub tag v5.6 от 4 июня относится к SAPI5-инсталлятору с v5_5_ru, а не к этим весам.",
+      "secondarySources": ["https://github.com/snakers4/silero-models/commit/9e7968beedb325ffef5cc3d815ae937480aff452", "https://github.com/snakers4/silero-models/releases/tag/v5.6"]
+    }
+  }
+}

@@ -10,6 +10,7 @@ import sys
 from urllib.parse import quote, unquote
 import wave
 import zipfile
+from analysis import build_analysis
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).parent
@@ -158,7 +159,7 @@ def make_record(path, candidate, digest, normalization):
     if not backend and command_value(row, '-ngl') is not None:
         backend = 'CPU' if str(command_value(row, '-ngl')) == '0' else 'Vulkan'
     backend = {'cpu':'CPU','vulkan':'Vulkan'}.get(backend,backend)
-    precision = params.get('precision') or params.get('dtype') or env.get('dtype')
+    precision = params.get('precision') or params.get('dtype') or params.get('generatorWeightType') or env.get('dtype')
     precision = {'float32':'FP32','float16':'F16','bfloat16':'BF16','f16':'F16','q8_0':'Q8_0'}.get(precision,precision)
     if not precision and model_id(folder) == 'qwen06' and ('native' in combined or 'vulkan' in combined): precision = 'Q8 / F16–F32'
     steps = params.get('steps', params.get('num_inference_steps'))
@@ -183,6 +184,7 @@ def make_record(path, candidate, digest, normalization):
     profile = ' · '.join(str(v) for v in (backend, precision, voice, f'{steps} шагов' if steps else None,
                         f'{rate/1000:g} кГц', f'{threads} потоков' if threads else None, f'seed {seed}' if seed is not None else None,
                         'повтор' if repeat else None) if v)
+    if params.get('perfMode') == 'flash_attention': profile += ' · Flash Attention'
     if text(row.get('profile')): profile = row['profile'] + ' · ' + profile
     if not profile: profile = identifier
     note = ''
@@ -282,12 +284,13 @@ def main():
             'phrases': len(phrases), 'withText': sum(bool(r['text']) for r in rows), 'withAsr': sum(bool(r['asr']) for r in rows),
             'kinds': {k:sum(r['kind']==k for r in rows) for k in ('sample','history','technical','chunk','copy')}},
             'note': 'All preserved WAV files included. Grouping uses source text and explicit rawText for prepared variants; no number/punctuation normalization. ASR and historical timings do not rank perceived quality. Existing audio unchanged.'}
+    data['analysis'] = build_analysis(rows, load(HERE/'releases.json'))
     payload = json.dumps(data, ensure_ascii=False, indent=2) + '\n'
     (OUT/'catalog.json').write_text(payload, encoding='utf-8')
     REPORT.write_text(payload, encoding='utf-8')
     template = (HERE/'player.html').read_text(encoding='utf-8')
     embedded = json.dumps(data, ensure_ascii=False).replace('<','\\u003c').replace('\u2028','\\u2028').replace('\u2029','\\u2029')
-    page = template.replace('/*__CSS__*/', (HERE/'player.css').read_text(encoding='utf-8')).replace('/*__DATA__*/', embedded).replace('/*__JS__*/', (HERE/'player.js').read_text(encoding='utf-8'))
+    page = template.replace('/*__CSS__*/', (HERE/'player.css').read_text(encoding='utf-8')).replace('/*__DATA__*/', embedded).replace('/*__JS__*/', (HERE/'statistics.js').read_text(encoding='utf-8')+'\n'+(HERE/'player.js').read_text(encoding='utf-8'))
     (OUT/'index.html').write_text(page, encoding='utf-8')
     (BASE/'index.html').write_text('<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=comparison/index.html"><a href="comparison/index.html">Общий плеер TTS</a>', encoding='utf-8')
     if args.zip:

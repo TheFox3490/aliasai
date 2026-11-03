@@ -8,7 +8,8 @@
   const records = new Map(data.records.map(r => [r.id,r]));
   const phrases = new Map(data.phrases.map(p => [p.id,p]));
   const state = {mode:'compare',phrase:'hardware',libraryPhrase:'all',models:new Set(models.keys()),search:'',
-    comparisonScope:'sample',libraryScope:'all',preparation:'all',variants:new Map(),page:0,sort:'model',slots:{a:null,b:null}};
+    comparisonScope:'sample',libraryScope:'all',preparation:'all',variants:new Map(),page:0,sort:'model',slots:{a:null,b:null},
+    stats:{dataset:'shared2',backend:'all',sort:'newest',excludeLoss:false,profiles:{}}};
   let queue = [], queueActive = false, queuedAudio = null;
   const kindLabels = {sample:'Основная запись',history:'История настройки',technical:'Техническая проба',chunk:'Часть потока',copy:'Рабочая копия'};
   const status = value => { $('status').textContent = value; };
@@ -117,6 +118,17 @@
   }
   function render() {
     stopAll();
+    const statistics=state.mode==='statistics';
+    document.querySelector('.workspace').classList.toggle('stats-mode',statistics);
+    document.querySelector('.toolbar').classList.toggle('analytics-mode',statistics);
+    for(const [id,mode] of [['compare-tab','compare'],['library-tab','library'],['statistics-tab','statistics']]){
+      $(id).classList.toggle('active',state.mode===mode);$(id).setAttribute('aria-pressed',state.mode===mode);
+    }
+    if(statistics){
+      $('phrase-heading').innerHTML='<span class="eyebrow">Хронология и измерения</span><h2>Дата выхода и скорость синтеза</h2><p class="source-text">Даты конкретных проверенных версий и измеренные профили на одном ноутбуке. Ниже RTF — быстрее генерация; RTF 1 соответствует скорости воспроизведения.</p>';
+      const result=TTSStatistics.render(data,state.stats,state.models);$('results').innerHTML=result.html;
+      status(`${result.count} моделей с полным набором · описательное сравнение, не причинный вывод`);return;
+    }
     const rows=available();
     if(state.mode==='compare'&&!rows.some(r=>r.phrase===state.phrase)&&rows.length)state.phrase=rows[0].phrase;
     phraseList(rows);
@@ -177,10 +189,21 @@
   $('compare-tab').onclick=()=>{state.mode='compare';render();}; $('library-tab').onclick=()=>{state.mode='library';state.page=0;render();};
   $('phrases').addEventListener('click',event=>{const b=event.target.closest('[data-phrase]');if(!b)return;state[state.mode==='compare'?'phrase':'libraryPhrase']=b.dataset.phrase;state.page=0;render();$('main').scrollTop=0;});
   $('main').addEventListener('change',event=>{
+    const e=event.target;
+    if(e.id==='stats-dataset'||e.id==='stats-backend'||e.id==='stats-sort'||e.id==='stats-exclude-loss'||e.matches('.stats-profile')){
+      if(e.id==='stats-dataset')state.stats.dataset=e.value;
+      if(e.id==='stats-backend')state.stats.backend=e.value;
+      if(e.id==='stats-sort')state.stats.sort=e.value;
+      if(e.id==='stats-exclude-loss')state.stats.excludeLoss=e.checked;
+      if(e.matches('.stats-profile'))state.stats.profiles[e.dataset.statKey]=e.value;
+      render();return;
+    }
     if(event.target.matches('.variant-select')){stopAll();const r=records.get(event.target.value);state.variants.set(state.phrase+':'+r.model,r.id);event.target.closest('.card').querySelector('.card-body').innerHTML=content(r);}
     if(event.target.id==='library-sort'){state.sort=event.target.value;state.page=0;render();}
   });
   $('main').addEventListener('click',event=>{
+    const point=event.target.closest('[data-stat-point]');
+    if(point){document.getElementById('stats-row-'+point.dataset.statPoint)?.scrollIntoView({block:'center',behavior:'smooth'});return;}
     const b=event.target.closest('button');if(!b)return;
     if(b.dataset.pin)pin(b.dataset.id,b.dataset.pin);
     if(b.dataset.preview){pin(b.dataset.preview,'a');play($('slot-a').querySelector('audio'),'Прослушивание записи из каталога');}
@@ -191,7 +214,9 @@
   $('ab-dock').addEventListener('click',event=>{const b=event.target.closest('[data-play-slot]');if(!b)return;stopAll();play($('slot-'+b.dataset.playSlot).querySelector('audio'),'Слот '+b.dataset.playSlot.toUpperCase());});
   $('clear-ab').onclick=()=>{stopAll();state.slots={a:null,b:null};renderSlots();};
   $('stop-all').onclick=()=>stopAll('Воспроизведение остановлено');
-  $('reset').onclick=()=>{state.models=new Set(models.keys());state.search='';state.preparation='all';state.comparisonScope='sample';state.libraryScope='all';state.libraryPhrase='all';state.phrase='hardware';state.page=0;$('search').value='';$('preparation').value='all';document.querySelectorAll('#model-filters input').forEach(i=>i.checked=true);render();};
+  $('statistics-tab').onclick=()=>{state.mode='statistics';render();$('main').scrollTop=0;};
+  $('main').addEventListener('keydown',event=>{if(event.target.matches('[data-stat-point]')&&(event.key==='Enter'||event.key===' ')){event.preventDefault();event.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));}});
+  $('reset').onclick=()=>{state.models=new Set(models.keys());state.search='';state.preparation='all';state.comparisonScope='sample';state.libraryScope='all';state.libraryPhrase='all';state.phrase='hardware';state.page=0;state.stats={dataset:'shared2',backend:'all',sort:'newest',excludeLoss:false,profiles:{}};$('search').value='';$('preparation').value='all';document.querySelectorAll('#model-filters input').forEach(i=>i.checked=true);render();};
   $('about-button').onclick=()=>$('about').showModal(); $('close-about').onclick=()=>$('about').close();
   render();
 })();

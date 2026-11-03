@@ -78,6 +78,33 @@ app.whenReady().then(async()=>{
       const s=document.querySelector('#search');s.value='03-compass-serena';s.dispatchEvent(new Event('input',{bubbles:true}));
     });
     check(await js(()=>document.querySelectorAll('tbody tr').length===1&&document.querySelector('tbody').textContent.includes('serena')),'Filename search failed');
+    await js(()=>{document.querySelector('#reset').click();document.querySelector('#statistics-tab').click();});
+    check(await js(()=>document.querySelectorAll('.analytics-table tbody tr').length===8&&document.querySelectorAll('.plot-point').length===8),'Date/speed overview must include all eight measured models');
+    check(await js(()=>document.querySelector('.analytics-table tbody tr').textContent.includes('15.10.2026')),'Chronology must start with the tested Silero version');
+    check(await js(()=>{
+      const m=TTSStatistics;
+      return m.spearman([1,2,3],[3,2,1])===-1&&Math.abs(m.spearman([1,1,2],[1,2,3])-Math.sqrt(3)/2)<1e-12&&m.spearman([1,1,1],[1,2,3])===null;
+    }),'Spearman must handle descending data, ties and constant dates');
+    await sleep(200);
+    await win.webContents.capturePage().then(img=>fs.writeFileSync(path.join(output,'dates-speed.png'),img.toPNG()));
+    await js(()=>{document.querySelector('#main').scrollTop=260;});await sleep(200);
+    await win.webContents.capturePage().then(img=>fs.writeFileSync(path.join(output,'dates-speed-chart.png'),img.toPNG()));
+    await js(()=>{document.querySelector('#main').scrollTop=0;});
+    await js(()=>{const s=document.querySelector('#stats-backend');s.value='cpu';s.dispatchEvent(new Event('change',{bubbles:true}));});
+    check(await js(()=>document.querySelectorAll('.plot-point').length===5&&document.querySelectorAll('.missing-profile').length===3),'CPU chart must not substitute Vulkan or incomplete samples');
+    await js(()=>{document.querySelector('#stats-exclude-loss').click();});
+    check(await js(()=>document.querySelectorAll('.plot-point').length===4),'Silero content-loss exclusion must update correlation cohort');
+    await js(()=>{
+      document.querySelector('#reset').click();const s=document.querySelector('.stats-profile[data-stat-model="omni"]');
+      s.value=[...s.options].find(o=>o.value.includes('n32')).value;s.dispatchEvent(new Event('change',{bubbles:true}));
+    });
+    check(await js(()=>document.querySelector('#stats-row-omni .stats-profile').value.includes('n32')&&document.querySelector('#stats-row-omni').textContent.includes('23,916')),'Changing an explicit profile must update measured median RTF');
+    await js(()=>{const s=document.querySelector('#stats-dataset');s.value='numbers2';s.dispatchEvent(new Event('change',{bubbles:true}));});
+    check(await js(()=>document.querySelectorAll('.plot-point').length===7),'Number cohort must omit missing Silero measurements');
+    await js(()=>{const s=document.querySelector('#stats-dataset');s.value='speech4';s.dispatchEvent(new Event('change',{bubbles:true}));});
+    check(await js(()=>document.querySelectorAll('.plot-point').length===6),'Four-phrase comparison must omit incomplete Omni/Qwen1.7B profiles');
+    await js(()=>{document.querySelector('#reset').click();const s=document.querySelector('#stats-sort');s.value='speed';s.dispatchEvent(new Event('change',{bubbles:true}));});
+    check(await js(()=>document.querySelector('.analytics-table tbody tr').textContent.includes('Silero')),'Speed sorting failed');
     const decoded = await js(async()=>{
       const data=JSON.parse(document.querySelector('#catalog-data').textContent);
       const player=document.createElement('audio');player.preload='metadata';player.muted=true;document.body.append(player);
@@ -100,10 +127,13 @@ app.whenReady().then(async()=>{
     await win.setContentSize(1100,760); await sleep(500);
     check(await js(()=>document.documentElement.scrollWidth<=innerWidth),'1100px horizontal overflow');
     await win.webContents.capturePage().then(img=>fs.writeFileSync(path.join(output,'compact.png'),img.toPNG()));
+    await js(()=>document.querySelector('#statistics-tab').click());await sleep(100);
+    check(await js(()=>document.documentElement.scrollWidth<=innerWidth),'Statistics overflow at 1100px');
+    await win.webContents.capturePage().then(img=>fs.writeFileSync(path.join(output,'dates-speed-compact.png'),img.toPNG()));
     check(errors.length===0,'Renderer errors: '+errors.join('\n'));
     fs.writeFileSync(path.join(output,'checks.json'),JSON.stringify({fileProtocol:true,inventory:initial.catalog,decodedMedia:decoded,
       sharedPhraseModels:8,visiblePlayPause:true,seeking:true,abPlayback:true,exclusivePlayback:true,stopAll:true,sequentialPlayback:true,manualPlaybackCancelsQueue:true,library:true,pagination:true,chunkFilter:13,copyFilter:6,
-      preparedFilter:true,search:true,viewports:[[1440,1000],[1100,760]],rendererErrors:errors},null,2));
+      preparedFilter:true,search:true,dateSpeedRanking:true,spearmanTies:true,backendCohorts:true,explicitProfiles:true,commonTextCohorts:true,viewports:[[1440,1000],[1100,760]],rendererErrors:errors},null,2));
     console.log('Gallery smoke passed: 244 decoded WAVs; eight models; A/B playback, filters, pagination, compact layout.');
     app.exit(0);
   } catch(error) {console.error(error);app.exit(1);}

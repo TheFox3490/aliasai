@@ -3031,9 +3031,9 @@
       "text": "О, это я знаю — термопаста! Её как раз мажут тонким слоем между процессором и кулером.",
       "inputText": "О, это я знаю — термопаста! Её как раз мажут тонким слоем между процессором и кулером.",
       "preparedText": "О, это я знаю — термопаста! Её как раз мажут тонким слоем между процессором и кулером.",
-      "profile": "Vulkan · 8 шагов · 24 кГц · 4 потоков · seed 42",
+      "profile": "Vulkan · F16 · 8 шагов · 24 кГц · 4 потоков · seed 42 · Flash Attention",
       "backend": "Vulkan",
-      "precision": null,
+      "precision": "F16",
       "voice": null,
       "steps": 8,
       "threads": 4,
@@ -3071,9 +3071,9 @@
       "text": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
       "inputText": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
       "preparedText": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
-      "profile": "Vulkan · Синтетический Aiden · 32 шагов · 24 кГц · 4 потоков · seed 42",
+      "profile": "Vulkan · F16 · Синтетический Aiden · 32 шагов · 24 кГц · 4 потоков · seed 42 · Flash Attention",
       "backend": "Vulkan",
-      "precision": null,
+      "precision": "F16",
       "voice": "Синтетический Aiden",
       "steps": 32,
       "threads": 4,
@@ -3116,9 +3116,9 @@
       "text": "Это компас? Он помогает определить стороны света.",
       "inputText": "Это компас? Он помогает определить стороны света.",
       "preparedText": "Это компас? Он помогает определить стороны света.",
-      "profile": "Vulkan · Синтетический Aiden · 32 шагов · 24 кГц · 4 потоков · seed 42",
+      "profile": "Vulkan · F16 · Синтетический Aiden · 32 шагов · 24 кГц · 4 потоков · seed 42 · Flash Attention",
       "backend": "Vulkan",
-      "precision": null,
+      "precision": "F16",
       "voice": "Синтетический Aiden",
       "steps": 32,
       "threads": 4,
@@ -3156,9 +3156,9 @@
       "text": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
       "inputText": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
       "preparedText": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
-      "profile": "Vulkan · Синтетический Aiden · 16 шагов · 24 кГц · 4 потоков · seed 42",
+      "profile": "Vulkan · F16 · Синтетический Aiden · 16 шагов · 24 кГц · 4 потоков · seed 42 · Flash Attention",
       "backend": "Vulkan",
-      "precision": null,
+      "precision": "F16",
       "voice": "Синтетический Aiden",
       "steps": 16,
       "threads": 4,
@@ -3201,9 +3201,9 @@
       "text": "Это компас? Он помогает определить стороны света.",
       "inputText": "Это компас? Он помогает определить стороны света.",
       "preparedText": "Это компас? Он помогает определить стороны света.",
-      "profile": "Vulkan · Синтетический Aiden · 16 шагов · 24 кГц · 4 потоков · seed 42",
+      "profile": "Vulkan · F16 · Синтетический Aiden · 16 шагов · 24 кГц · 4 потоков · seed 42 · Flash Attention",
       "backend": "Vulkan",
-      "precision": null,
+      "precision": "F16",
       "voice": "Синтетический Aiden",
       "steps": 16,
       "threads": 4,
@@ -3241,9 +3241,9 @@
       "text": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
       "inputText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
       "preparedText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
-      "profile": "Vulkan · Синтетический Aiden · 32 шагов · 24 кГц · 4 потоков · seed 42",
+      "profile": "Vulkan · F16 · Синтетический Aiden · 32 шагов · 24 кГц · 4 потоков · seed 42 · Flash Attention",
       "backend": "Vulkan",
-      "precision": null,
+      "precision": "F16",
       "voice": "Синтетический Aiden",
       "steps": 32,
       "threads": 4,
@@ -3286,9 +3286,9 @@
       "text": "О, это я знаю — термопаста! Её как раз мажут тонким слоем между процессором и кулером.",
       "inputText": "О, это я знаю — термопаста! Её как раз мажут тонким слоем между процессором и кулером.",
       "preparedText": "О, это я знаю — термопаста! Её как раз мажут тонким слоем между процессором и кулером.",
-      "profile": "Vulkan · Синтетический Aiden · 32 шагов · 24 кГц · 4 потоков · seed 42",
+      "profile": "Vulkan · F16 · Синтетический Aiden · 32 шагов · 24 кГц · 4 потоков · seed 42 · Flash Attention",
       "backend": "Vulkan",
-      "precision": null,
+      "precision": "F16",
       "voice": "Синтетический Aiden",
       "steps": 32,
       "threads": 4,
@@ -3326,9 +3326,9 @@
       "text": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
       "inputText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
       "preparedText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
-      "profile": "Vulkan · Синтетический Aiden · 8 шагов · 24 кГц · 4 потоков · seed 42",
+      "profile": "Vulkan · F16 · Синтетический Aiden · 8 шагов · 24 кГц · 4 потоков · seed 42 · Flash Attention",
       "backend": "Vulkan",
-      "precision": null,
+      "precision": "F16",
       "voice": "Синтетический Aiden",
       "steps": 8,
       "threads": 4,
@@ -3371,9 +3371,9 @@
       "text": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
       "inputText": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
       "preparedText": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
-      "profile": "Vulkan · Синтетический Aiden · 8 шагов · 24 кГц · 4 потоков · seed 42",
+      "profile": "Vulkan · F16 · Синтетический Aiden · 8 шагов · 24 кГц · 4 потоков · seed 42 · Flash Attention",
       "backend": "Vulkan",
-      "precision": null,
+      "precision": "F16",
       "voice": "Синтетический Aiden",
       "steps": 8,
       "threads": 4,
@@ -3416,9 +3416,9 @@
       "text": "О, это я знаю — термопаста! Её как раз мажут тонким слоем между процессором и кулером.",
       "inputText": "О, это я знаю — термопаста! Её как раз мажут тонким слоем между процессором и кулером.",
       "preparedText": "О, это я знаю — термопаста! Её как раз мажут тонким слоем между процессором и кулером.",
-      "profile": "Vulkan · Синтетический Aiden · 8 шагов · 24 кГц · 4 потоков · seed 42",
+      "profile": "Vulkan · F16 · Синтетический Aiden · 8 шагов · 24 кГц · 4 потоков · seed 42 · Flash Attention",
       "backend": "Vulkan",
-      "precision": null,
+      "precision": "F16",
       "voice": "Синтетический Aiden",
       "steps": 8,
       "threads": 4,
@@ -3456,9 +3456,9 @@
       "text": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
       "inputText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
       "preparedText": "Это RTX три тысячи семьдесят, а не RTX четыре тысячи семьдесят. На ней восемь ГБ памяти.",
-      "profile": "Vulkan · Синтетический Aiden · 8 шагов · 24 кГц · 4 потоков · seed 42",
+      "profile": "Vulkan · F16 · Синтетический Aiden · 8 шагов · 24 кГц · 4 потоков · seed 42 · Flash Attention",
       "backend": "Vulkan",
-      "precision": null,
+      "precision": "F16",
       "voice": "Синтетический Aiden",
       "steps": 8,
       "threads": 4,
@@ -3501,9 +3501,9 @@
       "text": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
       "inputText": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
       "preparedText": "В две тысячи двадцать шесть году мы записали двенадцать реплик. Точность выросла на двадцать пять процентов, а среднее время ответа составило три,четырнадцать секунды.",
-      "profile": "Vulkan · Синтетический Aiden · 8 шагов · 24 кГц · 4 потоков · seed 42",
+      "profile": "Vulkan · F16 · Синтетический Aiden · 8 шагов · 24 кГц · 4 потоков · seed 42 · Flash Attention",
       "backend": "Vulkan",
-      "precision": null,
+      "precision": "F16",
       "voice": "Синтетический Aiden",
       "steps": 8,
       "threads": 4,
@@ -9548,5 +9548,3682 @@
       "copy": 6
     }
   },
-  "note": "All preserved WAV files included. Grouping uses source text and explicit rawText for prepared variants; no number/punctuation normalization. ASR and historical timings do not rank perceived quality. Existing audio unchanged."
+  "note": "All preserved WAV files included. Grouping uses source text and explicit rawText for prepared variants; no number/punctuation normalization. ASR and historical timings do not rank perceived quality. Existing audio unchanged.",
+  "analysis": {
+    "releases": {
+      "checkedOn": "2026-11-04",
+      "policy": "Дата конкретной проверенной версии. Для анонса используется дата автора; если точный анонс не найден, дата публикации весов в официальной истории отмечена отдельно. Даты статей, семейства и движка не подменяют дату версии.",
+      "models": {
+        "cosy": {
+          "date": "2025-12-15",
+          "version": "Fun-CosyVoice3-0.5B-2512",
+          "event": "Публикация полного комплекта весов",
+          "source": "https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512/commit/3db198ffa7ff6fece1bc96a1147499f56adf7eb4",
+          "sourceTitle": "Официальная история весов: загрузка flow.pt, 15 декабря 2025",
+          "note": "LLM и токенизатор загружены ранее; последний основной компонент flow.pt — 15 декабря. README проекта относит релиз 2512 к декабрю 2025. Дата статьи о CosyVoice3 в мае 2025 не используется.",
+          "secondarySources": [
+            "https://github.com/FunAudioLLM/CosyVoice#roadmap"
+          ]
+        },
+        "qwen06": {
+          "date": "2026-01-22",
+          "version": "Qwen3-TTS-12Hz-0.6B-CustomVoice",
+          "event": "Официальный анонс открытых моделей",
+          "source": "https://github.com/QwenLM/Qwen3-TTS#news",
+          "sourceTitle": "Qwen3-TTS: News, 22 января 2026",
+          "note": "0.6B и 1.7B выпущены вместе. Это локальная CustomVoice, не облачная Qwen Audio TTS Flash.",
+          "secondarySources": []
+        },
+        "qwen17": {
+          "date": "2026-01-22",
+          "version": "Qwen3-TTS-12Hz-1.7B-CustomVoice",
+          "event": "Официальный анонс открытых моделей",
+          "source": "https://github.com/QwenLM/Qwen3-TTS#news",
+          "sourceTitle": "Qwen3-TTS: News, 22 января 2026",
+          "note": "Одна дата выпуска с 0.6B; эти две точки не являются независимыми семействами.",
+          "secondarySources": []
+        },
+        "omni": {
+          "date": "2026-03-30",
+          "version": "OmniVoice (k2-fsa)",
+          "event": "Первая загрузка весов в официальной истории",
+          "source": "https://huggingface.co/k2-fsa/OmniVoice/commit/18db15024ce4b7e15638be6ef0e283d99d282f39",
+          "sourceTitle": "OmniVoice: первая загрузка комплекта весов, 30 марта 2026",
+          "note": "Дата из истории загрузки, не отдельный датированный пресс-анонс. Первая версия статьи опубликована 1 апреля 2026; она не подменяет дату весов.",
+          "secondarySources": [
+            "https://arxiv.org/abs/2604.00688"
+          ]
+        },
+        "vox": {
+          "date": "2026-04-06",
+          "version": "VoxCPM2 / 2.0.0",
+          "event": "Официальный GitHub release 2.0.0",
+          "source": "https://github.com/OpenBMB/VoxCPM/releases/tag/2.0.0",
+          "sourceTitle": "VoxCPM 2 Released: релиз 2.0.0, 6 апреля 2026",
+          "note": "Использована явная дата релиза 2.0.0. В changelog есть обобщённый заголовок March 2026; он не используется вместо даты release. VoxCPM 1.x — другая версия.",
+          "secondarySources": [
+            "https://github.com/OpenBMB/VoxCPM#news"
+          ]
+        },
+        "moss": {
+          "date": "2026-04-10",
+          "version": "MOSS-TTS-Nano / 100M ONNX",
+          "event": "Официальный анонс MOSS-TTS-Nano",
+          "source": "https://github.com/OpenMOSS/MOSS-TTS-Nano#news",
+          "sourceTitle": "MOSS-TTS-Nano: News, 10 апреля 2026",
+          "note": "Сама модель — 10 апреля. Проверенная ONNX CPU-версия объявлена 17 апреля 2026; это отдельная дата движка, не модели.",
+          "runtimeDate": "2026-04-17",
+          "secondarySources": [
+            "https://openmoss.ai/MOSS-TTS-Nano-Demo/"
+          ]
+        },
+        "chatter": {
+          "date": "2026-06-10",
+          "version": "Chatterbox Multilingual V3",
+          "event": "Официальный анонс Multilingual V3",
+          "source": "https://www.resemble.ai/resources/chatterbox-multilingual-v3-tts-with-embedded-watermarking-for-25-languages",
+          "sourceTitle": "Resemble AI: анонс Chatterbox Multilingual v3, 10 июня 2026",
+          "note": "Именно Multilingual V3. Первые T3 V3-веса появились в истории 22 апреля, а проверенный S3Gen V3 обновлён 10 июня. Дата оригинального англоязычного Chatterbox 2025 года не используется.",
+          "secondarySources": [
+            "https://huggingface.co/ResembleAI/chatterbox/commit/5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18"
+          ]
+        },
+        "silero": {
+          "date": "2026-10-15",
+          "version": "Silero v5_6_ru",
+          "event": "Анонс автора и добавление модели в каталог",
+          "source": "https://habr.com/ru/articles/1094196/",
+          "sourceTitle": "snakers4: анонс с v5_6_ru, 15 октября 2026",
+          "note": "Версия v5_6_ru добавлена в models.yml 15 октября; предыдущая редакция каталога её не содержит. GitHub tag v5.6 от 4 июня относится к SAPI5-инсталлятору с v5_5_ru, а не к этим весам.",
+          "secondarySources": [
+            "https://github.com/snakers4/silero-models/commit/9e7968beedb325ffef5cc3d815ae937480aff452",
+            "https://github.com/snakers4/silero-models/releases/tag/v5.6"
+          ]
+        }
+      }
+    },
+    "datasets": [
+      {
+        "id": "shared2",
+        "title": "Общие 2 фразы: компас + iPhone",
+        "cases": [
+          "short",
+          "iphone"
+        ],
+        "profiles": [
+          {
+            "id": "chatter/chatterbox-multilingual-v3/python-v3-s42",
+            "model": "chatter",
+            "backend": "CPU",
+            "label": "CPU · FP32 · Синтетический Aiden · 24 кГц · 8 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "iphone",
+              "short"
+            ],
+            "missing": [],
+            "count": 2,
+            "recordIds": [
+              "chatterbox-multilingual-v3/python-v3-s42-iphone.wav",
+              "chatterbox-multilingual-v3/python-v3-s42-short.wav"
+            ],
+            "medianRtf": 9.330305885959064,
+            "medianSynthesisSeconds": 41.436231899948325,
+            "medianAudioSeconds": 4.4399999999999995,
+            "rangeRtf": [
+              9.209383807333031,
+              9.451227964585096
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": false,
+            "warning": "",
+            "measurements": [
+              {
+                "id": "chatterbox-multilingual-v3/python-v3-s42-iphone.wav",
+                "phrase": "iphone",
+                "seconds": 42.71955039992463,
+                "audioSeconds": 4.52,
+                "rtf": 9.451227964585096
+              },
+              {
+                "id": "chatterbox-multilingual-v3/python-v3-s42-short.wav",
+                "phrase": "short",
+                "seconds": 40.15291339997202,
+                "audioSeconds": 4.36,
+                "rtf": 9.209383807333031
+              }
+            ]
+          },
+          {
+            "id": "cosy/cosyvoice3-local/q8_0-cpu-main-n10-s42",
+            "model": "cosy",
+            "backend": "CPU",
+            "label": "CPU · Q8_0 · Синтетический Aiden · 10 шагов · 24 кГц · 8 потоков · seed 42",
+            "complete": false,
+            "cases": [
+              "short"
+            ],
+            "missing": [
+              "iphone"
+            ],
+            "count": 1,
+            "recordIds": [
+              "cosyvoice3-local/q8_0-cpu-main-n10-s42-short.wav"
+            ],
+            "medianRtf": 79.8432584269663,
+            "medianSynthesisSeconds": 284.242,
+            "medianAudioSeconds": 3.56,
+            "rangeRtf": [
+              79.8432584269663,
+              79.8432584269663
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": false,
+            "warning": "",
+            "measurements": [
+              {
+                "id": "cosyvoice3-local/q8_0-cpu-main-n10-s42-short.wav",
+                "phrase": "short",
+                "seconds": 284.242,
+                "audioSeconds": 3.56,
+                "rtf": 79.8432584269663
+              }
+            ]
+          },
+          {
+            "id": "cosy/cosyvoice3-local/q8_0-vulkan-main-n10-s42",
+            "model": "cosy",
+            "backend": "Vulkan",
+            "label": "Vulkan · Q8_0 · Синтетический Aiden · 10 шагов · 24 кГц · 8 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "iphone",
+              "short"
+            ],
+            "missing": [],
+            "count": 2,
+            "recordIds": [
+              "cosyvoice3-local/q8_0-vulkan-main-n10-s42-iphone.wav",
+              "cosyvoice3-local/q8_0-vulkan-main-n10-s42-short.wav"
+            ],
+            "medianRtf": 3.1696244026284344,
+            "medianSynthesisSeconds": 12.5796,
+            "medianAudioSeconds": 4.0200000000000005,
+            "rangeRtf": [
+              2.628657407407407,
+              3.7105913978494622
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": false,
+            "warning": "",
+            "measurements": [
+              {
+                "id": "cosyvoice3-local/q8_0-vulkan-main-n10-s42-iphone.wav",
+                "phrase": "iphone",
+                "seconds": 11.355799999999999,
+                "audioSeconds": 4.32,
+                "rtf": 2.628657407407407
+              },
+              {
+                "id": "cosyvoice3-local/q8_0-vulkan-main-n10-s42-short.wav",
+                "phrase": "short",
+                "seconds": 13.8034,
+                "audioSeconds": 3.72,
+                "rtf": 3.7105913978494622
+              }
+            ]
+          },
+          {
+            "id": "moss/moss-tts-nano-onnx/bench-adam-t4-s1",
+            "model": "moss",
+            "backend": "CPU",
+            "label": "ONNX · CPU · Adam · 48 кГц · 4 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "iphone",
+              "short"
+            ],
+            "missing": [],
+            "count": 2,
+            "recordIds": [
+              "moss-tts-nano-onnx/bench-adam-t4-s1-iphone.wav",
+              "moss-tts-nano-onnx/bench-adam-t4-s1-short.wav"
+            ],
+            "medianRtf": 2.666276015640203,
+            "medianSynthesisSeconds": 10.971272800059523,
+            "medianAudioSeconds": 4.32,
+            "rangeRtf": [
+              1.5266102083357207,
+              3.8059418229446846
+            ],
+            "timeLabels": [
+              "Синтез + WAV"
+            ],
+            "contentLoss": false,
+            "warning": "",
+            "measurements": [
+              {
+                "id": "moss-tts-nano-onnx/bench-adam-t4-s1-iphone.wav",
+                "phrase": "iphone",
+                "seconds": 7.327729000011459,
+                "audioSeconds": 4.8,
+                "rtf": 1.5266102083357207
+              },
+              {
+                "id": "moss-tts-nano-onnx/bench-adam-t4-s1-short.wav",
+                "phrase": "short",
+                "seconds": 14.614816600107588,
+                "audioSeconds": 3.84,
+                "rtf": 3.8059418229446846
+              }
+            ]
+          },
+          {
+            "id": "moss/moss-tts-nano-onnx/bench-ava-t1-s1",
+            "model": "moss",
+            "backend": "CPU",
+            "label": "ONNX · CPU · Ava · 48 кГц · 1 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "iphone",
+              "short"
+            ],
+            "missing": [],
+            "count": 2,
+            "recordIds": [
+              "moss-tts-nano-onnx/bench-ava-t1-s1-iphone.wav",
+              "moss-tts-nano-onnx/bench-ava-t1-s1-short.wav"
+            ],
+            "medianRtf": 1.191690055366578,
+            "medianSynthesisSeconds": 6.82744595000986,
+            "medianAudioSeconds": 5.76,
+            "rangeRtf": [
+              1.0999681331125064,
+              1.2834119776206494
+            ],
+            "timeLabels": [
+              "Синтез + WAV"
+            ],
+            "contentLoss": false,
+            "warning": "",
+            "measurements": [
+              {
+                "id": "moss-tts-nano-onnx/bench-ava-t1-s1-iphone.wav",
+                "phrase": "iphone",
+                "seconds": 6.775803699973039,
+                "audioSeconds": 6.16,
+                "rtf": 1.0999681331125064
+              },
+              {
+                "id": "moss-tts-nano-onnx/bench-ava-t1-s1-short.wav",
+                "phrase": "short",
+                "seconds": 6.879088200046681,
+                "audioSeconds": 5.36,
+                "rtf": 1.2834119776206494
+              }
+            ]
+          },
+          {
+            "id": "moss/moss-tts-nano-onnx/bench-ava-t2-s1",
+            "model": "moss",
+            "backend": "CPU",
+            "label": "ONNX · CPU · Ava · 48 кГц · 2 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "iphone",
+              "short"
+            ],
+            "missing": [],
+            "count": 2,
+            "recordIds": [
+              "moss-tts-nano-onnx/bench-ava-t2-s1-iphone.wav",
+              "moss-tts-nano-onnx/bench-ava-t2-s1-short.wav"
+            ],
+            "medianRtf": 2.4560905420154366,
+            "medianSynthesisSeconds": 14.188862000009976,
+            "medianAudioSeconds": 5.76,
+            "rangeRtf": [
+              2.351639347012787,
+              2.5605417370180863
+            ],
+            "timeLabels": [
+              "Синтез + WAV"
+            ],
+            "contentLoss": false,
+            "warning": "",
+            "measurements": [
+              {
+                "id": "moss-tts-nano-onnx/bench-ava-t2-s1-iphone.wav",
+                "phrase": "iphone",
+                "seconds": 15.772937100031413,
+                "audioSeconds": 6.16,
+                "rtf": 2.5605417370180863
+              },
+              {
+                "id": "moss-tts-nano-onnx/bench-ava-t2-s1-short.wav",
+                "phrase": "short",
+                "seconds": 12.60478689998854,
+                "audioSeconds": 5.36,
+                "rtf": 2.351639347012787
+              }
+            ]
+          },
+          {
+            "id": "moss/moss-tts-nano-onnx/bench-ava-t4-s1",
+            "model": "moss",
+            "backend": "CPU",
+            "label": "ONNX · CPU · Ava · 48 кГц · 4 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "iphone",
+              "short"
+            ],
+            "missing": [],
+            "count": 2,
+            "recordIds": [
+              "moss-tts-nano-onnx/bench-ava-t4-s1-iphone.wav",
+              "moss-tts-nano-onnx/bench-ava-t4-s1-short.wav"
+            ],
+            "medianRtf": 1.2033780371686102,
+            "medianSynthesisSeconds": 6.935918000002857,
+            "medianAudioSeconds": 5.76,
+            "rangeRtf": [
+              1.192226772389458,
+              1.2145293019477628
+            ],
+            "timeLabels": [
+              "Синтез + WAV"
+            ],
+            "contentLoss": false,
+            "warning": "",
+            "measurements": [
+              {
+                "id": "moss-tts-nano-onnx/bench-ava-t4-s1-iphone.wav",
+                "phrase": "iphone",
+                "seconds": 7.481500499998219,
+                "audioSeconds": 6.16,
+                "rtf": 1.2145293019477628
+              },
+              {
+                "id": "moss-tts-nano-onnx/bench-ava-t4-s1-short.wav",
+                "phrase": "short",
+                "seconds": 6.390335500007495,
+                "audioSeconds": 5.36,
+                "rtf": 1.192226772389458
+              }
+            ]
+          },
+          {
+            "id": "moss/moss-tts-nano-onnx/bench-ava-t8-s1",
+            "model": "moss",
+            "backend": "CPU",
+            "label": "ONNX · CPU · Ava · 48 кГц · 8 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "iphone",
+              "short"
+            ],
+            "missing": [],
+            "count": 2,
+            "recordIds": [
+              "moss-tts-nano-onnx/bench-ava-t8-s1-iphone.wav",
+              "moss-tts-nano-onnx/bench-ava-t8-s1-short.wav"
+            ],
+            "medianRtf": 4.512557876395629,
+            "medianSynthesisSeconds": 26.705846749944612,
+            "medianAudioSeconds": 5.76,
+            "rangeRtf": [
+              2.728774421631164,
+              6.296341331160095
+            ],
+            "timeLabels": [
+              "Синтез + WAV"
+            ],
+            "contentLoss": false,
+            "warning": "",
+            "measurements": [
+              {
+                "id": "moss-tts-nano-onnx/bench-ava-t8-s1-iphone.wav",
+                "phrase": "iphone",
+                "seconds": 38.785462599946186,
+                "audioSeconds": 6.16,
+                "rtf": 6.296341331160095
+              },
+              {
+                "id": "moss-tts-nano-onnx/bench-ava-t8-s1-short.wav",
+                "phrase": "short",
+                "seconds": 14.626230899943039,
+                "audioSeconds": 5.36,
+                "rtf": 2.728774421631164
+              }
+            ]
+          },
+          {
+            "id": "moss/moss-tts-nano-onnx/bench-qwen-reference-t4-s1",
+            "model": "moss",
+            "backend": "CPU",
+            "label": "ONNX · CPU · qwen-reference · 48 кГц · 4 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "iphone",
+              "short"
+            ],
+            "missing": [],
+            "count": 2,
+            "recordIds": [
+              "moss-tts-nano-onnx/bench-qwen-reference-t4-s1-iphone.wav",
+              "moss-tts-nano-onnx/bench-qwen-reference-t4-s1-short.wav"
+            ],
+            "medianRtf": 1.2609736147251995,
+            "medianSynthesisSeconds": 6.989425900042988,
+            "medianAudioSeconds": 5.6,
+            "rangeRtf": [
+              1.132355146121397,
+              1.3895920833290023
+            ],
+            "timeLabels": [
+              "Синтез + WAV"
+            ],
+            "contentLoss": false,
+            "warning": "",
+            "measurements": [
+              {
+                "id": "moss-tts-nano-onnx/bench-qwen-reference-t4-s1-iphone.wav",
+                "phrase": "iphone",
+                "seconds": 6.975307700107805,
+                "audioSeconds": 6.16,
+                "rtf": 1.132355146121397
+              },
+              {
+                "id": "moss-tts-nano-onnx/bench-qwen-reference-t4-s1-short.wav",
+                "phrase": "short",
+                "seconds": 7.003544099978171,
+                "audioSeconds": 5.04,
+                "rtf": 1.3895920833290023
+              }
+            ]
+          },
+          {
+            "id": "omni/omnivoice-cpu/bench-t4-n32",
+            "model": "omni",
+            "backend": "CPU",
+            "label": "CPU · FP32 · Синтетический Aiden · 32 шагов · 24 кГц · 4 потоков · seed 42",
+            "complete": false,
+            "cases": [
+              "short"
+            ],
+            "missing": [
+              "iphone"
+            ],
+            "count": 1,
+            "recordIds": [
+              "omnivoice-cpu/bench-t4-n32-short.wav"
+            ],
+            "medianRtf": 41.83837429688235,
+            "medianSynthesisSeconds": 160.6593573000282,
+            "medianAudioSeconds": 3.84,
+            "rangeRtf": [
+              41.83837429688235,
+              41.83837429688235
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": false,
+            "warning": "",
+            "measurements": [
+              {
+                "id": "omnivoice-cpu/bench-t4-n32-short.wav",
+                "phrase": "short",
+                "seconds": 160.6593573000282,
+                "audioSeconds": 3.84,
+                "rtf": 41.83837429688235
+              }
+            ]
+          },
+          {
+            "id": "omni/omnivoice-cpu/native-f16-fa-bench-n32",
+            "model": "omni",
+            "backend": "Vulkan",
+            "label": "Vulkan · F16 · Синтетический Aiden · 32 шагов · 24 кГц · 4 потоков · seed 42 · Flash Attention",
+            "complete": true,
+            "cases": [
+              "iphone",
+              "short"
+            ],
+            "missing": [],
+            "count": 2,
+            "recordIds": [
+              "omnivoice-cpu/native-f16-fa-bench-n32-iphone.wav",
+              "omnivoice-cpu/native-f16-fa-bench-n32-short.wav"
+            ],
+            "medianRtf": 23.915733011246637,
+            "medianSynthesisSeconds": 94.5598,
+            "medianAudioSeconds": 3.91,
+            "rangeRtf": [
+              21.07983050847458,
+              26.75163551401869
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": false,
+            "warning": "",
+            "measurements": [
+              {
+                "id": "omnivoice-cpu/native-f16-fa-bench-n32-iphone.wav",
+                "phrase": "iphone",
+                "seconds": 114.497,
+                "audioSeconds": 4.28,
+                "rtf": 26.75163551401869
+              },
+              {
+                "id": "omnivoice-cpu/native-f16-fa-bench-n32-short.wav",
+                "phrase": "short",
+                "seconds": 74.6226,
+                "audioSeconds": 3.54,
+                "rtf": 21.07983050847458
+              }
+            ]
+          },
+          {
+            "id": "omni/omnivoice-cpu/native-f16-fa-fast-n16",
+            "model": "omni",
+            "backend": "Vulkan",
+            "label": "Vulkan · F16 · Синтетический Aiden · 16 шагов · 24 кГц · 4 потоков · seed 42 · Flash Attention",
+            "complete": true,
+            "cases": [
+              "iphone",
+              "short"
+            ],
+            "missing": [],
+            "count": 2,
+            "recordIds": [
+              "omnivoice-cpu/native-f16-fa-fast-n16-iphone.wav",
+              "omnivoice-cpu/native-f16-fa-fast-n16-short.wav"
+            ],
+            "medianRtf": 12.264442501160811,
+            "medianSynthesisSeconds": 51.00765,
+            "medianAudioSeconds": 4.05,
+            "rangeRtf": [
+              9.59112676056338,
+              14.937758241758244
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": false,
+            "warning": "",
+            "measurements": [
+              {
+                "id": "omnivoice-cpu/native-f16-fa-fast-n16-iphone.wav",
+                "phrase": "iphone",
+                "seconds": 67.9668,
+                "audioSeconds": 4.55,
+                "rtf": 14.937758241758244
+              },
+              {
+                "id": "omnivoice-cpu/native-f16-fa-fast-n16-short.wav",
+                "phrase": "short",
+                "seconds": 34.0485,
+                "audioSeconds": 3.55,
+                "rtf": 9.59112676056338
+              }
+            ]
+          },
+          {
+            "id": "qwen06/qwen3-tts-benchmark-20261102/python",
+            "model": "qwen06",
+            "backend": "CPU",
+            "label": "CPU · FP32 · aiden · 24 кГц · 8 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "iphone",
+              "short"
+            ],
+            "missing": [],
+            "count": 2,
+            "recordIds": [
+              "qwen3-tts-benchmark-20261102/python-iphone.wav",
+              "qwen3-tts-benchmark-20261102/python-short.wav"
+            ],
+            "medianRtf": 10.50113388958432,
+            "medianSynthesisSeconds": 46.27397050001309,
+            "medianAudioSeconds": 4.4,
+            "rangeRtf": [
+              10.28556705882782,
+              10.716700720340823
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": false,
+            "warning": "",
+            "measurements": [
+              {
+                "id": "qwen3-tts-benchmark-20261102/python-iphone.wav",
+                "phrase": "iphone",
+                "seconds": 50.58282740000868,
+                "audioSeconds": 4.72,
+                "rtf": 10.716700720340823
+              },
+              {
+                "id": "qwen3-tts-benchmark-20261102/python-short.wav",
+                "phrase": "short",
+                "seconds": 41.9651136000175,
+                "audioSeconds": 4.08,
+                "rtf": 10.28556705882782
+              }
+            ]
+          },
+          {
+            "id": "qwen06/qwen3-tts-benchmark-20261102/run-native-cpu",
+            "model": "qwen06",
+            "backend": "CPU",
+            "label": "C++ · CPU · Q8 / F16–F32 · aiden · 24 кГц · 8 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "iphone",
+              "short"
+            ],
+            "missing": [],
+            "count": 2,
+            "recordIds": [
+              "qwen3-tts-benchmark-20261102/run-native-cpu-iphone.wav",
+              "qwen3-tts-benchmark-20261102/run-native-cpu-short.wav"
+            ],
+            "medianRtf": 3.857570288753799,
+            "medianSynthesisSeconds": 16.02,
+            "medianAudioSeconds": 4.12,
+            "rangeRtf": [
+              3.50531914893617,
+              4.209821428571428
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": false,
+            "warning": "",
+            "measurements": [
+              {
+                "id": "qwen3-tts-benchmark-20261102/run-native-cpu-iphone.wav",
+                "phrase": "iphone",
+                "seconds": 18.86,
+                "audioSeconds": 4.48,
+                "rtf": 4.209821428571428
+              },
+              {
+                "id": "qwen3-tts-benchmark-20261102/run-native-cpu-short.wav",
+                "phrase": "short",
+                "seconds": 13.18,
+                "audioSeconds": 3.76,
+                "rtf": 3.50531914893617
+              }
+            ]
+          },
+          {
+            "id": "qwen06/qwen3-tts-benchmark-20261102/run-vulkan-all",
+            "model": "qwen06",
+            "backend": "Vulkan",
+            "label": "Vulkan: модель + декодер · Vulkan · Q8 / F16–F32 · aiden · 24 кГц · 8 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "iphone",
+              "short"
+            ],
+            "missing": [],
+            "count": 2,
+            "recordIds": [
+              "qwen3-tts-benchmark-20261102/run-vulkan-all-iphone.wav",
+              "qwen3-tts-benchmark-20261102/run-vulkan-all-short.wav"
+            ],
+            "medianRtf": 2.828557692307692,
+            "medianSynthesisSeconds": 11.535,
+            "medianAudioSeconds": 4.08,
+            "rangeRtf": [
+              2.7596153846153846,
+              2.8975
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": false,
+            "warning": "",
+            "measurements": [
+              {
+                "id": "qwen3-tts-benchmark-20261102/run-vulkan-all-iphone.wav",
+                "phrase": "iphone",
+                "seconds": 11.59,
+                "audioSeconds": 4.0,
+                "rtf": 2.8975
+              },
+              {
+                "id": "qwen3-tts-benchmark-20261102/run-vulkan-all-short.wav",
+                "phrase": "short",
+                "seconds": 11.48,
+                "audioSeconds": 4.16,
+                "rtf": 2.7596153846153846
+              }
+            ]
+          },
+          {
+            "id": "qwen06/qwen3-tts-benchmark-20261102/run-vulkan-talker",
+            "model": "qwen06",
+            "backend": "Vulkan",
+            "label": "Vulkan: основная модель · Vulkan · Q8 / F16–F32 · aiden · 24 кГц · 8 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "iphone",
+              "short"
+            ],
+            "missing": [],
+            "count": 2,
+            "recordIds": [
+              "qwen3-tts-benchmark-20261102/run-vulkan-talker-iphone.wav",
+              "qwen3-tts-benchmark-20261102/run-vulkan-talker-short.wav"
+            ],
+            "medianRtf": 4.467993233618233,
+            "medianSynthesisSeconds": 18.89,
+            "medianAudioSeconds": 4.24,
+            "rangeRtf": [
+              3.7893518518518516,
+              5.146634615384615
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": false,
+            "warning": "",
+            "measurements": [
+              {
+                "id": "qwen3-tts-benchmark-20261102/run-vulkan-talker-iphone.wav",
+                "phrase": "iphone",
+                "seconds": 16.37,
+                "audioSeconds": 4.32,
+                "rtf": 3.7893518518518516
+              },
+              {
+                "id": "qwen3-tts-benchmark-20261102/run-vulkan-talker-short.wav",
+                "phrase": "short",
+                "seconds": 21.41,
+                "audioSeconds": 4.16,
+                "rtf": 5.146634615384615
+              }
+            ]
+          },
+          {
+            "id": "qwen17/qwen3-tts-1.7b-20261103/python-1.7b-s42",
+            "model": "qwen17",
+            "backend": "CPU",
+            "label": "CPU · FP32 · aiden · 24 кГц · 8 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "iphone",
+              "short"
+            ],
+            "missing": [],
+            "count": 2,
+            "recordIds": [
+              "qwen3-tts-1.7b-20261103/python-1.7b-iphone-s42.wav",
+              "qwen3-tts-1.7b-20261103/python-1.7b-short-s42.wav"
+            ],
+            "medianRtf": 8.509116838201955,
+            "medianSynthesisSeconds": 35.785657949978486,
+            "medianAudioSeconds": 4.2,
+            "rangeRtf": [
+              8.439459147716248,
+              8.57877452868766
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": false,
+            "warning": "",
+            "measurements": [
+              {
+                "id": "qwen3-tts-1.7b-20261103/python-1.7b-iphone-s42.wav",
+                "phrase": "iphone",
+                "seconds": 41.86441969999578,
+                "audioSeconds": 4.88,
+                "rtf": 8.57877452868766
+              },
+              {
+                "id": "qwen3-tts-1.7b-20261103/python-1.7b-short-s42.wav",
+                "phrase": "short",
+                "seconds": 29.706896199961193,
+                "audioSeconds": 3.52,
+                "rtf": 8.439459147716248
+              }
+            ]
+          },
+          {
+            "id": "silero/silero-tts-v5_6-ru/adapted-eugene-24k-t4",
+            "model": "silero",
+            "backend": "CPU",
+            "label": "CPU · eugene · 24 кГц · 4 потоков · seed 42",
+            "complete": false,
+            "cases": [
+              "short"
+            ],
+            "missing": [
+              "iphone"
+            ],
+            "count": 1,
+            "recordIds": [
+              "silero-tts-v5_6-ru/adapted-eugene-24k-t4-short.wav"
+            ],
+            "medianRtf": 0.9365602891637859,
+            "medianSynthesisSeconds": 2.915043900022283,
+            "medianAudioSeconds": 3.1125,
+            "rangeRtf": [
+              0.9365602891637859,
+              0.9365602891637859
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": true,
+            "warning": "Штатная подготовка Silero удаляет латинские слова. Замер не означает полного озвучивания исходного текста.",
+            "measurements": [
+              {
+                "id": "silero-tts-v5_6-ru/adapted-eugene-24k-t4-short.wav",
+                "phrase": "short",
+                "seconds": 2.915043900022283,
+                "audioSeconds": 3.1125,
+                "rtf": 0.9365602891637859
+              }
+            ]
+          },
+          {
+            "id": "silero/silero-tts-v5_6-ru/adapted-eugene-48k-t4",
+            "model": "silero",
+            "backend": "CPU",
+            "label": "CPU · eugene · 48 кГц · 4 потоков · seed 42",
+            "complete": false,
+            "cases": [
+              "short"
+            ],
+            "missing": [
+              "iphone"
+            ],
+            "count": 1,
+            "recordIds": [
+              "silero-tts-v5_6-ru/adapted-eugene-48k-t4-short.wav"
+            ],
+            "medianRtf": 0.9497200321017141,
+            "medianSynthesisSeconds": 2.956003599916585,
+            "medianAudioSeconds": 3.1125,
+            "rangeRtf": [
+              0.9497200321017141,
+              0.9497200321017141
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": true,
+            "warning": "Штатная подготовка Silero удаляет латинские слова. Замер не означает полного озвучивания исходного текста.",
+            "measurements": [
+              {
+                "id": "silero-tts-v5_6-ru/adapted-eugene-48k-t4-short.wav",
+                "phrase": "short",
+                "seconds": 2.956003599916585,
+                "audioSeconds": 3.1125,
+                "rtf": 0.9497200321017141
+              }
+            ]
+          },
+          {
+            "id": "silero/silero-tts-v5_6-ru/bench-eugene-24k-t4",
+            "model": "silero",
+            "backend": "CPU",
+            "label": "CPU · eugene · 24 кГц · 4 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "iphone",
+              "short"
+            ],
+            "missing": [],
+            "count": 2,
+            "recordIds": [
+              "silero-tts-v5_6-ru/bench-eugene-24k-t4-iphone.wav",
+              "silero-tts-v5_6-ru/bench-eugene-24k-t4-short.wav"
+            ],
+            "medianRtf": 0.2544689817012596,
+            "medianSynthesisSeconds": 0.757570100016892,
+            "medianAudioSeconds": 2.575,
+            "rangeRtf": [
+              0.06412019633168091,
+              0.44481776707083825
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": true,
+            "warning": "Штатная подготовка Silero удаляет латинские слова. Замер не означает полного озвучивания исходного текста.",
+            "measurements": [
+              {
+                "id": "silero-tts-v5_6-ru/bench-eugene-24k-t4-iphone.wav",
+                "phrase": "iphone",
+                "seconds": 0.13064490002579987,
+                "audioSeconds": 2.0375,
+                "rtf": 0.06412019633168091
+              },
+              {
+                "id": "silero-tts-v5_6-ru/bench-eugene-24k-t4-short.wav",
+                "phrase": "short",
+                "seconds": 1.384495300007984,
+                "audioSeconds": 3.1125,
+                "rtf": 0.44481776707083825
+              }
+            ]
+          },
+          {
+            "id": "silero/silero-tts-v5_6-ru/bench-eugene-24k-t8",
+            "model": "silero",
+            "backend": "CPU",
+            "label": "CPU · eugene · 24 кГц · 8 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "iphone",
+              "short"
+            ],
+            "missing": [],
+            "count": 2,
+            "recordIds": [
+              "silero-tts-v5_6-ru/bench-eugene-24k-t8-iphone.wav",
+              "silero-tts-v5_6-ru/bench-eugene-24k-t8-short.wav"
+            ],
+            "medianRtf": 0.19600590681550956,
+            "medianSynthesisSeconds": 0.5805840499815531,
+            "medianAudioSeconds": 2.575,
+            "rangeRtf": [
+              0.05485457671017734,
+              0.33715723692084176
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": true,
+            "warning": "Штатная подготовка Silero удаляет латинские слова. Замер не означает полного озвучивания исходного текста.",
+            "measurements": [
+              {
+                "id": "silero-tts-v5_6-ru/bench-eugene-24k-t8-iphone.wav",
+                "phrase": "iphone",
+                "seconds": 0.11176620004698634,
+                "audioSeconds": 2.0375,
+                "rtf": 0.05485457671017734
+              },
+              {
+                "id": "silero-tts-v5_6-ru/bench-eugene-24k-t8-short.wav",
+                "phrase": "short",
+                "seconds": 1.0494018999161199,
+                "audioSeconds": 3.1125,
+                "rtf": 0.33715723692084176
+              }
+            ]
+          },
+          {
+            "id": "silero/silero-tts-v5_6-ru/bench-eugene-48k-t4",
+            "model": "silero",
+            "backend": "CPU",
+            "label": "CPU · eugene · 48 кГц · 4 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "iphone",
+              "short"
+            ],
+            "missing": [],
+            "count": 2,
+            "recordIds": [
+              "silero-tts-v5_6-ru/bench-eugene-48k-t4-iphone.wav",
+              "silero-tts-v5_6-ru/bench-eugene-48k-t4-short.wav"
+            ],
+            "medianRtf": 0.1748312260486274,
+            "medianSynthesisSeconds": 0.5196031499654055,
+            "medianAudioSeconds": 2.575,
+            "rangeRtf": [
+              0.04569123927618097,
+              0.3039712128210738
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": true,
+            "warning": "Штатная подготовка Silero удаляет латинские слова. Замер не означает полного озвучивания исходного текста.",
+            "measurements": [
+              {
+                "id": "silero-tts-v5_6-ru/bench-eugene-48k-t4-iphone.wav",
+                "phrase": "iphone",
+                "seconds": 0.09309590002521873,
+                "audioSeconds": 2.0375,
+                "rtf": 0.04569123927618097
+              },
+              {
+                "id": "silero-tts-v5_6-ru/bench-eugene-48k-t4-short.wav",
+                "phrase": "short",
+                "seconds": 0.9461103999055922,
+                "audioSeconds": 3.1125,
+                "rtf": 0.3039712128210738
+              }
+            ]
+          },
+          {
+            "id": "silero/silero-tts-v5_6-ru/bench-eugene-48k-t8",
+            "model": "silero",
+            "backend": "CPU",
+            "label": "CPU · eugene · 48 кГц · 8 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "iphone",
+              "short"
+            ],
+            "missing": [],
+            "count": 2,
+            "recordIds": [
+              "silero-tts-v5_6-ru/bench-eugene-48k-t8-iphone.wav",
+              "silero-tts-v5_6-ru/bench-eugene-48k-t8-short.wav"
+            ],
+            "medianRtf": 0.17176777679315933,
+            "medianSynthesisSeconds": 0.5136808500392362,
+            "medianAudioSeconds": 2.575,
+            "rangeRtf": [
+              0.03896996321762266,
+              0.304565590368696
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": true,
+            "warning": "Штатная подготовка Silero удаляет латинские слова. Замер не означает полного озвучивания исходного текста.",
+            "measurements": [
+              {
+                "id": "silero-tts-v5_6-ru/bench-eugene-48k-t8-iphone.wav",
+                "phrase": "iphone",
+                "seconds": 0.07940130005590618,
+                "audioSeconds": 2.0375,
+                "rtf": 0.03896996321762266
+              },
+              {
+                "id": "silero-tts-v5_6-ru/bench-eugene-48k-t8-short.wav",
+                "phrase": "short",
+                "seconds": 0.9479604000225663,
+                "audioSeconds": 3.1125,
+                "rtf": 0.304565590368696
+              }
+            ]
+          },
+          {
+            "id": "silero/silero-tts-v5_6-ru/eugene-24k-t8",
+            "model": "silero",
+            "backend": "CPU",
+            "label": "CPU · eugene · 24 кГц · 8 потоков · seed 42",
+            "complete": false,
+            "cases": [
+              "short"
+            ],
+            "missing": [
+              "iphone"
+            ],
+            "count": 1,
+            "recordIds": [
+              "silero-tts-v5_6-ru/eugene-24k-t8-short.wav"
+            ],
+            "medianRtf": 1.0980515341352985,
+            "medianSynthesisSeconds": 3.4176853999961168,
+            "medianAudioSeconds": 3.1125,
+            "rangeRtf": [
+              1.0980515341352985,
+              1.0980515341352985
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": true,
+            "warning": "Штатная подготовка Silero удаляет латинские слова. Замер не означает полного озвучивания исходного текста.",
+            "measurements": [
+              {
+                "id": "silero-tts-v5_6-ru/eugene-24k-t8-short.wav",
+                "phrase": "short",
+                "seconds": 3.4176853999961168,
+                "audioSeconds": 3.1125,
+                "rtf": 1.0980515341352985
+              }
+            ]
+          },
+          {
+            "id": "silero/silero-tts-v5_6-ru/voices-aidar-48k-t4",
+            "model": "silero",
+            "backend": "CPU",
+            "label": "CPU · aidar · 48 кГц · 4 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "iphone",
+              "short"
+            ],
+            "missing": [],
+            "count": 2,
+            "recordIds": [
+              "silero-tts-v5_6-ru/voices-aidar-48k-t4-iphone.wav",
+              "silero-tts-v5_6-ru/voices-aidar-48k-t4-short.wav"
+            ],
+            "medianRtf": 0.15710576548350647,
+            "medianSynthesisSeconds": 0.5645297499722801,
+            "medianAudioSeconds": 3.15,
+            "rangeRtf": [
+              0.04102811765144853,
+              0.2731834133155644
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": true,
+            "warning": "Штатная подготовка Silero удаляет латинские слова. Замер не означает полного озвучивания исходного текста.",
+            "measurements": [
+              {
+                "id": "silero-tts-v5_6-ru/voices-aidar-48k-t4-iphone.wav",
+                "phrase": "iphone",
+                "seconds": 0.10462170001119375,
+                "audioSeconds": 2.55,
+                "rtf": 0.04102811765144853
+              },
+              {
+                "id": "silero-tts-v5_6-ru/voices-aidar-48k-t4-short.wav",
+                "phrase": "short",
+                "seconds": 1.0244377999333665,
+                "audioSeconds": 3.75,
+                "rtf": 0.2731834133155644
+              }
+            ]
+          },
+          {
+            "id": "silero/silero-tts-v5_6-ru/voices-baya-48k-t4",
+            "model": "silero",
+            "backend": "CPU",
+            "label": "CPU · baya · 48 кГц · 4 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "iphone",
+              "short"
+            ],
+            "missing": [],
+            "count": 2,
+            "recordIds": [
+              "silero-tts-v5_6-ru/voices-baya-48k-t4-iphone.wav",
+              "silero-tts-v5_6-ru/voices-baya-48k-t4-short.wav"
+            ],
+            "medianRtf": 0.15860974342304332,
+            "medianSynthesisSeconds": 0.5608389500412159,
+            "medianAudioSeconds": 3.1125,
+            "rangeRtf": [
+              0.041799093619576226,
+              0.2754203932265104
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": true,
+            "warning": "Штатная подготовка Silero удаляет латинские слова. Замер не означает полного озвучивания исходного текста.",
+            "measurements": [
+              {
+                "id": "silero-tts-v5_6-ru/voices-baya-48k-t4-iphone.wav",
+                "phrase": "iphone",
+                "seconds": 0.10606520005967468,
+                "audioSeconds": 2.5375,
+                "rtf": 0.041799093619576226
+              },
+              {
+                "id": "silero-tts-v5_6-ru/voices-baya-48k-t4-short.wav",
+                "phrase": "short",
+                "seconds": 1.015612700022757,
+                "audioSeconds": 3.6875,
+                "rtf": 0.2754203932265104
+              }
+            ]
+          },
+          {
+            "id": "silero/silero-tts-v5_6-ru/voices-kseniya-48k-t4",
+            "model": "silero",
+            "backend": "CPU",
+            "label": "CPU · kseniya · 48 кГц · 4 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "iphone",
+              "short"
+            ],
+            "missing": [],
+            "count": 2,
+            "recordIds": [
+              "silero-tts-v5_6-ru/voices-kseniya-48k-t4-iphone.wav",
+              "silero-tts-v5_6-ru/voices-kseniya-48k-t4-short.wav"
+            ],
+            "medianRtf": 0.17008045350728684,
+            "medianSynthesisSeconds": 0.5941309999907389,
+            "medianAudioSeconds": 3.01875,
+            "rangeRtf": [
+              0.04710806346444226,
+              0.29305284355013145
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": true,
+            "warning": "Штатная подготовка Silero удаляет латинские слова. Замер не означает полного озвучивания исходного текста.",
+            "measurements": [
+              {
+                "id": "silero-tts-v5_6-ru/voices-kseniya-48k-t4-iphone.wav",
+                "phrase": "iphone",
+                "seconds": 0.11129279993474483,
+                "audioSeconds": 2.3625,
+                "rtf": 0.04710806346444226
+              },
+              {
+                "id": "silero-tts-v5_6-ru/voices-kseniya-48k-t4-short.wav",
+                "phrase": "short",
+                "seconds": 1.076969200046733,
+                "audioSeconds": 3.675,
+                "rtf": 0.29305284355013145
+              }
+            ]
+          },
+          {
+            "id": "silero/silero-tts-v5_6-ru/voices-xenia-48k-t4",
+            "model": "silero",
+            "backend": "CPU",
+            "label": "CPU · xenia · 48 кГц · 4 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "iphone",
+              "short"
+            ],
+            "missing": [],
+            "count": 2,
+            "recordIds": [
+              "silero-tts-v5_6-ru/voices-xenia-48k-t4-iphone.wav",
+              "silero-tts-v5_6-ru/voices-xenia-48k-t4-short.wav"
+            ],
+            "medianRtf": 0.17340880383203877,
+            "medianSynthesisSeconds": 0.5538835999905132,
+            "medianAudioSeconds": 2.725,
+            "rangeRtf": [
+              0.04325742855490673,
+              0.3035601791091708
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": true,
+            "warning": "Штатная подготовка Silero удаляет латинские слова. Замер не означает полного озвучивания исходного текста.",
+            "measurements": [
+              {
+                "id": "silero-tts-v5_6-ru/voices-xenia-48k-t4-iphone.wav",
+                "phrase": "iphone",
+                "seconds": 0.09084059996530414,
+                "audioSeconds": 2.1,
+                "rtf": 0.04325742855490673
+              },
+              {
+                "id": "silero-tts-v5_6-ru/voices-xenia-48k-t4-short.wav",
+                "phrase": "short",
+                "seconds": 1.0169266000157222,
+                "audioSeconds": 3.35,
+                "rtf": 0.3035601791091708
+              }
+            ]
+          },
+          {
+            "id": "vox/voxcpm2-local/f16-vulkan-main-n10-s42",
+            "model": "vox",
+            "backend": "Vulkan",
+            "label": "Vulkan · F16 · Синтетический Aiden · 10 шагов · 48 кГц · 8 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "iphone",
+              "short"
+            ],
+            "missing": [],
+            "count": 2,
+            "recordIds": [
+              "voxcpm2-local/f16-vulkan-main-n10-s42-iphone.wav",
+              "voxcpm2-local/f16-vulkan-main-n10-s42-short.wav"
+            ],
+            "medianRtf": 6.62138162878788,
+            "medianSynthesisSeconds": 26.97565,
+            "medianAudioSeconds": 4.16,
+            "rangeRtf": [
+              5.731854166666667,
+              7.510909090909092
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": false,
+            "warning": "",
+            "measurements": [
+              {
+                "id": "voxcpm2-local/f16-vulkan-main-n10-s42-iphone.wav",
+                "phrase": "iphone",
+                "seconds": 27.512900000000002,
+                "audioSeconds": 4.8,
+                "rtf": 5.731854166666667
+              },
+              {
+                "id": "voxcpm2-local/f16-vulkan-main-n10-s42-short.wav",
+                "phrase": "short",
+                "seconds": 26.4384,
+                "audioSeconds": 3.52,
+                "rtf": 7.510909090909092
+              }
+            ]
+          },
+          {
+            "id": "vox/voxcpm2-local/python-cpu-s42",
+            "model": "vox",
+            "backend": "CPU",
+            "label": "CPU · FP32 · Синтетический Aiden · 10 шагов · 48 кГц · 8 потоков · seed 42",
+            "complete": false,
+            "cases": [
+              "short"
+            ],
+            "missing": [
+              "iphone"
+            ],
+            "count": 1,
+            "recordIds": [
+              "voxcpm2-local/python-cpu-s42-short.wav"
+            ],
+            "medianRtf": 19.359529999989416,
+            "medianSynthesisSeconds": 74.34059519995935,
+            "medianAudioSeconds": 3.84,
+            "rangeRtf": [
+              19.359529999989416,
+              19.359529999989416
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": false,
+            "warning": "",
+            "measurements": [
+              {
+                "id": "voxcpm2-local/python-cpu-s42-short.wav",
+                "phrase": "short",
+                "seconds": 74.34059519995935,
+                "audioSeconds": 3.84,
+                "rtf": 19.359529999989416
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "speech4",
+        "title": "4 фразы: компас, iPhone, Docker, игры",
+        "cases": [
+          "short",
+          "iphone",
+          "docker",
+          "gaming"
+        ],
+        "profiles": [
+          {
+            "id": "chatter/chatterbox-multilingual-v3/python-v3-s42",
+            "model": "chatter",
+            "backend": "CPU",
+            "label": "CPU · FP32 · Синтетический Aiden · 24 кГц · 8 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "docker",
+              "gaming",
+              "iphone",
+              "short"
+            ],
+            "missing": [],
+            "count": 4,
+            "recordIds": [
+              "chatterbox-multilingual-v3/python-v3-s42-docker.wav",
+              "chatterbox-multilingual-v3/python-v3-s42-gaming.wav",
+              "chatterbox-multilingual-v3/python-v3-s42-iphone.wav",
+              "chatterbox-multilingual-v3/python-v3-s42-short.wav"
+            ],
+            "medianRtf": 10.119137895331644,
+            "medianSynthesisSeconds": 66.01815319992602,
+            "medianAudioSeconds": 6.3999999999999995,
+            "rangeRtf": [
+              9.209383807333031,
+              12.142110286885492
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": false,
+            "warning": "",
+            "measurements": [
+              {
+                "id": "chatterbox-multilingual-v3/python-v3-s42-docker.wav",
+                "phrase": "docker",
+                "seconds": 89.31675599992741,
+                "audioSeconds": 8.28,
+                "rtf": 10.78704782607819
+              },
+              {
+                "id": "chatterbox-multilingual-v3/python-v3-s42-gaming.wav",
+                "phrase": "gaming",
+                "seconds": 148.133745500003,
+                "audioSeconds": 12.2,
+                "rtf": 12.142110286885492
+              },
+              {
+                "id": "chatterbox-multilingual-v3/python-v3-s42-iphone.wav",
+                "phrase": "iphone",
+                "seconds": 42.71955039992463,
+                "audioSeconds": 4.52,
+                "rtf": 9.451227964585096
+              },
+              {
+                "id": "chatterbox-multilingual-v3/python-v3-s42-short.wav",
+                "phrase": "short",
+                "seconds": 40.15291339997202,
+                "audioSeconds": 4.36,
+                "rtf": 9.209383807333031
+              }
+            ]
+          },
+          {
+            "id": "cosy/cosyvoice3-local/q8_0-cpu-main-n10-s42",
+            "model": "cosy",
+            "backend": "CPU",
+            "label": "CPU · Q8_0 · Синтетический Aiden · 10 шагов · 24 кГц · 8 потоков · seed 42",
+            "complete": false,
+            "cases": [
+              "short"
+            ],
+            "missing": [
+              "docker",
+              "gaming",
+              "iphone"
+            ],
+            "count": 1,
+            "recordIds": [
+              "cosyvoice3-local/q8_0-cpu-main-n10-s42-short.wav"
+            ],
+            "medianRtf": 79.8432584269663,
+            "medianSynthesisSeconds": 284.242,
+            "medianAudioSeconds": 3.56,
+            "rangeRtf": [
+              79.8432584269663,
+              79.8432584269663
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": false,
+            "warning": "",
+            "measurements": [
+              {
+                "id": "cosyvoice3-local/q8_0-cpu-main-n10-s42-short.wav",
+                "phrase": "short",
+                "seconds": 284.242,
+                "audioSeconds": 3.56,
+                "rtf": 79.8432584269663
+              }
+            ]
+          },
+          {
+            "id": "cosy/cosyvoice3-local/q8_0-vulkan-main-n10-s42",
+            "model": "cosy",
+            "backend": "Vulkan",
+            "label": "Vulkan · Q8_0 · Синтетический Aiden · 10 шагов · 24 кГц · 8 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "docker",
+              "gaming",
+              "iphone",
+              "short"
+            ],
+            "missing": [],
+            "count": 4,
+            "recordIds": [
+              "cosyvoice3-local/q8_0-vulkan-main-n10-s42-docker.wav",
+              "cosyvoice3-local/q8_0-vulkan-main-n10-s42-gaming.wav",
+              "cosyvoice3-local/q8_0-vulkan-main-n10-s42-iphone.wav",
+              "cosyvoice3-local/q8_0-vulkan-main-n10-s42-short.wav"
+            ],
+            "medianRtf": 2.4782484567901233,
+            "medianSynthesisSeconds": 15.982099999999999,
+            "medianAudioSeconds": 6.1,
+            "rangeRtf": [
+              2.304670050761421,
+              3.7105913978494622
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": false,
+            "warning": "",
+            "measurements": [
+              {
+                "id": "cosyvoice3-local/q8_0-vulkan-main-n10-s42-docker.wav",
+                "phrase": "docker",
+                "seconds": 18.1608,
+                "audioSeconds": 7.88,
+                "rtf": 2.304670050761421
+              },
+              {
+                "id": "cosyvoice3-local/q8_0-vulkan-main-n10-s42-gaming.wav",
+                "phrase": "gaming",
+                "seconds": 30.1688,
+                "audioSeconds": 12.96,
+                "rtf": 2.3278395061728396
+              },
+              {
+                "id": "cosyvoice3-local/q8_0-vulkan-main-n10-s42-iphone.wav",
+                "phrase": "iphone",
+                "seconds": 11.355799999999999,
+                "audioSeconds": 4.32,
+                "rtf": 2.628657407407407
+              },
+              {
+                "id": "cosyvoice3-local/q8_0-vulkan-main-n10-s42-short.wav",
+                "phrase": "short",
+                "seconds": 13.8034,
+                "audioSeconds": 3.72,
+                "rtf": 3.7105913978494622
+              }
+            ]
+          },
+          {
+            "id": "moss/moss-tts-nano-onnx/bench-adam-t4-s1",
+            "model": "moss",
+            "backend": "CPU",
+            "label": "ONNX · CPU · Adam · 48 кГц · 4 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "docker",
+              "gaming",
+              "iphone",
+              "short"
+            ],
+            "missing": [],
+            "count": 4,
+            "recordIds": [
+              "moss-tts-nano-onnx/bench-adam-t4-s1-docker.wav",
+              "moss-tts-nano-onnx/bench-adam-t4-s1-gaming.wav",
+              "moss-tts-nano-onnx/bench-adam-t4-s1-iphone.wav",
+              "moss-tts-nano-onnx/bench-adam-t4-s1-short.wav"
+            ],
+            "medianRtf": 2.6432114952090835,
+            "medianSynthesisSeconds": 21.68129455007147,
+            "medianAudioSeconds": 7.039999999999999,
+            "rangeRtf": [
+              1.5266102083357207,
+              3.8059418229446846
+            ],
+            "timeLabels": [
+              "Синтез + WAV"
+            ],
+            "contentLoss": false,
+            "warning": "",
+            "measurements": [
+              {
+                "id": "moss-tts-nano-onnx/bench-adam-t4-s1-docker.wav",
+                "phrase": "docker",
+                "seconds": 34.745809599990025,
+                "audioSeconds": 9.28,
+                "rtf": 3.7441605172403047
+              },
+              {
+                "id": "moss-tts-nano-onnx/bench-adam-t4-s1-gaming.wav",
+                "phrase": "gaming",
+                "seconds": 28.747772500035353,
+                "audioSeconds": 18.64,
+                "rtf": 1.5422624731778622
+              },
+              {
+                "id": "moss-tts-nano-onnx/bench-adam-t4-s1-iphone.wav",
+                "phrase": "iphone",
+                "seconds": 7.327729000011459,
+                "audioSeconds": 4.8,
+                "rtf": 1.5266102083357207
+              },
+              {
+                "id": "moss-tts-nano-onnx/bench-adam-t4-s1-short.wav",
+                "phrase": "short",
+                "seconds": 14.614816600107588,
+                "audioSeconds": 3.84,
+                "rtf": 3.8059418229446846
+              }
+            ]
+          },
+          {
+            "id": "moss/moss-tts-nano-onnx/bench-ava-t1-s1",
+            "model": "moss",
+            "backend": "CPU",
+            "label": "ONNX · CPU · Ava · 48 кГц · 1 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "docker",
+              "gaming",
+              "iphone",
+              "short"
+            ],
+            "missing": [],
+            "count": 4,
+            "recordIds": [
+              "moss-tts-nano-onnx/bench-ava-t1-s1-docker.wav",
+              "moss-tts-nano-onnx/bench-ava-t1-s1-gaming.wav",
+              "moss-tts-nano-onnx/bench-ava-t1-s1-iphone.wav",
+              "moss-tts-nano-onnx/bench-ava-t1-s1-short.wav"
+            ],
+            "medianRtf": 1.1223628975768678,
+            "medianSynthesisSeconds": 9.26384260004852,
+            "medianAudioSeconds": 8.92,
+            "rangeRtf": [
+              0.997311386990613,
+              1.2834119776206494
+            ],
+            "timeLabels": [
+              "Синтез + WAV"
+            ],
+            "contentLoss": false,
+            "warning": "",
+            "measurements": [
+              {
+                "id": "moss-tts-nano-onnx/bench-ava-t1-s1-docker.wav",
+                "phrase": "docker",
+                "seconds": 11.648597000050358,
+                "audioSeconds": 11.68,
+                "rtf": 0.997311386990613
+              },
+              {
+                "id": "moss-tts-nano-onnx/bench-ava-t1-s1-gaming.wav",
+                "phrase": "gaming",
+                "seconds": 19.78141240007244,
+                "audioSeconds": 17.28,
+                "rtf": 1.1447576620412292
+              },
+              {
+                "id": "moss-tts-nano-onnx/bench-ava-t1-s1-iphone.wav",
+                "phrase": "iphone",
+                "seconds": 6.775803699973039,
+                "audioSeconds": 6.16,
+                "rtf": 1.0999681331125064
+              },
+              {
+                "id": "moss-tts-nano-onnx/bench-ava-t1-s1-short.wav",
+                "phrase": "short",
+                "seconds": 6.879088200046681,
+                "audioSeconds": 5.36,
+                "rtf": 1.2834119776206494
+              }
+            ]
+          },
+          {
+            "id": "moss/moss-tts-nano-onnx/bench-ava-t2-s1",
+            "model": "moss",
+            "backend": "CPU",
+            "label": "ONNX · CPU · Ava · 48 кГц · 2 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "docker",
+              "gaming",
+              "iphone",
+              "short"
+            ],
+            "missing": [],
+            "count": 4,
+            "recordIds": [
+              "moss-tts-nano-onnx/bench-ava-t2-s1-docker.wav",
+              "moss-tts-nano-onnx/bench-ava-t2-s1-gaming.wav",
+              "moss-tts-nano-onnx/bench-ava-t2-s1-iphone.wav",
+              "moss-tts-nano-onnx/bench-ava-t2-s1-short.wav"
+            ],
+            "medianRtf": 2.3343756457297316,
+            "medianSynthesisSeconds": 21.413990800036117,
+            "medianAudioSeconds": 8.92,
+            "rangeRtf": [
+              2.3163565496610294,
+              2.5605417370180863
+            ],
+            "timeLabels": [
+              "Синтез + WAV"
+            ],
+            "contentLoss": false,
+            "warning": "",
+            "measurements": [
+              {
+                "id": "moss-tts-nano-onnx/bench-ava-t2-s1-docker.wav",
+                "phrase": "docker",
+                "seconds": 27.05504450004082,
+                "audioSeconds": 11.68,
+                "rtf": 2.3163565496610294
+              },
+              {
+                "id": "moss-tts-nano-onnx/bench-ava-t2-s1-gaming.wav",
+                "phrase": "gaming",
+                "seconds": 40.03969440003857,
+                "audioSeconds": 17.28,
+                "rtf": 2.3171119444466766
+              },
+              {
+                "id": "moss-tts-nano-onnx/bench-ava-t2-s1-iphone.wav",
+                "phrase": "iphone",
+                "seconds": 15.772937100031413,
+                "audioSeconds": 6.16,
+                "rtf": 2.5605417370180863
+              },
+              {
+                "id": "moss-tts-nano-onnx/bench-ava-t2-s1-short.wav",
+                "phrase": "short",
+                "seconds": 12.60478689998854,
+                "audioSeconds": 5.36,
+                "rtf": 2.351639347012787
+              }
+            ]
+          },
+          {
+            "id": "moss/moss-tts-nano-onnx/bench-ava-t4-s1",
+            "model": "moss",
+            "backend": "CPU",
+            "label": "ONNX · CPU · Ava · 48 кГц · 4 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "docker",
+              "gaming",
+              "iphone",
+              "short"
+            ],
+            "missing": [],
+            "count": 4,
+            "recordIds": [
+              "moss-tts-nano-onnx/bench-ava-t4-s1-docker.wav",
+              "moss-tts-nano-onnx/bench-ava-t4-s1-gaming.wav",
+              "moss-tts-nano-onnx/bench-ava-t4-s1-iphone.wav",
+              "moss-tts-nano-onnx/bench-ava-t4-s1-short.wav"
+            ],
+            "medianRtf": 1.2033780371686102,
+            "medianSynthesisSeconds": 9.583883300016169,
+            "medianAudioSeconds": 8.92,
+            "rangeRtf": [
+              1.0005364811673045,
+              1.2717882986113114
+            ],
+            "timeLabels": [
+              "Синтез + WAV"
+            ],
+            "contentLoss": false,
+            "warning": "",
+            "measurements": [
+              {
+                "id": "moss-tts-nano-onnx/bench-ava-t4-s1-docker.wav",
+                "phrase": "docker",
+                "seconds": 11.686266100034118,
+                "audioSeconds": 11.68,
+                "rtf": 1.0005364811673045
+              },
+              {
+                "id": "moss-tts-nano-onnx/bench-ava-t4-s1-gaming.wav",
+                "phrase": "gaming",
+                "seconds": 21.97650180000346,
+                "audioSeconds": 17.28,
+                "rtf": 1.2717882986113114
+              },
+              {
+                "id": "moss-tts-nano-onnx/bench-ava-t4-s1-iphone.wav",
+                "phrase": "iphone",
+                "seconds": 7.481500499998219,
+                "audioSeconds": 6.16,
+                "rtf": 1.2145293019477628
+              },
+              {
+                "id": "moss-tts-nano-onnx/bench-ava-t4-s1-short.wav",
+                "phrase": "short",
+                "seconds": 6.390335500007495,
+                "audioSeconds": 5.36,
+                "rtf": 1.192226772389458
+              }
+            ]
+          },
+          {
+            "id": "moss/moss-tts-nano-onnx/bench-ava-t8-s1",
+            "model": "moss",
+            "backend": "CPU",
+            "label": "ONNX · CPU · Ava · 48 кГц · 8 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "docker",
+              "gaming",
+              "iphone",
+              "short"
+            ],
+            "missing": [],
+            "count": 4,
+            "recordIds": [
+              "moss-tts-nano-onnx/bench-ava-t8-s1-docker.wav",
+              "moss-tts-nano-onnx/bench-ava-t8-s1-gaming.wav",
+              "moss-tts-nano-onnx/bench-ava-t8-s1-iphone.wav",
+              "moss-tts-nano-onnx/bench-ava-t8-s1-short.wav"
+            ],
+            "medianRtf": 4.27001419627385,
+            "medianSynthesisSeconds": 45.871456199965905,
+            "medianAudioSeconds": 8.92,
+            "rangeRtf": [
+              2.728774421631164,
+              6.296341331160095
+            ],
+            "timeLabels": [
+              "Синтез + WAV"
+            ],
+            "contentLoss": false,
+            "warning": "",
+            "measurements": [
+              {
+                "id": "moss-tts-nano-onnx/bench-ava-t8-s1-docker.wav",
+                "phrase": "docker",
+                "seconds": 52.957449799985625,
+                "audioSeconds": 11.68,
+                "rtf": 4.53402823630014
+              },
+              {
+                "id": "moss-tts-nano-onnx/bench-ava-t8-s1-gaming.wav",
+                "phrase": "gaming",
+                "seconds": 69.22368269995786,
+                "audioSeconds": 17.28,
+                "rtf": 4.006000156247561
+              },
+              {
+                "id": "moss-tts-nano-onnx/bench-ava-t8-s1-iphone.wav",
+                "phrase": "iphone",
+                "seconds": 38.785462599946186,
+                "audioSeconds": 6.16,
+                "rtf": 6.296341331160095
+              },
+              {
+                "id": "moss-tts-nano-onnx/bench-ava-t8-s1-short.wav",
+                "phrase": "short",
+                "seconds": 14.626230899943039,
+                "audioSeconds": 5.36,
+                "rtf": 2.728774421631164
+              }
+            ]
+          },
+          {
+            "id": "moss/moss-tts-nano-onnx/bench-qwen-reference-t4-s1",
+            "model": "moss",
+            "backend": "CPU",
+            "label": "ONNX · CPU · qwen-reference · 48 кГц · 4 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "docker",
+              "gaming",
+              "iphone",
+              "short"
+            ],
+            "missing": [],
+            "count": 4,
+            "recordIds": [
+              "moss-tts-nano-onnx/bench-qwen-reference-t4-s1-docker.wav",
+              "moss-tts-nano-onnx/bench-qwen-reference-t4-s1-gaming.wav",
+              "moss-tts-nano-onnx/bench-qwen-reference-t4-s1-iphone.wav",
+              "moss-tts-nano-onnx/bench-qwen-reference-t4-s1-short.wav"
+            ],
+            "medianRtf": 1.2918633108398212,
+            "medianSynthesisSeconds": 14.19391450000694,
+            "medianAudioSeconds": 8.280000000000001,
+            "rangeRtf": [
+              1.132355146121397,
+              2.056181240388049
+            ],
+            "timeLabels": [
+              "Синтез + WAV"
+            ],
+            "contentLoss": false,
+            "warning": "",
+            "measurements": [
+              {
+                "id": "moss-tts-nano-onnx/bench-qwen-reference-t4-s1-docker.wav",
+                "phrase": "docker",
+                "seconds": 21.38428490003571,
+                "audioSeconds": 10.4,
+                "rtf": 2.056181240388049
+              },
+              {
+                "id": "moss-tts-nano-onnx/bench-qwen-reference-t4-s1-gaming.wav",
+                "phrase": "gaming",
+                "seconds": 33.626828599954024,
+                "audioSeconds": 28.16,
+                "rtf": 1.19413453835064
+              },
+              {
+                "id": "moss-tts-nano-onnx/bench-qwen-reference-t4-s1-iphone.wav",
+                "phrase": "iphone",
+                "seconds": 6.975307700107805,
+                "audioSeconds": 6.16,
+                "rtf": 1.132355146121397
+              },
+              {
+                "id": "moss-tts-nano-onnx/bench-qwen-reference-t4-s1-short.wav",
+                "phrase": "short",
+                "seconds": 7.003544099978171,
+                "audioSeconds": 5.04,
+                "rtf": 1.3895920833290023
+              }
+            ]
+          },
+          {
+            "id": "omni/omnivoice-cpu/bench-t4-n32",
+            "model": "omni",
+            "backend": "CPU",
+            "label": "CPU · FP32 · Синтетический Aiden · 32 шагов · 24 кГц · 4 потоков · seed 42",
+            "complete": false,
+            "cases": [
+              "short"
+            ],
+            "missing": [
+              "docker",
+              "gaming",
+              "iphone"
+            ],
+            "count": 1,
+            "recordIds": [
+              "omnivoice-cpu/bench-t4-n32-short.wav"
+            ],
+            "medianRtf": 41.83837429688235,
+            "medianSynthesisSeconds": 160.6593573000282,
+            "medianAudioSeconds": 3.84,
+            "rangeRtf": [
+              41.83837429688235,
+              41.83837429688235
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": false,
+            "warning": "",
+            "measurements": [
+              {
+                "id": "omnivoice-cpu/bench-t4-n32-short.wav",
+                "phrase": "short",
+                "seconds": 160.6593573000282,
+                "audioSeconds": 3.84,
+                "rtf": 41.83837429688235
+              }
+            ]
+          },
+          {
+            "id": "omni/omnivoice-cpu/native-f16-fa-bench-n32",
+            "model": "omni",
+            "backend": "Vulkan",
+            "label": "Vulkan · F16 · Синтетический Aiden · 32 шагов · 24 кГц · 4 потоков · seed 42 · Flash Attention",
+            "complete": false,
+            "cases": [
+              "iphone",
+              "short"
+            ],
+            "missing": [
+              "docker",
+              "gaming"
+            ],
+            "count": 2,
+            "recordIds": [
+              "omnivoice-cpu/native-f16-fa-bench-n32-iphone.wav",
+              "omnivoice-cpu/native-f16-fa-bench-n32-short.wav"
+            ],
+            "medianRtf": 23.915733011246637,
+            "medianSynthesisSeconds": 94.5598,
+            "medianAudioSeconds": 3.91,
+            "rangeRtf": [
+              21.07983050847458,
+              26.75163551401869
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": false,
+            "warning": "",
+            "measurements": [
+              {
+                "id": "omnivoice-cpu/native-f16-fa-bench-n32-iphone.wav",
+                "phrase": "iphone",
+                "seconds": 114.497,
+                "audioSeconds": 4.28,
+                "rtf": 26.75163551401869
+              },
+              {
+                "id": "omnivoice-cpu/native-f16-fa-bench-n32-short.wav",
+                "phrase": "short",
+                "seconds": 74.6226,
+                "audioSeconds": 3.54,
+                "rtf": 21.07983050847458
+              }
+            ]
+          },
+          {
+            "id": "omni/omnivoice-cpu/native-f16-fa-fast-n16",
+            "model": "omni",
+            "backend": "Vulkan",
+            "label": "Vulkan · F16 · Синтетический Aiden · 16 шагов · 24 кГц · 4 потоков · seed 42 · Flash Attention",
+            "complete": false,
+            "cases": [
+              "iphone",
+              "short"
+            ],
+            "missing": [
+              "docker",
+              "gaming"
+            ],
+            "count": 2,
+            "recordIds": [
+              "omnivoice-cpu/native-f16-fa-fast-n16-iphone.wav",
+              "omnivoice-cpu/native-f16-fa-fast-n16-short.wav"
+            ],
+            "medianRtf": 12.264442501160811,
+            "medianSynthesisSeconds": 51.00765,
+            "medianAudioSeconds": 4.05,
+            "rangeRtf": [
+              9.59112676056338,
+              14.937758241758244
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": false,
+            "warning": "",
+            "measurements": [
+              {
+                "id": "omnivoice-cpu/native-f16-fa-fast-n16-iphone.wav",
+                "phrase": "iphone",
+                "seconds": 67.9668,
+                "audioSeconds": 4.55,
+                "rtf": 14.937758241758244
+              },
+              {
+                "id": "omnivoice-cpu/native-f16-fa-fast-n16-short.wav",
+                "phrase": "short",
+                "seconds": 34.0485,
+                "audioSeconds": 3.55,
+                "rtf": 9.59112676056338
+              }
+            ]
+          },
+          {
+            "id": "qwen06/qwen3-tts-benchmark-20261102/python",
+            "model": "qwen06",
+            "backend": "CPU",
+            "label": "CPU · FP32 · aiden · 24 кГц · 8 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "docker",
+              "gaming",
+              "iphone",
+              "short"
+            ],
+            "missing": [],
+            "count": 4,
+            "recordIds": [
+              "qwen3-tts-benchmark-20261102/python-docker.wav",
+              "qwen3-tts-benchmark-20261102/python-gaming.wav",
+              "qwen3-tts-benchmark-20261102/python-iphone.wav",
+              "qwen3-tts-benchmark-20261102/python-short.wav"
+            ],
+            "medianRtf": 10.128021055098973,
+            "medianSynthesisSeconds": 68.7144339500228,
+            "medianAudioSeconds": 6.720000000000001,
+            "rangeRtf": [
+              9.959408314224415,
+              10.716700720340823
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": false,
+            "warning": "",
+            "measurements": [
+              {
+                "id": "qwen3-tts-benchmark-20261102/python-docker.wav",
+                "phrase": "docker",
+                "seconds": 86.8460405000369,
+                "audioSeconds": 8.72,
+                "rtf": 9.959408314224415
+              },
+              {
+                "id": "qwen3-tts-benchmark-20261102/python-gaming.wav",
+                "phrase": "gaming",
+                "seconds": 174.6827229000046,
+                "audioSeconds": 17.52,
+                "rtf": 9.970475051370125
+              },
+              {
+                "id": "qwen3-tts-benchmark-20261102/python-iphone.wav",
+                "phrase": "iphone",
+                "seconds": 50.58282740000868,
+                "audioSeconds": 4.72,
+                "rtf": 10.716700720340823
+              },
+              {
+                "id": "qwen3-tts-benchmark-20261102/python-short.wav",
+                "phrase": "short",
+                "seconds": 41.9651136000175,
+                "audioSeconds": 4.08,
+                "rtf": 10.28556705882782
+              }
+            ]
+          },
+          {
+            "id": "qwen06/qwen3-tts-benchmark-20261102/run-native-cpu",
+            "model": "qwen06",
+            "backend": "CPU",
+            "label": "C++ · CPU · Q8 / F16–F32 · aiden · 24 кГц · 8 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "docker",
+              "gaming",
+              "iphone",
+              "short"
+            ],
+            "missing": [],
+            "count": 4,
+            "recordIds": [
+              "qwen3-tts-benchmark-20261102/run-native-cpu-docker.wav",
+              "qwen3-tts-benchmark-20261102/run-native-cpu-gaming.wav",
+              "qwen3-tts-benchmark-20261102/run-native-cpu-iphone.wav",
+              "qwen3-tts-benchmark-20261102/run-native-cpu-short.wav"
+            ],
+            "medianRtf": 4.230478896103895,
+            "medianSynthesisSeconds": 28.134999999999998,
+            "medianAudioSeconds": 6.640000000000001,
+            "rangeRtf": [
+              3.50531914893617,
+              4.390625
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": false,
+            "warning": "",
+            "measurements": [
+              {
+                "id": "qwen3-tts-benchmark-20261102/run-native-cpu-docker.wav",
+                "phrase": "docker",
+                "seconds": 37.41,
+                "audioSeconds": 8.8,
+                "rtf": 4.251136363636363
+              },
+              {
+                "id": "qwen3-tts-benchmark-20261102/run-native-cpu-gaming.wav",
+                "phrase": "gaming",
+                "seconds": 89.92,
+                "audioSeconds": 20.48,
+                "rtf": 4.390625
+              },
+              {
+                "id": "qwen3-tts-benchmark-20261102/run-native-cpu-iphone.wav",
+                "phrase": "iphone",
+                "seconds": 18.86,
+                "audioSeconds": 4.48,
+                "rtf": 4.209821428571428
+              },
+              {
+                "id": "qwen3-tts-benchmark-20261102/run-native-cpu-short.wav",
+                "phrase": "short",
+                "seconds": 13.18,
+                "audioSeconds": 3.76,
+                "rtf": 3.50531914893617
+              }
+            ]
+          },
+          {
+            "id": "qwen06/qwen3-tts-benchmark-20261102/run-vulkan-all",
+            "model": "qwen06",
+            "backend": "Vulkan",
+            "label": "Vulkan: модель + декодер · Vulkan · Q8 / F16–F32 · aiden · 24 кГц · 8 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "docker",
+              "gaming",
+              "iphone",
+              "short"
+            ],
+            "missing": [],
+            "count": 4,
+            "recordIds": [
+              "qwen3-tts-benchmark-20261102/run-vulkan-all-docker.wav",
+              "qwen3-tts-benchmark-20261102/run-vulkan-all-gaming.wav",
+              "qwen3-tts-benchmark-20261102/run-vulkan-all-iphone.wav",
+              "qwen3-tts-benchmark-20261102/run-vulkan-all-short.wav"
+            ],
+            "medianRtf": 2.7183946488294315,
+            "medianSynthesisSeconds": 16.46,
+            "medianAudioSeconds": 6.32,
+            "rangeRtf": [
+              2.5153301886792447,
+              2.8975
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": false,
+            "warning": "",
+            "measurements": [
+              {
+                "id": "qwen3-tts-benchmark-20261102/run-vulkan-all-docker.wav",
+                "phrase": "docker",
+                "seconds": 21.33,
+                "audioSeconds": 8.48,
+                "rtf": 2.5153301886792447
+              },
+              {
+                "id": "qwen3-tts-benchmark-20261102/run-vulkan-all-gaming.wav",
+                "phrase": "gaming",
+                "seconds": 49.26,
+                "audioSeconds": 18.4,
+                "rtf": 2.6771739130434784
+              },
+              {
+                "id": "qwen3-tts-benchmark-20261102/run-vulkan-all-iphone.wav",
+                "phrase": "iphone",
+                "seconds": 11.59,
+                "audioSeconds": 4.0,
+                "rtf": 2.8975
+              },
+              {
+                "id": "qwen3-tts-benchmark-20261102/run-vulkan-all-short.wav",
+                "phrase": "short",
+                "seconds": 11.48,
+                "audioSeconds": 4.16,
+                "rtf": 2.7596153846153846
+              }
+            ]
+          },
+          {
+            "id": "qwen06/qwen3-tts-benchmark-20261102/run-vulkan-talker",
+            "model": "qwen06",
+            "backend": "Vulkan",
+            "label": "Vulkan: основная модель · Vulkan · Q8 / F16–F32 · aiden · 24 кГц · 8 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "docker",
+              "gaming",
+              "iphone",
+              "short"
+            ],
+            "missing": [],
+            "count": 4,
+            "recordIds": [
+              "qwen3-tts-benchmark-20261102/run-vulkan-talker-docker.wav",
+              "qwen3-tts-benchmark-20261102/run-vulkan-talker-gaming.wav",
+              "qwen3-tts-benchmark-20261102/run-vulkan-talker-iphone.wav",
+              "qwen3-tts-benchmark-20261102/run-vulkan-talker-short.wav"
+            ],
+            "medianRtf": 4.073403996101365,
+            "medianSynthesisSeconds": 30.575000000000003,
+            "medianAudioSeconds": 6.72,
+            "rangeRtf": [
+              3.4381443298969074,
+              5.146634615384615
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": false,
+            "warning": "",
+            "measurements": [
+              {
+                "id": "qwen3-tts-benchmark-20261102/run-vulkan-talker-docker.wav",
+                "phrase": "docker",
+                "seconds": 39.74,
+                "audioSeconds": 9.12,
+                "rtf": 4.357456140350878
+              },
+              {
+                "id": "qwen3-tts-benchmark-20261102/run-vulkan-talker-gaming.wav",
+                "phrase": "gaming",
+                "seconds": 53.36,
+                "audioSeconds": 15.52,
+                "rtf": 3.4381443298969074
+              },
+              {
+                "id": "qwen3-tts-benchmark-20261102/run-vulkan-talker-iphone.wav",
+                "phrase": "iphone",
+                "seconds": 16.37,
+                "audioSeconds": 4.32,
+                "rtf": 3.7893518518518516
+              },
+              {
+                "id": "qwen3-tts-benchmark-20261102/run-vulkan-talker-short.wav",
+                "phrase": "short",
+                "seconds": 21.41,
+                "audioSeconds": 4.16,
+                "rtf": 5.146634615384615
+              }
+            ]
+          },
+          {
+            "id": "qwen17/qwen3-tts-1.7b-20261103/python-1.7b-s42",
+            "model": "qwen17",
+            "backend": "CPU",
+            "label": "CPU · FP32 · aiden · 24 кГц · 8 потоков · seed 42",
+            "complete": false,
+            "cases": [
+              "iphone",
+              "short"
+            ],
+            "missing": [
+              "docker",
+              "gaming"
+            ],
+            "count": 2,
+            "recordIds": [
+              "qwen3-tts-1.7b-20261103/python-1.7b-iphone-s42.wav",
+              "qwen3-tts-1.7b-20261103/python-1.7b-short-s42.wav"
+            ],
+            "medianRtf": 8.509116838201955,
+            "medianSynthesisSeconds": 35.785657949978486,
+            "medianAudioSeconds": 4.2,
+            "rangeRtf": [
+              8.439459147716248,
+              8.57877452868766
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": false,
+            "warning": "",
+            "measurements": [
+              {
+                "id": "qwen3-tts-1.7b-20261103/python-1.7b-iphone-s42.wav",
+                "phrase": "iphone",
+                "seconds": 41.86441969999578,
+                "audioSeconds": 4.88,
+                "rtf": 8.57877452868766
+              },
+              {
+                "id": "qwen3-tts-1.7b-20261103/python-1.7b-short-s42.wav",
+                "phrase": "short",
+                "seconds": 29.706896199961193,
+                "audioSeconds": 3.52,
+                "rtf": 8.439459147716248
+              }
+            ]
+          },
+          {
+            "id": "silero/silero-tts-v5_6-ru/adapted-eugene-24k-t4",
+            "model": "silero",
+            "backend": "CPU",
+            "label": "CPU · eugene · 24 кГц · 4 потоков · seed 42",
+            "complete": false,
+            "cases": [
+              "short"
+            ],
+            "missing": [
+              "docker",
+              "gaming",
+              "iphone"
+            ],
+            "count": 1,
+            "recordIds": [
+              "silero-tts-v5_6-ru/adapted-eugene-24k-t4-short.wav"
+            ],
+            "medianRtf": 0.9365602891637859,
+            "medianSynthesisSeconds": 2.915043900022283,
+            "medianAudioSeconds": 3.1125,
+            "rangeRtf": [
+              0.9365602891637859,
+              0.9365602891637859
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": true,
+            "warning": "Штатная подготовка Silero удаляет латинские слова. Замер не означает полного озвучивания исходного текста.",
+            "measurements": [
+              {
+                "id": "silero-tts-v5_6-ru/adapted-eugene-24k-t4-short.wav",
+                "phrase": "short",
+                "seconds": 2.915043900022283,
+                "audioSeconds": 3.1125,
+                "rtf": 0.9365602891637859
+              }
+            ]
+          },
+          {
+            "id": "silero/silero-tts-v5_6-ru/adapted-eugene-48k-t4",
+            "model": "silero",
+            "backend": "CPU",
+            "label": "CPU · eugene · 48 кГц · 4 потоков · seed 42",
+            "complete": false,
+            "cases": [
+              "short"
+            ],
+            "missing": [
+              "docker",
+              "gaming",
+              "iphone"
+            ],
+            "count": 1,
+            "recordIds": [
+              "silero-tts-v5_6-ru/adapted-eugene-48k-t4-short.wav"
+            ],
+            "medianRtf": 0.9497200321017141,
+            "medianSynthesisSeconds": 2.956003599916585,
+            "medianAudioSeconds": 3.1125,
+            "rangeRtf": [
+              0.9497200321017141,
+              0.9497200321017141
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": true,
+            "warning": "Штатная подготовка Silero удаляет латинские слова. Замер не означает полного озвучивания исходного текста.",
+            "measurements": [
+              {
+                "id": "silero-tts-v5_6-ru/adapted-eugene-48k-t4-short.wav",
+                "phrase": "short",
+                "seconds": 2.956003599916585,
+                "audioSeconds": 3.1125,
+                "rtf": 0.9497200321017141
+              }
+            ]
+          },
+          {
+            "id": "silero/silero-tts-v5_6-ru/bench-eugene-24k-t4",
+            "model": "silero",
+            "backend": "CPU",
+            "label": "CPU · eugene · 24 кГц · 4 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "docker",
+              "gaming",
+              "iphone",
+              "short"
+            ],
+            "missing": [],
+            "count": 4,
+            "recordIds": [
+              "silero-tts-v5_6-ru/bench-eugene-24k-t4-docker.wav",
+              "silero-tts-v5_6-ru/bench-eugene-24k-t4-gaming.wav",
+              "silero-tts-v5_6-ru/bench-eugene-24k-t4-iphone.wav",
+              "silero-tts-v5_6-ru/bench-eugene-24k-t4-short.wav"
+            ],
+            "medianRtf": 0.07144242132528653,
+            "medianSynthesisSeconds": 0.47144064999883994,
+            "medianAudioSeconds": 4.33125,
+            "rangeRtf": [
+              0.06412019633168091,
+              0.44481776707083825
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": true,
+            "warning": "Штатная подготовка Silero удаляет латинские слова. Замер не означает полного озвучивания исходного текста.",
+            "measurements": [
+              {
+                "id": "silero-tts-v5_6-ru/bench-eugene-24k-t4-docker.wav",
+                "phrase": "docker",
+                "seconds": 0.41058290004730225,
+                "audioSeconds": 5.55,
+                "rtf": 0.07397890090942383
+              },
+              {
+                "id": "silero-tts-v5_6-ru/bench-eugene-24k-t4-gaming.wav",
+                "phrase": "gaming",
+                "seconds": 0.5322983999503776,
+                "audioSeconds": 7.725,
+                "rtf": 0.06890594174114921
+              },
+              {
+                "id": "silero-tts-v5_6-ru/bench-eugene-24k-t4-iphone.wav",
+                "phrase": "iphone",
+                "seconds": 0.13064490002579987,
+                "audioSeconds": 2.0375,
+                "rtf": 0.06412019633168091
+              },
+              {
+                "id": "silero-tts-v5_6-ru/bench-eugene-24k-t4-short.wav",
+                "phrase": "short",
+                "seconds": 1.384495300007984,
+                "audioSeconds": 3.1125,
+                "rtf": 0.44481776707083825
+              }
+            ]
+          },
+          {
+            "id": "silero/silero-tts-v5_6-ru/bench-eugene-24k-t8",
+            "model": "silero",
+            "backend": "CPU",
+            "label": "CPU · eugene · 24 кГц · 8 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "docker",
+              "gaming",
+              "iphone",
+              "short"
+            ],
+            "missing": [],
+            "count": 4,
+            "recordIds": [
+              "silero-tts-v5_6-ru/bench-eugene-24k-t8-docker.wav",
+              "silero-tts-v5_6-ru/bench-eugene-24k-t8-gaming.wav",
+              "silero-tts-v5_6-ru/bench-eugene-24k-t8-iphone.wav",
+              "silero-tts-v5_6-ru/bench-eugene-24k-t8-short.wav"
+            ],
+            "medianRtf": 0.05621073172238424,
+            "medianSynthesisSeconds": 0.3687898999778554,
+            "medianAudioSeconds": 4.33125,
+            "rangeRtf": [
+              0.052770378365944906,
+              0.33715723692084176
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": true,
+            "warning": "Штатная подготовка Silero удаляет латинские слова. Замер не означает полного озвучивания исходного текста.",
+            "measurements": [
+              {
+                "id": "silero-tts-v5_6-ru/bench-eugene-24k-t8-docker.wav",
+                "phrase": "docker",
+                "seconds": 0.2928755999309942,
+                "audioSeconds": 5.55,
+                "rtf": 0.052770378365944906
+              },
+              {
+                "id": "silero-tts-v5_6-ru/bench-eugene-24k-t8-gaming.wav",
+                "phrase": "gaming",
+                "seconds": 0.44470420002471656,
+                "audioSeconds": 7.725,
+                "rtf": 0.05756688673459114
+              },
+              {
+                "id": "silero-tts-v5_6-ru/bench-eugene-24k-t8-iphone.wav",
+                "phrase": "iphone",
+                "seconds": 0.11176620004698634,
+                "audioSeconds": 2.0375,
+                "rtf": 0.05485457671017734
+              },
+              {
+                "id": "silero-tts-v5_6-ru/bench-eugene-24k-t8-short.wav",
+                "phrase": "short",
+                "seconds": 1.0494018999161199,
+                "audioSeconds": 3.1125,
+                "rtf": 0.33715723692084176
+              }
+            ]
+          },
+          {
+            "id": "silero/silero-tts-v5_6-ru/bench-eugene-48k-t4",
+            "model": "silero",
+            "backend": "CPU",
+            "label": "CPU · eugene · 48 кГц · 4 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "docker",
+              "gaming",
+              "iphone",
+              "short"
+            ],
+            "missing": [],
+            "count": 4,
+            "recordIds": [
+              "silero-tts-v5_6-ru/bench-eugene-48k-t4-docker.wav",
+              "silero-tts-v5_6-ru/bench-eugene-48k-t4-gaming.wav",
+              "silero-tts-v5_6-ru/bench-eugene-48k-t4-iphone.wav",
+              "silero-tts-v5_6-ru/bench-eugene-48k-t4-short.wav"
+            ],
+            "medianRtf": 0.045591192450764886,
+            "medianSynthesisSeconds": 0.28890144993783906,
+            "medianAudioSeconds": 4.33125,
+            "rangeRtf": [
+              0.04078987385943398,
+              0.3039712128210738
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": true,
+            "warning": "Штатная подготовка Silero удаляет латинские слова. Замер не означает полного озвучивания исходного текста.",
+            "measurements": [
+              {
+                "id": "silero-tts-v5_6-ru/bench-eugene-48k-t4-docker.wav",
+                "phrase": "docker",
+                "seconds": 0.22638379991985857,
+                "audioSeconds": 5.55,
+                "rtf": 0.04078987385943398
+              },
+              {
+                "id": "silero-tts-v5_6-ru/bench-eugene-48k-t4-gaming.wav",
+                "phrase": "gaming",
+                "seconds": 0.35141909995581955,
+                "audioSeconds": 7.725,
+                "rtf": 0.04549114562534881
+              },
+              {
+                "id": "silero-tts-v5_6-ru/bench-eugene-48k-t4-iphone.wav",
+                "phrase": "iphone",
+                "seconds": 0.09309590002521873,
+                "audioSeconds": 2.0375,
+                "rtf": 0.04569123927618097
+              },
+              {
+                "id": "silero-tts-v5_6-ru/bench-eugene-48k-t4-short.wav",
+                "phrase": "short",
+                "seconds": 0.9461103999055922,
+                "audioSeconds": 3.1125,
+                "rtf": 0.3039712128210738
+              }
+            ]
+          },
+          {
+            "id": "silero/silero-tts-v5_6-ru/bench-eugene-48k-t8",
+            "model": "silero",
+            "backend": "CPU",
+            "label": "CPU · eugene · 48 кГц · 8 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "docker",
+              "gaming",
+              "iphone",
+              "short"
+            ],
+            "missing": [],
+            "count": 4,
+            "recordIds": [
+              "silero-tts-v5_6-ru/bench-eugene-48k-t8-docker.wav",
+              "silero-tts-v5_6-ru/bench-eugene-48k-t8-gaming.wav",
+              "silero-tts-v5_6-ru/bench-eugene-48k-t8-iphone.wav",
+              "silero-tts-v5_6-ru/bench-eugene-48k-t8-short.wav"
+            ],
+            "medianRtf": 0.03926131170621197,
+            "medianSynthesisSeconds": 0.2542772999731824,
+            "medianAudioSeconds": 4.33125,
+            "rangeRtf": [
+              0.03657843242189637,
+              0.304565590368696
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": true,
+            "warning": "Штатная подготовка Silero удаляет латинские слова. Замер не означает полного озвучивания исходного текста.",
+            "measurements": [
+              {
+                "id": "silero-tts-v5_6-ru/bench-eugene-48k-t8-docker.wav",
+                "phrase": "docker",
+                "seconds": 0.20301029994152486,
+                "audioSeconds": 5.55,
+                "rtf": 0.03657843242189637
+              },
+              {
+                "id": "silero-tts-v5_6-ru/bench-eugene-48k-t8-gaming.wav",
+                "phrase": "gaming",
+                "seconds": 0.3055443000048399,
+                "audioSeconds": 7.725,
+                "rtf": 0.03955266019480128
+              },
+              {
+                "id": "silero-tts-v5_6-ru/bench-eugene-48k-t8-iphone.wav",
+                "phrase": "iphone",
+                "seconds": 0.07940130005590618,
+                "audioSeconds": 2.0375,
+                "rtf": 0.03896996321762266
+              },
+              {
+                "id": "silero-tts-v5_6-ru/bench-eugene-48k-t8-short.wav",
+                "phrase": "short",
+                "seconds": 0.9479604000225663,
+                "audioSeconds": 3.1125,
+                "rtf": 0.304565590368696
+              }
+            ]
+          },
+          {
+            "id": "silero/silero-tts-v5_6-ru/eugene-24k-t8",
+            "model": "silero",
+            "backend": "CPU",
+            "label": "CPU · eugene · 24 кГц · 8 потоков · seed 42",
+            "complete": false,
+            "cases": [
+              "short"
+            ],
+            "missing": [
+              "docker",
+              "gaming",
+              "iphone"
+            ],
+            "count": 1,
+            "recordIds": [
+              "silero-tts-v5_6-ru/eugene-24k-t8-short.wav"
+            ],
+            "medianRtf": 1.0980515341352985,
+            "medianSynthesisSeconds": 3.4176853999961168,
+            "medianAudioSeconds": 3.1125,
+            "rangeRtf": [
+              1.0980515341352985,
+              1.0980515341352985
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": true,
+            "warning": "Штатная подготовка Silero удаляет латинские слова. Замер не означает полного озвучивания исходного текста.",
+            "measurements": [
+              {
+                "id": "silero-tts-v5_6-ru/eugene-24k-t8-short.wav",
+                "phrase": "short",
+                "seconds": 3.4176853999961168,
+                "audioSeconds": 3.1125,
+                "rtf": 1.0980515341352985
+              }
+            ]
+          },
+          {
+            "id": "silero/silero-tts-v5_6-ru/voices-aidar-48k-t4",
+            "model": "silero",
+            "backend": "CPU",
+            "label": "CPU · aidar · 48 кГц · 4 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "docker",
+              "gaming",
+              "iphone",
+              "short"
+            ],
+            "missing": [],
+            "count": 4,
+            "recordIds": [
+              "silero-tts-v5_6-ru/voices-aidar-48k-t4-docker.wav",
+              "silero-tts-v5_6-ru/voices-aidar-48k-t4-gaming.wav",
+              "silero-tts-v5_6-ru/voices-aidar-48k-t4-iphone.wav",
+              "silero-tts-v5_6-ru/voices-aidar-48k-t4-short.wav"
+            ],
+            "medianRtf": 0.041962174905192585,
+            "medianSynthesisSeconds": 0.35985675000119954,
+            "medianAudioSeconds": 5.45,
+            "rangeRtf": [
+              0.038639678329984835,
+              0.2731834133155644
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": true,
+            "warning": "Штатная подготовка Silero удаляет латинские слова. Замер не означает полного озвучивания исходного текста.",
+            "measurements": [
+              {
+                "id": "silero-tts-v5_6-ru/voices-aidar-48k-t4-docker.wav",
+                "phrase": "docker",
+                "seconds": 0.27627370005939156,
+                "audioSeconds": 7.15,
+                "rtf": 0.038639678329984835
+              },
+              {
+                "id": "silero-tts-v5_6-ru/voices-aidar-48k-t4-gaming.wav",
+                "phrase": "gaming",
+                "seconds": 0.44343979994300753,
+                "audioSeconds": 10.3375,
+                "rtf": 0.04289623215893664
+              },
+              {
+                "id": "silero-tts-v5_6-ru/voices-aidar-48k-t4-iphone.wav",
+                "phrase": "iphone",
+                "seconds": 0.10462170001119375,
+                "audioSeconds": 2.55,
+                "rtf": 0.04102811765144853
+              },
+              {
+                "id": "silero-tts-v5_6-ru/voices-aidar-48k-t4-short.wav",
+                "phrase": "short",
+                "seconds": 1.0244377999333665,
+                "audioSeconds": 3.75,
+                "rtf": 0.2731834133155644
+              }
+            ]
+          },
+          {
+            "id": "silero/silero-tts-v5_6-ru/voices-baya-48k-t4",
+            "model": "silero",
+            "backend": "CPU",
+            "label": "CPU · baya · 48 кГц · 4 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "docker",
+              "gaming",
+              "iphone",
+              "short"
+            ],
+            "missing": [],
+            "count": 4,
+            "recordIds": [
+              "silero-tts-v5_6-ru/voices-baya-48k-t4-docker.wav",
+              "silero-tts-v5_6-ru/voices-baya-48k-t4-gaming.wav",
+              "silero-tts-v5_6-ru/voices-baya-48k-t4-iphone.wav",
+              "silero-tts-v5_6-ru/voices-baya-48k-t4-short.wav"
+            ],
+            "medianRtf": 0.04314600235095227,
+            "medianSynthesisSeconds": 0.36491059995023534,
+            "medianAudioSeconds": 5.39375,
+            "rangeRtf": [
+              0.03848066196029245,
+              0.2754203932265104
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": true,
+            "warning": "Штатная подготовка Silero удаляет латинские слова. Замер не означает полного озвучивания исходного текста.",
+            "measurements": [
+              {
+                "id": "silero-tts-v5_6-ru/voices-baya-48k-t4-docker.wav",
+                "phrase": "docker",
+                "seconds": 0.2732126999180764,
+                "audioSeconds": 7.1,
+                "rtf": 0.03848066196029245
+              },
+              {
+                "id": "silero-tts-v5_6-ru/voices-baya-48k-t4-gaming.wav",
+                "phrase": "gaming",
+                "seconds": 0.4566084999823943,
+                "audioSeconds": 10.2625,
+                "rtf": 0.044492911082328314
+              },
+              {
+                "id": "silero-tts-v5_6-ru/voices-baya-48k-t4-iphone.wav",
+                "phrase": "iphone",
+                "seconds": 0.10606520005967468,
+                "audioSeconds": 2.5375,
+                "rtf": 0.041799093619576226
+              },
+              {
+                "id": "silero-tts-v5_6-ru/voices-baya-48k-t4-short.wav",
+                "phrase": "short",
+                "seconds": 1.015612700022757,
+                "audioSeconds": 3.6875,
+                "rtf": 0.2754203932265104
+              }
+            ]
+          },
+          {
+            "id": "silero/silero-tts-v5_6-ru/voices-kseniya-48k-t4",
+            "model": "silero",
+            "backend": "CPU",
+            "label": "CPU · kseniya · 48 кГц · 4 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "docker",
+              "gaming",
+              "iphone",
+              "short"
+            ],
+            "missing": [],
+            "count": 4,
+            "recordIds": [
+              "silero-tts-v5_6-ru/voices-kseniya-48k-t4-docker.wav",
+              "silero-tts-v5_6-ru/voices-kseniya-48k-t4-gaming.wav",
+              "silero-tts-v5_6-ru/voices-kseniya-48k-t4-iphone.wav",
+              "silero-tts-v5_6-ru/voices-kseniya-48k-t4-short.wav"
+            ],
+            "medianRtf": 0.04703154193685487,
+            "medianSynthesisSeconds": 0.37438205000944436,
+            "medianAudioSeconds": 5.28125,
+            "rangeRtf": [
+              0.041902707805164065,
+              0.29305284355013145
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": true,
+            "warning": "Штатная подготовка Silero удаляет латинские слова. Замер не означает полного озвучивания исходного текста.",
+            "measurements": [
+              {
+                "id": "silero-tts-v5_6-ru/voices-kseniya-48k-t4-docker.wav",
+                "phrase": "docker",
+                "seconds": 0.2886049000080675,
+                "audioSeconds": 6.8875,
+                "rtf": 0.041902707805164065
+              },
+              {
+                "id": "silero-tts-v5_6-ru/voices-kseniya-48k-t4-gaming.wav",
+                "phrase": "gaming",
+                "seconds": 0.4601592000108212,
+                "audioSeconds": 9.8,
+                "rtf": 0.04695502040926747
+              },
+              {
+                "id": "silero-tts-v5_6-ru/voices-kseniya-48k-t4-iphone.wav",
+                "phrase": "iphone",
+                "seconds": 0.11129279993474483,
+                "audioSeconds": 2.3625,
+                "rtf": 0.04710806346444226
+              },
+              {
+                "id": "silero-tts-v5_6-ru/voices-kseniya-48k-t4-short.wav",
+                "phrase": "short",
+                "seconds": 1.076969200046733,
+                "audioSeconds": 3.675,
+                "rtf": 0.29305284355013145
+              }
+            ]
+          },
+          {
+            "id": "silero/silero-tts-v5_6-ru/voices-xenia-48k-t4",
+            "model": "silero",
+            "backend": "CPU",
+            "label": "CPU · xenia · 48 кГц · 4 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "docker",
+              "gaming",
+              "iphone",
+              "short"
+            ],
+            "missing": [],
+            "count": 4,
+            "recordIds": [
+              "silero-tts-v5_6-ru/voices-xenia-48k-t4-docker.wav",
+              "silero-tts-v5_6-ru/voices-xenia-48k-t4-gaming.wav",
+              "silero-tts-v5_6-ru/voices-xenia-48k-t4-iphone.wav",
+              "silero-tts-v5_6-ru/voices-xenia-48k-t4-short.wav"
+            ],
+            "medianRtf": 0.042776996886847427,
+            "medianSynthesisSeconds": 0.3161882500280626,
+            "medianAudioSeconds": 4.78125,
+            "rangeRtf": [
+              0.039154623749420435,
+              0.3035601791091708
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": true,
+            "warning": "Штатная подготовка Silero удаляет латинские слова. Замер не означает полного озвучивания исходного текста.",
+            "measurements": [
+              {
+                "id": "silero-tts-v5_6-ru/voices-xenia-48k-t4-docker.wav",
+                "phrase": "docker",
+                "seconds": 0.24324810004327446,
+                "audioSeconds": 6.2125,
+                "rtf": 0.039154623749420435
+              },
+              {
+                "id": "silero-tts-v5_6-ru/voices-xenia-48k-t4-gaming.wav",
+                "phrase": "gaming",
+                "seconds": 0.38912840001285076,
+                "audioSeconds": 9.2,
+                "rtf": 0.04229656521878813
+              },
+              {
+                "id": "silero-tts-v5_6-ru/voices-xenia-48k-t4-iphone.wav",
+                "phrase": "iphone",
+                "seconds": 0.09084059996530414,
+                "audioSeconds": 2.1,
+                "rtf": 0.04325742855490673
+              },
+              {
+                "id": "silero-tts-v5_6-ru/voices-xenia-48k-t4-short.wav",
+                "phrase": "short",
+                "seconds": 1.0169266000157222,
+                "audioSeconds": 3.35,
+                "rtf": 0.3035601791091708
+              }
+            ]
+          },
+          {
+            "id": "vox/voxcpm2-local/f16-vulkan-main-n10-s42",
+            "model": "vox",
+            "backend": "Vulkan",
+            "label": "Vulkan · F16 · Синтетический Aiden · 10 шагов · 48 кГц · 8 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "docker",
+              "gaming",
+              "iphone",
+              "short"
+            ],
+            "missing": [],
+            "count": 4,
+            "recordIds": [
+              "voxcpm2-local/f16-vulkan-main-n10-s42-docker.wav",
+              "voxcpm2-local/f16-vulkan-main-n10-s42-gaming.wav",
+              "voxcpm2-local/f16-vulkan-main-n10-s42-iphone.wav",
+              "voxcpm2-local/f16-vulkan-main-n10-s42-short.wav"
+            ],
+            "medianRtf": 5.776172168703007,
+            "medianSynthesisSeconds": 39.4788,
+            "medianAudioSeconds": 6.880000000000001,
+            "rangeRtf": [
+              5.731854166666667,
+              7.510909090909092
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": false,
+            "warning": "",
+            "measurements": [
+              {
+                "id": "voxcpm2-local/f16-vulkan-main-n10-s42-docker.wav",
+                "phrase": "docker",
+                "seconds": 51.4447,
+                "audioSeconds": 8.96,
+                "rtf": 5.741595982142856
+              },
+              {
+                "id": "voxcpm2-local/f16-vulkan-main-n10-s42-gaming.wav",
+                "phrase": "gaming",
+                "seconds": 70.6587,
+                "audioSeconds": 12.16,
+                "rtf": 5.810748355263158
+              },
+              {
+                "id": "voxcpm2-local/f16-vulkan-main-n10-s42-iphone.wav",
+                "phrase": "iphone",
+                "seconds": 27.512900000000002,
+                "audioSeconds": 4.8,
+                "rtf": 5.731854166666667
+              },
+              {
+                "id": "voxcpm2-local/f16-vulkan-main-n10-s42-short.wav",
+                "phrase": "short",
+                "seconds": 26.4384,
+                "audioSeconds": 3.52,
+                "rtf": 7.510909090909092
+              }
+            ]
+          },
+          {
+            "id": "vox/voxcpm2-local/python-cpu-s42",
+            "model": "vox",
+            "backend": "CPU",
+            "label": "CPU · FP32 · Синтетический Aiden · 10 шагов · 48 кГц · 8 потоков · seed 42",
+            "complete": false,
+            "cases": [
+              "short"
+            ],
+            "missing": [
+              "docker",
+              "gaming",
+              "iphone"
+            ],
+            "count": 1,
+            "recordIds": [
+              "voxcpm2-local/python-cpu-s42-short.wav"
+            ],
+            "medianRtf": 19.359529999989416,
+            "medianSynthesisSeconds": 74.34059519995935,
+            "medianAudioSeconds": 3.84,
+            "rangeRtf": [
+              19.359529999989416,
+              19.359529999989416
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": false,
+            "warning": "",
+            "measurements": [
+              {
+                "id": "voxcpm2-local/python-cpu-s42-short.wav",
+                "phrase": "short",
+                "seconds": 74.34059519995935,
+                "audioSeconds": 3.84,
+                "rtf": 19.359529999989416
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "numbers2",
+        "title": "Стресс-тест: RTX + числа",
+        "cases": [
+          "hardware",
+          "numbers"
+        ],
+        "profiles": [
+          {
+            "id": "chatter/chatterbox-multilingual-v3/python-v3-s42",
+            "model": "chatter",
+            "backend": "CPU",
+            "label": "CPU · FP32 · Синтетический Aiden · 24 кГц · 8 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "hardware",
+              "numbers"
+            ],
+            "missing": [],
+            "count": 2,
+            "recordIds": [
+              "chatterbox-multilingual-v3/python-v3-s42-hardware.wav",
+              "chatterbox-multilingual-v3/python-v3-s42-numbers.wav"
+            ],
+            "medianRtf": 11.202760251956184,
+            "medianSynthesisSeconds": 92.76586654997664,
+            "medianAudioSeconds": 8.379999999999999,
+            "rangeRtf": [
+              10.604231025388344,
+              11.801289478524023
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": false,
+            "warning": "",
+            "measurements": [
+              {
+                "id": "chatterbox-multilingual-v3/python-v3-s42-hardware.wav",
+                "phrase": "hardware",
+                "seconds": 76.94440739997663,
+                "audioSeconds": 6.52,
+                "rtf": 11.801289478524023
+              },
+              {
+                "id": "chatterbox-multilingual-v3/python-v3-s42-numbers.wav",
+                "phrase": "numbers",
+                "seconds": 108.58732569997665,
+                "audioSeconds": 10.24,
+                "rtf": 10.604231025388344
+              }
+            ]
+          },
+          {
+            "id": "cosy/cosyvoice3-local/q8_0-vulkan-main-n10-s42",
+            "model": "cosy",
+            "backend": "Vulkan",
+            "label": "Vulkan · Q8_0 · Синтетический Aiden · 10 шагов · 24 кГц · 8 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "hardware",
+              "numbers"
+            ],
+            "missing": [],
+            "count": 2,
+            "recordIds": [
+              "cosyvoice3-local/q8_0-vulkan-main-n10-s42-hardware.wav",
+              "cosyvoice3-local/q8_0-vulkan-main-n10-s42-numbers.wav"
+            ],
+            "medianRtf": 2.139054028410323,
+            "medianSynthesisSeconds": 19.2384,
+            "medianAudioSeconds": 8.98,
+            "rangeRtf": [
+              2.1277201257861633,
+              2.150387931034483
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": false,
+            "warning": "",
+            "measurements": [
+              {
+                "id": "cosyvoice3-local/q8_0-vulkan-main-n10-s42-hardware.wav",
+                "phrase": "hardware",
+                "seconds": 13.5323,
+                "audioSeconds": 6.36,
+                "rtf": 2.1277201257861633
+              },
+              {
+                "id": "cosyvoice3-local/q8_0-vulkan-main-n10-s42-numbers.wav",
+                "phrase": "numbers",
+                "seconds": 24.9445,
+                "audioSeconds": 11.6,
+                "rtf": 2.150387931034483
+              }
+            ]
+          },
+          {
+            "id": "moss/moss-tts-nano-onnx/listening-ava-t4-s1",
+            "model": "moss",
+            "backend": "CPU",
+            "label": "ONNX · CPU · Ava · 48 кГц · 4 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "hardware",
+              "numbers"
+            ],
+            "missing": [],
+            "count": 2,
+            "recordIds": [
+              "moss-tts-nano-onnx/listening-ava-t4-s1-hardware.wav",
+              "moss-tts-nano-onnx/listening-ava-t4-s1-numbers.wav"
+            ],
+            "medianRtf": 1.227383534766643,
+            "medianSynthesisSeconds": 11.084089649957605,
+            "medianAudioSeconds": 9.04,
+            "rangeRtf": [
+              1.2216547826002184,
+              1.233112286933068
+            ],
+            "timeLabels": [
+              "Синтез + WAV"
+            ],
+            "contentLoss": false,
+            "warning": "",
+            "measurements": [
+              {
+                "id": "moss-tts-nano-onnx/listening-ava-t4-s1-hardware.wav",
+                "phrase": "hardware",
+                "seconds": 8.6811105000088,
+                "audioSeconds": 7.04,
+                "rtf": 1.233112286933068
+              },
+              {
+                "id": "moss-tts-nano-onnx/listening-ava-t4-s1-numbers.wav",
+                "phrase": "numbers",
+                "seconds": 13.48706879990641,
+                "audioSeconds": 11.04,
+                "rtf": 1.2216547826002184
+              }
+            ]
+          },
+          {
+            "id": "moss/moss-tts-nano-onnx/listening-qwen-reference-t4-s1",
+            "model": "moss",
+            "backend": "CPU",
+            "label": "ONNX · CPU · qwen-reference · 48 кГц · 4 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "hardware",
+              "numbers"
+            ],
+            "missing": [],
+            "count": 2,
+            "recordIds": [
+              "moss-tts-nano-onnx/listening-qwen-reference-t4-s1-hardware.wav",
+              "moss-tts-nano-onnx/listening-qwen-reference-t4-s1-numbers.wav"
+            ],
+            "medianRtf": 2.3666187404421155,
+            "medianSynthesisSeconds": 33.878106549964286,
+            "medianAudioSeconds": 14.2,
+            "rangeRtf": [
+              2.2782679496348917,
+              2.454969531249339
+            ],
+            "timeLabels": [
+              "Синтез + WAV"
+            ],
+            "contentLoss": false,
+            "warning": "",
+            "measurements": [
+              {
+                "id": "moss-tts-nano-onnx/listening-qwen-reference-t4-s1-hardware.wav",
+                "phrase": "hardware",
+                "seconds": 25.334339599939995,
+                "audioSeconds": 11.12,
+                "rtf": 2.2782679496348917
+              },
+              {
+                "id": "moss-tts-nano-onnx/listening-qwen-reference-t4-s1-numbers.wav",
+                "phrase": "numbers",
+                "seconds": 42.42187349998858,
+                "audioSeconds": 17.28,
+                "rtf": 2.454969531249339
+              }
+            ]
+          },
+          {
+            "id": "omni/omnivoice-cpu/native-f16-fa-listening-n32",
+            "model": "omni",
+            "backend": "Vulkan",
+            "label": "Vulkan · F16 · Синтетический Aiden · 32 шагов · 24 кГц · 4 потоков · seed 42 · Flash Attention",
+            "complete": false,
+            "cases": [
+              "hardware"
+            ],
+            "missing": [
+              "numbers"
+            ],
+            "count": 1,
+            "recordIds": [
+              "omnivoice-cpu/native-f16-fa-listening-n32-hardware.wav"
+            ],
+            "medianRtf": 27.569589552238803,
+            "medianSynthesisSeconds": 147.773,
+            "medianAudioSeconds": 5.36,
+            "rangeRtf": [
+              27.569589552238803,
+              27.569589552238803
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": false,
+            "warning": "",
+            "measurements": [
+              {
+                "id": "omnivoice-cpu/native-f16-fa-listening-n32-hardware.wav",
+                "phrase": "hardware",
+                "seconds": 147.773,
+                "audioSeconds": 5.36,
+                "rtf": 27.569589552238803
+              }
+            ]
+          },
+          {
+            "id": "omni/omnivoice-cpu/native-f16-fa-listening-n8",
+            "model": "omni",
+            "backend": "Vulkan",
+            "label": "Vulkan · F16 · Синтетический Aiden · 8 шагов · 24 кГц · 4 потоков · seed 42 · Flash Attention",
+            "complete": true,
+            "cases": [
+              "hardware",
+              "numbers"
+            ],
+            "missing": [],
+            "count": 2,
+            "recordIds": [
+              "omnivoice-cpu/native-f16-fa-listening-n8-hardware.wav",
+              "omnivoice-cpu/native-f16-fa-listening-n8-numbers.wav"
+            ],
+            "medianRtf": 6.396274244528518,
+            "medianSynthesisSeconds": 52.14775,
+            "medianAudioSeconds": 8.155000000000001,
+            "rangeRtf": [
+              6.391383075523204,
+              6.401165413533834
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": false,
+            "warning": "",
+            "measurements": [
+              {
+                "id": "omnivoice-cpu/native-f16-fa-listening-n8-hardware.wav",
+                "phrase": "hardware",
+                "seconds": 34.054199999999994,
+                "audioSeconds": 5.32,
+                "rtf": 6.401165413533834
+              },
+              {
+                "id": "omnivoice-cpu/native-f16-fa-listening-n8-numbers.wav",
+                "phrase": "numbers",
+                "seconds": 70.24130000000001,
+                "audioSeconds": 10.99,
+                "rtf": 6.391383075523204
+              }
+            ]
+          },
+          {
+            "id": "qwen06/qwen3-tts-number-probes-20261103/python",
+            "model": "qwen06",
+            "backend": "CPU",
+            "label": "CPU · FP32 · aiden · 24 кГц · 8 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "hardware",
+              "numbers"
+            ],
+            "missing": [],
+            "count": 2,
+            "recordIds": [
+              "qwen3-tts-number-probes-20261103/python-hardware.wav",
+              "qwen3-tts-number-probes-20261103/python-numbers.wav"
+            ],
+            "medianRtf": 6.313834219157697,
+            "medianSynthesisSeconds": 61.23580079997191,
+            "medianAudioSeconds": 9.64,
+            "rangeRtf": [
+              6.151361005433263,
+              6.476307432882131
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": false,
+            "warning": "",
+            "measurements": [
+              {
+                "id": "qwen3-tts-number-probes-20261103/python-hardware.wav",
+                "phrase": "hardware",
+                "seconds": 45.27401699998882,
+                "audioSeconds": 7.36,
+                "rtf": 6.151361005433263
+              },
+              {
+                "id": "qwen3-tts-number-probes-20261103/python-numbers.wav",
+                "phrase": "numbers",
+                "seconds": 77.19758459995501,
+                "audioSeconds": 11.92,
+                "rtf": 6.476307432882131
+              }
+            ]
+          },
+          {
+            "id": "qwen06/qwen3-tts-number-probes-20261103/vulkan-all",
+            "model": "qwen06",
+            "backend": "Vulkan",
+            "label": "Vulkan · Q8 / F16–F32 · aiden · 24 кГц · 8 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "hardware",
+              "numbers"
+            ],
+            "missing": [],
+            "count": 2,
+            "recordIds": [
+              "qwen3-tts-number-probes-20261103/vulkan-all-hardware.wav",
+              "qwen3-tts-number-probes-20261103/vulkan-all-numbers.wav"
+            ],
+            "medianRtf": 2.0094422340111997,
+            "medianSynthesisSeconds": 21.115000000000002,
+            "medianAudioSeconds": 10.48,
+            "rangeRtf": [
+              1.9594017094017095,
+              2.05948275862069
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": false,
+            "warning": "",
+            "measurements": [
+              {
+                "id": "qwen3-tts-number-probes-20261103/vulkan-all-hardware.wav",
+                "phrase": "hardware",
+                "seconds": 18.34,
+                "audioSeconds": 9.36,
+                "rtf": 1.9594017094017095
+              },
+              {
+                "id": "qwen3-tts-number-probes-20261103/vulkan-all-numbers.wav",
+                "phrase": "numbers",
+                "seconds": 23.89,
+                "audioSeconds": 11.6,
+                "rtf": 2.05948275862069
+              }
+            ]
+          },
+          {
+            "id": "qwen17/qwen3-tts-1.7b-20261103/python-1.7b-s42",
+            "model": "qwen17",
+            "backend": "CPU",
+            "label": "CPU · FP32 · aiden · 24 кГц · 8 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "hardware",
+              "numbers"
+            ],
+            "missing": [],
+            "count": 2,
+            "recordIds": [
+              "qwen3-tts-1.7b-20261103/python-1.7b-hardware-s42.wav",
+              "qwen3-tts-1.7b-20261103/python-1.7b-numbers-s42.wav"
+            ],
+            "medianRtf": 11.033066290084195,
+            "medianSynthesisSeconds": 109.84648955002194,
+            "medianAudioSeconds": 10.08,
+            "rangeRtf": [
+              8.592318693607874,
+              13.473813886560515
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": false,
+            "warning": "",
+            "measurements": [
+              {
+                "id": "qwen3-tts-1.7b-20261103/python-1.7b-hardware-s42.wav",
+                "phrase": "hardware",
+                "seconds": 128.2707082000561,
+                "audioSeconds": 9.52,
+                "rtf": 13.473813886560515
+              },
+              {
+                "id": "qwen3-tts-1.7b-20261103/python-1.7b-numbers-s42.wav",
+                "phrase": "numbers",
+                "seconds": 91.42227089998778,
+                "audioSeconds": 10.64,
+                "rtf": 8.592318693607874
+              }
+            ]
+          },
+          {
+            "id": "vox/voxcpm2-local/f16-vulkan-main-n10-s42",
+            "model": "vox",
+            "backend": "Vulkan",
+            "label": "Vulkan · F16 · Синтетический Aiden · 10 шагов · 48 кГц · 8 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "hardware",
+              "numbers"
+            ],
+            "missing": [],
+            "count": 2,
+            "recordIds": [
+              "voxcpm2-local/f16-vulkan-main-n10-s42-hardware.wav",
+              "voxcpm2-local/f16-vulkan-main-n10-s42-numbers.wav"
+            ],
+            "medianRtf": 5.884021163411939,
+            "medianSynthesisSeconds": 49.215050000000005,
+            "medianAudioSeconds": 8.4,
+            "rangeRtf": [
+              5.6813983050847465,
+              6.08664402173913
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": false,
+            "warning": "",
+            "measurements": [
+              {
+                "id": "voxcpm2-local/f16-vulkan-main-n10-s42-hardware.wav",
+                "phrase": "hardware",
+                "seconds": 44.7977,
+                "audioSeconds": 7.36,
+                "rtf": 6.08664402173913
+              },
+              {
+                "id": "voxcpm2-local/f16-vulkan-main-n10-s42-numbers.wav",
+                "phrase": "numbers",
+                "seconds": 53.632400000000004,
+                "audioSeconds": 9.44,
+                "rtf": 5.6813983050847465
+              }
+            ]
+          },
+          {
+            "id": "vox/voxcpm2-local/python-cpu-s42",
+            "model": "vox",
+            "backend": "CPU",
+            "label": "CPU · FP32 · Синтетический Aiden · 10 шагов · 48 кГц · 8 потоков · seed 42",
+            "complete": true,
+            "cases": [
+              "hardware",
+              "numbers"
+            ],
+            "missing": [],
+            "count": 2,
+            "recordIds": [
+              "voxcpm2-local/python-cpu-s42-hardware.wav",
+              "voxcpm2-local/python-cpu-s42-numbers.wav"
+            ],
+            "medianRtf": 11.814958531915746,
+            "medianSynthesisSeconds": 105.78691939997952,
+            "medianAudioSeconds": 8.96,
+            "rangeRtf": [
+              11.775839237131603,
+              11.854077826699887
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": false,
+            "warning": "",
+            "measurements": [
+              {
+                "id": "voxcpm2-local/python-cpu-s42-hardware.wav",
+                "phrase": "hardware",
+                "seconds": 83.45270789996721,
+                "audioSeconds": 7.04,
+                "rtf": 11.854077826699887
+              },
+              {
+                "id": "voxcpm2-local/python-cpu-s42-numbers.wav",
+                "phrase": "numbers",
+                "seconds": 128.12113089999184,
+                "audioSeconds": 10.88,
+                "rtf": 11.775839237131603
+              }
+            ]
+          },
+          {
+            "id": "vox/voxcpm2-local/stream-f16-vulkan-n10-s42",
+            "model": "vox",
+            "backend": "Vulkan",
+            "label": "Vulkan · F16 · Синтетический Aiden · 10 шагов · 48 кГц · seed 42",
+            "complete": false,
+            "cases": [
+              "hardware"
+            ],
+            "missing": [
+              "numbers"
+            ],
+            "count": 1,
+            "recordIds": [
+              "voxcpm2-local/stream-f16-vulkan-n10-s42-hardware.wav"
+            ],
+            "medianRtf": 6.276971997282608,
+            "medianSynthesisSeconds": 46.198513899999995,
+            "medianAudioSeconds": 7.36,
+            "rangeRtf": [
+              6.276971997282608,
+              6.276971997282608
+            ],
+            "timeLabels": [
+              "Синтез"
+            ],
+            "contentLoss": false,
+            "warning": "",
+            "measurements": [
+              {
+                "id": "voxcpm2-local/stream-f16-vulkan-n10-s42-hardware.wav",
+                "phrase": "hardware",
+                "seconds": 46.198513899999995,
+                "audioSeconds": 7.36,
+                "rtf": 6.276971997282608
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "methodology": [
+      "Только основные полные записи, исходный ввод, seed42. Повторы, рабочие копии, история, обрезки, части потока и внешняя подготовка текста исключены.",
+      "Медиана RTF = медиана отношений время синтеза / длительность WAV. Один замер на фразу в каждом профиле. Смешивания разных голосов, движков, потоков и шагов внутри профиля нет.",
+      "Профиль участвует в рейтинге только при наличии всех фраз выбранного набора. По умолчанию показан самый быстрый из таких измеренных профилей модели; его можно заменить вручную.",
+      "Первый запрос не вырезан: возможны прогрев/кодирование образца внутри синтеза. Загрузка модели и полный запуск процесса не подмешиваются; MOSS включает сохранение WAV, что указано в таблице.",
+      "Сравнение разных backend/точностей/голосов и исторических условий описательное. Два общих текста не измеряют всю производительность модели. Потеря слов Silero отмечена отдельно.",
+      "Коэффициент Спирмена связывает дату с RTF выбранных профилей. Равные даты получают средние ранги; Qwen0.6B/1.7B — один релиз. Малый набор и зависимые точки не доказывают причинность или общий тренд рынка."
+    ]
+  }
 }
