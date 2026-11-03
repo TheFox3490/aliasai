@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "compass-full",
+      "text": "О, это легко — компас! Магнитная стрелка, поход, север без интернета — всё сходится. Угадал?",
+      "source": "docs/research/2026-11-02-deepseek-comparison.json",
+      "scenario": "clean-game-chat",
+      "index": 1,
+      "originalText": "О, это легко — компас! Магнитная стрелка, поход, север без интернета — всё сходится. Угадал?",
+      "responseId": "rai-1793577490-fMhpkOw1Klz5cRUcUpYP"
+    },
+    {
+      "id": "thermopaste",
+      "text": "О, это я знаю — термопаста! Её как раз мажут тонким слоем между процессором и кулером.",
+      "source": "docs/research/2026-11-02-deepseek-comparison.json",
+      "scenario": "new-mixed-intent",
+      "index": 1,
+      "originalText": "О, это я знаю — термопаста! Её как раз мажут тонким слоем между процессором и кулером.",
+      "responseId": "rai-1793577508-DbQHv5B0HG3Rsfe4ZLiD"
+    },
+    {
+      "id": "homographs",
+      "text": "На двери висит замок, а на горе стоит замок. Я плачу за билет и не плачу.",
+      "source": "Prepared auto-stress listening probe, not a DeepSeek response"
+    }
+  ]
+}

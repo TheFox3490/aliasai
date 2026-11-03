@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "note": "Explicit hand-written Cyrillic pronunciation hints, no claim of exact English phonetics. Separate diagnostic; not the original raw benchmark.",
+  "nameMapping": {
+    "Half-Life": "Халф-Лайф",
+    "Steam Deck": "Стим Дек",
+    "TypeScript": "Тайпскрипт",
+    "GitHub": "Гитхаб",
+    "iPhone": "Айфон",
+    "Docker": "Докер",
+    "Valve": "Вэлв",
+    "Index": "Индекс",
+    "VR": "виар"
+  },
+  "cases": [
+    {
+      "id": "short",
+      "text": "Это компас? Он помогает определить стороны света.",
+      "source": "Previously verified parity control",
+      "rawText": "Это компас? Он помогает определить стороны света.",
+      "variant": "manual-cyrillic-names"
+    },
+    {
+      "id": "docker",
+      "text": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Докер (контейнеризация).",
+      "source": "docs/research/2026-11-02-deepseek-comparison.json",
+      "scenario": "regression-docker-correction",
+      "index": 0,
+      "rawText": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Docker (контейнеризация).",
+      "variant": "manual-cyrillic-names"
+    },
+    {
+      "id": "gaming",
+      "text": "Ага, теперь пазл сложился: Халф-Лайф — это же Вэлв! А портативная консоль, которая сейчас очень популярна, — это Стим Дек, ну и виар-шлем Индекс у них тоже есть. Так что мой ответ — Вэлв.",
+      "source": "docs/research/2026-11-02-deepseek-comparison.json",
+      "scenario": "live-2",
+      "index": 4,
+      "rawText": "Ага, теперь пазл сложился: Half-Life — это же Valve! А портативная консоль, которая сейчас очень популярна, — это Steam Deck, ну и VR-шлем Index у них тоже есть. Так что мой ответ — Valve.",
+      "variant": "manual-cyrillic-names"
+    },
+    {
+      "id": "iphone",
+      "text": "На Айфон можно открыть Гитхаб и посмотреть проект на Тайпскрипт.",
+      "source": "Prepared pronunciation probe, not a DeepSeek response",
+      "rawText": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+      "variant": "manual-cyrillic-names"
+    },
+    {
+      "id": "short-repeat",
+      "text": "Это компас? Он помогает определить стороны света.",
+      "source": "Same-seed repeat after other cases, not another independent text",
+      "rawText": "Это компас? Он помогает определить стороны света.",
+      "variant": "manual-cyrillic-names"
+    }
+  ]
+}

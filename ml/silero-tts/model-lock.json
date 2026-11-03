@@ -1,0 +1,30 @@
+{
+  "repository": "snakers4/silero-models",
+  "catalogRevision": "e382298387332f2bf461fe6eadfde99104611b0c",
+  "modelId": "v5_6_ru",
+  "directory": ".models\\silero-tts-v5_6-ru",
+  "files": {
+    "models.yml": {
+      "url": "https://raw.githubusercontent.com/snakers4/silero-models/e382298387332f2bf461fe6eadfde99104611b0c/models.yml",
+      "bytes": 35117,
+      "sha256": "5ef48c889e47197a0dc23dc857248b239e005ce82bb52597fea6a555ac95a3b5"
+    },
+    "README.md": {
+      "url": "https://raw.githubusercontent.com/snakers4/silero-models/e382298387332f2bf461fe6eadfde99104611b0c/README.md",
+      "bytes": 47723,
+      "sha256": "47171b462c8c1b2d2de681d659d47dfe3ad638518c823a1b6d113f004b08882e"
+    },
+    "LICENSE": {
+      "url": "https://raw.githubusercontent.com/snakers4/silero-models/e382298387332f2bf461fe6eadfde99104611b0c/LICENSE",
+      "bytes": 20849,
+      "sha256": "1349a4b6148492b44f629e64eed676612e234fe9a839e4f3b277c1482c8849f1"
+    },
+    "v5_6_ru.pt": {
+      "url": "https://models.silero.ai/models/tts/ru/v5_6_ru.pt",
+      "bytes": 147664410,
+      "sha256": "04cc9b1d08ce38bcaa9d02c488d80d3e6806d17f7eaa7c95982f36a3cbf50b2e"
+    }
+  },
+  "licenseHeading": "Attribution-NonCommercial-ShareAlike 4.0 International",
+  "note": "Model URL is vendor-hosted and mutable; local content pinned by SHA256, not by a weight repository revision. First download is trust-on-first-use; later runs require exact committed hashes."
+}
