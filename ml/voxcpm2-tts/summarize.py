@@ -86,7 +86,7 @@ def main():
             'repeatControl': {'sameWavSha256': short['wav']['sha256'] == repeat['wav']['sha256'],
                               'note': 'Same seed/reference/text; independent native sessions, different cache/load/background state. Compass also matches reference transcript.'},
             'setupFailure': load(FOLDER / 'setup-failure.json'),
-            'assessment': 'Agent inspected measurements and ASR, not human listening. User has not yet assessed VoxCPM2. OmniVoice remains their prior quality reference.'}
+            'assessment': 'Agent inspected measurements and ASR, not human listening. User rejected VoxCPM2 after listening: number pronunciation turns into gibberish. OmniVoice remains their prior quality reference.'}
     findings = [
         'Native Vulkan: девять offline WAV,22.61–70.66с на3.52–12.16с речи,RTF5.68–7.51. Python CPU FP32:74.34/83.45/128.12с на3.84/7.04/10.88с,RTF19.36/11.85/11.78. Imports6.34с/model load19.08с отдельно. Это описательные измерения с разной длиной выходов и подготовкой reference, не контролируемая оценка ускорения.',
         'RTX нестабилен: native seed42 Whisper30910/40910 и искажённые числительные GigaAM; seed43 Whisper3070/4070, но GigaAM также искажает числительные. Python Whisper37D/47E Tennis и неразборчивые числовые фрагменты GigaAM. Один удачный нормализованный Whisper transcript не доказывает правильного произношения.',
@@ -97,7 +97,7 @@ def main():
     data['findings'] = findings
     REPORT.with_suffix('.json').write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     lines = ['# VoxCPM2: локальный русский синтез', '', 'Дата: 3 ноября 2026. Intel i7-1355U / Iris Xe / 32GiB / Windows. '
-             'Плеер: audio-examples/voxcpm2-local/index.html.', '', '## Измерения', '',
+             'Плеер: audio-examples/voxcpm2-local/index.html.', '', 'Пользователь после прослушивания отверг VoxCPM2: числительные превращаются в кашу. OmniVoice остаётся его прежним ориентиром качества.', '', '## Измерения', '',
              '| Проба | Синтез, с | Аудио, с | RTF |', '|---|---:|---:|---:|']
     for row in rows:
         lines.append(f'| {row["id"]} | {row["synthesisSeconds"]:.2f} | {row["wav"]["durationSeconds"]:.2f} | {row["realTimeFactor"]:.2f} |')

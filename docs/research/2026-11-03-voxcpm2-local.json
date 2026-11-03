@@ -1803,7 +1803,7 @@
     "log": "audio-examples/voxcpm2-local/initial-run-failed.log",
     "logSha256": "090679550a136576f1f48dba54405fd137a1bc413c9b4e3794ecf479bd27097b"
   },
-  "assessment": "Agent inspected measurements and ASR, not human listening. User has not yet assessed VoxCPM2. OmniVoice remains their prior quality reference.",
+  "assessment": "Agent inspected measurements and ASR, not human listening. User rejected VoxCPM2 after listening: number pronunciation turns into gibberish. OmniVoice remains their prior quality reference.",
   "findings": [
     "Native Vulkan: девять offline WAV,22.61–70.66с на3.52–12.16с речи,RTF5.68–7.51. Python CPU FP32:74.34/83.45/128.12с на3.84/7.04/10.88с,RTF19.36/11.85/11.78. Imports6.34с/model load19.08с отдельно. Это описательные измерения с разной длиной выходов и подготовкой reference, не контролируемая оценка ускорения.",
     "RTX нестабилен: native seed42 Whisper30910/40910 и искажённые числительные GigaAM; seed43 Whisper3070/4070, но GigaAM также искажает числительные. Python Whisper37D/47E Tennis и неразборчивые числовые фрагменты GigaAM. Один удачный нормализованный Whisper transcript не доказывает правильного произношения.",

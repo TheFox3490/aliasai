@@ -1,0 +1,110 @@
+// Actual file:// renderer, local media and user flows, using the existing Electron.
+const { app, BrowserWindow } = require('electron');
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.resolve(__dirname, '../..');
+app.setPath('userData', path.join(root, 'artifacts/tts-gallery-profile'));
+app.commandLine.appendSwitch('disable-gpu-shader-disk-cache');
+const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
+const output = path.join(root, 'artifacts/tts-gallery');
+fs.mkdirSync(output, {recursive:true});
+let win;
+const errors = [];
+async function js(fn, ...args) {
+  return win.webContents.executeJavaScript(`(${fn.toString()})(...${JSON.stringify(args)})`, true);
+}
+function check(value, message) {if(!value)throw new Error(message);}
+app.whenReady().then(async()=>{
+  try {
+    win = new BrowserWindow({show:false,width:1440,height:1000,webPreferences:{sandbox:true,contextIsolation:true,nodeIntegration:false,backgroundThrottling:false}});
+    win.webContents.on('console-message', event=>{if(event.level==='error')errors.push(event.message);});
+    await win.loadFile(process.argv[2] || path.join(root,'audio-examples/comparison/index.html'));
+    const initial = await js(()=>({catalog:JSON.parse(document.querySelector('#catalog-data').textContent).records.length,
+      cards:document.querySelectorAll('.card').length, overflow:document.documentElement.scrollWidth>innerWidth,
+      heading:document.querySelector('main h2').textContent}));
+    check(initial.catalog===244 && initial.cards>=5 && !initial.overflow && initial.heading.includes('RTX'), 'Initial comparison / inventory failed');
+    await win.webContents.capturePage().then(img=>fs.writeFileSync(path.join(output,'comparison.png'),img.toPNG()));
+    await js(()=>document.querySelector('[data-phrase="short"]').click());
+    check(await js(()=>document.querySelectorAll('.card').length===8),'Shared short phrase must expose all eight models');
+    await js(()=>{const player=document.querySelector('.card .voice-player');player.querySelector('audio').muted=true;player.querySelector('.player-toggle').click();});
+    await sleep(350);
+    check(await js(()=>!document.querySelector('.card audio').paused),'Visible SVG play button must work');
+    await js(()=>document.querySelector('.card .player-toggle').click());
+    check(await js(()=>document.querySelector('.card audio').paused),'Visible pause button must work');
+    await js(()=>{const seek=document.querySelector('.card .player-seek');seek.value='1.2';seek.dispatchEvent(new Event('input',{bubbles:true}));});
+    check(await js(()=>Math.abs(document.querySelector('.card audio').currentTime-1.2)<.1),'Seek slider must move audio position');
+    await js(()=>{
+      const select=document.querySelector('.variant-select[data-model="qwen06"]');
+      select.value=select.options[select.options.length-1].value;select.dispatchEvent(new Event('change',{bubbles:true}));
+      document.querySelector('[data-model="omni"] [data-pin="a"]').click();
+      document.querySelector('[data-model="vox"] [data-pin="b"]').click();
+      document.querySelectorAll('#ab-dock audio').forEach(a=>a.muted=true);
+      document.querySelector('[data-play-slot="a"]').click();
+    });
+    await sleep(600);
+    check(await js(()=>!document.querySelector('#slot-a audio').paused),'Slot A must actually play');
+    await js(()=>document.querySelector('[data-play-slot="b"]').click());
+    await sleep(500);
+    check(await js(()=>document.querySelector('#slot-a audio').paused&&!document.querySelector('#slot-b audio').paused),'A/B must stop the previous audio');
+    await js(()=>document.querySelector('#stop-all').click());
+    check(await js(()=>[...document.querySelectorAll('audio')].every(a=>a.paused)),'Stop all failed');
+    await win.webContents.capturePage().then(img=>fs.writeFileSync(path.join(output,'ab.png'),img.toPNG()));
+    await js(()=>{document.querySelectorAll('.card audio').forEach(a=>a.muted=true);document.querySelector('#play-sequence').click();});
+    await sleep(250);
+    check(await js(()=>!document.querySelector('.card audio').paused),'Sequential playback must start');
+    await js(()=>{const a=document.querySelector('.card audio');a.currentTime=a.duration-.04;});
+    await sleep(400);
+    check(await js(()=>document.querySelectorAll('.card audio')[0].paused&&!document.querySelectorAll('.card audio')[1].paused),'Queue must advance to the next model');
+    await js(()=>{const a=document.querySelectorAll('.card audio')[2];a.currentTime=0;a.play();});
+    await sleep(200);
+    await js(()=>{const a=document.querySelectorAll('.card audio')[2];a.currentTime=a.duration-.04;});
+    await sleep(400);
+    check(await js(()=>[...document.querySelectorAll('audio')].every(a=>a.paused)),'Manual playback must cancel the previous queue');
+    await js(()=>{document.querySelector('#clear-ab').click();document.querySelector('#library-tab').click();});
+    check(await js(()=>document.querySelectorAll('tbody tr').length===30&&document.querySelector('#phrase-heading').textContent.includes('244 из 244')),'Library must expose the entire inventory');
+    await js(()=>document.querySelector('#next-page').click());
+    check(await js(()=>document.querySelector('.pagination').textContent.includes('2 / 9')),'Library pagination failed');
+    await js(()=>{const s=document.querySelector('#scope');s.value='chunk';s.dispatchEvent(new Event('change',{bubbles:true}));});
+    check(await js(()=>document.querySelectorAll('tbody tr').length===13),'All thirteen streaming chunks must be available separately');
+    await js(()=>{const s=document.querySelector('#scope');s.value='copy';s.dispatchEvent(new Event('change',{bubbles:true}));});
+    check(await js(()=>document.querySelectorAll('tbody tr').length===6),'All six working copies must be available');
+    await js(()=>{
+      document.querySelector('#reset').click();
+      const p=document.querySelector('#preparation');p.value='prepared';p.dispatchEvent(new Event('change',{bubbles:true}));
+    });
+    check(await js(()=>document.querySelectorAll('tbody tr').length>0&&[...document.querySelectorAll('tbody tr')].every(r=>r.textContent.includes('Подготовленный'))),'Prepared input filter failed');
+    await js(()=>{
+      document.querySelector('#reset').click();
+      const s=document.querySelector('#search');s.value='03-compass-serena';s.dispatchEvent(new Event('input',{bubbles:true}));
+    });
+    check(await js(()=>document.querySelectorAll('tbody tr').length===1&&document.querySelector('tbody').textContent.includes('serena')),'Filename search failed');
+    const decoded = await js(async()=>{
+      const data=JSON.parse(document.querySelector('#catalog-data').textContent);
+      const player=document.createElement('audio');player.preload='metadata';player.muted=true;document.body.append(player);
+      let count=0;
+      try {
+        for(const row of data.records) {
+          await new Promise((resolve,reject)=>{
+            const timer=setTimeout(()=>reject(new Error('Media metadata timeout: '+row.id)),5000);
+            player.onloadedmetadata=()=>{clearTimeout(timer);Math.abs(player.duration-row.duration)<.05?resolve():reject(new Error('Wrong duration: '+row.id));};
+            player.onerror=()=>{clearTimeout(timer);reject(new Error('Cannot decode '+row.id));};
+            player.src=row.url;player.load();
+          });
+          count++;
+        }
+      } finally {player.remove();}
+      return count;
+    });
+    check(decoded===244,'All WAVs must decode via file://');
+    await js(()=>{document.querySelector('#reset').click();document.querySelector('#compare-tab').click();});
+    await win.setContentSize(1100,760); await sleep(500);
+    check(await js(()=>document.documentElement.scrollWidth<=innerWidth),'1100px horizontal overflow');
+    await win.webContents.capturePage().then(img=>fs.writeFileSync(path.join(output,'compact.png'),img.toPNG()));
+    check(errors.length===0,'Renderer errors: '+errors.join('\n'));
+    fs.writeFileSync(path.join(output,'checks.json'),JSON.stringify({fileProtocol:true,inventory:initial.catalog,decodedMedia:decoded,
+      sharedPhraseModels:8,visiblePlayPause:true,seeking:true,abPlayback:true,exclusivePlayback:true,stopAll:true,sequentialPlayback:true,manualPlaybackCancelsQueue:true,library:true,pagination:true,chunkFilter:13,copyFilter:6,
+      preparedFilter:true,search:true,viewports:[[1440,1000],[1100,760]],rendererErrors:errors},null,2));
+    console.log('Gallery smoke passed: 244 decoded WAVs; eight models; A/B playback, filters, pagination, compact layout.');
+    app.exit(0);
+  } catch(error) {console.error(error);app.exit(1);}
+});
