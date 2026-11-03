@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "cases": [
+    {"id":"numbers","text":"В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.","source":"Prepared numbers probe, not a DeepSeek response"},
+    {"id":"date-time","text":"Встречаемся 3 ноября в 18:30. Билет стоит 1500 рублей, а температура на улице минус 5 градусов.","source":"Prepared date, time and numbers probe, not a DeepSeek response"},
+    {"id":"hardware","text":"Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.","source":"Prepared alphanumeric names probe, not a DeepSeek response"},
+    {"id":"unfamiliar","text":"Похоже на Kubernetes: он управляет контейнерами, а Docker помогает их запускать.","source":"Prepared mixed-script terminology probe, not a DeepSeek response"},
+    {"id":"statement","text":"Это компас.","source":"Prepared punctuation and intonation probe"},
+    {"id":"question","text":"Это компас?","source":"Prepared punctuation and intonation probe"},
+    {"id":"exclamation","text":"Это компас! Отличная подсказка!","source":"Prepared punctuation and intonation probe"}
+  ]
+}
