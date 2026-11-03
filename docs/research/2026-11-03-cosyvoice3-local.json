@@ -1594,8 +1594,9 @@
     ]
   },
   "assessment": {
-    "source": "Recorded timings and ASR only; user has not reviewed these CosyVoice samples",
+    "source": "Recorded timings and ASR; later user listening recorded separately",
     "humanListeningByAgent": false,
+    "userListeningFeedback": "User found overall voice acceptable, but described the decimal as garbage and number reading as inconsistent. OmniVoice remains the user quality leader.",
     "findings": [
       "Vulkan Q8_0: nine retained WAVs, six distinct texts, one short repeat and two additional seed43 stress controls. Requests10.83-30.17s, RTF2.13-3.71. Offline generation remains slower than playback; upstream streaming/real-time claims are not reproduced here.",
       "RTX seed42 is recovered correctly by Whisper; seed43 becomes3070/470 rather than3070/4070. Do not infer reliable number handling from the first successful example.",
@@ -1604,6 +1605,11 @@
       "Vulkan short/repeat WAV hashes are identical despite13.80/10.83s request timings, illustrating cold/reference/background effects. CPU portable short differs acoustically and takes284.24s; it is a compatibility profile, not a tuned CPU performance ceiling.",
       "No TTS integration or final model selection. This is an evaluation of this pinned native Q8_0 path; official Python/F32 parity is not established."
     ]
+  },
+  "chatterboxComparison": {
+    "path": "docs/research/2026-11-03-chatterbox-multilingual-v3.json",
+    "sha256": "34c5883f29544153a8e0b11cd5c175d5bc2f25d5d2e0beccaabb9526893b8ab5",
+    "player": "audio-examples/chatterbox-multilingual-v3/index.html"
   },
   "nativeLocks": {
     "ml/cosyvoice-tts/native-cpu-lock.json": {

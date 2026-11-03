@@ -4490,8 +4490,13 @@
   "userListeningFeedback": "User listening: raw 8-step OmniVoice does not correctly read/inflect 3.14 either. Official number expansion additionally introduces a stumble and broken intonation. The earlier assistant interpretation of the raw fraction as acceptable was too strong. After later stress probes the user preferred OmniVoice over Qwen0.6B and1.7B in quality, but finds OmniVoice latency unacceptable for dialogue.",
   "cosyvoiceComparison": {
     "path": "docs/research/2026-11-03-cosyvoice3-local.json",
-    "sha256": "d81e02d497ec5d302b31439b1a77db6c241df63e0f802dab2dcf98782e933496",
+    "sha256": "c4cf0bee46698c072a4a0e83cb60c5b27ea6e84e6067dd38fda45f8afa8aab90",
     "player": "audio-examples/cosyvoice3-local/index.html"
+  },
+  "chatterboxComparison": {
+    "path": "docs/research/2026-11-03-chatterbox-multilingual-v3.json",
+    "sha256": "34c5883f29544153a8e0b11cd5c175d5bc2f25d5d2e0beccaabb9526893b8ab5",
+    "player": "audio-examples/chatterbox-multilingual-v3/index.html"
   },
   "assessment": {
     "source": "Assistant analysis of recorded timings and ASR; not human listening",

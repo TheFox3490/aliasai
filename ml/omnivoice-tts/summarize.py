@@ -153,6 +153,10 @@ def main():
     if cosy_path.exists():
         data['cosyvoiceComparison'] = {'path': cosy_path.relative_to(ROOT).as_posix(), 'sha256': sha(cosy_path),
                                       'player': 'audio-examples/cosyvoice3-local/index.html'}
+    chatter_path = ROOT / 'docs/research/2026-11-03-chatterbox-multilingual-v3.json'
+    if chatter_path.exists():
+        data['chatterboxComparison'] = {'path': chatter_path.relative_to(ROOT).as_posix(), 'sha256': sha(chatter_path),
+                                       'player': 'audio-examples/chatterbox-multilingual-v3/index.html'}
     findings = [
         'Ordinary thermopaste speech is recovered by GigaAM at both 32 and 8 steps. Raw RTX3070/RTX4070/8GB is recovered by both ASR at 32 steps. At 8 steps the 3070 phrase degrades in both transcripts.',
         'Raw 8-step numbers preserve 2026,12,25 in transcripts; the decimal 3.14 is ambiguous (Whisper writes 3.4). Mixed English probes preserve iPhone/TypeScript but both ASR render GitHub approximately as git-hop; exact pronunciation requires listening.',
@@ -238,6 +242,7 @@ def main():
         ('<p>Новое сравнение: Qwen Aiden через Vulkan и официальный Python FP32 на точно тех же исходных фразах, без подготовки чисел. <a href="#hardware">RTX и гигабайты</a> · <a href="#numbers">Числа и дроби</a>. Расшифровки — под спойлерами; они не заменяют прослушивание.</p>' if number_rows else '') + \
         ('<p class="note">Добавлен Qwen1.7B: шесть новых записей без подготовки текста, включая два seed для RTX и чисел. <a href="../qwen3-tts-1.7b-20261103/index.html">Отдельный плеер1.7B /0.6B Python /OmniVoice</a>.</p>' if qwen17 else '') + \
         ('<p><a href="../cosyvoice3-local/index.html">Новые примеры CosyVoice3 рядом с Qwen и OmniVoice</a></p>' if cosy_path.exists() else '') + \
+        ('<p><a href="../chatterbox-multilingual-v3/index.html">Новые примеры Chatterbox Multilingual V3</a></p>' if chatter_path.exists() else '') + \
         '<p>Скорость на этом ноутбуке нестабильна и значительно ниже воспроизведения в стандартном режиме. ASR помогает проверить слова; естественность, акцент и английское произношение оцените на слух.</p>' + ''.join(sections) + \
         '<details><summary>Все WAV и контрольные запуски</summary>' + ''.join('<p><a href="' + html.escape(Path(row['wav']['path']).name) + '">' + html.escape(row['id']) + '</a></p>' for row in rows) + \
         ''.join('<p><a href="' + html.escape(Path(probe['wav']['path']).name) + '">Контроль Vulkan: ' + html.escape(probe['profile']) + '</a></p>' for probe in probes) + \

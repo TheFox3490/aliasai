@@ -1,0 +1,1342 @@
+{
+  "date": "2026-11-03",
+  "model": "Chatterbox Multilingual V3",
+  "modelLock": {
+    "repository": "ResembleAI/chatterbox",
+    "revision": "5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18",
+    "t3Model": "v3",
+    "directory": ".models/chatterbox-multilingual-v3",
+    "files": {
+      "t3_mtl23ls_v3.safetensors": {
+        "bytes": 2143989928,
+        "sha256": "5abca8321ede76f8e61f1cc0d19aea6c946b28871017ce8726f8a69203f05953"
+      },
+      "s3gen.pt": {
+        "bytes": 1057165844,
+        "sha256": "9b9ff07e60b20c136e2b1b3d7563a24604e8d2c4c267888d1ee929dd0151d2a3"
+      },
+      "ve.pt": {
+        "bytes": 5698626,
+        "sha256": "4b16d836bc598509860f6fa068165a8bb5e9ac84f05582dfcf278a5a372879f1"
+      },
+      "conds.pt": {
+        "bytes": 107374,
+        "sha256": "6552d70568833628ba019c6b03459e77fe71ca197d5c560cef9411bee9d87f4e"
+      },
+      "grapheme_mtl_merged_expanded_v1.json": {
+        "bytes": 69989,
+        "sha256": "69632f47220a788a52ce2661d096453c5655e9bf25289d89a8d832c46ee07dbf"
+      },
+      "Cangjie5_TC.json": {
+        "bytes": 1920163,
+        "sha256": "7073fd9de919443ae88e0bd2449917a65fe54898a4413ed1edcc4b67f28bce8c"
+      },
+      "README.md": {
+        "bytes": 10081,
+        "sha256": "6ac86d5ec7e85a9cf6566a34c6aae60ac1d50a6fceccade4c2aa57cfa6f590b4"
+      }
+    }
+  },
+  "sources": {
+    "chatterbox": {
+      "repository": "resemble-ai/chatterbox",
+      "revision": "5de7a54aa4e5e2baadb0182dde554908b48b85c2",
+      "files": 66
+    },
+    "perth": {
+      "repository": "resemble-ai/Perth",
+      "revision": "ff1c8ac55a976971245cdd53c18d6131ca00d993",
+      "files": 37
+    }
+  },
+  "sourceLockSha256": "adec8f5bbd0bfcd55735af7d87ff1d33cf6e07618531d8932f2b2b4933989c89",
+  "runtimeLockSha256": "e73bfe832ddfa06a8d88fdfe42cb9beb840f44b95a8ac9fac277cd0fd486829f",
+  "auxiliaryLock": {
+    "pkusegSource": "https://github.com/explosion/spacy-pkuseg/releases/download/v0.0.26/spacy_ontonotes.zip",
+    "pkusegPublishedSha256": "b216e7f92de7ae285aeab8feba2faa8ea8216e5995ff6fb3d391cc8356db1bfe",
+    "usedForRussianText": false,
+    "note": "Unconditionally constructed Chinese helper. Initial run downloaded it to the upstream user cache; future run.ps1 uses this local copy. Cangjie mapping is also pinned in the model-local HF cache. Neither helper is used on ru input.",
+    "files": {
+      ".models/chatterbox-multilingual-v3/aux/pkuseg/spacy_ontonotes/features.msgpack": "fd4322482a7018b9bce9216173ae9d2848efe6d310b468bbb4383fb55c874a18",
+      ".models/chatterbox-multilingual-v3/aux/pkuseg/spacy_ontonotes/weights.npz": "5ada075eb25a854f71d6e6fa4e7d55e7be0ae049255b1f8f19d05c13b1b68c9e",
+      ".models/chatterbox-multilingual-v3/aux/pkuseg/spacy_ontonotes.zip": "b216e7f92de7ae285aeab8feba2faa8ea8216e5995ff6fb3d391cc8356db1bfe",
+      ".models/chatterbox-multilingual-v3/models--ResembleAI--chatterbox/refs/main": "fa1be205f53895cd606847a04a388419055a1626fd1ce34a8f04ee5360ca91a4",
+      ".models/chatterbox-multilingual-v3/models--ResembleAI--chatterbox/snapshots/5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18/Cangjie5_TC.json": "7073fd9de919443ae88e0bd2449917a65fe54898a4413ed1edcc4b67f28bce8c"
+    }
+  },
+  "config": {
+    "version": 1,
+    "language": "ru",
+    "model": "v3",
+    "threads": 8,
+    "parameters": {
+      "exaggeration": 0.5,
+      "cfg_weight": 0.5,
+      "temperature": 0.8,
+      "repetition_penalty": 1.2,
+      "min_p": 0.05,
+      "top_p": 1.0
+    },
+    "cases": [
+      {
+        "id": "short",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "seeds": [
+          42
+        ],
+        "source": "ml/tts/benchmark-cases.json"
+      },
+      {
+        "id": "hardware",
+        "text": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+        "seeds": [
+          42,
+          43
+        ],
+        "source": "ml/tts/number-probes.json"
+      },
+      {
+        "id": "numbers",
+        "text": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+        "seeds": [
+          42,
+          43
+        ],
+        "source": "ml/tts/number-probes.json"
+      },
+      {
+        "id": "iphone",
+        "text": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+        "seeds": [
+          42
+        ],
+        "source": "ml/tts/benchmark-cases.json"
+      },
+      {
+        "id": "docker",
+        "text": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Docker (контейнеризация).",
+        "seeds": [
+          42
+        ],
+        "source": "ml/tts/benchmark-cases.json"
+      },
+      {
+        "id": "gaming",
+        "text": "Ага, теперь пазл сложился: Half-Life — это же Valve! А портативная консоль, которая сейчас очень популярна, — это Steam Deck, ну и VR-шлем Index у них тоже есть. Так что мой ответ — Valve.",
+        "seeds": [
+          42
+        ],
+        "source": "ml/tts/benchmark-cases.json"
+      },
+      {
+        "id": "short-repeat",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "seeds": [
+          42
+        ],
+        "source": "ml/tts/benchmark-cases.json"
+      }
+    ]
+  },
+  "results": [
+    {
+      "id": "python-v3-s42-short",
+      "engine": "chatterbox-official-cpu",
+      "valid": true,
+      "case": {
+        "id": "short",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "seeds": [
+          42
+        ],
+        "source": "ml/tts/benchmark-cases.json"
+      },
+      "text": "Это компас? Он помогает определить стороны света.",
+      "effectiveText": "Это компас? Он помогает определить стороны света.",
+      "tokenizerPreprocessedText": "это компас? он помогает определить стороны света.",
+      "seed": 42,
+      "reference": {
+        "path": "audio-examples/qwen3-tts-benchmark-20261102/python-short.wav",
+        "sha256": "40a11f1c71e5e961fdb62af8a1a10f98050d3141df7b64e8f964fbe983f543be",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "provenance": "Previously generated SYNTHETIC Qwen Aiden Russian reference; not a human recording."
+      },
+      "parameters": {
+        "exaggeration": 0.5,
+        "cfg_weight": 0.5,
+        "temperature": 0.8,
+        "repetition_penalty": 1.2,
+        "min_p": 0.05,
+        "top_p": 1.0
+      },
+      "environment": {
+        "python": "3.12.12",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "device": "cpu",
+        "dtype": "float32",
+        "threads": 8,
+        "language": "ru",
+        "t3Model": "v3",
+        "maxNewTokens": 1000,
+        "packages": {
+          "torch": "2.6.0",
+          "torchaudio": "2.6.0",
+          "transformers": "5.2.0",
+          "chatterbox-tts": "0.1.7",
+          "resemble-perth": "1.1.0",
+          "numpy": "1.26.4",
+          "soundfile": "0.13.1"
+        },
+        "russianStresserAvailable": false,
+        "watermarker": "PerthImplicitWatermarker",
+        "watermarkerModuleVersion": "1.0.0",
+        "installedMtlModuleSha256": "936759044e54cffe8c68b91b32e01da0bc032a1e084f769f0403080d86ad153c",
+        "attention": "sdpa"
+      },
+      "modelLockSha256": "304be3d417b485ef6f151340701ae88c56e1c061724e99b1f1f397805e97dbe0",
+      "sourceLockSha256": "adec8f5bbd0bfcd55735af7d87ff1d33cf6e07618531d8932f2b2b4933989c89",
+      "configSha256": "8a44154b72cd5a1b32595d72aff5910d1b929b9a98427a5e57f719bc9f567541",
+      "runtimeLockSha256": "e73bfe832ddfa06a8d88fdfe42cb9beb840f44b95a8ac9fac277cd0fd486829f",
+      "scriptSha256": "67a8d3ff5697853138fcd4430a92d7543669b4239604658d0e4c6d4015194a28",
+      "synthesisSeconds": 40.15291339997202,
+      "realTimeFactor": 9.209383807333031,
+      "generation": {
+        "t3Seconds": 22.09018030005973,
+        "generatedTokens": 111,
+        "lastToken": 6562,
+        "eosToken": 6562,
+        "finishReason": "eos",
+        "s3genSeconds": 17.994523099972866,
+        "watermarkSeconds": 0.05004130001179874
+      },
+      "lifecycle": {
+        "importsSeconds": 19.57993429992348,
+        "modelLoadSeconds": 30.340722699998878,
+        "conditionalsSeconds": 27.596423499984667,
+        "environment": {
+          "python": "3.12.12",
+          "platform": "Windows-11-10.0.26200-SP0",
+          "device": "cpu",
+          "dtype": "float32",
+          "threads": 8,
+          "language": "ru",
+          "t3Model": "v3",
+          "maxNewTokens": 1000,
+          "packages": {
+            "torch": "2.6.0",
+            "torchaudio": "2.6.0",
+            "transformers": "5.2.0",
+            "chatterbox-tts": "0.1.7",
+            "resemble-perth": "1.1.0",
+            "numpy": "1.26.4",
+            "soundfile": "0.13.1"
+          },
+          "russianStresserAvailable": false,
+          "watermarker": "PerthImplicitWatermarker",
+          "watermarkerModuleVersion": "1.0.0",
+          "installedMtlModuleSha256": "936759044e54cffe8c68b91b32e01da0bc032a1e084f769f0403080d86ad153c",
+          "attention": "sdpa"
+        },
+        "sourceLockSha256": "adec8f5bbd0bfcd55735af7d87ff1d33cf6e07618531d8932f2b2b4933989c89",
+        "runtimeLockSha256": "e73bfe832ddfa06a8d88fdfe42cb9beb840f44b95a8ac9fac277cd0fd486829f"
+      },
+      "firstRequestInProcess": true,
+      "timingNote": "Resident request includes official punctuation/tokenizer/T3/S3Gen/tail40ms trim/watermark; imports/model load/reference prep are separate. No streaming first-audio measurement.",
+      "wav": {
+        "path": "audio-examples/chatterbox-multilingual-v3/python-v3-s42-short.wav",
+        "sha256": "b419b1cc049b71fa8dbebdb70fe07b040c75ebc90c2b02c0fb6435632bb4a530",
+        "sampleRate": 24000,
+        "durationSeconds": 4.36,
+        "samples": 104640,
+        "rms": 0.16303675616479552,
+        "peak": 0.9734944105148315
+      }
+    },
+    {
+      "id": "python-v3-s42-hardware",
+      "engine": "chatterbox-official-cpu",
+      "valid": true,
+      "case": {
+        "id": "hardware",
+        "text": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+        "seeds": [
+          42,
+          43
+        ],
+        "source": "ml/tts/number-probes.json"
+      },
+      "text": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+      "effectiveText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+      "tokenizerPreprocessedText": "это rtx 3070, а не rtx 4070. на ней 8 гб памяти.",
+      "seed": 42,
+      "reference": {
+        "path": "audio-examples/qwen3-tts-benchmark-20261102/python-short.wav",
+        "sha256": "40a11f1c71e5e961fdb62af8a1a10f98050d3141df7b64e8f964fbe983f543be",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "provenance": "Previously generated SYNTHETIC Qwen Aiden Russian reference; not a human recording."
+      },
+      "parameters": {
+        "exaggeration": 0.5,
+        "cfg_weight": 0.5,
+        "temperature": 0.8,
+        "repetition_penalty": 1.2,
+        "min_p": 0.05,
+        "top_p": 1.0
+      },
+      "environment": {
+        "python": "3.12.12",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "device": "cpu",
+        "dtype": "float32",
+        "threads": 8,
+        "language": "ru",
+        "t3Model": "v3",
+        "maxNewTokens": 1000,
+        "packages": {
+          "torch": "2.6.0",
+          "torchaudio": "2.6.0",
+          "transformers": "5.2.0",
+          "chatterbox-tts": "0.1.7",
+          "resemble-perth": "1.1.0",
+          "numpy": "1.26.4",
+          "soundfile": "0.13.1"
+        },
+        "russianStresserAvailable": false,
+        "watermarker": "PerthImplicitWatermarker",
+        "watermarkerModuleVersion": "1.0.0",
+        "installedMtlModuleSha256": "936759044e54cffe8c68b91b32e01da0bc032a1e084f769f0403080d86ad153c",
+        "attention": "sdpa"
+      },
+      "modelLockSha256": "304be3d417b485ef6f151340701ae88c56e1c061724e99b1f1f397805e97dbe0",
+      "sourceLockSha256": "adec8f5bbd0bfcd55735af7d87ff1d33cf6e07618531d8932f2b2b4933989c89",
+      "configSha256": "8a44154b72cd5a1b32595d72aff5910d1b929b9a98427a5e57f719bc9f567541",
+      "runtimeLockSha256": "e73bfe832ddfa06a8d88fdfe42cb9beb840f44b95a8ac9fac277cd0fd486829f",
+      "scriptSha256": "67a8d3ff5697853138fcd4430a92d7543669b4239604658d0e4c6d4015194a28",
+      "synthesisSeconds": 76.94440739997663,
+      "realTimeFactor": 11.801289478524023,
+      "generation": {
+        "t3Seconds": 43.679135400103405,
+        "generatedTokens": 165,
+        "lastToken": 6562,
+        "eosToken": 6562,
+        "finishReason": "eos",
+        "s3genSeconds": 33.155231799930334,
+        "watermarkSeconds": 0.10386409994680434
+      },
+      "lifecycle": {
+        "importsSeconds": 19.57993429992348,
+        "modelLoadSeconds": 30.340722699998878,
+        "conditionalsSeconds": 27.596423499984667,
+        "environment": {
+          "python": "3.12.12",
+          "platform": "Windows-11-10.0.26200-SP0",
+          "device": "cpu",
+          "dtype": "float32",
+          "threads": 8,
+          "language": "ru",
+          "t3Model": "v3",
+          "maxNewTokens": 1000,
+          "packages": {
+            "torch": "2.6.0",
+            "torchaudio": "2.6.0",
+            "transformers": "5.2.0",
+            "chatterbox-tts": "0.1.7",
+            "resemble-perth": "1.1.0",
+            "numpy": "1.26.4",
+            "soundfile": "0.13.1"
+          },
+          "russianStresserAvailable": false,
+          "watermarker": "PerthImplicitWatermarker",
+          "watermarkerModuleVersion": "1.0.0",
+          "installedMtlModuleSha256": "936759044e54cffe8c68b91b32e01da0bc032a1e084f769f0403080d86ad153c",
+          "attention": "sdpa"
+        },
+        "sourceLockSha256": "adec8f5bbd0bfcd55735af7d87ff1d33cf6e07618531d8932f2b2b4933989c89",
+        "runtimeLockSha256": "e73bfe832ddfa06a8d88fdfe42cb9beb840f44b95a8ac9fac277cd0fd486829f"
+      },
+      "firstRequestInProcess": false,
+      "timingNote": "Resident request includes official punctuation/tokenizer/T3/S3Gen/tail40ms trim/watermark; imports/model load/reference prep are separate. No streaming first-audio measurement.",
+      "wav": {
+        "path": "audio-examples/chatterbox-multilingual-v3/python-v3-s42-hardware.wav",
+        "sha256": "47c6ac80f56d2372641293b2810d6f07339d1b0a7945d7dbbe6bc64cc6193a14",
+        "sampleRate": 24000,
+        "durationSeconds": 6.52,
+        "samples": 156480,
+        "rms": 0.19097793058400847,
+        "peak": 1.0568442344665527
+      }
+    },
+    {
+      "id": "python-v3-s43-hardware",
+      "engine": "chatterbox-official-cpu",
+      "valid": true,
+      "case": {
+        "id": "hardware",
+        "text": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+        "seeds": [
+          42,
+          43
+        ],
+        "source": "ml/tts/number-probes.json"
+      },
+      "text": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+      "effectiveText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+      "tokenizerPreprocessedText": "это rtx 3070, а не rtx 4070. на ней 8 гб памяти.",
+      "seed": 43,
+      "reference": {
+        "path": "audio-examples/qwen3-tts-benchmark-20261102/python-short.wav",
+        "sha256": "40a11f1c71e5e961fdb62af8a1a10f98050d3141df7b64e8f964fbe983f543be",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "provenance": "Previously generated SYNTHETIC Qwen Aiden Russian reference; not a human recording."
+      },
+      "parameters": {
+        "exaggeration": 0.5,
+        "cfg_weight": 0.5,
+        "temperature": 0.8,
+        "repetition_penalty": 1.2,
+        "min_p": 0.05,
+        "top_p": 1.0
+      },
+      "environment": {
+        "python": "3.12.12",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "device": "cpu",
+        "dtype": "float32",
+        "threads": 8,
+        "language": "ru",
+        "t3Model": "v3",
+        "maxNewTokens": 1000,
+        "packages": {
+          "torch": "2.6.0",
+          "torchaudio": "2.6.0",
+          "transformers": "5.2.0",
+          "chatterbox-tts": "0.1.7",
+          "resemble-perth": "1.1.0",
+          "numpy": "1.26.4",
+          "soundfile": "0.13.1"
+        },
+        "russianStresserAvailable": false,
+        "watermarker": "PerthImplicitWatermarker",
+        "watermarkerModuleVersion": "1.0.0",
+        "installedMtlModuleSha256": "936759044e54cffe8c68b91b32e01da0bc032a1e084f769f0403080d86ad153c",
+        "attention": "sdpa"
+      },
+      "modelLockSha256": "304be3d417b485ef6f151340701ae88c56e1c061724e99b1f1f397805e97dbe0",
+      "sourceLockSha256": "adec8f5bbd0bfcd55735af7d87ff1d33cf6e07618531d8932f2b2b4933989c89",
+      "configSha256": "8a44154b72cd5a1b32595d72aff5910d1b929b9a98427a5e57f719bc9f567541",
+      "runtimeLockSha256": "e73bfe832ddfa06a8d88fdfe42cb9beb840f44b95a8ac9fac277cd0fd486829f",
+      "scriptSha256": "67a8d3ff5697853138fcd4430a92d7543669b4239604658d0e4c6d4015194a28",
+      "synthesisSeconds": 97.14695830002893,
+      "realTimeFactor": 11.620449557419729,
+      "generation": {
+        "t3Seconds": 60.10317060002126,
+        "generatedTokens": 211,
+        "lastToken": 6562,
+        "eosToken": 6562,
+        "finishReason": "eos",
+        "s3genSeconds": 36.92020960000809,
+        "watermarkSeconds": 0.1172935999929905
+      },
+      "lifecycle": {
+        "importsSeconds": 19.57993429992348,
+        "modelLoadSeconds": 30.340722699998878,
+        "conditionalsSeconds": 27.596423499984667,
+        "environment": {
+          "python": "3.12.12",
+          "platform": "Windows-11-10.0.26200-SP0",
+          "device": "cpu",
+          "dtype": "float32",
+          "threads": 8,
+          "language": "ru",
+          "t3Model": "v3",
+          "maxNewTokens": 1000,
+          "packages": {
+            "torch": "2.6.0",
+            "torchaudio": "2.6.0",
+            "transformers": "5.2.0",
+            "chatterbox-tts": "0.1.7",
+            "resemble-perth": "1.1.0",
+            "numpy": "1.26.4",
+            "soundfile": "0.13.1"
+          },
+          "russianStresserAvailable": false,
+          "watermarker": "PerthImplicitWatermarker",
+          "watermarkerModuleVersion": "1.0.0",
+          "installedMtlModuleSha256": "936759044e54cffe8c68b91b32e01da0bc032a1e084f769f0403080d86ad153c",
+          "attention": "sdpa"
+        },
+        "sourceLockSha256": "adec8f5bbd0bfcd55735af7d87ff1d33cf6e07618531d8932f2b2b4933989c89",
+        "runtimeLockSha256": "e73bfe832ddfa06a8d88fdfe42cb9beb840f44b95a8ac9fac277cd0fd486829f"
+      },
+      "firstRequestInProcess": false,
+      "timingNote": "Resident request includes official punctuation/tokenizer/T3/S3Gen/tail40ms trim/watermark; imports/model load/reference prep are separate. No streaming first-audio measurement.",
+      "wav": {
+        "path": "audio-examples/chatterbox-multilingual-v3/python-v3-s43-hardware.wav",
+        "sha256": "77e0667a1887dfd5f95fcb5852759ce6057befad397dbc41799693e2d3883f46",
+        "sampleRate": 24000,
+        "durationSeconds": 8.36,
+        "samples": 200640,
+        "rms": 0.16393966529426646,
+        "peak": 1.0195708274841309
+      }
+    },
+    {
+      "id": "python-v3-s42-numbers",
+      "engine": "chatterbox-official-cpu",
+      "valid": true,
+      "case": {
+        "id": "numbers",
+        "text": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+        "seeds": [
+          42,
+          43
+        ],
+        "source": "ml/tts/number-probes.json"
+      },
+      "text": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+      "effectiveText": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+      "tokenizerPreprocessedText": "в 2026 году мы записали 12 реплик. точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+      "seed": 42,
+      "reference": {
+        "path": "audio-examples/qwen3-tts-benchmark-20261102/python-short.wav",
+        "sha256": "40a11f1c71e5e961fdb62af8a1a10f98050d3141df7b64e8f964fbe983f543be",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "provenance": "Previously generated SYNTHETIC Qwen Aiden Russian reference; not a human recording."
+      },
+      "parameters": {
+        "exaggeration": 0.5,
+        "cfg_weight": 0.5,
+        "temperature": 0.8,
+        "repetition_penalty": 1.2,
+        "min_p": 0.05,
+        "top_p": 1.0
+      },
+      "environment": {
+        "python": "3.12.12",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "device": "cpu",
+        "dtype": "float32",
+        "threads": 8,
+        "language": "ru",
+        "t3Model": "v3",
+        "maxNewTokens": 1000,
+        "packages": {
+          "torch": "2.6.0",
+          "torchaudio": "2.6.0",
+          "transformers": "5.2.0",
+          "chatterbox-tts": "0.1.7",
+          "resemble-perth": "1.1.0",
+          "numpy": "1.26.4",
+          "soundfile": "0.13.1"
+        },
+        "russianStresserAvailable": false,
+        "watermarker": "PerthImplicitWatermarker",
+        "watermarkerModuleVersion": "1.0.0",
+        "installedMtlModuleSha256": "936759044e54cffe8c68b91b32e01da0bc032a1e084f769f0403080d86ad153c",
+        "attention": "sdpa"
+      },
+      "modelLockSha256": "304be3d417b485ef6f151340701ae88c56e1c061724e99b1f1f397805e97dbe0",
+      "sourceLockSha256": "adec8f5bbd0bfcd55735af7d87ff1d33cf6e07618531d8932f2b2b4933989c89",
+      "configSha256": "8a44154b72cd5a1b32595d72aff5910d1b929b9a98427a5e57f719bc9f567541",
+      "runtimeLockSha256": "e73bfe832ddfa06a8d88fdfe42cb9beb840f44b95a8ac9fac277cd0fd486829f",
+      "scriptSha256": "67a8d3ff5697853138fcd4430a92d7543669b4239604658d0e4c6d4015194a28",
+      "synthesisSeconds": 108.58732569997665,
+      "realTimeFactor": 10.604231025388344,
+      "generation": {
+        "t3Seconds": 63.89096630003769,
+        "generatedTokens": 258,
+        "lastToken": 6562,
+        "eosToken": 6562,
+        "finishReason": "eos",
+        "s3genSeconds": 44.57601049996447,
+        "watermarkSeconds": 0.11268380004912615
+      },
+      "lifecycle": {
+        "importsSeconds": 19.57993429992348,
+        "modelLoadSeconds": 30.340722699998878,
+        "conditionalsSeconds": 27.596423499984667,
+        "environment": {
+          "python": "3.12.12",
+          "platform": "Windows-11-10.0.26200-SP0",
+          "device": "cpu",
+          "dtype": "float32",
+          "threads": 8,
+          "language": "ru",
+          "t3Model": "v3",
+          "maxNewTokens": 1000,
+          "packages": {
+            "torch": "2.6.0",
+            "torchaudio": "2.6.0",
+            "transformers": "5.2.0",
+            "chatterbox-tts": "0.1.7",
+            "resemble-perth": "1.1.0",
+            "numpy": "1.26.4",
+            "soundfile": "0.13.1"
+          },
+          "russianStresserAvailable": false,
+          "watermarker": "PerthImplicitWatermarker",
+          "watermarkerModuleVersion": "1.0.0",
+          "installedMtlModuleSha256": "936759044e54cffe8c68b91b32e01da0bc032a1e084f769f0403080d86ad153c",
+          "attention": "sdpa"
+        },
+        "sourceLockSha256": "adec8f5bbd0bfcd55735af7d87ff1d33cf6e07618531d8932f2b2b4933989c89",
+        "runtimeLockSha256": "e73bfe832ddfa06a8d88fdfe42cb9beb840f44b95a8ac9fac277cd0fd486829f"
+      },
+      "firstRequestInProcess": false,
+      "timingNote": "Resident request includes official punctuation/tokenizer/T3/S3Gen/tail40ms trim/watermark; imports/model load/reference prep are separate. No streaming first-audio measurement.",
+      "wav": {
+        "path": "audio-examples/chatterbox-multilingual-v3/python-v3-s42-numbers.wav",
+        "sha256": "c8c28f57fe72c1f9637dbdbdadf486ef0c407937d4066fcd2168378e5417ecbe",
+        "sampleRate": 24000,
+        "durationSeconds": 10.24,
+        "samples": 245760,
+        "rms": 0.20289166960294014,
+        "peak": 1.0735392570495605
+      }
+    },
+    {
+      "id": "python-v3-s43-numbers",
+      "engine": "chatterbox-official-cpu",
+      "valid": true,
+      "case": {
+        "id": "numbers",
+        "text": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+        "seeds": [
+          42,
+          43
+        ],
+        "source": "ml/tts/number-probes.json"
+      },
+      "text": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+      "effectiveText": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+      "tokenizerPreprocessedText": "в 2026 году мы записали 12 реплик. точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+      "seed": 43,
+      "reference": {
+        "path": "audio-examples/qwen3-tts-benchmark-20261102/python-short.wav",
+        "sha256": "40a11f1c71e5e961fdb62af8a1a10f98050d3141df7b64e8f964fbe983f543be",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "provenance": "Previously generated SYNTHETIC Qwen Aiden Russian reference; not a human recording."
+      },
+      "parameters": {
+        "exaggeration": 0.5,
+        "cfg_weight": 0.5,
+        "temperature": 0.8,
+        "repetition_penalty": 1.2,
+        "min_p": 0.05,
+        "top_p": 1.0
+      },
+      "environment": {
+        "python": "3.12.12",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "device": "cpu",
+        "dtype": "float32",
+        "threads": 8,
+        "language": "ru",
+        "t3Model": "v3",
+        "maxNewTokens": 1000,
+        "packages": {
+          "torch": "2.6.0",
+          "torchaudio": "2.6.0",
+          "transformers": "5.2.0",
+          "chatterbox-tts": "0.1.7",
+          "resemble-perth": "1.1.0",
+          "numpy": "1.26.4",
+          "soundfile": "0.13.1"
+        },
+        "russianStresserAvailable": false,
+        "watermarker": "PerthImplicitWatermarker",
+        "watermarkerModuleVersion": "1.0.0",
+        "installedMtlModuleSha256": "936759044e54cffe8c68b91b32e01da0bc032a1e084f769f0403080d86ad153c",
+        "attention": "sdpa"
+      },
+      "modelLockSha256": "304be3d417b485ef6f151340701ae88c56e1c061724e99b1f1f397805e97dbe0",
+      "sourceLockSha256": "adec8f5bbd0bfcd55735af7d87ff1d33cf6e07618531d8932f2b2b4933989c89",
+      "configSha256": "8a44154b72cd5a1b32595d72aff5910d1b929b9a98427a5e57f719bc9f567541",
+      "runtimeLockSha256": "e73bfe832ddfa06a8d88fdfe42cb9beb840f44b95a8ac9fac277cd0fd486829f",
+      "scriptSha256": "67a8d3ff5697853138fcd4430a92d7543669b4239604658d0e4c6d4015194a28",
+      "synthesisSeconds": 101.16879420005716,
+      "realTimeFactor": 9.879765058599332,
+      "generation": {
+        "t3Seconds": 66.09991249989253,
+        "generatedTokens": 258,
+        "lastToken": 6562,
+        "eosToken": 6562,
+        "finishReason": "eos",
+        "s3genSeconds": 34.96831280004699,
+        "watermarkSeconds": 0.09401320002507418
+      },
+      "lifecycle": {
+        "importsSeconds": 19.57993429992348,
+        "modelLoadSeconds": 30.340722699998878,
+        "conditionalsSeconds": 27.596423499984667,
+        "environment": {
+          "python": "3.12.12",
+          "platform": "Windows-11-10.0.26200-SP0",
+          "device": "cpu",
+          "dtype": "float32",
+          "threads": 8,
+          "language": "ru",
+          "t3Model": "v3",
+          "maxNewTokens": 1000,
+          "packages": {
+            "torch": "2.6.0",
+            "torchaudio": "2.6.0",
+            "transformers": "5.2.0",
+            "chatterbox-tts": "0.1.7",
+            "resemble-perth": "1.1.0",
+            "numpy": "1.26.4",
+            "soundfile": "0.13.1"
+          },
+          "russianStresserAvailable": false,
+          "watermarker": "PerthImplicitWatermarker",
+          "watermarkerModuleVersion": "1.0.0",
+          "installedMtlModuleSha256": "936759044e54cffe8c68b91b32e01da0bc032a1e084f769f0403080d86ad153c",
+          "attention": "sdpa"
+        },
+        "sourceLockSha256": "adec8f5bbd0bfcd55735af7d87ff1d33cf6e07618531d8932f2b2b4933989c89",
+        "runtimeLockSha256": "e73bfe832ddfa06a8d88fdfe42cb9beb840f44b95a8ac9fac277cd0fd486829f"
+      },
+      "firstRequestInProcess": false,
+      "timingNote": "Resident request includes official punctuation/tokenizer/T3/S3Gen/tail40ms trim/watermark; imports/model load/reference prep are separate. No streaming first-audio measurement.",
+      "wav": {
+        "path": "audio-examples/chatterbox-multilingual-v3/python-v3-s43-numbers.wav",
+        "sha256": "4452fa37e622f55da66df55892268ef35ef58df47ab362dd3915fae9e7abfa62",
+        "sampleRate": 24000,
+        "durationSeconds": 10.24,
+        "samples": 245760,
+        "rms": 0.19652497876986944,
+        "peak": 1.0725475549697876
+      }
+    },
+    {
+      "id": "python-v3-s42-iphone",
+      "engine": "chatterbox-official-cpu",
+      "valid": true,
+      "case": {
+        "id": "iphone",
+        "text": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+        "seeds": [
+          42
+        ],
+        "source": "ml/tts/benchmark-cases.json"
+      },
+      "text": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+      "effectiveText": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+      "tokenizerPreprocessedText": "на iphone можно открыть github и посмотреть проект на typescript.",
+      "seed": 42,
+      "reference": {
+        "path": "audio-examples/qwen3-tts-benchmark-20261102/python-short.wav",
+        "sha256": "40a11f1c71e5e961fdb62af8a1a10f98050d3141df7b64e8f964fbe983f543be",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "provenance": "Previously generated SYNTHETIC Qwen Aiden Russian reference; not a human recording."
+      },
+      "parameters": {
+        "exaggeration": 0.5,
+        "cfg_weight": 0.5,
+        "temperature": 0.8,
+        "repetition_penalty": 1.2,
+        "min_p": 0.05,
+        "top_p": 1.0
+      },
+      "environment": {
+        "python": "3.12.12",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "device": "cpu",
+        "dtype": "float32",
+        "threads": 8,
+        "language": "ru",
+        "t3Model": "v3",
+        "maxNewTokens": 1000,
+        "packages": {
+          "torch": "2.6.0",
+          "torchaudio": "2.6.0",
+          "transformers": "5.2.0",
+          "chatterbox-tts": "0.1.7",
+          "resemble-perth": "1.1.0",
+          "numpy": "1.26.4",
+          "soundfile": "0.13.1"
+        },
+        "russianStresserAvailable": false,
+        "watermarker": "PerthImplicitWatermarker",
+        "watermarkerModuleVersion": "1.0.0",
+        "installedMtlModuleSha256": "936759044e54cffe8c68b91b32e01da0bc032a1e084f769f0403080d86ad153c",
+        "attention": "sdpa"
+      },
+      "modelLockSha256": "304be3d417b485ef6f151340701ae88c56e1c061724e99b1f1f397805e97dbe0",
+      "sourceLockSha256": "adec8f5bbd0bfcd55735af7d87ff1d33cf6e07618531d8932f2b2b4933989c89",
+      "configSha256": "8a44154b72cd5a1b32595d72aff5910d1b929b9a98427a5e57f719bc9f567541",
+      "runtimeLockSha256": "e73bfe832ddfa06a8d88fdfe42cb9beb840f44b95a8ac9fac277cd0fd486829f",
+      "scriptSha256": "67a8d3ff5697853138fcd4430a92d7543669b4239604658d0e4c6d4015194a28",
+      "synthesisSeconds": 42.71955039992463,
+      "realTimeFactor": 9.451227964585096,
+      "generation": {
+        "t3Seconds": 24.68911230005324,
+        "generatedTokens": 115,
+        "lastToken": 6562,
+        "eosToken": 6562,
+        "finishReason": "eos",
+        "s3genSeconds": 17.98245919996407,
+        "watermarkSeconds": 0.045173800084739923
+      },
+      "lifecycle": {
+        "importsSeconds": 19.57993429992348,
+        "modelLoadSeconds": 30.340722699998878,
+        "conditionalsSeconds": 27.596423499984667,
+        "environment": {
+          "python": "3.12.12",
+          "platform": "Windows-11-10.0.26200-SP0",
+          "device": "cpu",
+          "dtype": "float32",
+          "threads": 8,
+          "language": "ru",
+          "t3Model": "v3",
+          "maxNewTokens": 1000,
+          "packages": {
+            "torch": "2.6.0",
+            "torchaudio": "2.6.0",
+            "transformers": "5.2.0",
+            "chatterbox-tts": "0.1.7",
+            "resemble-perth": "1.1.0",
+            "numpy": "1.26.4",
+            "soundfile": "0.13.1"
+          },
+          "russianStresserAvailable": false,
+          "watermarker": "PerthImplicitWatermarker",
+          "watermarkerModuleVersion": "1.0.0",
+          "installedMtlModuleSha256": "936759044e54cffe8c68b91b32e01da0bc032a1e084f769f0403080d86ad153c",
+          "attention": "sdpa"
+        },
+        "sourceLockSha256": "adec8f5bbd0bfcd55735af7d87ff1d33cf6e07618531d8932f2b2b4933989c89",
+        "runtimeLockSha256": "e73bfe832ddfa06a8d88fdfe42cb9beb840f44b95a8ac9fac277cd0fd486829f"
+      },
+      "firstRequestInProcess": false,
+      "timingNote": "Resident request includes official punctuation/tokenizer/T3/S3Gen/tail40ms trim/watermark; imports/model load/reference prep are separate. No streaming first-audio measurement.",
+      "wav": {
+        "path": "audio-examples/chatterbox-multilingual-v3/python-v3-s42-iphone.wav",
+        "sha256": "96515ea52990737ad9aa335ec822756fbdebeb3d6837bc575895054f1ab6a0b3",
+        "sampleRate": 24000,
+        "durationSeconds": 4.52,
+        "samples": 108480,
+        "rms": 0.18374872088685565,
+        "peak": 1.0992403030395508
+      }
+    },
+    {
+      "id": "python-v3-s42-docker",
+      "engine": "chatterbox-official-cpu",
+      "valid": true,
+      "case": {
+        "id": "docker",
+        "text": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Docker (контейнеризация).",
+        "seeds": [
+          42
+        ],
+        "source": "ml/tts/benchmark-cases.json"
+      },
+      "text": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Docker (контейнеризация).",
+      "effectiveText": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ - это же Docker (контейнеризация).",
+      "tokenizerPreprocessedText": "о, это классика! упаковка приложения со всеми зависимостями в единый образ - это же docker (контейнеризация).",
+      "seed": 42,
+      "reference": {
+        "path": "audio-examples/qwen3-tts-benchmark-20261102/python-short.wav",
+        "sha256": "40a11f1c71e5e961fdb62af8a1a10f98050d3141df7b64e8f964fbe983f543be",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "provenance": "Previously generated SYNTHETIC Qwen Aiden Russian reference; not a human recording."
+      },
+      "parameters": {
+        "exaggeration": 0.5,
+        "cfg_weight": 0.5,
+        "temperature": 0.8,
+        "repetition_penalty": 1.2,
+        "min_p": 0.05,
+        "top_p": 1.0
+      },
+      "environment": {
+        "python": "3.12.12",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "device": "cpu",
+        "dtype": "float32",
+        "threads": 8,
+        "language": "ru",
+        "t3Model": "v3",
+        "maxNewTokens": 1000,
+        "packages": {
+          "torch": "2.6.0",
+          "torchaudio": "2.6.0",
+          "transformers": "5.2.0",
+          "chatterbox-tts": "0.1.7",
+          "resemble-perth": "1.1.0",
+          "numpy": "1.26.4",
+          "soundfile": "0.13.1"
+        },
+        "russianStresserAvailable": false,
+        "watermarker": "PerthImplicitWatermarker",
+        "watermarkerModuleVersion": "1.0.0",
+        "installedMtlModuleSha256": "936759044e54cffe8c68b91b32e01da0bc032a1e084f769f0403080d86ad153c",
+        "attention": "sdpa"
+      },
+      "modelLockSha256": "304be3d417b485ef6f151340701ae88c56e1c061724e99b1f1f397805e97dbe0",
+      "sourceLockSha256": "adec8f5bbd0bfcd55735af7d87ff1d33cf6e07618531d8932f2b2b4933989c89",
+      "configSha256": "8a44154b72cd5a1b32595d72aff5910d1b929b9a98427a5e57f719bc9f567541",
+      "runtimeLockSha256": "e73bfe832ddfa06a8d88fdfe42cb9beb840f44b95a8ac9fac277cd0fd486829f",
+      "scriptSha256": "67a8d3ff5697853138fcd4430a92d7543669b4239604658d0e4c6d4015194a28",
+      "synthesisSeconds": 89.31675599992741,
+      "realTimeFactor": 10.78704782607819,
+      "generation": {
+        "t3Seconds": 45.23342429997865,
+        "generatedTokens": 209,
+        "lastToken": 6562,
+        "eosToken": 6562,
+        "finishReason": "eos",
+        "s3genSeconds": 43.903478499967605,
+        "watermarkSeconds": 0.17617220000829548
+      },
+      "lifecycle": {
+        "importsSeconds": 19.57993429992348,
+        "modelLoadSeconds": 30.340722699998878,
+        "conditionalsSeconds": 27.596423499984667,
+        "environment": {
+          "python": "3.12.12",
+          "platform": "Windows-11-10.0.26200-SP0",
+          "device": "cpu",
+          "dtype": "float32",
+          "threads": 8,
+          "language": "ru",
+          "t3Model": "v3",
+          "maxNewTokens": 1000,
+          "packages": {
+            "torch": "2.6.0",
+            "torchaudio": "2.6.0",
+            "transformers": "5.2.0",
+            "chatterbox-tts": "0.1.7",
+            "resemble-perth": "1.1.0",
+            "numpy": "1.26.4",
+            "soundfile": "0.13.1"
+          },
+          "russianStresserAvailable": false,
+          "watermarker": "PerthImplicitWatermarker",
+          "watermarkerModuleVersion": "1.0.0",
+          "installedMtlModuleSha256": "936759044e54cffe8c68b91b32e01da0bc032a1e084f769f0403080d86ad153c",
+          "attention": "sdpa"
+        },
+        "sourceLockSha256": "adec8f5bbd0bfcd55735af7d87ff1d33cf6e07618531d8932f2b2b4933989c89",
+        "runtimeLockSha256": "e73bfe832ddfa06a8d88fdfe42cb9beb840f44b95a8ac9fac277cd0fd486829f"
+      },
+      "firstRequestInProcess": false,
+      "timingNote": "Resident request includes official punctuation/tokenizer/T3/S3Gen/tail40ms trim/watermark; imports/model load/reference prep are separate. No streaming first-audio measurement.",
+      "wav": {
+        "path": "audio-examples/chatterbox-multilingual-v3/python-v3-s42-docker.wav",
+        "sha256": "d38b95777ae784caf9b84c7a6e57948a7e3c515fe7c71a3e3d46083fad7254c9",
+        "sampleRate": 24000,
+        "durationSeconds": 8.28,
+        "samples": 198720,
+        "rms": 0.20459388108062104,
+        "peak": 1.0907273292541504
+      }
+    },
+    {
+      "id": "python-v3-s42-gaming",
+      "engine": "chatterbox-official-cpu",
+      "valid": true,
+      "case": {
+        "id": "gaming",
+        "text": "Ага, теперь пазл сложился: Half-Life — это же Valve! А портативная консоль, которая сейчас очень популярна, — это Steam Deck, ну и VR-шлем Index у них тоже есть. Так что мой ответ — Valve.",
+        "seeds": [
+          42
+        ],
+        "source": "ml/tts/benchmark-cases.json"
+      },
+      "text": "Ага, теперь пазл сложился: Half-Life — это же Valve! А портативная консоль, которая сейчас очень популярна, — это Steam Deck, ну и VR-шлем Index у них тоже есть. Так что мой ответ — Valve.",
+      "effectiveText": "Ага, теперь пазл сложился, Half-Life - это же Valve! А портативная консоль, которая сейчас очень популярна, - это Steam Deck, ну и VR-шлем Index у них тоже есть. Так что мой ответ - Valve.",
+      "tokenizerPreprocessedText": "ага, теперь пазл сложился, half-life - это же valve! а портативная консоль, которая сейчас очень популярна, - это steam deck, ну и vr-шлем index у них тоже есть. так что мой ответ - valve.",
+      "seed": 42,
+      "reference": {
+        "path": "audio-examples/qwen3-tts-benchmark-20261102/python-short.wav",
+        "sha256": "40a11f1c71e5e961fdb62af8a1a10f98050d3141df7b64e8f964fbe983f543be",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "provenance": "Previously generated SYNTHETIC Qwen Aiden Russian reference; not a human recording."
+      },
+      "parameters": {
+        "exaggeration": 0.5,
+        "cfg_weight": 0.5,
+        "temperature": 0.8,
+        "repetition_penalty": 1.2,
+        "min_p": 0.05,
+        "top_p": 1.0
+      },
+      "environment": {
+        "python": "3.12.12",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "device": "cpu",
+        "dtype": "float32",
+        "threads": 8,
+        "language": "ru",
+        "t3Model": "v3",
+        "maxNewTokens": 1000,
+        "packages": {
+          "torch": "2.6.0",
+          "torchaudio": "2.6.0",
+          "transformers": "5.2.0",
+          "chatterbox-tts": "0.1.7",
+          "resemble-perth": "1.1.0",
+          "numpy": "1.26.4",
+          "soundfile": "0.13.1"
+        },
+        "russianStresserAvailable": false,
+        "watermarker": "PerthImplicitWatermarker",
+        "watermarkerModuleVersion": "1.0.0",
+        "installedMtlModuleSha256": "936759044e54cffe8c68b91b32e01da0bc032a1e084f769f0403080d86ad153c",
+        "attention": "sdpa"
+      },
+      "modelLockSha256": "304be3d417b485ef6f151340701ae88c56e1c061724e99b1f1f397805e97dbe0",
+      "sourceLockSha256": "adec8f5bbd0bfcd55735af7d87ff1d33cf6e07618531d8932f2b2b4933989c89",
+      "configSha256": "8a44154b72cd5a1b32595d72aff5910d1b929b9a98427a5e57f719bc9f567541",
+      "runtimeLockSha256": "e73bfe832ddfa06a8d88fdfe42cb9beb840f44b95a8ac9fac277cd0fd486829f",
+      "scriptSha256": "67a8d3ff5697853138fcd4430a92d7543669b4239604658d0e4c6d4015194a28",
+      "synthesisSeconds": 148.133745500003,
+      "realTimeFactor": 12.142110286885492,
+      "generation": {
+        "t3Seconds": 96.80450730002485,
+        "generatedTokens": 307,
+        "lastToken": 6562,
+        "eosToken": 6562,
+        "finishReason": "eos",
+        "s3genSeconds": 51.218963799998164,
+        "watermarkSeconds": 0.0989855999359861
+      },
+      "lifecycle": {
+        "importsSeconds": 19.57993429992348,
+        "modelLoadSeconds": 30.340722699998878,
+        "conditionalsSeconds": 27.596423499984667,
+        "environment": {
+          "python": "3.12.12",
+          "platform": "Windows-11-10.0.26200-SP0",
+          "device": "cpu",
+          "dtype": "float32",
+          "threads": 8,
+          "language": "ru",
+          "t3Model": "v3",
+          "maxNewTokens": 1000,
+          "packages": {
+            "torch": "2.6.0",
+            "torchaudio": "2.6.0",
+            "transformers": "5.2.0",
+            "chatterbox-tts": "0.1.7",
+            "resemble-perth": "1.1.0",
+            "numpy": "1.26.4",
+            "soundfile": "0.13.1"
+          },
+          "russianStresserAvailable": false,
+          "watermarker": "PerthImplicitWatermarker",
+          "watermarkerModuleVersion": "1.0.0",
+          "installedMtlModuleSha256": "936759044e54cffe8c68b91b32e01da0bc032a1e084f769f0403080d86ad153c",
+          "attention": "sdpa"
+        },
+        "sourceLockSha256": "adec8f5bbd0bfcd55735af7d87ff1d33cf6e07618531d8932f2b2b4933989c89",
+        "runtimeLockSha256": "e73bfe832ddfa06a8d88fdfe42cb9beb840f44b95a8ac9fac277cd0fd486829f"
+      },
+      "firstRequestInProcess": false,
+      "timingNote": "Resident request includes official punctuation/tokenizer/T3/S3Gen/tail40ms trim/watermark; imports/model load/reference prep are separate. No streaming first-audio measurement.",
+      "wav": {
+        "path": "audio-examples/chatterbox-multilingual-v3/python-v3-s42-gaming.wav",
+        "sha256": "5fdfb081932e9829967840cc35b17141584d2c120b075b250cecacd6791b632b",
+        "sampleRate": 24000,
+        "durationSeconds": 12.2,
+        "samples": 292800,
+        "rms": 0.1842061528283374,
+        "peak": 1.0819162130355835
+      }
+    },
+    {
+      "id": "python-v3-s42-short-repeat",
+      "engine": "chatterbox-official-cpu",
+      "valid": true,
+      "case": {
+        "id": "short-repeat",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "seeds": [
+          42
+        ],
+        "source": "ml/tts/benchmark-cases.json"
+      },
+      "text": "Это компас? Он помогает определить стороны света.",
+      "effectiveText": "Это компас? Он помогает определить стороны света.",
+      "tokenizerPreprocessedText": "это компас? он помогает определить стороны света.",
+      "seed": 42,
+      "reference": {
+        "path": "audio-examples/qwen3-tts-benchmark-20261102/python-short.wav",
+        "sha256": "40a11f1c71e5e961fdb62af8a1a10f98050d3141df7b64e8f964fbe983f543be",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "provenance": "Previously generated SYNTHETIC Qwen Aiden Russian reference; not a human recording."
+      },
+      "parameters": {
+        "exaggeration": 0.5,
+        "cfg_weight": 0.5,
+        "temperature": 0.8,
+        "repetition_penalty": 1.2,
+        "min_p": 0.05,
+        "top_p": 1.0
+      },
+      "environment": {
+        "python": "3.12.12",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "device": "cpu",
+        "dtype": "float32",
+        "threads": 8,
+        "language": "ru",
+        "t3Model": "v3",
+        "maxNewTokens": 1000,
+        "packages": {
+          "torch": "2.6.0",
+          "torchaudio": "2.6.0",
+          "transformers": "5.2.0",
+          "chatterbox-tts": "0.1.7",
+          "resemble-perth": "1.1.0",
+          "numpy": "1.26.4",
+          "soundfile": "0.13.1"
+        },
+        "russianStresserAvailable": false,
+        "watermarker": "PerthImplicitWatermarker",
+        "watermarkerModuleVersion": "1.0.0",
+        "installedMtlModuleSha256": "936759044e54cffe8c68b91b32e01da0bc032a1e084f769f0403080d86ad153c",
+        "attention": "sdpa"
+      },
+      "modelLockSha256": "304be3d417b485ef6f151340701ae88c56e1c061724e99b1f1f397805e97dbe0",
+      "sourceLockSha256": "adec8f5bbd0bfcd55735af7d87ff1d33cf6e07618531d8932f2b2b4933989c89",
+      "configSha256": "8a44154b72cd5a1b32595d72aff5910d1b929b9a98427a5e57f719bc9f567541",
+      "runtimeLockSha256": "e73bfe832ddfa06a8d88fdfe42cb9beb840f44b95a8ac9fac277cd0fd486829f",
+      "scriptSha256": "67a8d3ff5697853138fcd4430a92d7543669b4239604658d0e4c6d4015194a28",
+      "synthesisSeconds": 38.63337000005413,
+      "realTimeFactor": 8.860864678911497,
+      "generation": {
+        "t3Seconds": 21.85614769998938,
+        "generatedTokens": 111,
+        "lastToken": 6562,
+        "eosToken": 6562,
+        "finishReason": "eos",
+        "s3genSeconds": 16.726150700007565,
+        "watermarkSeconds": 0.048322000075131655
+      },
+      "lifecycle": {
+        "importsSeconds": 19.57993429992348,
+        "modelLoadSeconds": 30.340722699998878,
+        "conditionalsSeconds": 27.596423499984667,
+        "environment": {
+          "python": "3.12.12",
+          "platform": "Windows-11-10.0.26200-SP0",
+          "device": "cpu",
+          "dtype": "float32",
+          "threads": 8,
+          "language": "ru",
+          "t3Model": "v3",
+          "maxNewTokens": 1000,
+          "packages": {
+            "torch": "2.6.0",
+            "torchaudio": "2.6.0",
+            "transformers": "5.2.0",
+            "chatterbox-tts": "0.1.7",
+            "resemble-perth": "1.1.0",
+            "numpy": "1.26.4",
+            "soundfile": "0.13.1"
+          },
+          "russianStresserAvailable": false,
+          "watermarker": "PerthImplicitWatermarker",
+          "watermarkerModuleVersion": "1.0.0",
+          "installedMtlModuleSha256": "936759044e54cffe8c68b91b32e01da0bc032a1e084f769f0403080d86ad153c",
+          "attention": "sdpa"
+        },
+        "sourceLockSha256": "adec8f5bbd0bfcd55735af7d87ff1d33cf6e07618531d8932f2b2b4933989c89",
+        "runtimeLockSha256": "e73bfe832ddfa06a8d88fdfe42cb9beb840f44b95a8ac9fac277cd0fd486829f"
+      },
+      "firstRequestInProcess": false,
+      "timingNote": "Resident request includes official punctuation/tokenizer/T3/S3Gen/tail40ms trim/watermark; imports/model load/reference prep are separate. No streaming first-audio measurement.",
+      "wav": {
+        "path": "audio-examples/chatterbox-multilingual-v3/python-v3-s42-short-repeat.wav",
+        "sha256": "b419b1cc049b71fa8dbebdb70fe07b040c75ebc90c2b02c0fb6435632bb4a530",
+        "sampleRate": 24000,
+        "durationSeconds": 4.36,
+        "samples": 104640,
+        "rms": 0.16303675616479552,
+        "peak": 0.9734944105148315
+      }
+    }
+  ],
+  "asr": {
+    "note": "Full WAV, no source-text hints. GigaAM CTC INT8 and Whisper small INT8 beam5. ASR does not judge accent, stress, timbre or naturalness.",
+    "gigaam": [
+      {
+        "id": "python-v3-s42-docker",
+        "sha256": "d38b95777ae784caf9b84c7a6e57948a7e3c515fe7c71a3e3d46083fad7254c9",
+        "sourceText": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Docker (контейнеризация).",
+        "recognizedText": "о это классика упаковка приложения со всеми зависимостями в единый образ это же докор контейнеризация",
+        "elapsedSeconds": 0.5041740000015125
+      },
+      {
+        "id": "python-v3-s42-gaming",
+        "sha256": "5fdfb081932e9829967840cc35b17141584d2c120b075b250cecacd6791b632b",
+        "sourceText": "Ага, теперь пазл сложился: Half-Life — это же Valve! А портативная консоль, которая сейчас очень популярна, — это Steam Deck, ну и VR-шлем Index у них тоже есть. Так что мой ответ — Valve.",
+        "recognizedText": "ага теперь пазл сложился хоуф лайф это же валф аппортативная кансель которая сейчас очень популярна это стимдек ну и вошлем индекс у них тоже есть так что мой ответ валф",
+        "elapsedSeconds": 0.798165199928917
+      },
+      {
+        "id": "python-v3-s42-hardware",
+        "sha256": "47c6ac80f56d2372641293b2810d6f07339d1b0a7945d7dbbe6bc64cc6193a14",
+        "sourceText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+        "recognizedText": "это ртикс трисашнсибна а не ртикс тсибна на ней очего по памяти",
+        "elapsedSeconds": 0.4024429999990389
+      },
+      {
+        "id": "python-v3-s42-iphone",
+        "sha256": "96515ea52990737ad9aa335ec822756fbdebeb3d6837bc575895054f1ab6a0b3",
+        "sourceText": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+        "recognizedText": "на ифон можно открыть гитхоп и посмотреть проект на типискрипт",
+        "elapsedSeconds": 0.33006090007256716
+      },
+      {
+        "id": "python-v3-s42-numbers",
+        "sha256": "c8c28f57fe72c1f9637dbdbdadf486ef0c407937d4066fcd2168378e5417ecbe",
+        "sourceText": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+        "recognizedText": "в дмилвич сентендугду мы записали два сареплик точность выросла на процентов а среднее время ответа составило три ахтете секунды",
+        "elapsedSeconds": 0.6065705999499187
+      },
+      {
+        "id": "python-v3-s42-short-repeat",
+        "sha256": "b419b1cc049b71fa8dbebdb70fe07b040c75ebc90c2b02c0fb6435632bb4a530",
+        "sourceText": "Это компас? Он помогает определить стороны света.",
+        "recognizedText": "это компас он помогает определить стороны света",
+        "elapsedSeconds": 0.31124179996550083
+      },
+      {
+        "id": "python-v3-s42-short",
+        "sha256": "b419b1cc049b71fa8dbebdb70fe07b040c75ebc90c2b02c0fb6435632bb4a530",
+        "sourceText": "Это компас? Он помогает определить стороны света.",
+        "recognizedText": "это компас он помогает определить стороны света",
+        "elapsedSeconds": 0.296317599946633
+      },
+      {
+        "id": "python-v3-s43-hardware",
+        "sha256": "77e0667a1887dfd5f95fcb5852759ce6057befad397dbc41799693e2d3883f46",
+        "sourceText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+        "recognizedText": "этр ти икс три севен сетсе а нерти икс куатерсент сет севен на ней очьо гбу памяти",
+        "elapsedSeconds": 0.604251200100407
+      },
+      {
+        "id": "python-v3-s43-numbers",
+        "sha256": "4452fa37e622f55da66df55892268ef35ef58df47ab362dd3915fae9e7abfa62",
+        "sourceText": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+        "recognizedText": "в дмиз гуду мы записали двазреликточность выросла нарцентов а среднее время ответа составило три бакаметапри секунды",
+        "elapsedSeconds": 0.670181900030002
+      }
+    ],
+    "whisper": [
+      {
+        "id": "python-v3-s42-docker",
+        "sha256": "d38b95777ae784caf9b84c7a6e57948a7e3c515fe7c71a3e3d46083fad7254c9",
+        "sourceText": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Docker (контейнеризация).",
+        "recognizedText": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ, это же доктор, контейнеризация.",
+        "elapsedSeconds": 3.8426144999684766
+      },
+      {
+        "id": "python-v3-s42-gaming",
+        "sha256": "5fdfb081932e9829967840cc35b17141584d2c120b075b250cecacd6791b632b",
+        "sourceText": "Ага, теперь пазл сложился: Half-Life — это же Valve! А портативная консоль, которая сейчас очень популярна, — это Steam Deck, ну и VR-шлем Index у них тоже есть. Так что мой ответ — Valve.",
+        "recognizedText": "Ага, теперь пазл сложился Half-Life, это же Valve, а портативная канцель, которая сейчас очень популярна, это Steam Deck, ну и вошлем индекс у них тоже есть, так что мой ответ, Valve.",
+        "elapsedSeconds": 4.066871399991214
+      },
+      {
+        "id": "python-v3-s42-hardware",
+        "sha256": "47c6ac80f56d2372641293b2810d6f07339d1b0a7945d7dbbe6bc64cc6193a14",
+        "sourceText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+        "recognizedText": "Это RTX 307, а не RTX 477 на ней, у чего по памяти.",
+        "elapsedSeconds": 3.0203286999603733
+      },
+      {
+        "id": "python-v3-s42-iphone",
+        "sha256": "96515ea52990737ad9aa335ec822756fbdebeb3d6837bc575895054f1ab6a0b3",
+        "sourceText": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+        "recognizedText": "Наив он можно открыть GitHub и посмотреть проект на TypeScript.",
+        "elapsedSeconds": 3.4133954999269918
+      },
+      {
+        "id": "python-v3-s42-numbers",
+        "sha256": "c8c28f57fe72c1f9637dbdbdadf486ef0c407937d4066fcd2168378e5417ecbe",
+        "sourceText": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+        "recognizedText": "В Дмилвич Синтосчет в Индукду мы записали два сыреплик. Точность выросла на вектищент процентов, а среднее время ответа составила три акцеты секунды.",
+        "elapsedSeconds": 5.172660899930634
+      },
+      {
+        "id": "python-v3-s42-short-repeat",
+        "sha256": "b419b1cc049b71fa8dbebdb70fe07b040c75ebc90c2b02c0fb6435632bb4a530",
+        "sourceText": "Это компас? Он помогает определить стороны света.",
+        "recognizedText": "Это компас. Он помогает определить стороны света.",
+        "elapsedSeconds": 3.842066299985163
+      },
+      {
+        "id": "python-v3-s42-short",
+        "sha256": "b419b1cc049b71fa8dbebdb70fe07b040c75ebc90c2b02c0fb6435632bb4a530",
+        "sourceText": "Это компас? Он помогает определить стороны света.",
+        "recognizedText": "Это компас. Он помогает определить стороны света.",
+        "elapsedSeconds": 4.1403784999856725
+      },
+      {
+        "id": "python-v3-s43-hardware",
+        "sha256": "77e0667a1887dfd5f95fcb5852759ce6057befad397dbc41799693e2d3883f46",
+        "sourceText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+        "recognizedText": "Это RTX 3.7.7, а не RTX 4.7.7, на ней очень гбопометие.",
+        "elapsedSeconds": 4.124984699999914
+      },
+      {
+        "id": "python-v3-s43-numbers",
+        "sha256": "4452fa37e622f55da66df55892268ef35ef58df47ab362dd3915fae9e7abfa62",
+        "sourceText": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+        "recognizedText": "В Дмитрии Вщесиза году мы записали два зареплика. Точность выросла на ферчискотрцентах, а среднее время ответа составила три боком этапли секунды.",
+        "elapsedSeconds": 4.956433099927381
+      }
+    ],
+    "modelLockSha256": {
+      "gigaam": "1141ecf0263929227bc180c08f1ab9b15c8fd6f5326469317695d7e176a58be1",
+      "whisper": "8589cf2fa17b8aedbd66f971fb3137c70e4c176aa46d3c644c38ba492032fac7"
+    },
+    "options": {
+      "gigaam": {
+        "threads": 8,
+        "vad": false,
+        "hotwords": null
+      },
+      "whisper": {
+        "language": "ru",
+        "beam_size": 5,
+        "best_of": 5,
+        "temperature": 0.0,
+        "condition_on_previous_text": false,
+        "vad_filter": false,
+        "initial_prompt": null,
+        "prefix": null,
+        "hotwords": null
+      }
+    }
+  },
+  "methodology": [
+    "Official pinned Chatterbox Multilingual V3 from_local(...,device=cpu,t3_model=v3), Russian ru. Default upstream is V2; it is explicitly overridden. FP32/eight threads/interop1, resident model, all checkpoint weights unmodified. Installed mtl_tts.py matches the pinned source SHA.",
+    "Separate uv environment: official dependencies with CPU torch/torchaudio2.6, transformers5.2, numpy1.26. Source/Perth master references replaced by pinned GitHub snapshots; no previous environment/model/runtime modified.",
+    "Exact prior API input texts. Official punc_norm/lowercase/NFKD/[ru] token preparation is preserved and recorded. Optional russian_text_stresser availability is recorded; no extra LLM/dictionary number expansion added. Built-in Russian stress helper falls back unchanged if its optional package is unavailable.",
+    "Same previous SYNTHETIC Russian Qwen Aiden reference as Omni/Cosy; not a human recording. Reference conditionals prepared once. Compass target matches the reference transcript and is a cloning/repeat control; other five texts differ.",
+    "Defaults exaggeration0.5, CFG0.5, temperature0.8, repetition1.2, min_p0.05, top_p1, max1000speech tokens. Six texts plus a short repeat and additional hardware/numbers seed43; all attempts retained. Same seeds across different model families do not imply paired acoustic outputs.",
+    "T3 output must end in actual EOS6562 before codec decoding is accepted. Unmodified generate performs its final40ms-token trim and genuine Perth watermark. Wrappers measure T3/S3Gen/watermark only; no sampling/model changes. No manual pitch/tempo/volume processing.",
+    "Synthesis includes default preprocessing/T3/S3Gen/trim/Perth. Imports/model loading/reference conditioning separately measured. Whole-WAV API only; streaming TTFA and physical playback latency not measured. Background/power/temperature uncontrolled; historical timings are descriptive, not a clean model speed ranking.",
+    "ASR only after TTS: full WAV/no text hints, pinned GigaAM CTC INT8 and independent Whisper small INT8 beam5. Transcripts do not certify accent/prosody/voice identity/fraction grammar. User listening decides.",
+    "Existing audio.cpp v0.9.3 Chatterbox tokenizer explicitly rejects ru; no unsupported native Russian fallback was used. No app integration, paid model calls or reading remote-api.txt.",
+    "Official constructor also creates an unused Chinese segmenter. Its initial34.57MB spacy_ontonotes download is pinned to the hash published by spacy_pkuseg and copied into a model-local cache, with a pinned Cangjie HF snapshot for future offline startup. The initial Cangjie mapping warning affected only Chinese initialization, not ru processing. No Chinese segmentation is used on Russian text."
+  ],
+  "previousFilesVerified": 1317,
+  "assessment": {
+    "source": "Timings/transcript inspection; no human listening by agent. User has not reviewed Chatterbox samples.",
+    "findings": [
+      "Official V3/ru CPU FP32 completes all nine attempts with real EOS. Requests38.63-148.13s for4.36-12.20s audio, RTF8.86-12.14. Imports19.58s, model load30.34s and reference preparation27.60s are additional one-time lifecycle stages.",
+      "Both ASR strongly distort RTX/model numbers/8GB in both seeds, and2026/12/25/3.14 in both number seeds. Several numerical fragments become foreign-sounding/nonword strings. No reliable raw Russian number reading demonstrated.",
+      "Compass and its repeat are recovered well. Docker becomes докор/доктор in the transcripts. iPhone is altered; GitHub/TypeScript and Half-Life/Valve/Steam Deck are clearer in normalized Whisper, while GigaAM retains phonetic changes. These transcripts are not an agent listening verdict.",
+      "Short/repeat WAV hashes match, confirming repeatability for this same-seed control. The short text is also the reference transcript and must not be treated as an unseen-language quality test.",
+      "This is the official default ru path without the optional russian_text_stresser package; no model-wide quality ceiling or comparison with that optional stress frontend is claimed. User listening and final model choice pending."
+    ]
+  }
+}

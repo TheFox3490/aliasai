@@ -1,0 +1,24 @@
+[project]
+name = "aliasai-chatterbox-multilingual-v3-research"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "chatterbox-tts",
+  "resemble-perth",
+  "soundfile==0.13.1",
+]
+
+[tool.uv]
+package = false
+override-dependencies = ["resemble-perth"]
+
+[tool.uv.sources]
+chatterbox-tts = { path = "../../.runtime/chatterbox-source" }
+resemble-perth = { path = "../../.runtime/chatterbox-perth-source" }
+torch = { index = "pytorch-cpu" }
+torchaudio = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

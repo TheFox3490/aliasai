@@ -2791,7 +2791,9 @@ RTX42 Whisper3070/4070, RTX43 —3070/470. Дробь Whisper нормализу
 в исходном тексте, у43 хвоста нет. Компас/Docker хорошо восстановлены; английские
 названия/части длинной игровой реплики в ASR с фонетическими изменениями.
 Это диагностика слов, не человеческая оценка акцента/интонации/тембра. Пользователь
-CosyVoice ещё не оценивал. Не считать хороший RTX42 доказательством надёжности.
+Позднее пользователь оценил общее звучание CosyVoice как приемлемое, но дробь
+как «мусор», числа как нестабильные. OmniVoice остаётся его лидером качества.
+Не считать хороший RTX42 доказательством надёжности.
 
 Новые10WAV/метаданные/ASR/логи/preservation: audio-examples/cosyvoice3-local.
 index.html —27плееров с CosyVoice и сохранёнными Qwen0.6B/1.7B/OmniVoice на тех
@@ -2804,6 +2806,87 @@ model-q8_0-lock,native-cpu-lock. Повтор/опции в README.1013стар�
 Omni-страницы (включая якоря), все файлы существуют. Python syntax/diff check и
 прежние3TTS-теста прошли. Повтор Vulkan42 и CPUshort пропустил готовые WAV
 по SHA без новой генерации. Полный app build не нужен: код приложения не менялся.
+
+### 7.50. Chatterbox Multilingual V3: следующий отдельный опыт
+
+После прослушивания CosyVoice пользователь поручил двигаться к следующему
+кандидату. Выбран Chatterbox Multilingual V3, без интеграции в приложение.
+Официальный CPU Python, явные t3_model='v3' и language_id='ru': upstream default
+всё ещё V2. audio.cpp v0.9.3 здесь не используется: его supported language set и
+normalize_chatterbox_language_code явно отвергают ru, несмотря на mtl V3 ветку.
+
+Исходники Chatterbox5de7a54aa4e5e2baadb0182dde554908b48b85c2 и Perth
+ff1c8ac55a976971245cdd53c18d6131ca00d993 закреплены ZIP/SHA всех исходных файлов
+в ml/chatterbox-tts/source-lock.json. Отдельные .runtime/chatterbox-source и
+.runtime/chatterbox-perth-source. Официальные7файлов ResembleAI/chatterbox,
+revision5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18,3208962005байт, размещены в
+.models/chatterbox-multilingual-v3; model-lock.json содержит размеры/SHA.
+T3 именно t3_mtl23ls_v3.safetensors. Сеть нестабильна, большие веса докачаны
+проверяемыми Range-запросами; малые JSON проверены Git blob SHA1 и SHA256.
+
+Отдельная ml/chatterbox-tts/.venv/uv.lock: Python3.12,torch/torchaudio2.6.0+cpu,
+transformers5.2.0,numpy1.26.4,chatterbox-tts0.1.7,Perth1.1.0 (внутренний
+perth.__version__1.0.0). Старые окружения не обновлялись.1317прежних файлов
+защищены preservation.json. Платных API/чтения remote-api.txt нет.
+
+FP32/8threads/interop1, default exaggeration0.5/CFG0.5/T0.8/repetition1.2/
+min_p0.05/top_p1/max1000speech tokens. Прежний синтетический русский Aiden
+reference4.08с из Qwen/Omni/Cosy, без записей людей. Conditionals готовятся
+один раз. Все6исходных текстов те же, компас совпадает с reference transcript.
+Штатные punc_norm/lowercase/NFKD/[ru] сохранены, отдельно записаны effectiveText/
+tokenizerPreprocessedText; внешнего развёртывания чисел/LLM нет. Optional
+russian_text_stresser не входит в upstream dependencies и отсутствует: используется
+штатный fallback без разметки ударений, это отражено в environment.
+
+Genuine Perth watermark и upstream40мс tail trim сохранены. Wrapper только
+измеряет T3/S3Gen/Perth и требует фактический EOS6562 до принятия WAV. Загрузка/
+импорты/reference prep отдельно в lifecycle. Streaming TTFA не измеряется.
+Конструктор автоматически скачал Chinese segmenter spacy_ontonotes34.57МБ в
+upstream user cache. Его SHA b216e7f92de7ae285aeab8feba2faa8ea8216e5995ff6fb3d391cc8356db1bfe
+подтверждён опубликованным в spacy_pkuseg; файлы сверены/скопированы в model-local
+aux cache. prepare_aux.py/aux-lock.json также закрепляют Cangjie HF snapshot;
+run.ps1 задаёт локальный PKUSEG_HOME для следующих запусков. Chinese helpers не
+используются на ru. В первом запуске Cangjie offline-cache warning относится
+только к китайской инициализации, не к русской обработке.
+
+Завершены все9WAV:6текстов, повтор компаса и дополнительные RTX/числа43.
+Фактический EOS6562 проверен у всех9 до декодера, PCM16mono24kHz/SHA/точный TXT
+проверены. Компас/повтор побитово совпадают. Синтез при загруженной модели:
+38.63–148.13с на4.36–12.20с речи,RTF8.86–12.14. RTX42/43 —76.94/97.15с
+на6.52/8.36с; числа108.59/101.17с на10.24с; iPhone42.72с,Docker89.32с,
+игры148.13с,компас40.15/38.63с. Imports19.58с/model load30.34с/reference prep
+27.60с отдельно, не спрятаны в RTF. Synthesis включает punc/tokenizer/T3/S3Gen/
+штатный trim/Perth; фазы измерены отдельно. Не фиксировались фон/частоты/температура,
+исторические скорости описательные. Streaming/первый слышимый звук не измерялись.
+
+GigaAM CTC INT8 и независимый Whisper small INT8beam5 проверили полные9WAV после
+завершения TTS, без текстовых подсказок. В обеих RTX/числовых попытках обе ASR
+сильно искажают числа, часть фрагментов иноязычна/не распознаётся. RTX42 Whisper
+307/477, RTX43 3.7.7/4.7.7;8ГБ также не восстановлены.2026/12/25/3,14 в обоих
+числовых примерах искажены; исходный русский raw-текст надёжно не озвучен по
+этой диагностике. Компас хорош, Docker «докор»/«доктор», iPhone искажается;
+Whisper нормализует часть английских имён, GigaAM сохраняет фонетические отличия.
+Это вывод по ASR, не человеческое прослушивание агентом и не оценка максимального
+качества с optional stress frontend/любыми настройками. Пользователь Chatterbox
+ещё не оценивал. Omni остаётся ранее выбранным им ориентиром качества.
+
+Файлы audio-examples/chatterbox-multilingual-v3:9WAV/метаданные/lifecycle/ASR/
+preservation, index.html с29плеерами Chatterbox/Cosy/Omni/Qwen1.7B и57ASRспойлерами.
+Ссылки добавлены из прежних Cosy/Omni-плееров; Cosy-отчёт дополнен последующей
+пользовательской оценкой чисел/дроби. Итоговый отчёт
+docs/research/2026-11-03-chatterbox-multilingual-v3.md/.json. Стенд
+ml/chatterbox-tts: README,pyproject/uv.lock,cases,source/model/aux-lock,
+prepare/prepare_aux/preservation/benchmark/summarize.py,run.ps1.
+prepare использует committed model-lock для повтора, не требует старого
+игнорируемого artifacts API JSON. Sources/weights повторно сверены после сборки.
+
+Проверены все локальные цели трёх плееров: Chatterbox29audio+2links,
+Cosy27+3,Omni27+24 (включая якоря).1317старых файлов сохранены по SHA.
+Повтор run.ps1 пропустил все9WAV без новой генерации; локальные Chinese helpers
+инициализируются полностью offline (99228Cangjie mappings/segmenter). Python/
+PowerShell syntax,diff check и прежние3TTSтеста прошли. Код приложения не менялся,
+полный app build не требовался. Временный лимит авто-проверки разрешений прервал
+один вспомогательный вызов; после «продолжай» он выполнен, незавершённых шагов нет.
 
 ## 8. Согласованное направление и следующий этап
 
@@ -2841,7 +2924,10 @@ Omni-страницы (включая якоря), все файлы сущес�
    после прослушивания оценил1.7B плохо. Omni качественно лидирует, но слишком
    медленный. По поручению пользователя проверен CosyVoice3 (§7.49):10новых WAV
    готовы, Vulkan быстрее в этой серии, числовые ошибки нестабильны; далее
-   прослушивание CosyVoice и продолжение кандидатов. Все модели тестировать,
+   после прослушивания пользователь подтвердил сбои дробей/чисел CosyVoice.
+   Chatterbox Multilingual V3 развёрнут/проверен (§7.50):9WAV готовы, оба ASR
+   показывают сильные числовые искажения; далее пользовательское прослушивание.
+   Все модели тестировать,
    не исключать только по предложенному ассистентом порогу задержки.
    Финальный выбор модели и интеграция ещё не поручены.
    Сначала пользователь выбирает TTS, затем вкладка «Синтез». Она пока только

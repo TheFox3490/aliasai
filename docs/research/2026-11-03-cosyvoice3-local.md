@@ -42,6 +42,10 @@ RTX42 Whisper восстанавливает3070/4070, RTX43 —3070/470. Над
 - Historical Qwen/Omni references use their actual model/precision/voice settings and different recording times, so these are practical listening comparisons, not a controlled universal speed/quality ranking.
 - CPU-portable short control completed in284.242s for3.56s audio (RTF79.84). The remaining six planned CPU requests were intentionally cancelled after this control; no complete CPU matrix is claimed. Its nonzero batch exit is recorded as this deliberate stop, separately from the original illegal-instruction failure.
 
+## Последующее прослушивание пользователя
+
+Пользователь счёл общее звучание приемлемым, но дробь — неудачной («мусор»), числа — нестабильными. Лидером качества остаётся OmniVoice. Это оценка пользователя, не человеческое прослушивание агентом.
+
 Сохранность прежних файлов по SHA: 1013. Новых WAV: 10, полных ASR-проверок: 20.
 
 ## Расшифровки

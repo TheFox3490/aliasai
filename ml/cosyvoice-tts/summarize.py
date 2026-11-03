@@ -112,8 +112,13 @@ def main():
             'references': {'qwen06': [{'id': row['id'], 'wav': row['wav']} for row in small],
                            'qwen17': [{'id': row['id'], 'wav': row['wav']} for row in big],
                            'omni': [{'id': row['id'], 'wav': row['wav']} for row in omnirefs]},
-            'assessment': {'source': 'Recorded timings and ASR only; user has not reviewed these CosyVoice samples',
+            'assessment': {'source': 'Recorded timings and ASR; later user listening recorded separately',
                            'humanListeningByAgent': False}}
+    data['assessment']['userListeningFeedback'] = 'User found overall voice acceptable, but described the decimal as garbage and number reading as inconsistent. OmniVoice remains the user quality leader.'
+    chatter_path = ROOT / 'docs/research/2026-11-03-chatterbox-multilingual-v3.json'
+    if chatter_path.exists():
+        data['chatterboxComparison'] = {'path': chatter_path.relative_to(ROOT).as_posix(), 'sha256': sha(chatter_path),
+                                       'player': 'audio-examples/chatterbox-multilingual-v3/index.html'}
     data['nativeLocks'] = {name: {'sha256': sha(ROOT / name), 'directory': lock['directory'],
                                 'flavor': lock.get('flavor', 'vulkan'), 'files': len(lock['files'])}
                            for name, lock in native_locks.items()}
@@ -161,6 +166,9 @@ def main():
               'ранний сбой исходной CPU-ветки и намеренная остановка portable batch сохранены отдельно. '
               'Полная CPU-матрица/оптимальный CPU runtime не заявляются.', '',
               '## Проверки и ограничения', ''] + ['- ' + note for note in method]
+    lines += ['', '## Последующее прослушивание пользователя', '',
+              'Пользователь счёл общее звучание приемлемым, но дробь — неудачной («мусор»), числа — нестабильными. '
+              'Лидером качества остаётся OmniVoice. Это оценка пользователя, не человеческое прослушивание агентом.']
     lines += ['', f'Сохранность прежних файлов по SHA: {len(preserved["sha256"])}. Новых WAV: {len(rows)}, полных ASR-проверок: {2*len(rows)}.', '',
               '## Расшифровки', '', 'Исходные тексты сохранены в cases.json, исходный TXT побитово совпадает с запросом.']
     for row in rows:
@@ -205,6 +213,8 @@ def main():
             sections.append('<section id="' + case['id'] + '"><h2>' + titles[case['id']] + '</h2><p>' + html.escape(case['text']) + '</p><div class="grid">' + cards + '</div></section>')
     page = '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>CosyVoice3: сравнение речи</title><style>body{font:16px/1.5 system-ui;max-width:1180px;margin:32px auto;padding:0 24px;background:#f5f7f9;color:#24313d}section{background:white;padding:24px;border-radius:16px;margin:24px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}audio{width:100%}h3{font-size:17px}small{color:#56616c}.note{background:#fff0ca;padding:14px;border-radius:8px}details{margin-top:12px}</style>'
     page += '<h1>CosyVoice3 · локальные примеры</h1><p>Те же исходные русские фразы, числа и названия. Голос задан прежним синтетическим русским образцом Qwen Aiden, как у OmniVoice. Записи людей не используются. Числа заранее не развёрнуты.</p><p class="note">Расшифровки под спойлерами помогают проверить слова. Акцент, интонацию и чтение дроби оцените на слух. Время — до готовой реплики; потоковая выдача здесь не проверялась. Старые записи получены при другом фоне ноутбука.</p><p><a href="../omnivoice-cpu/index.html">Прежнее сравнение OmniVoice и Qwen</a> · <a href="../qwen3-tts-1.7b-20261103/index.html">Qwen1.7B</a></p>'
+    if chatter_path.exists():
+        page += '<p><a href="../chatterbox-multilingual-v3/index.html">Следующие примеры: Chatterbox Multilingual V3</a></p>'
     page += ''.join(sections) + '<script>document.querySelectorAll("audio").forEach(a=>a.addEventListener("play",()=>document.querySelectorAll("audio").forEach(b=>{if(a!==b)b.pause()})))</script></html>'
     (FOLDER / 'index.html').write_text(page, encoding='utf-8')
     (FOLDER / 'README.md').write_text('Откройте index.html: CosyVoice3 CPU/Vulkan и сохранённые Qwen/OmniVoice на тех же исходных текстах.\nОтчёт docs/research/2026-11-03-cosyvoice3-local.md.\n', encoding='utf-8')
