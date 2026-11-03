@@ -157,3 +157,39 @@ Runner проверяет старые SHA/исходные фразы и про
 при совпадении метаданных/хешей. Native — отдельный процесс на запрос,
 Python — resident worker; RTF исключает загрузку, wall-время сохранено отдельно.
 Старые записи не заменяются. Приложение не менялось; выбор TTS ещё открыт.
+
+## Qwen3-TTS1.7B: отдельная проверка качества
+
+По просьбе пользователя старшая CustomVoice проверяется раньше CosyVoice и других
+кандидатов. Пользователь после числовых/RTX проб предпочёл OmniVoice обеим
+реализациям0.6B. Эта серия проверяет, помогает ли размер1.7B на тех же текстах.
+
+Официальные веса закреплены в `model-1.7b-lock.json`, отдельная папка
+`.models/qwen3-tts-1.7b-customvoice`. Прежние0.6B/OmniVoice не заменяются.
+Пакеты прежние из `uv.lock`, отдельная установка библиотек не требуется.
+CPU FP32/SDPA, Aiden/Russian/8threads; те же defaults checkpoint,
+`max_new_tokens=1024`, без instruct/подготовки чисел. RTX/числа seed42 и43,
+компас/iPhone seed42: все6 попыток сохраняются. Сравнение двух seed не даёт
+статистически надёжной частоты ошибок.
+
+```powershell
+./ml/tts/.venv/Scripts/python.exe ml/tts/prepare_1_7b_comparison.py
+./ml/tts/.venv/Scripts/python.exe ml/tts/prepare.py --model-size 1.7b
+node ml/tts/benchmark_1_7b.cjs
+./.venv/Scripts/python.exe ml/tts/check_number_probes.py --output-dir audio-examples/qwen3-tts-1.7b-20261103 --sample-glob 'python-1.7b-*.json'
+./ml/tts/.venv/Scripts/python.exe ml/tts/summarize_1_7b.py
+./ml/tts/.venv/Scripts/python.exe ml/omnivoice-tts/summarize.py
+```
+
+ASR запускается после завершения всей TTS-серии. Runner использует существующий
+PythonTtsEngine с отдельным запуском worker и20-минутным timeout на запрос;
+worker принимает явный `--repository`1.7B, default остаётся0.6B. Приложение
+не переключается и не импортирует этот стенд. Контролируются EOS, WAV/SHA,
+модельный lock/точный текст. Существующие результаты не перезаписываются.
+
+Новые WAV/JSON/TXT/ASR: `audio-examples/qwen3-tts-1.7b-20261103`.
+Плеер там же `index.html`:1.7B рядом с прежними0.6B Python и OmniVoice.
+Общий OmniVoice-плеер также дополняется. Отчёт:
+`docs/research/2026-11-03-qwen-tts-1.7b.md`/`.json`.
+Native/GGUF/Vulkan1.7B здесь не измеряется; скорость CPU не выдаётся за предел
+возможной оптимизации. Исторические замеры0.6B/Omni записаны при другом фоне ПК.

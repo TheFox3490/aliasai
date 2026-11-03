@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "repository": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+  "voice": "aiden",
+  "language": "Russian",
+  "threads": 8,
+  "maxNewTokens": 1024,
+  "instruct": null,
+  "cases": [
+    {"id":"hardware","text":"Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.","seeds":[42,43],"source":"ml/tts/number-probes.json"},
+    {"id":"numbers","text":"В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.","seeds":[42,43],"source":"ml/tts/number-probes.json"},
+    {"id":"short","text":"Это компас? Он помогает определить стороны света.","seeds":[42],"source":"ml/tts/benchmark-cases.json"},
+    {"id":"iphone","text":"На iPhone можно открыть GitHub и посмотреть проект на TypeScript.","seeds":[42],"source":"ml/tts/benchmark-cases.json"}
+  ]
+}

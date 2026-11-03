@@ -1,4 +1,5 @@
 """Full-WAV GigaAM and independent Whisper checks after Qwen synthesis."""
+import argparse
 import hashlib
 import json
 import os
@@ -18,15 +19,27 @@ def sha(path):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output-dir', default=str(FOLDER.relative_to(ROOT)))
+    parser.add_argument('--sample-glob', default=None)
+    args = parser.parse_args()
+    folder = (ROOT / args.output_dir).resolve()
+    if not folder.is_relative_to(ROOT / 'audio-examples'):
+        parser.error('ASR experiment must stay inside audio-examples')
+    if args.sample_glob and ('/' in args.sample_glob or '\\' in args.sample_glob or '..' in args.sample_glob):
+        parser.error('Expected a filename glob only')
     import onnx_asr
     import onnxruntime as ort
     from faster_whisper import WhisperModel
     from faster_whisper.audio import decode_audio
-    rows = [json.loads((FOLDER / (engine + '-' + case + '.json')).read_text(encoding='utf-8'))
+    paths = sorted(folder.glob(args.sample_glob)) if args.sample_glob else [folder / (engine + '-' + case + '.json')
             for engine in ('vulkan-all', 'python') for case in ('hardware', 'numbers')]
+    if not paths:
+        raise ValueError('No completed synthesis records')
+    rows = [json.loads(path.read_text(encoding='utf-8')) for path in paths]
     for row in rows:
         assert row['valid'] and sha(ROOT / row['wav']['path']) == row['wav']['sha256']
-    destination = FOLDER / 'asr-results.json'
+    destination = folder / 'asr-results.json'
     report = json.loads(destination.read_text(encoding='utf-8')) if destination.exists() else {
         'note': 'Full WAV, no source-text hints. GigaAM CTC INT8 and Whisper small INT8 beam5. ASR does not judge accent, stress, timbre or naturalness.', 'gigaam': [], 'whisper': []}
     model_dir = ROOT / '.models/gigaam-v3-ctc-int8'

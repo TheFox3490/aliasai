@@ -28,9 +28,10 @@ def main():
     parser.add_argument("--model-dir", required=True, type=Path)
     parser.add_argument("--lock-file", required=True, type=Path)
     parser.add_argument("--output-dir", required=True, type=Path)
+    parser.add_argument("--repository", choices=(REPOSITORY, "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice"), default=REPOSITORY)
     args = parser.parse_args()
     manifest = json.loads(args.lock_file.read_text("utf-8"))
-    if manifest["repository"] != REPOSITORY:
+    if manifest["repository"] != args.repository:
         raise ValueError("Unexpected model repository")
     for name, expected in manifest["files"].items():
         relative = Path(name)
@@ -52,7 +53,7 @@ def main():
         import soundfile as sf
         from qwen_tts import Qwen3TTSModel
     torch.set_num_interop_threads(1)
-    environment = {"python": platform.python_version(), "platform": platform.platform(), "repository": REPOSITORY,
+    environment = {"python": platform.python_version(), "platform": platform.platform(), "repository": args.repository,
         "revision": manifest["revision"], "device": "cpu", "dtype": "float32", "attention": "sdpa",
         "runtimeLockSha256": hashlib.sha256((Path(__file__).parent / "uv.lock").read_bytes()).hexdigest(),
         "modelLockSha256": hashlib.sha256(args.lock_file.read_bytes()).hexdigest(),

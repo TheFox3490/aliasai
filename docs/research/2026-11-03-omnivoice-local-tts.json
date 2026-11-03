@@ -4475,6 +4475,18 @@
       }
     }
   },
+  "qwen17Comparison": {
+    "path": "docs/research/2026-11-03-qwen-tts-1.7b.json",
+    "sha256": "66393ab56bb55877e1683f214015944151e277fe4433566e5a34fc5ab4a364a9",
+    "sampleIds": [
+      "python-1.7b-hardware-s42",
+      "python-1.7b-hardware-s43",
+      "python-1.7b-numbers-s42",
+      "python-1.7b-numbers-s43",
+      "python-1.7b-short-s42",
+      "python-1.7b-iphone-s42"
+    ]
+  },
   "userListeningFeedback": "User listening: raw 8-step OmniVoice does not correctly read/inflect 3.14 either. Official number expansion additionally introduces a stumble and broken intonation. The earlier assistant interpretation of the raw fraction as acceptable was too strong.",
   "assessment": {
     "source": "Assistant analysis of recorded timings and ASR; not human listening",

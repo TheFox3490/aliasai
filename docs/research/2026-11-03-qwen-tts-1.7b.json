@@ -1,0 +1,1215 @@
+{
+  "date": "2026-11-03",
+  "modelLock": {
+    "repository": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+    "revision": "0c0e3051f131929182e2c023b9537f8b1c68adfe",
+    "files": {
+      "README.md": {
+        "bytes": 57846,
+        "sha256": "64f65e809b51cc0c35f393fbbfcc2d735c0cb3fdbbc6f3fdc4a5e6ce55e9d088"
+      },
+      "config.json": {
+        "bytes": 4908,
+        "sha256": "17a07f527a1c25ea30b4e023a184482a23d3e279d697b1dc81b1bde498d29cf9"
+      },
+      "generation_config.json": {
+        "bytes": 245,
+        "sha256": "f1b90b4513f3b34c62851049e2492d7b4c5940daf1276f89c82b8ef04127f3aa"
+      },
+      "merges.txt": {
+        "bytes": 1671839,
+        "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+      },
+      "model.safetensors": {
+        "bytes": 3833402552,
+        "sha256": "38b1d5971bdbd982b561cccec982669a53b0537c3cf5e9bd4778ed07bb2f5137"
+      },
+      "preprocessor_config.json": {
+        "bytes": 127,
+        "sha256": "efdde1022ea9d76928bf7a9cd53139138f5ba2e466e837f08f6105ab1af1c119"
+      },
+      "tokenizer_config.json": {
+        "bytes": 7344,
+        "sha256": "dc3c31c3bdaedd5016382bb3cbe07323026775ad51f5a4fb564505992ae4a670"
+      },
+      "vocab.json": {
+        "bytes": 2776833,
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      },
+      "speech_tokenizer/config.json": {
+        "bytes": 2336,
+        "sha256": "ee65bb901c876664ab8707c487157aa1a6ee57c65969b28fb5ec9dc211e68167"
+      },
+      "speech_tokenizer/configuration.json": {
+        "bytes": 76,
+        "sha256": "6bc26d64eb5024b4d1dab5a52371958b429256d6c9d59787f1f5294a54e0cebd"
+      },
+      "speech_tokenizer/model.safetensors": {
+        "bytes": 682293092,
+        "sha256": "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258"
+      },
+      "speech_tokenizer/preprocessor_config.json": {
+        "bytes": 234,
+        "sha256": "fcb3805e597e786d4067706e602f6688524640f8d3396790e2e09b5942fcbdfb"
+      }
+    }
+  },
+  "config": {
+    "version": 1,
+    "repository": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+    "voice": "aiden",
+    "language": "Russian",
+    "threads": 8,
+    "maxNewTokens": 1024,
+    "instruct": null,
+    "cases": [
+      {
+        "id": "hardware",
+        "text": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+        "seeds": [
+          42,
+          43
+        ],
+        "source": "ml/tts/number-probes.json"
+      },
+      {
+        "id": "numbers",
+        "text": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+        "seeds": [
+          42,
+          43
+        ],
+        "source": "ml/tts/number-probes.json"
+      },
+      {
+        "id": "short",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "seeds": [
+          42
+        ],
+        "source": "ml/tts/benchmark-cases.json"
+      },
+      {
+        "id": "iphone",
+        "text": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+        "seeds": [
+          42
+        ],
+        "source": "ml/tts/benchmark-cases.json"
+      }
+    ]
+  },
+  "configSha256": "0571b820e348120ad3cd52c430bdd5d94956d19f8b2b1aab410574061eddf7c3",
+  "results": [
+    {
+      "id": "python-1.7b-hardware-s42",
+      "engine": "python-1.7b",
+      "case": "hardware",
+      "text": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+      "voice": "aiden",
+      "seed": 42,
+      "synthesisSeconds": 128.2707082000561,
+      "durationSeconds": 9.52,
+      "realTimeFactor": 13.473813886560515,
+      "wav": {
+        "path": "audio-examples/qwen3-tts-1.7b-20261103/python-1.7b-hardware-s42.wav",
+        "sha256": "e422f64a53c525d9ba9b9b9f9cffe610ae5a67c9d9746b9df0f5aedf7a2dd2de",
+        "durationSeconds": 9.52
+      },
+      "sourceMetadata": {
+        "id": "python-1.7b-hardware-s42",
+        "engine": "python-1.7b",
+        "case": {
+          "id": "hardware",
+          "text": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+          "seeds": [
+            42,
+            43
+          ],
+          "source": "ml/tts/number-probes.json"
+        },
+        "text": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+        "seed": 42,
+        "voice": "aiden",
+        "valid": true,
+        "requestId": "python-1.7b-hardware-s42",
+        "audioPath": "D:\\Projects\\aliasai\\audio-examples\\qwen3-tts-1.7b-20261103\\python-1.7b-hardware-s42.wav",
+        "sha256": "e422f64a53c525d9ba9b9b9f9cffe610ae5a67c9d9746b9df0f5aedf7a2dd2de",
+        "sampleRate": 24000,
+        "durationSeconds": 9.52,
+        "coldModel": true,
+        "environment": {
+          "python": "3.12.12",
+          "platform": "Windows-11-10.0.26200-SP0",
+          "repository": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+          "revision": "0c0e3051f131929182e2c023b9537f8b1c68adfe",
+          "device": "cpu",
+          "dtype": "float32",
+          "attention": "sdpa",
+          "runtimeLockSha256": "01fc8637908c162116d75052dee3799cc7fffbb904a2ae9200355f216734ddf3",
+          "modelLockSha256": "67a811cf3d94c25e2702ba9cad660b82f4c7f929fe9f23eb95f16ae40baea5b5",
+          "packages": {
+            "qwen-tts": "0.1.1",
+            "torch": "2.10.0+cpu",
+            "torchaudio": "2.10.0+cpu",
+            "transformers": "4.57.3",
+            "numpy": "2.5.4",
+            "soundfile": "0.14.0"
+          },
+          "voice": "aiden",
+          "language": "Russian",
+          "threads": 8,
+          "seed": 42,
+          "nonStreamingMode": true,
+          "maxNewTokens": 1024,
+          "generationDefaults": {
+            "do_sample": true,
+            "repetition_penalty": 1.05,
+            "temperature": 0.9,
+            "top_p": 1,
+            "top_k": 50,
+            "subtalker_dosample": true,
+            "subtalker_temperature": 0.9,
+            "subtalker_top_p": 1,
+            "subtalker_top_k": 50,
+            "max_new_tokens": 8192
+          },
+          "generatedTokens": 120,
+          "finishReason": "eos",
+          "memoryMiB": {
+            "workingSet": 9010.6484375,
+            "peakWorkingSet": 11402.953125
+          }
+        },
+        "timing": {
+          "readyMs": 23451.4049,
+          "modelLoadMs": 6527.7467999840155,
+          "synthesisMs": 128270.7082000561,
+          "saveMs": 9.513300028629601,
+          "totalMs": 158316.4377,
+          "realTimeFactor": 13.473813886560515
+        },
+        "wav": {
+          "path": "audio-examples/qwen3-tts-1.7b-20261103/python-1.7b-hardware-s42.wav",
+          "sha256": "e422f64a53c525d9ba9b9b9f9cffe610ae5a67c9d9746b9df0f5aedf7a2dd2de",
+          "durationSeconds": 9.52
+        },
+        "textUtf8Sha256": "519d2db3399d538de025e4540ec97a0c0eb977848f34ebcf268a2d1b662b3671",
+        "configSha256": "0571b820e348120ad3cd52c430bdd5d94956d19f8b2b1aab410574061eddf7c3",
+        "scriptSha256": "99c2d8989443dad8dbd78358921850894866edbdb546e6d648bce0d6f5287e15",
+        "workerSha256": "98f41b2db593a5db15dc23c472f0b25757f129cfb44b39c437cea360310c82dd",
+        "caveat": "Official CPU FP32/SDPA; resident worker; default checkpoint sampling; no instruct or input normalization. Model load/first readiness separate from synthesis. No streaming TTFA measurement."
+      }
+    },
+    {
+      "id": "python-1.7b-hardware-s43",
+      "engine": "python-1.7b",
+      "case": "hardware",
+      "text": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+      "voice": "aiden",
+      "seed": 43,
+      "synthesisSeconds": 75.79298960010055,
+      "durationSeconds": 6.72,
+      "realTimeFactor": 11.278718690491154,
+      "wav": {
+        "path": "audio-examples/qwen3-tts-1.7b-20261103/python-1.7b-hardware-s43.wav",
+        "sha256": "ce0cee000a6ea666fe21541aadff70d9a9b2892da6d6be3c5cf3820af8787690",
+        "durationSeconds": 6.72
+      },
+      "sourceMetadata": {
+        "id": "python-1.7b-hardware-s43",
+        "engine": "python-1.7b",
+        "case": {
+          "id": "hardware",
+          "text": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+          "seeds": [
+            42,
+            43
+          ],
+          "source": "ml/tts/number-probes.json"
+        },
+        "text": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+        "seed": 43,
+        "voice": "aiden",
+        "valid": true,
+        "requestId": "python-1.7b-hardware-s43",
+        "audioPath": "D:\\Projects\\aliasai\\audio-examples\\qwen3-tts-1.7b-20261103\\python-1.7b-hardware-s43.wav",
+        "sha256": "ce0cee000a6ea666fe21541aadff70d9a9b2892da6d6be3c5cf3820af8787690",
+        "sampleRate": 24000,
+        "durationSeconds": 6.72,
+        "coldModel": false,
+        "environment": {
+          "python": "3.12.12",
+          "platform": "Windows-11-10.0.26200-SP0",
+          "repository": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+          "revision": "0c0e3051f131929182e2c023b9537f8b1c68adfe",
+          "device": "cpu",
+          "dtype": "float32",
+          "attention": "sdpa",
+          "runtimeLockSha256": "01fc8637908c162116d75052dee3799cc7fffbb904a2ae9200355f216734ddf3",
+          "modelLockSha256": "67a811cf3d94c25e2702ba9cad660b82f4c7f929fe9f23eb95f16ae40baea5b5",
+          "packages": {
+            "qwen-tts": "0.1.1",
+            "torch": "2.10.0+cpu",
+            "torchaudio": "2.10.0+cpu",
+            "transformers": "4.57.3",
+            "numpy": "2.5.4",
+            "soundfile": "0.14.0"
+          },
+          "voice": "aiden",
+          "language": "Russian",
+          "threads": 8,
+          "seed": 43,
+          "nonStreamingMode": true,
+          "maxNewTokens": 1024,
+          "generationDefaults": {
+            "do_sample": true,
+            "repetition_penalty": 1.05,
+            "temperature": 0.9,
+            "top_p": 1,
+            "top_k": 50,
+            "subtalker_dosample": true,
+            "subtalker_temperature": 0.9,
+            "subtalker_top_p": 1,
+            "subtalker_top_k": 50,
+            "max_new_tokens": 8192
+          },
+          "generatedTokens": 85,
+          "finishReason": "eos",
+          "memoryMiB": {
+            "workingSet": 9063.93359375,
+            "peakWorkingSet": 11402.953125
+          }
+        },
+        "timing": {
+          "readyMs": 0.2761999999929685,
+          "modelLoadMs": 0,
+          "synthesisMs": 75792.98960010055,
+          "saveMs": 5.674400017596781,
+          "totalMs": 75811.61129999999,
+          "realTimeFactor": 11.278718690491154
+        },
+        "wav": {
+          "path": "audio-examples/qwen3-tts-1.7b-20261103/python-1.7b-hardware-s43.wav",
+          "sha256": "ce0cee000a6ea666fe21541aadff70d9a9b2892da6d6be3c5cf3820af8787690",
+          "durationSeconds": 6.72
+        },
+        "textUtf8Sha256": "519d2db3399d538de025e4540ec97a0c0eb977848f34ebcf268a2d1b662b3671",
+        "configSha256": "0571b820e348120ad3cd52c430bdd5d94956d19f8b2b1aab410574061eddf7c3",
+        "scriptSha256": "99c2d8989443dad8dbd78358921850894866edbdb546e6d648bce0d6f5287e15",
+        "workerSha256": "98f41b2db593a5db15dc23c472f0b25757f129cfb44b39c437cea360310c82dd",
+        "caveat": "Official CPU FP32/SDPA; resident worker; default checkpoint sampling; no instruct or input normalization. Model load/first readiness separate from synthesis. No streaming TTFA measurement."
+      }
+    },
+    {
+      "id": "python-1.7b-numbers-s42",
+      "engine": "python-1.7b",
+      "case": "numbers",
+      "text": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+      "voice": "aiden",
+      "seed": 42,
+      "synthesisSeconds": 91.42227089998778,
+      "durationSeconds": 10.64,
+      "realTimeFactor": 8.592318693607874,
+      "wav": {
+        "path": "audio-examples/qwen3-tts-1.7b-20261103/python-1.7b-numbers-s42.wav",
+        "sha256": "d463d55f936666bb04742f2612962c1ab0d38e9bae2bb5dad18ff2dda70423f9",
+        "durationSeconds": 10.64
+      },
+      "sourceMetadata": {
+        "id": "python-1.7b-numbers-s42",
+        "engine": "python-1.7b",
+        "case": {
+          "id": "numbers",
+          "text": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+          "seeds": [
+            42,
+            43
+          ],
+          "source": "ml/tts/number-probes.json"
+        },
+        "text": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+        "seed": 42,
+        "voice": "aiden",
+        "valid": true,
+        "requestId": "python-1.7b-numbers-s42",
+        "audioPath": "D:\\Projects\\aliasai\\audio-examples\\qwen3-tts-1.7b-20261103\\python-1.7b-numbers-s42.wav",
+        "sha256": "d463d55f936666bb04742f2612962c1ab0d38e9bae2bb5dad18ff2dda70423f9",
+        "sampleRate": 24000,
+        "durationSeconds": 10.64,
+        "coldModel": false,
+        "environment": {
+          "python": "3.12.12",
+          "platform": "Windows-11-10.0.26200-SP0",
+          "repository": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+          "revision": "0c0e3051f131929182e2c023b9537f8b1c68adfe",
+          "device": "cpu",
+          "dtype": "float32",
+          "attention": "sdpa",
+          "runtimeLockSha256": "01fc8637908c162116d75052dee3799cc7fffbb904a2ae9200355f216734ddf3",
+          "modelLockSha256": "67a811cf3d94c25e2702ba9cad660b82f4c7f929fe9f23eb95f16ae40baea5b5",
+          "packages": {
+            "qwen-tts": "0.1.1",
+            "torch": "2.10.0+cpu",
+            "torchaudio": "2.10.0+cpu",
+            "transformers": "4.57.3",
+            "numpy": "2.5.4",
+            "soundfile": "0.14.0"
+          },
+          "voice": "aiden",
+          "language": "Russian",
+          "threads": 8,
+          "seed": 42,
+          "nonStreamingMode": true,
+          "maxNewTokens": 1024,
+          "generationDefaults": {
+            "do_sample": true,
+            "repetition_penalty": 1.05,
+            "temperature": 0.9,
+            "top_p": 1,
+            "top_k": 50,
+            "subtalker_dosample": true,
+            "subtalker_temperature": 0.9,
+            "subtalker_top_p": 1,
+            "subtalker_top_k": 50,
+            "max_new_tokens": 8192
+          },
+          "generatedTokens": 134,
+          "finishReason": "eos",
+          "memoryMiB": {
+            "workingSet": 9240.86328125,
+            "peakWorkingSet": 11402.953125
+          }
+        },
+        "timing": {
+          "readyMs": 0.18679999999585561,
+          "modelLoadMs": 0,
+          "synthesisMs": 91422.27089998778,
+          "saveMs": 8.101899991743267,
+          "totalMs": 91442.3163,
+          "realTimeFactor": 8.592318693607874
+        },
+        "wav": {
+          "path": "audio-examples/qwen3-tts-1.7b-20261103/python-1.7b-numbers-s42.wav",
+          "sha256": "d463d55f936666bb04742f2612962c1ab0d38e9bae2bb5dad18ff2dda70423f9",
+          "durationSeconds": 10.64
+        },
+        "textUtf8Sha256": "a1742af725f3ca50d87630b83192e0b9f8e1f9a21659a636566802a6f89cf703",
+        "configSha256": "0571b820e348120ad3cd52c430bdd5d94956d19f8b2b1aab410574061eddf7c3",
+        "scriptSha256": "99c2d8989443dad8dbd78358921850894866edbdb546e6d648bce0d6f5287e15",
+        "workerSha256": "98f41b2db593a5db15dc23c472f0b25757f129cfb44b39c437cea360310c82dd",
+        "caveat": "Official CPU FP32/SDPA; resident worker; default checkpoint sampling; no instruct or input normalization. Model load/first readiness separate from synthesis. No streaming TTFA measurement."
+      }
+    },
+    {
+      "id": "python-1.7b-numbers-s43",
+      "engine": "python-1.7b",
+      "case": "numbers",
+      "text": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+      "voice": "aiden",
+      "seed": 43,
+      "synthesisSeconds": 96.75432379997801,
+      "durationSeconds": 11.52,
+      "realTimeFactor": 8.398812829859203,
+      "wav": {
+        "path": "audio-examples/qwen3-tts-1.7b-20261103/python-1.7b-numbers-s43.wav",
+        "sha256": "05caf9a93e23ab0ba11585ba722857e1354f157c5794e4f4d87b3812c72da6b6",
+        "durationSeconds": 11.52
+      },
+      "sourceMetadata": {
+        "id": "python-1.7b-numbers-s43",
+        "engine": "python-1.7b",
+        "case": {
+          "id": "numbers",
+          "text": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+          "seeds": [
+            42,
+            43
+          ],
+          "source": "ml/tts/number-probes.json"
+        },
+        "text": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+        "seed": 43,
+        "voice": "aiden",
+        "valid": true,
+        "requestId": "python-1.7b-numbers-s43",
+        "audioPath": "D:\\Projects\\aliasai\\audio-examples\\qwen3-tts-1.7b-20261103\\python-1.7b-numbers-s43.wav",
+        "sha256": "05caf9a93e23ab0ba11585ba722857e1354f157c5794e4f4d87b3812c72da6b6",
+        "sampleRate": 24000,
+        "durationSeconds": 11.52,
+        "coldModel": false,
+        "environment": {
+          "python": "3.12.12",
+          "platform": "Windows-11-10.0.26200-SP0",
+          "repository": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+          "revision": "0c0e3051f131929182e2c023b9537f8b1c68adfe",
+          "device": "cpu",
+          "dtype": "float32",
+          "attention": "sdpa",
+          "runtimeLockSha256": "01fc8637908c162116d75052dee3799cc7fffbb904a2ae9200355f216734ddf3",
+          "modelLockSha256": "67a811cf3d94c25e2702ba9cad660b82f4c7f929fe9f23eb95f16ae40baea5b5",
+          "packages": {
+            "qwen-tts": "0.1.1",
+            "torch": "2.10.0+cpu",
+            "torchaudio": "2.10.0+cpu",
+            "transformers": "4.57.3",
+            "numpy": "2.5.4",
+            "soundfile": "0.14.0"
+          },
+          "voice": "aiden",
+          "language": "Russian",
+          "threads": 8,
+          "seed": 43,
+          "nonStreamingMode": true,
+          "maxNewTokens": 1024,
+          "generationDefaults": {
+            "do_sample": true,
+            "repetition_penalty": 1.05,
+            "temperature": 0.9,
+            "top_p": 1,
+            "top_k": 50,
+            "subtalker_dosample": true,
+            "subtalker_temperature": 0.9,
+            "subtalker_top_p": 1,
+            "subtalker_top_k": 50,
+            "max_new_tokens": 8192
+          },
+          "generatedTokens": 145,
+          "finishReason": "eos",
+          "memoryMiB": {
+            "workingSet": 9329.49609375,
+            "peakWorkingSet": 11402.953125
+          }
+        },
+        "timing": {
+          "readyMs": 0.16320000000996515,
+          "modelLoadMs": 0,
+          "synthesisMs": 96754.32379997801,
+          "saveMs": 7.575700059533119,
+          "totalMs": 96773.70730000001,
+          "realTimeFactor": 8.398812829859203
+        },
+        "wav": {
+          "path": "audio-examples/qwen3-tts-1.7b-20261103/python-1.7b-numbers-s43.wav",
+          "sha256": "05caf9a93e23ab0ba11585ba722857e1354f157c5794e4f4d87b3812c72da6b6",
+          "durationSeconds": 11.52
+        },
+        "textUtf8Sha256": "a1742af725f3ca50d87630b83192e0b9f8e1f9a21659a636566802a6f89cf703",
+        "configSha256": "0571b820e348120ad3cd52c430bdd5d94956d19f8b2b1aab410574061eddf7c3",
+        "scriptSha256": "99c2d8989443dad8dbd78358921850894866edbdb546e6d648bce0d6f5287e15",
+        "workerSha256": "98f41b2db593a5db15dc23c472f0b25757f129cfb44b39c437cea360310c82dd",
+        "caveat": "Official CPU FP32/SDPA; resident worker; default checkpoint sampling; no instruct or input normalization. Model load/first readiness separate from synthesis. No streaming TTFA measurement."
+      }
+    },
+    {
+      "id": "python-1.7b-short-s42",
+      "engine": "python-1.7b",
+      "case": "short",
+      "text": "Это компас? Он помогает определить стороны света.",
+      "voice": "aiden",
+      "seed": 42,
+      "synthesisSeconds": 29.706896199961193,
+      "durationSeconds": 3.52,
+      "realTimeFactor": 8.439459147716248,
+      "wav": {
+        "path": "audio-examples/qwen3-tts-1.7b-20261103/python-1.7b-short-s42.wav",
+        "sha256": "f9f296dbae57254eeff8b3792bc8f5557bfbc78772208fecc5079bfd113c0537",
+        "durationSeconds": 3.52
+      },
+      "sourceMetadata": {
+        "id": "python-1.7b-short-s42",
+        "engine": "python-1.7b",
+        "case": {
+          "id": "short",
+          "text": "Это компас? Он помогает определить стороны света.",
+          "seeds": [
+            42
+          ],
+          "source": "ml/tts/benchmark-cases.json"
+        },
+        "text": "Это компас? Он помогает определить стороны света.",
+        "seed": 42,
+        "voice": "aiden",
+        "valid": true,
+        "requestId": "python-1.7b-short-s42",
+        "audioPath": "D:\\Projects\\aliasai\\audio-examples\\qwen3-tts-1.7b-20261103\\python-1.7b-short-s42.wav",
+        "sha256": "f9f296dbae57254eeff8b3792bc8f5557bfbc78772208fecc5079bfd113c0537",
+        "sampleRate": 24000,
+        "durationSeconds": 3.52,
+        "coldModel": false,
+        "environment": {
+          "python": "3.12.12",
+          "platform": "Windows-11-10.0.26200-SP0",
+          "repository": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+          "revision": "0c0e3051f131929182e2c023b9537f8b1c68adfe",
+          "device": "cpu",
+          "dtype": "float32",
+          "attention": "sdpa",
+          "runtimeLockSha256": "01fc8637908c162116d75052dee3799cc7fffbb904a2ae9200355f216734ddf3",
+          "modelLockSha256": "67a811cf3d94c25e2702ba9cad660b82f4c7f929fe9f23eb95f16ae40baea5b5",
+          "packages": {
+            "qwen-tts": "0.1.1",
+            "torch": "2.10.0+cpu",
+            "torchaudio": "2.10.0+cpu",
+            "transformers": "4.57.3",
+            "numpy": "2.5.4",
+            "soundfile": "0.14.0"
+          },
+          "voice": "aiden",
+          "language": "Russian",
+          "threads": 8,
+          "seed": 42,
+          "nonStreamingMode": true,
+          "maxNewTokens": 1024,
+          "generationDefaults": {
+            "do_sample": true,
+            "repetition_penalty": 1.05,
+            "temperature": 0.9,
+            "top_p": 1,
+            "top_k": 50,
+            "subtalker_dosample": true,
+            "subtalker_temperature": 0.9,
+            "subtalker_top_p": 1,
+            "subtalker_top_k": 50,
+            "max_new_tokens": 8192
+          },
+          "generatedTokens": 45,
+          "finishReason": "eos",
+          "memoryMiB": {
+            "workingSet": 9370.125,
+            "peakWorkingSet": 11402.953125
+          }
+        },
+        "timing": {
+          "readyMs": 0.22029999998630956,
+          "modelLoadMs": 0,
+          "synthesisMs": 29706.896199961193,
+          "saveMs": 6.3605000032112,
+          "totalMs": 29734.179200000013,
+          "realTimeFactor": 8.439459147716248
+        },
+        "wav": {
+          "path": "audio-examples/qwen3-tts-1.7b-20261103/python-1.7b-short-s42.wav",
+          "sha256": "f9f296dbae57254eeff8b3792bc8f5557bfbc78772208fecc5079bfd113c0537",
+          "durationSeconds": 3.52
+        },
+        "textUtf8Sha256": "a89ea920024ff02d392d47dc82d5dd1cdfce8cea8736ff3408acff96fe90370d",
+        "configSha256": "0571b820e348120ad3cd52c430bdd5d94956d19f8b2b1aab410574061eddf7c3",
+        "scriptSha256": "99c2d8989443dad8dbd78358921850894866edbdb546e6d648bce0d6f5287e15",
+        "workerSha256": "98f41b2db593a5db15dc23c472f0b25757f129cfb44b39c437cea360310c82dd",
+        "caveat": "Official CPU FP32/SDPA; resident worker; default checkpoint sampling; no instruct or input normalization. Model load/first readiness separate from synthesis. No streaming TTFA measurement."
+      }
+    },
+    {
+      "id": "python-1.7b-iphone-s42",
+      "engine": "python-1.7b",
+      "case": "iphone",
+      "text": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+      "voice": "aiden",
+      "seed": 42,
+      "synthesisSeconds": 41.86441969999578,
+      "durationSeconds": 4.88,
+      "realTimeFactor": 8.57877452868766,
+      "wav": {
+        "path": "audio-examples/qwen3-tts-1.7b-20261103/python-1.7b-iphone-s42.wav",
+        "sha256": "fef8008ce937e79ea066a602b23d0fd52dc5bafa13a601dce4b2f90adb104627",
+        "durationSeconds": 4.88
+      },
+      "sourceMetadata": {
+        "id": "python-1.7b-iphone-s42",
+        "engine": "python-1.7b",
+        "case": {
+          "id": "iphone",
+          "text": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+          "seeds": [
+            42
+          ],
+          "source": "ml/tts/benchmark-cases.json"
+        },
+        "text": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+        "seed": 42,
+        "voice": "aiden",
+        "valid": true,
+        "requestId": "python-1.7b-iphone-s42",
+        "audioPath": "D:\\Projects\\aliasai\\audio-examples\\qwen3-tts-1.7b-20261103\\python-1.7b-iphone-s42.wav",
+        "sha256": "fef8008ce937e79ea066a602b23d0fd52dc5bafa13a601dce4b2f90adb104627",
+        "sampleRate": 24000,
+        "durationSeconds": 4.88,
+        "coldModel": false,
+        "environment": {
+          "python": "3.12.12",
+          "platform": "Windows-11-10.0.26200-SP0",
+          "repository": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+          "revision": "0c0e3051f131929182e2c023b9537f8b1c68adfe",
+          "device": "cpu",
+          "dtype": "float32",
+          "attention": "sdpa",
+          "runtimeLockSha256": "01fc8637908c162116d75052dee3799cc7fffbb904a2ae9200355f216734ddf3",
+          "modelLockSha256": "67a811cf3d94c25e2702ba9cad660b82f4c7f929fe9f23eb95f16ae40baea5b5",
+          "packages": {
+            "qwen-tts": "0.1.1",
+            "torch": "2.10.0+cpu",
+            "torchaudio": "2.10.0+cpu",
+            "transformers": "4.57.3",
+            "numpy": "2.5.4",
+            "soundfile": "0.14.0"
+          },
+          "voice": "aiden",
+          "language": "Russian",
+          "threads": 8,
+          "seed": 42,
+          "nonStreamingMode": true,
+          "maxNewTokens": 1024,
+          "generationDefaults": {
+            "do_sample": true,
+            "repetition_penalty": 1.05,
+            "temperature": 0.9,
+            "top_p": 1,
+            "top_k": 50,
+            "subtalker_dosample": true,
+            "subtalker_temperature": 0.9,
+            "subtalker_top_p": 1,
+            "subtalker_top_k": 50,
+            "max_new_tokens": 8192
+          },
+          "generatedTokens": 62,
+          "finishReason": "eos",
+          "memoryMiB": {
+            "workingSet": 9367.03515625,
+            "peakWorkingSet": 11402.953125
+          }
+        },
+        "timing": {
+          "readyMs": 0.24520000000484288,
+          "modelLoadMs": 0,
+          "synthesisMs": 41864.41969999578,
+          "saveMs": 6.4755999483168125,
+          "totalMs": 41881.43689999997,
+          "realTimeFactor": 8.57877452868766
+        },
+        "wav": {
+          "path": "audio-examples/qwen3-tts-1.7b-20261103/python-1.7b-iphone-s42.wav",
+          "sha256": "fef8008ce937e79ea066a602b23d0fd52dc5bafa13a601dce4b2f90adb104627",
+          "durationSeconds": 4.88
+        },
+        "textUtf8Sha256": "76736412e0f6888d02832d8063b2703eb6ce11e3e9e3e6f8e5780e7779becb8f",
+        "configSha256": "0571b820e348120ad3cd52c430bdd5d94956d19f8b2b1aab410574061eddf7c3",
+        "scriptSha256": "99c2d8989443dad8dbd78358921850894866edbdb546e6d648bce0d6f5287e15",
+        "workerSha256": "98f41b2db593a5db15dc23c472f0b25757f129cfb44b39c437cea360310c82dd",
+        "caveat": "Official CPU FP32/SDPA; resident worker; default checkpoint sampling; no instruct or input normalization. Model load/first readiness separate from synthesis. No streaming TTFA measurement."
+      }
+    }
+  ],
+  "asr": {
+    "note": "Full WAV, no source-text hints. GigaAM CTC INT8 and Whisper small INT8 beam5. ASR does not judge accent, stress, timbre or naturalness.",
+    "gigaam": [
+      {
+        "id": "python-1.7b-hardware-s42",
+        "sha256": "e422f64a53c525d9ba9b9b9f9cffe610ae5a67c9d9746b9df0f5aedf7a2dd2de",
+        "sourceText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+        "recognizedText": "это артиикс триста семьдесят а не артикс четыреста семьдесят на ней восемь гб памяти",
+        "elapsedSeconds": 0.5617863000370562
+      },
+      {
+        "id": "python-1.7b-hardware-s43",
+        "sha256": "ce0cee000a6ea666fe21541aadff70d9a9b2892da6d6be3c5cf3820af8787690",
+        "sourceText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+        "recognizedText": "это артиэкси тридцать семьдесят а не эртииксицура семьдесят на ней восемь гб памяти",
+        "elapsedSeconds": 0.4049311000853777
+      },
+      {
+        "id": "python-1.7b-iphone-s42",
+        "sha256": "fef8008ce937e79ea066a602b23d0fd52dc5bafa13a601dce4b2f90adb104627",
+        "sourceText": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+        "recognizedText": "на айпон можно открыть гидхаб и посмотреть проект на тайпскрип",
+        "elapsedSeconds": 0.30868479993660003
+      },
+      {
+        "id": "python-1.7b-numbers-s42",
+        "sha256": "d463d55f936666bb04742f2612962c1ab0d38e9bae2bb5dad18ff2dda70423f9",
+        "sourceText": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+        "recognizedText": "в две тысячи двадцать шесть году мы записали двенадцать реплик точность выросла на двадцать пять процентов а среднее время ответа составило триста четырнадцать секунды",
+        "elapsedSeconds": 0.6288753000553697
+      },
+      {
+        "id": "python-1.7b-numbers-s43",
+        "sha256": "05caf9a93e23ab0ba11585ba722857e1354f157c5794e4f4d87b3812c72da6b6",
+        "sourceText": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+        "recognizedText": "в две тысячи двадцать шесть году мы записали двенадцать реплик точность выросла на двадцать пять процентов а среднее время ответа составило три четырнадцать секунды",
+        "elapsedSeconds": 0.6883216999704018
+      },
+      {
+        "id": "python-1.7b-short-s42",
+        "sha256": "f9f296dbae57254eeff8b3792bc8f5557bfbc78772208fecc5079bfd113c0537",
+        "sourceText": "Это компас? Он помогает определить стороны света.",
+        "recognizedText": "это компас он помогает определить стороны света",
+        "elapsedSeconds": 0.2501373999984935
+      }
+    ],
+    "whisper": [
+      {
+        "id": "python-1.7b-hardware-s42",
+        "sha256": "e422f64a53c525d9ba9b9b9f9cffe610ae5a67c9d9746b9df0f5aedf7a2dd2de",
+        "sourceText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+        "recognizedText": "Это RTX 370, а не RTX 470, на ней 8 ГБ памяти.",
+        "elapsedSeconds": 3.3410993000725284
+      },
+      {
+        "id": "python-1.7b-hardware-s43",
+        "sha256": "ce0cee000a6ea666fe21541aadff70d9a9b2892da6d6be3c5cf3820af8787690",
+        "sourceText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+        "recognizedText": "Это RTX 3070, а не RTX 4070, на ней 8 ГБ памяти.",
+        "elapsedSeconds": 3.778642200049944
+      },
+      {
+        "id": "python-1.7b-iphone-s42",
+        "sha256": "fef8008ce937e79ea066a602b23d0fd52dc5bafa13a601dce4b2f90adb104627",
+        "sourceText": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+        "recognizedText": "На iphone можно открыть github и посмотреть проект на TypeScript.",
+        "elapsedSeconds": 4.00790510000661
+      },
+      {
+        "id": "python-1.7b-numbers-s42",
+        "sha256": "d463d55f936666bb04742f2612962c1ab0d38e9bae2bb5dad18ff2dda70423f9",
+        "sourceText": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+        "recognizedText": "В 2026 году мы записали 12 реплик, точность выросла на 25%, а среднее время ответа составила 314 секунды.",
+        "elapsedSeconds": 4.435236699995585
+      },
+      {
+        "id": "python-1.7b-numbers-s43",
+        "sha256": "05caf9a93e23ab0ba11585ba722857e1354f157c5794e4f4d87b3812c72da6b6",
+        "sourceText": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+        "recognizedText": "В 2026 году мы записали 12 реплиг, точность выросла на 25%, а среднее время ответа составила 3-14 секунды.",
+        "elapsedSeconds": 4.712964599952102
+      },
+      {
+        "id": "python-1.7b-short-s42",
+        "sha256": "f9f296dbae57254eeff8b3792bc8f5557bfbc78772208fecc5079bfd113c0537",
+        "sourceText": "Это компас? Он помогает определить стороны света.",
+        "recognizedText": "Это компас? Он помогает определить стороны света.",
+        "elapsedSeconds": 3.9255101000890136
+      }
+    ],
+    "modelLockSha256": {
+      "gigaam": "1141ecf0263929227bc180c08f1ab9b15c8fd6f5326469317695d7e176a58be1",
+      "whisper": "8589cf2fa17b8aedbd66f971fb3137c70e4c176aa46d3c644c38ba492032fac7"
+    },
+    "options": {
+      "gigaam": {
+        "threads": 8,
+        "vad": false,
+        "hotwords": null
+      },
+      "whisper": {
+        "language": "ru",
+        "beam_size": 5,
+        "best_of": 5,
+        "temperature": 0.0,
+        "condition_on_previous_text": false,
+        "vad_filter": false,
+        "initial_prompt": null,
+        "prefix": null,
+        "hotwords": null
+      }
+    }
+  },
+  "methodology": "Official 1.7B CustomVoice, same installed qwen-tts0.1.1/PyTorch2.10CPU environment as 0.6B. CPU FP32/SDPA, Aiden/Russian/eight threads, default checkpoint sampling, max_new_tokens1024, no instruct/normalization. Hardware/numbers seeds42 and43; short/iPhone seed42. Every completed attempt is retained. Same seed does not imply identical samples across model sizes. Synthesis includes generation and decoding, excludes model loading. Cold/warm total saved separately; no streaming TTFA. Historical baselines were recorded at other times; desktop load/power/temperature were not controlled, so ratios are descriptive, not guaranteed speed differences. GigaAM/Whisper run only after all TTS. ASR diagnoses words, not accent/intonation/fractional grammar. User previously preferred Omni over both 0.6B paths on RTX and numbers. No 1.7B C++/GGUF/Vulkan measurement or app integration in this experiment.",
+  "previousFilesVerified": 980,
+  "python06References": [
+    {
+      "id": "python-short",
+      "engine": "python",
+      "case": "short",
+      "text": "Это компас? Он помогает определить стороны света.",
+      "durationSeconds": 4.08,
+      "synthesisSeconds": 41.9651136000175,
+      "wallSeconds": 91.955765,
+      "realTimeFactor": 10.28556705882782,
+      "peakHostWorkingSetBytes": 5889437696.0,
+      "wav": {
+        "path": "audio-examples\\qwen3-tts-benchmark-20261102\\python-short.wav",
+        "sha256": "40a11f1c71e5e961fdb62af8a1a10f98050d3141df7b64e8f964fbe983f543be",
+        "durationSeconds": 4.08
+      },
+      "rawResultSha256": "60b986983ed9d8d7f4b9988a2fa2c938d7b4a21acb3020b90f608b21839ecdb6",
+      "coldModel": true,
+      "readySeconds": 45.1145357,
+      "modelLoadSeconds": 4.792362400039565,
+      "environment": {
+        "python": "3.12.12",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "repository": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+        "revision": "85e237c12c027371202489a0ec509ded67b5e4b5",
+        "device": "cpu",
+        "dtype": "float32",
+        "attention": "sdpa",
+        "runtimeLockSha256": "01fc8637908c162116d75052dee3799cc7fffbb904a2ae9200355f216734ddf3",
+        "modelLockSha256": "d5c755176c843599fc831b6fc3fa254f1ab648571f929c0e2fec447272d2b0ef",
+        "packages": {
+          "qwen-tts": "0.1.1",
+          "torch": "2.10.0+cpu",
+          "torchaudio": "2.10.0+cpu",
+          "transformers": "4.57.3",
+          "numpy": "2.5.4",
+          "soundfile": "0.14.0"
+        },
+        "voice": "aiden",
+        "language": "Russian",
+        "threads": 8,
+        "seed": 42,
+        "nonStreamingMode": true,
+        "maxNewTokens": 1024,
+        "generationDefaults": {
+          "do_sample": true,
+          "repetition_penalty": 1.05,
+          "temperature": 0.9,
+          "top_p": 1,
+          "top_k": 50,
+          "subtalker_dosample": true,
+          "subtalker_temperature": 0.9,
+          "subtalker_top_p": 1,
+          "subtalker_top_k": 50,
+          "max_new_tokens": 8192
+        },
+        "generatedTokens": 52,
+        "finishReason": "eos",
+        "memoryMiB": {
+          "workingSet": 4672.1328125,
+          "peakWorkingSet": 5616.60546875
+        }
+      }
+    },
+    {
+      "id": "python-iphone",
+      "engine": "python",
+      "case": "iphone",
+      "text": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+      "durationSeconds": 4.72,
+      "synthesisSeconds": 50.58282740000868,
+      "wallSeconds": 50.60838910000003,
+      "realTimeFactor": 10.716700720340823,
+      "peakHostWorkingSetBytes": 6462517248.0,
+      "wav": {
+        "path": "audio-examples\\qwen3-tts-benchmark-20261102\\python-iphone.wav",
+        "sha256": "3a0a433e49adee5fcf5f8abe3bdf979a7186d1b97c234ecfd04e942bc60809a5",
+        "durationSeconds": 4.72
+      },
+      "rawResultSha256": "ce27c9efce85c7a2a4d906fbe112e6b237dbc246f9fb5fc26b806009e5dfb586",
+      "coldModel": false,
+      "readySeconds": 0.00020170000003417955,
+      "modelLoadSeconds": 0.0,
+      "environment": {
+        "python": "3.12.12",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "repository": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+        "revision": "85e237c12c027371202489a0ec509ded67b5e4b5",
+        "device": "cpu",
+        "dtype": "float32",
+        "attention": "sdpa",
+        "runtimeLockSha256": "01fc8637908c162116d75052dee3799cc7fffbb904a2ae9200355f216734ddf3",
+        "modelLockSha256": "d5c755176c843599fc831b6fc3fa254f1ab648571f929c0e2fec447272d2b0ef",
+        "packages": {
+          "qwen-tts": "0.1.1",
+          "torch": "2.10.0+cpu",
+          "torchaudio": "2.10.0+cpu",
+          "transformers": "4.57.3",
+          "numpy": "2.5.4",
+          "soundfile": "0.14.0"
+        },
+        "voice": "aiden",
+        "language": "Russian",
+        "threads": 8,
+        "seed": 42,
+        "nonStreamingMode": true,
+        "maxNewTokens": 1024,
+        "generationDefaults": {
+          "do_sample": true,
+          "repetition_penalty": 1.05,
+          "temperature": 0.9,
+          "top_p": 1,
+          "top_k": 50,
+          "subtalker_dosample": true,
+          "subtalker_temperature": 0.9,
+          "subtalker_top_p": 1,
+          "subtalker_top_k": 50,
+          "max_new_tokens": 8192
+        },
+        "generatedTokens": 60,
+        "finishReason": "eos",
+        "memoryMiB": {
+          "workingSet": 6162.20703125,
+          "peakWorkingSet": 6163.13671875
+        }
+      }
+    },
+    {
+      "id": "python-hardware",
+      "engine": "python",
+      "case": "hardware",
+      "text": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+      "voice": "aiden",
+      "seed": 42,
+      "synthesisSeconds": 45.27401699998882,
+      "durationSeconds": 7.36,
+      "realTimeFactor": 6.151361005433263,
+      "wav": {
+        "path": "audio-examples/qwen3-tts-number-probes-20261103/python-hardware.wav",
+        "sha256": "7aa1d39a87d6cef6233139c92b1e2956020e6d9ab82861974f25171cc72f8c0d",
+        "durationSeconds": 7.36
+      },
+      "sourceMetadata": {
+        "id": "python-hardware",
+        "engine": "python",
+        "case": {
+          "id": "hardware",
+          "text": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+          "source": "Exact unmodified OmniVoice hardware probe"
+        },
+        "textUtf8Sha256": "519d2db3399d538de025e4540ec97a0c0eb977848f34ebcf268a2d1b662b3671",
+        "seed": 42,
+        "voice": "aiden",
+        "wallSeconds": 91.79927620000001,
+        "requestId": "python-hardware",
+        "audioPath": "D:\\Projects\\aliasai\\audio-examples\\qwen3-tts-number-probes-20261103\\python-hardware.wav",
+        "sha256": "7aa1d39a87d6cef6233139c92b1e2956020e6d9ab82861974f25171cc72f8c0d",
+        "sampleRate": 24000,
+        "durationSeconds": 7.36,
+        "coldModel": true,
+        "environment": {
+          "python": "3.12.12",
+          "platform": "Windows-11-10.0.26200-SP0",
+          "repository": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+          "revision": "85e237c12c027371202489a0ec509ded67b5e4b5",
+          "device": "cpu",
+          "dtype": "float32",
+          "attention": "sdpa",
+          "runtimeLockSha256": "01fc8637908c162116d75052dee3799cc7fffbb904a2ae9200355f216734ddf3",
+          "modelLockSha256": "d5c755176c843599fc831b6fc3fa254f1ab648571f929c0e2fec447272d2b0ef",
+          "packages": {
+            "qwen-tts": "0.1.1",
+            "torch": "2.10.0+cpu",
+            "torchaudio": "2.10.0+cpu",
+            "transformers": "4.57.3",
+            "numpy": "2.5.4",
+            "soundfile": "0.14.0"
+          },
+          "voice": "aiden",
+          "language": "Russian",
+          "threads": 8,
+          "seed": 42,
+          "nonStreamingMode": true,
+          "maxNewTokens": 1024,
+          "generationDefaults": {
+            "do_sample": true,
+            "repetition_penalty": 1.05,
+            "temperature": 0.9,
+            "top_p": 1,
+            "top_k": 50,
+            "subtalker_dosample": true,
+            "subtalker_temperature": 0.9,
+            "subtalker_top_p": 1,
+            "subtalker_top_k": 50,
+            "max_new_tokens": 8192
+          },
+          "generatedTokens": 93,
+          "finishReason": "eos",
+          "memoryMiB": {
+            "workingSet": 4863.78515625,
+            "peakWorkingSet": 5616.265625
+          }
+        },
+        "timing": {
+          "readyMs": 43759.4332,
+          "modelLoadMs": 2698.0024999938905,
+          "synthesisMs": 45274.01699998882,
+          "saveMs": 5.023899953812361,
+          "totalMs": 91798.23150000001,
+          "realTimeFactor": 6.151361005433263
+        },
+        "wav": {
+          "path": "audio-examples\\qwen3-tts-number-probes-20261103\\python-hardware.wav",
+          "sha256": "7aa1d39a87d6cef6233139c92b1e2956020e6d9ab82861974f25171cc72f8c0d",
+          "durationSeconds": 7.36
+        },
+        "valid": true,
+        "scriptSha256": "02d8721341f2151ee7387578a8c0c116d95200658b602eaba3061d777bfd33f8",
+        "configPath": "ml\\tts\\number-probes.json",
+        "configSha256": "bfd4372af5361016766fe604ab88ef090db450b90acf9a04d087f6e78bc67f62",
+        "timingCaveat": "Resident worker; first request includes imports/hash/model load, later requests reuse loaded model. No streaming TTFA measurement. Generation/decode RTF is comparable to native synthesis; native CLI has no resident reuse in this experiment."
+      }
+    },
+    {
+      "id": "python-numbers",
+      "engine": "python",
+      "case": "numbers",
+      "text": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+      "voice": "aiden",
+      "seed": 42,
+      "synthesisSeconds": 77.19758459995501,
+      "durationSeconds": 11.92,
+      "realTimeFactor": 6.476307432882131,
+      "wav": {
+        "path": "audio-examples/qwen3-tts-number-probes-20261103/python-numbers.wav",
+        "sha256": "326cddeadc04a13d65e881932f77862eec2c907480a83bc15681c81f96ee9d0b",
+        "durationSeconds": 11.92
+      },
+      "sourceMetadata": {
+        "id": "python-numbers",
+        "engine": "python",
+        "case": {
+          "id": "numbers",
+          "text": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+          "source": "Exact unmodified OmniVoice numbers probe"
+        },
+        "textUtf8Sha256": "a1742af725f3ca50d87630b83192e0b9f8e1f9a21659a636566802a6f89cf703",
+        "seed": 42,
+        "voice": "aiden",
+        "wallSeconds": 77.2197383,
+        "requestId": "python-numbers",
+        "audioPath": "D:\\Projects\\aliasai\\audio-examples\\qwen3-tts-number-probes-20261103\\python-numbers.wav",
+        "sha256": "326cddeadc04a13d65e881932f77862eec2c907480a83bc15681c81f96ee9d0b",
+        "sampleRate": 24000,
+        "durationSeconds": 11.92,
+        "coldModel": false,
+        "environment": {
+          "python": "3.12.12",
+          "platform": "Windows-11-10.0.26200-SP0",
+          "repository": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+          "revision": "85e237c12c027371202489a0ec509ded67b5e4b5",
+          "device": "cpu",
+          "dtype": "float32",
+          "attention": "sdpa",
+          "runtimeLockSha256": "01fc8637908c162116d75052dee3799cc7fffbb904a2ae9200355f216734ddf3",
+          "modelLockSha256": "d5c755176c843599fc831b6fc3fa254f1ab648571f929c0e2fec447272d2b0ef",
+          "packages": {
+            "qwen-tts": "0.1.1",
+            "torch": "2.10.0+cpu",
+            "torchaudio": "2.10.0+cpu",
+            "transformers": "4.57.3",
+            "numpy": "2.5.4",
+            "soundfile": "0.14.0"
+          },
+          "voice": "aiden",
+          "language": "Russian",
+          "threads": 8,
+          "seed": 42,
+          "nonStreamingMode": true,
+          "maxNewTokens": 1024,
+          "generationDefaults": {
+            "do_sample": true,
+            "repetition_penalty": 1.05,
+            "temperature": 0.9,
+            "top_p": 1,
+            "top_k": 50,
+            "subtalker_dosample": true,
+            "subtalker_temperature": 0.9,
+            "subtalker_top_p": 1,
+            "subtalker_top_k": 50,
+            "max_new_tokens": 8192
+          },
+          "generatedTokens": 150,
+          "finishReason": "eos",
+          "memoryMiB": {
+            "workingSet": 5631.24609375,
+            "peakWorkingSet": 5632.66796875
+          }
+        },
+        "timing": {
+          "readyMs": 0.30289999999513384,
+          "modelLoadMs": 0,
+          "synthesisMs": 77197.58459995501,
+          "saveMs": 7.83159991260618,
+          "totalMs": 77219.41249999999,
+          "realTimeFactor": 6.476307432882131
+        },
+        "wav": {
+          "path": "audio-examples\\qwen3-tts-number-probes-20261103\\python-numbers.wav",
+          "sha256": "326cddeadc04a13d65e881932f77862eec2c907480a83bc15681c81f96ee9d0b",
+          "durationSeconds": 11.92
+        },
+        "valid": true,
+        "scriptSha256": "02d8721341f2151ee7387578a8c0c116d95200658b602eaba3061d777bfd33f8",
+        "configPath": "ml\\tts\\number-probes.json",
+        "configSha256": "bfd4372af5361016766fe604ab88ef090db450b90acf9a04d087f6e78bc67f62",
+        "timingCaveat": "Resident worker; first request includes imports/hash/model load, later requests reuse loaded model. No streaming TTFA measurement. Generation/decode RTF is comparable to native synthesis; native CLI has no resident reuse in this experiment."
+      }
+    }
+  ],
+  "omniReferences": [
+    {
+      "id": "native-f16-fa-bench-n32-short",
+      "text": "Это компас? Он помогает определить стороны света.",
+      "case": "short",
+      "steps": 32,
+      "synthesisSeconds": 74.6226,
+      "wav": {
+        "path": "audio-examples/omnivoice-cpu/native-f16-fa-bench-n32-short.wav",
+        "sha256": "18960c4a7efe8e21a1000fc34f90255b70efab7521b53b87c80c8538c3c47633",
+        "sampleRate": 24000,
+        "samples": 84960,
+        "durationSeconds": 3.54,
+        "rms": 0.17280240495892576,
+        "peak": 0.758758544921875
+      }
+    },
+    {
+      "id": "native-f16-fa-bench-n32-iphone",
+      "text": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+      "case": "iphone",
+      "steps": 32,
+      "synthesisSeconds": 114.497,
+      "wav": {
+        "path": "audio-examples/omnivoice-cpu/native-f16-fa-bench-n32-iphone.wav",
+        "sha256": "20da7a92a67777aec113b8031f7b206b79f1b6a87c7b74e86aa02d2d430ec2ec",
+        "sampleRate": 24000,
+        "samples": 102720,
+        "durationSeconds": 4.28,
+        "rms": 0.164538670596516,
+        "peak": 0.752197265625
+      }
+    },
+    {
+      "id": "native-f16-fa-listening-n32-hardware",
+      "text": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+      "case": "hardware",
+      "steps": 32,
+      "synthesisSeconds": 147.773,
+      "wav": {
+        "path": "audio-examples/omnivoice-cpu/native-f16-fa-listening-n32-hardware.wav",
+        "sha256": "d7ed2ace47d33eac32d43a2ec723b0ded3f7f25e9ce30433a3a649b91a506f4b",
+        "sampleRate": 24000,
+        "samples": 128640,
+        "durationSeconds": 5.36,
+        "rms": 0.15809907386354477,
+        "peak": 0.781158447265625
+      }
+    },
+    {
+      "id": "native-f16-fa-listening-n8-numbers",
+      "text": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+      "case": "numbers",
+      "steps": 8,
+      "synthesisSeconds": 70.24130000000001,
+      "wav": {
+        "path": "audio-examples/omnivoice-cpu/native-f16-fa-listening-n8-numbers.wav",
+        "sha256": "3a580e87f1aae69cd21fa7db86f183a2ae9c0100dd1e34ba36f4a698c3e56a19",
+        "sampleRate": 24000,
+        "samples": 263760,
+        "durationSeconds": 10.99,
+        "rms": 0.1467408122265797,
+        "peak": 0.928863525390625
+      }
+    }
+  ],
+  "checkpointSamplingConfigsEqual": true,
+  "assessment": {
+    "source": "Assistant reading both saved ASR outputs; no human listening by agent",
+    "findings": [
+      "RTX seed42: both ASR produce 370/470 instead of3070/4070. Seed43: Whisper restores both numbers, GigaAM is less clear. No reliable fix across these two attempts.",
+      "Numbers seed42: both ASR report314 seconds (GigaAM explicitly триста четырнадцать). Seed43: три четырнадцать /3-14. Correct decimal reading/inflection is not established. Both seeds recover12 without the apparent extra fragment in the earlier0.6B Python sample.",
+      "Short compass text is recovered by both ASR. iPhone/GitHub/TypeScript is normalized correctly by Whisper, while GigaAM has phonetic differences; English pronunciation still requires user listening.",
+      "Six synthesis calls take29.71-128.27s for3.52-11.52s audio, RTF8.40-13.47. Hard phrases: RTX75.79-128.27s, numbers91.42-96.75s. Historical short/iPhone timings are lower here than the old0.6B calls; this uncontrolled series does not establish a general speed ordering.",
+      "Assistant conclusion from transcripts: increasing to1.7B did not reliably resolve the observed number problems in this small raw-text probe. This is not a human listening verdict or a model-wide failure-rate estimate."
+    ]
+  }
+}
