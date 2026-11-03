@@ -1330,13 +1330,14 @@
   ],
   "previousFilesVerified": 1317,
   "assessment": {
-    "source": "Timings/transcript inspection; no human listening by agent. User has not reviewed Chatterbox samples.",
+    "source": "Timings/transcript inspection; no human listening by agent.",
+    "userFeedback": "Rejected after listening: perceived Chinese accent and Chinese-like numbers. Explicit ru/V3 and Russian synthetic reference verified; multilingual pronunciation mixing is a hypothesis, not an established cause.",
     "findings": [
       "Official V3/ru CPU FP32 completes all nine attempts with real EOS. Requests38.63-148.13s for4.36-12.20s audio, RTF8.86-12.14. Imports19.58s, model load30.34s and reference preparation27.60s are additional one-time lifecycle stages.",
       "Both ASR strongly distort RTX/model numbers/8GB in both seeds, and2026/12/25/3.14 in both number seeds. Several numerical fragments become foreign-sounding/nonword strings. No reliable raw Russian number reading demonstrated.",
       "Compass and its repeat are recovered well. Docker becomes докор/доктор in the transcripts. iPhone is altered; GitHub/TypeScript and Half-Life/Valve/Steam Deck are clearer in normalized Whisper, while GigaAM retains phonetic changes. These transcripts are not an agent listening verdict.",
       "Short/repeat WAV hashes match, confirming repeatability for this same-seed control. The short text is also the reference transcript and must not be treated as an unseen-language quality test.",
-      "This is the official default ru path without the optional russian_text_stresser package; no model-wide quality ceiling or comparison with that optional stress frontend is claimed. User listening and final model choice pending."
+      "This is the official default ru path without the optional russian_text_stresser package; no model-wide quality ceiling or comparison with that optional stress frontend is claimed. User rejected these samples after listening; OmniVoice remains their quality reference."
     ]
   }
 }

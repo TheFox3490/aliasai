@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "language": "auto (Russian input)",
+  "model": "VoxCPM2",
+  "threads": 8,
+  "parameters": {
+    "guidanceScale": 2.0,
+    "steps": 10,
+    "minTokens": 2,
+    "maxTokens": 4096,
+    "retryBadcase": true,
+    "retryBadcaseMaxTimes": 3
+  },
+  "cases": [
+    {
+      "id": "short",
+      "text": "Это компас? Он помогает определить стороны света.",
+      "seeds": [
+        42
+      ],
+      "source": "ml/tts/benchmark-cases.json"
+    },
+    {
+      "id": "hardware",
+      "text": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+      "seeds": [
+        42,
+        43
+      ],
+      "source": "ml/tts/number-probes.json"
+    },
+    {
+      "id": "numbers",
+      "text": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+      "seeds": [
+        42,
+        43
+      ],
+      "source": "ml/tts/number-probes.json"
+    },
+    {
+      "id": "iphone",
+      "text": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+      "seeds": [
+        42
+      ],
+      "source": "ml/tts/benchmark-cases.json"
+    },
+    {
+      "id": "docker",
+      "text": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Docker (контейнеризация).",
+      "seeds": [
+        42
+      ],
+      "source": "ml/tts/benchmark-cases.json"
+    },
+    {
+      "id": "gaming",
+      "text": "Ага, теперь пазл сложился: Half-Life — это же Valve! А портативная консоль, которая сейчас очень популярна, — это Steam Deck, ну и VR-шлем Index у них тоже есть. Так что мой ответ — Valve.",
+      "seeds": [
+        42
+      ],
+      "source": "ml/tts/benchmark-cases.json"
+    },
+    {
+      "id": "short-repeat",
+      "text": "Это компас? Он помогает определить стороны света.",
+      "seeds": [
+        42
+      ],
+      "source": "ml/tts/benchmark-cases.json"
+    }
+  ]
+}

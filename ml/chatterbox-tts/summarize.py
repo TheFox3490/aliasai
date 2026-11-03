@@ -92,13 +92,14 @@ def main():
             'auxiliaryLock': aux,
             'config': config, 'results': rows, 'asr': asr, 'methodology': method,
             'previousFilesVerified': len(preserved['sha256']),
-            'assessment': {'source': 'Timings/transcript inspection; no human listening by agent. User has not reviewed Chatterbox samples.'}}
+            'assessment': {'source': 'Timings/transcript inspection; no human listening by agent.',
+                           'userFeedback': 'Rejected after listening: perceived Chinese accent and Chinese-like numbers. Explicit ru/V3 and Russian synthetic reference verified; multilingual pronunciation mixing is a hypothesis, not an established cause.'}}
     findings = [
         'Official V3/ru CPU FP32 completes all nine attempts with real EOS. Requests38.63-148.13s for4.36-12.20s audio, RTF8.86-12.14. Imports19.58s, model load30.34s and reference preparation27.60s are additional one-time lifecycle stages.',
         'Both ASR strongly distort RTX/model numbers/8GB in both seeds, and2026/12/25/3.14 in both number seeds. Several numerical fragments become foreign-sounding/nonword strings. No reliable raw Russian number reading demonstrated.',
         'Compass and its repeat are recovered well. Docker becomes докор/доктор in the transcripts. iPhone is altered; GitHub/TypeScript and Half-Life/Valve/Steam Deck are clearer in normalized Whisper, while GigaAM retains phonetic changes. These transcripts are not an agent listening verdict.',
         'Short/repeat WAV hashes match, confirming repeatability for this same-seed control. The short text is also the reference transcript and must not be treated as an unseen-language quality test.',
-        'This is the official default ru path without the optional russian_text_stresser package; no model-wide quality ceiling or comparison with that optional stress frontend is claimed. User listening and final model choice pending.'
+        'This is the official default ru path without the optional russian_text_stresser package; no model-wide quality ceiling or comparison with that optional stress frontend is claimed. User rejected these samples after listening; OmniVoice remains their quality reference.'
     ]
     data['assessment']['findings'] = findings
     REPORT.with_suffix('.json').write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
@@ -110,6 +111,8 @@ def main():
         lines.append(f'| {row["id"]} | {row["wav"]["durationSeconds"]:.2f} | {row["synthesisSeconds"]:.2f} | {row["realTimeFactor"]:.2f} | {g["t3Seconds"]:.2f} | {g["s3genSeconds"]:.2f} | {g["watermarkSeconds"]:.2f} |')
     lines += ['', 'RTF меньше1 — быстрее воспроизведения. Импорты/загрузка/conditionals отдельно сохранены в lifecycle, не скрыты в RTF. '
               'Фон/питание/температура не фиксировались; сравнение со старыми измерениями описательное.', '',
+              'Пользователь после прослушивания отверг Chatterbox: воспринимает китайский акцент и китайское произношение чисел. '
+              'Параметры V3/ru и русский reference подтверждены. Смешение произношения мультиязычной моделью — гипотеза; причина не установлена.', '',
               '## Наблюдения по ASR', '',
               'Обе ASR сильно искажают RTX/номера/8ГБ у обоих seed и2026/12/25/3,14 в обоих числовых примерах. '
               'Часть чисел передаётся иноязычными или несловесными фрагментами. Надёжное чтение исходных русских чисел в этой конфигурации не показано.', '',
@@ -160,6 +163,8 @@ def render(config, rows, asr, cosys, cosy, omnirefs, omni, qwen):
         sections.append('<section id="' + case['id'] + '"><h2>' + titles[case['id']] + '</h2><p>' + html.escape(case['text']) + '</p><div class="grid">' + cards + '</div></section>')
     page = '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Chatterbox Multilingual V3: сравнение речи</title><style>body{font:16px/1.5 system-ui;max-width:1180px;margin:32px auto;padding:0 24px;background:#f5f7f9;color:#24313d}section{background:white;padding:24px;border-radius:16px;margin:24px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}audio{width:100%}h3{font-size:17px}small{color:#56616c}.note{background:#fff0ca;padding:14px;border-radius:8px}details{margin-top:12px}</style>'
     page += '<h1>Chatterbox Multilingual V3 · русский CPU</h1><p>Официальные исходные веса, явный русский язык и прежний синтетический русский образец Qwen Aiden. Те же исходные фразы, без внешнего развёртывания чисел.</p><p class="note">Все попытки сохранены. ASR под спойлерами помогает проверить слова, но не подтверждает правильное произношение дробей, акцент или интонацию. Скорость исторических записей измерялась при другом фоне ноутбука.</p><p><a href="../omnivoice-cpu/index.html">OmniVoice и Qwen</a> · <a href="../cosyvoice3-local/index.html">CosyVoice3</a></p>'
+    if (ROOT / 'audio-examples/voxcpm2-local/index.html').exists():
+        page += '<p><a href="../voxcpm2-local/index.html">Следующий кандидат: VoxCPM2</a></p>'
     page += ''.join(sections) + '<script>document.querySelectorAll("audio").forEach(a=>a.addEventListener("play",()=>document.querySelectorAll("audio").forEach(b=>{if(a!==b)b.pause()})))</script></html>'
     (FOLDER / 'index.html').write_text(page, encoding='utf-8')
     (FOLDER / 'README.md').write_text('Откройте index.html: Chatterbox Multilingual V3 и сохранённые CosyVoice/Omni/Qwen.\nОтчёт docs/research/2026-11-03-chatterbox-multilingual-v3.md.\n', encoding='utf-8')

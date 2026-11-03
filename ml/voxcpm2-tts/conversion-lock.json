@@ -1,0 +1,16 @@
+{
+  "sourceModelLockSha256": "6562919f3bd56be6347d42a3c5e290884809860864e318de8d1315da6a26d531",
+  "directory": ".models/voxcpm2",
+  "files": {
+    "audiovae.safetensors": {
+      "bytes": 376889948,
+      "sha256": "36486f05e5c841139f9a3c6b33d7d84d61e2b85f7ce154bd668a7bc6b5eebdf5"
+    }
+  },
+  "conversion": "torch.load(weights_only=True); state_dict unwrap; unchanged tensor names/shapes/dtypes/values; torch.equal verified for every tensor. No weightnorm folding or quantization.",
+  "tensorCount": 312,
+  "scriptSha256": "592c5d64f7269df688a2b8aadd6ad55844247e710bdab45875cd24c6a90c255e",
+  "nativeLockPath": "ml/omnivoice-tts/native-lock.json",
+  "nativeLockSha256": "dde0a2db193020fa9751798fec739504fba50435413538a5790eaaa6c766eef2",
+  "torchVersion": "2.10.0+cpu"
+}

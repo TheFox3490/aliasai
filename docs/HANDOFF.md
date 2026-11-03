@@ -2867,8 +2867,10 @@ GigaAM CTC INT8 и независимый Whisper small INT8beam5 провери
 этой диагностике. Компас хорош, Docker «докор»/«доктор», iPhone искажается;
 Whisper нормализует часть английских имён, GigaAM сохраняет фонетические отличия.
 Это вывод по ASR, не человеческое прослушивание агентом и не оценка максимального
-качества с optional stress frontend/любыми настройками. Пользователь Chatterbox
-ещё не оценивал. Omni остаётся ранее выбранным им ориентиром качества.
+качества с optional stress frontend/любыми настройками. Пользователь после прослушивания отверг Chatterbox: китайский акцент и похожее
+на китайское чтение чисел. V3/ru и русский reference подтверждены; мультиязычное
+смешение произношения — только гипотеза, причина не установлена. Omni остаётся
+ранее выбранным им ориентиром качества.
 
 Файлы audio-examples/chatterbox-multilingual-v3:9WAV/метаданные/lifecycle/ASR/
 preservation, index.html с29плеерами Chatterbox/Cosy/Omni/Qwen1.7B и57ASRспойлерами.
@@ -2887,6 +2889,86 @@ Cosy27+3,Omni27+24 (включая якоря).1317старых файлов с�
 PowerShell syntax,diff check и прежние3TTSтеста прошли. Код приложения не менялся,
 полный app build не требовался. Временный лимит авто-проверки разрешений прервал
 один вспомогательный вызов; после «продолжай» он выполнен, незавершённых шагов нет.
+
+## 7.51. VoxCPM2: официальный Vulkan/CPU, числа и streaming
+
+Пользователь поручил VoxCPM2 после отказа от Chatterbox. Стенд отдельно от
+приложения, без платных API/remote-api.txt. Официальные openbmb/VoxCPM2
+rev32279effe8c19989596f05d353d1447f51d9e915, source OpenBMB/VoxCPM
+cce58a5b59303c9bd63d12f23afe6a49a4a80c59. Восемь файлов4,960,730,347байт,
+LFS SHA/малые GitBlobSHA проверены; ml/voxcpm2-tts/model-lock.json/source-lock.json.
+Модель2B,30языков,48kHz, автоопределение языка по тексту без ru-tag.
+Apache-2.0 в model card. Intel i7-1355U10C12T/31.63GiB/IrisXe
+31.0.101.5333/Windows11Pro26200/Balanced snapshot в system-environment.json.
+
+Native: прежний audio.cpp v0.9.3 Vulkan0 (0xShug0/audio.cpp), LM F16,
+AudioVAE native FP32. Официальный audiovae.pth переупакован в safetensors:
+все312тензоров совпали torch.equal, имена/shape/dtype/значения сохранены.
+conversion-lock.json закрепляет hash и прежний native-lock из Omni.
+Чужой GGUF/Q8 не используется.1361прежний файл защищён preservation.json,
+повторно проверен после эксперимента. Старые WAV/модели/runtime не менялись.
+
+Отдельное minimal-inference uv-окружение: torch/torchaudio2.10CPU,
+transformers4.57.6/librosa0.11, pinned upstream импортируется прямо из src.
+Full web/training/denoiser deps не устанавливались. Upstream сохраняет BF16
+на CPU: первый контроль остановился ДО генерации из-за ошибочной проверки
+стенда, ожидавшей FP32; initial-run-failed.log/setup-failure.json сохранены.
+Это ошибка стенда, не сбой аудиогенерации модели. Повтор явно задаёт dtype=FP32
+в отдельном config view .models/voxcpm2-cpu-fp32; остальные файлы — проверенные
+побитово одинаковые hardlinks только для чтения. cpu-view-lock.json фиксирует
+override; исходные веса/config/source не изменены. Compile/denoiser/normalize
+выключены. CPU8threads/interop1, AudioVAE FP32.
+
+Те же шесть сырых текстов и повтор, без LLM/развёртывания чисел/транслитерации.
+Прежний СИНТЕТИЧЕСКИЙ русский Qwen Aiden4.08с isolated reference без transcript,
+не запись человека. Компас совпадает с reference — контроль клонирования,
+не unseen quality. CFG2/10steps,min2/max4096,offline retry3; upstream дополнительно
+ограничивает генерацию text/audio ratio. Разные RNG/точность и режим подготовки
+reference у native/Python: паритет чисел/тембра/скорости не утверждается.
+
+Готовы13WAV:9offline Vulkan (семь seed42 и RTX/числа43),3официальных CPU
+(short/hardware/numbers42),1streaming RTX42. Native offline22.61–70.66с на
+3.52–12.16с,RTF5.68–7.51. Short26.44/repeat22.61с,RTX42/43 44.80/43.36с,
+числа53.63/49.43с,iPhone27.51с,Docker51.44с,игры70.66с. Компас/повтор WAV
+побитово совпали. Время включает native reference encode на первом запросе
+каждой сессии, затем кэш (hit подтверждён); LM/DiT/AudioVAE, без model load/WAV write.
+CPU74.34/83.45/128.12с на3.84/7.04/10.88с,RTF19.36/11.85/11.78; public generate
+готовит reference каждый раз. Imports6.34с/model load19.08с отдельно. Native
+component buffers Vulkan0. Исторические скорости при другом фоне/частотах/
+температуре, описательное сравнение, не контролируемая оценка ускорения.
+
+CPU stop-head hook только наблюдает реальные logits: все3закончились stop=1,
+не по длине. Native finish reason/patch count не публикуется, подтверждены CLI/WAV,
+не называть это EOS. Streaming grow1→2→4/context3/retry=False:46.20с на7.36с,
+13порций. Первый полный chunk WAV23.72с от старта процесса ВКЛЮЧАЯ model load/
+reference/запись, опрос20мс. Это не warm TTFA/первый слышимый звук. Конкатенация
+chunk PCM побитово равна итоговому WAV. RTF6.28 не обеспечивает непрерывную
+речь без накопления буфера. Ускорение/интеграция пока не поручены.
+
+После TTS проверены полные13WAV GigaAM CTC INT8 и независимым Whisper small
+INT8beam5, без текста-подсказки/VAD.26ASR-checks. RTX нестабилен: native42
+Whisper30910/40910,43 —3070/4070, но у GigaAM оба варианта имеют числовые
+искажения. CPU Whisper37D/47E Tennis, GigaAM также не восстанавливает номера.
+2026/12/25 в целом восстанавливаются; дробь: native42 «три четырнадцать»/3-14,
+43 «три четркасекунды»/3,13; CPU «три тысячи четырнадцать»/3014. Ошибки есть
+и в официальном Python, проблема не ограничена C++-переносом. Обычный русский/
+iPhone/игровые имена в основном восстанавливаются; Docker GigaAM «докер»,
+Whisper «доктор» — расхождение требует прослушивания. ASR не оценивает акцент,
+интонацию и грамматику дроби. Агент не слушал как человек; пользователь ещё
+не оценивал VoxCPM2, Omni остаётся его прежним ориентиром качества.
+
+Плеер audio-examples/voxcpm2-local/index.html:24плеера Vox/Omni/Qwen1.7B,
+ASR под спойлерами; ссылки на Cosy/Chatterbox. Отчёт
+docs/research/2026-11-03-voxcpm2-local.md/.json. Стенд ml/voxcpm2-tts:
+README,pyproject/uv.lock,cases,prepare/convert/preservation/benchmark/official/
+streaming/summarize.py,run.ps1,model/source/conversion/cpu-view-lock.
+Повторные успешные записи пропускаются по hashes, логи/неполные стадии сохраняются.
+
+Проверены24Vox/29Chatterbox HTML-плеера и47/57ASRспойлеров: все локальные
+ссылки и audio controls корректны. Python/PowerShell syntax и diff check прошли;
+три прежних TTS-теста прошли. Повтор native/official/stream пропустил все13
+записей, размеры/время изменения всех26WAV (включая13stream chunks) неизменны.
+Приложение не менялось, полный app build не требовался.
 
 ## 8. Согласованное направление и следующий этап
 
@@ -2926,7 +3008,9 @@ PowerShell syntax,diff check и прежние3TTSтеста прошли. Ко�
    готовы, Vulkan быстрее в этой серии, числовые ошибки нестабильны; далее
    после прослушивания пользователь подтвердил сбои дробей/чисел CosyVoice.
    Chatterbox Multilingual V3 развёрнут/проверен (§7.50):9WAV готовы, оба ASR
-   показывают сильные числовые искажения; далее пользовательское прослушивание.
+   показывают сильные числовые искажения; пользователь после прослушивания отверг
+   Chatterbox из-за акцента/произношения чисел. Следом проверен VoxCPM2 (§7.51):13WAV, native/официальный CPU/streaming;
+   числа/дробь нестабильны в обеих реализациях, далее пользовательское прослушивание.
    Все модели тестировать,
    не исключать только по предложенному ассистентом порогу задержки.
    Финальный выбор модели и интеграция ещё не поручены.

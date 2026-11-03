@@ -1,0 +1,1814 @@
+{
+  "date": "2026-11-03",
+  "model": "VoxCPM2",
+  "modelLock": {
+    "repository": "openbmb/VoxCPM2",
+    "revision": "32279effe8c19989596f05d353d1447f51d9e915",
+    "directory": ".models/voxcpm2",
+    "files": {
+      "README.md": {
+        "bytes": 7939,
+        "sha256": "c18d2ffbfb2f0aec770481c967842aee6c200cde65f6b033efd892a849986fda"
+      },
+      "config.json": {
+        "bytes": 4336,
+        "sha256": "405f0dcd92f7feba6011ed4eac5c8d4f74cba9712f07fd5cfa3063bbdd95402c"
+      },
+      "model.safetensors": {
+        "bytes": 4580080592,
+        "sha256": "f7f964cfa9da23653baec6e6f7750719977ad944ed9f95fe52fe3a620506891d"
+      },
+      "audiovae.pth": {
+        "bytes": 376951122,
+        "sha256": "94b5d51e107e0507d4acc976cfdadb64edd6fd06d1f751dadbf2fd1594274bf1"
+      },
+      "special_tokens_map.json": {
+        "bytes": 1632,
+        "sha256": "068594063e37662c02b21acf42ebb334ef6a74fb810e68a2368f88f08351de76"
+      },
+      "tokenization_voxcpm2.py": {
+        "bytes": 2895,
+        "sha256": "84489ea32b6ee0cae22ed5480cacb6df85c46624c3119be9a2021c3649a12729"
+      },
+      "tokenizer.json": {
+        "bytes": 3676772,
+        "sha256": "f8984687e4a92a3503d521396d454b7d68e9fdaab2a0288eb3536c7c1aa4bc20"
+      },
+      "tokenizer_config.json": {
+        "bytes": 5059,
+        "sha256": "e78a3ebb48a0b9437efd1823b6b726c823da89e49dd8bcc90c02419d9baa772b"
+      }
+    },
+    "reference": {
+      "path": "audio-examples/qwen3-tts-benchmark-20261102/python-short.wav",
+      "sha256": "40a11f1c71e5e961fdb62af8a1a10f98050d3141df7b64e8f964fbe983f543be",
+      "text": "Это компас? Он помогает определить стороны света.",
+      "provenance": "Previously generated SYNTHETIC Qwen Aiden Russian reference; not a human recording."
+    }
+  },
+  "conversionLock": {
+    "sourceModelLockSha256": "6562919f3bd56be6347d42a3c5e290884809860864e318de8d1315da6a26d531",
+    "directory": ".models/voxcpm2",
+    "files": {
+      "audiovae.safetensors": {
+        "bytes": 376889948,
+        "sha256": "36486f05e5c841139f9a3c6b33d7d84d61e2b85f7ce154bd668a7bc6b5eebdf5"
+      }
+    },
+    "conversion": "torch.load(weights_only=True); state_dict unwrap; unchanged tensor names/shapes/dtypes/values; torch.equal verified for every tensor. No weightnorm folding or quantization.",
+    "tensorCount": 312,
+    "scriptSha256": "592c5d64f7269df688a2b8aadd6ad55844247e710bdab45875cd24c6a90c255e",
+    "nativeLockPath": "ml/omnivoice-tts/native-lock.json",
+    "nativeLockSha256": "dde0a2db193020fa9751798fec739504fba50435413538a5790eaaa6c766eef2",
+    "torchVersion": "2.10.0+cpu"
+  },
+  "sourceRevision": "cce58a5b59303c9bd63d12f23afe6a49a4a80c59",
+  "config": {
+    "version": 1,
+    "language": "auto (Russian input)",
+    "model": "VoxCPM2",
+    "threads": 8,
+    "parameters": {
+      "guidanceScale": 2.0,
+      "steps": 10,
+      "minTokens": 2,
+      "maxTokens": 4096,
+      "retryBadcase": true,
+      "retryBadcaseMaxTimes": 3
+    },
+    "cases": [
+      {
+        "id": "short",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "seeds": [
+          42
+        ],
+        "source": "ml/tts/benchmark-cases.json"
+      },
+      {
+        "id": "hardware",
+        "text": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+        "seeds": [
+          42,
+          43
+        ],
+        "source": "ml/tts/number-probes.json"
+      },
+      {
+        "id": "numbers",
+        "text": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+        "seeds": [
+          42,
+          43
+        ],
+        "source": "ml/tts/number-probes.json"
+      },
+      {
+        "id": "iphone",
+        "text": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+        "seeds": [
+          42
+        ],
+        "source": "ml/tts/benchmark-cases.json"
+      },
+      {
+        "id": "docker",
+        "text": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Docker (контейнеризация).",
+        "seeds": [
+          42
+        ],
+        "source": "ml/tts/benchmark-cases.json"
+      },
+      {
+        "id": "gaming",
+        "text": "Ага, теперь пазл сложился: Half-Life — это же Valve! А портативная консоль, которая сейчас очень популярна, — это Steam Deck, ну и VR-шлем Index у них тоже есть. Так что мой ответ — Valve.",
+        "seeds": [
+          42
+        ],
+        "source": "ml/tts/benchmark-cases.json"
+      },
+      {
+        "id": "short-repeat",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "seeds": [
+          42
+        ],
+        "source": "ml/tts/benchmark-cases.json"
+      }
+    ]
+  },
+  "results": [
+    {
+      "id": "f16-vulkan-main-n10-s42-docker",
+      "engine": "voxcpm2-audio.cpp-vulkan",
+      "case": {
+        "id": "docker",
+        "text": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Docker (контейнеризация).",
+        "seeds": [
+          42
+        ],
+        "source": "ml/tts/benchmark-cases.json"
+      },
+      "text": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Docker (контейнеризация).",
+      "effectiveText": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Docker (контейнеризация).",
+      "valid": true,
+      "parameters": {
+        "backend": "vulkan",
+        "device": 0,
+        "threads": 8,
+        "steps": 10,
+        "seed": 42,
+        "precision": "f16",
+        "guidanceScale": 2.0,
+        "maxTokens": 4096,
+        "minTokens": 2,
+        "retryBadcase": true,
+        "retryBadcaseMaxTimes": 3,
+        "audioVaeWeightType": "native",
+        "textPreparation": "none",
+        "streaming": false
+      },
+      "reference": {
+        "path": "audio-examples/qwen3-tts-benchmark-20261102/python-short.wav",
+        "sha256": "40a11f1c71e5e961fdb62af8a1a10f98050d3141df7b64e8f964fbe983f543be",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "provenance": "Previously generated SYNTHETIC Qwen Aiden Russian reference; not a human recording."
+      },
+      "configSha256": "efde1b3471355ee1e26e0b0eb939d525a59fc0864328b8291dccba23612a0ca5",
+      "modelLockSha256": "6562919f3bd56be6347d42a3c5e290884809860864e318de8d1315da6a26d531",
+      "nativeLockSha256": "dde0a2db193020fa9751798fec739504fba50435413538a5790eaaa6c766eef2",
+      "nativeLockPath": "ml/omnivoice-tts/native-lock.json",
+      "conversionLockSha256": "37f1c46d31730a8c3fbc39d0f8e42e5c7372713e18b61dc7f3fc5e1595f4eb3f",
+      "scriptSha256": "97d9481505004e612341b7696d2e7f5cb72a4439769af215bf220e3f2d1e82f2",
+      "synthesisSeconds": 51.4447,
+      "realTimeFactor": 5.741595982142856,
+      "nativeMetrics": {
+        "voxcpm2.prompt_encode_ms": 0.0,
+        "voxcpm2.prompt_audio_embedding_ms": 0.0,
+        "voxcpm2.audiovae.decoder.workspace_mb": 525.0009765625,
+        "voxcpm2.audiovae.decoder.graph.rebuilt": 1.0,
+        "voxcpm2.audiovae.decoder.graph.reused": 0.0,
+        "voxcpm2.audiovae.decoder.graph.build_ms": 4.1641,
+        "voxcpm2.audiovae.decoder.latent_capacity": 224.0,
+        "voxcpm2.generator_ms": 49861.0157,
+        "voxcpm2.audiovae_decoder_ms": 1512.316,
+        "session.wall_ms": 51374.4719
+      },
+      "coldReference": false,
+      "batch": {
+        "command": [
+          "D:\\Projects\\aliasai\\.runtime\\audio-cpp-v0.9.3-vulkan\\audiocpp_cli.exe",
+          "--task",
+          "clon",
+          "--family",
+          "voxcpm2",
+          "--model",
+          "D:\\Projects\\aliasai\\.models\\voxcpm2",
+          "--backend",
+          "vulkan",
+          "--threads",
+          "8",
+          "--request-sequence",
+          "D:\\Projects\\aliasai\\audio-examples\\voxcpm2-local\\f16-vulkan-main-n10-s42-1793732811716759600.requests.json",
+          "--out-dir",
+          "D:\\Projects\\aliasai\\audio-examples\\voxcpm2-local",
+          "--batch-manifest-out",
+          "D:\\Projects\\aliasai\\audio-examples\\voxcpm2-local\\f16-vulkan-main-n10-s42-1793732811716759600.requests.batch.json",
+          "--session-option",
+          "voxcpm2.weight_type=f16",
+          "--metrics",
+          "--log",
+          "--device",
+          "0"
+        ],
+        "returnCode": 0,
+        "timedOut": false,
+        "wallSecondsIncludingLoad": 288.9422470999416,
+        "requestFile": "audio-examples/voxcpm2-local/f16-vulkan-main-n10-s42-1793732811716759600.requests.json",
+        "requestSha256": "447e61d214d505f972f65fe697b432f22aff4e194d4d406e636e71c47c3901c9",
+        "log": "audio-examples/voxcpm2-local/f16-vulkan-main-n10-s42-1793732811716759600.requests.log",
+        "logSha256": "5b4a09214af519408ffd1671f7c4f2d7f65dd21f4d0f4f6c6c6ff77d8d85c8fb"
+      },
+      "firstDecodedAudioSeconds": null,
+      "eosVerified": false,
+      "completionNote": "CLI completed request and wrote WAV. This unmodified release does not expose the stop-classifier finish reason or generated patch count; do not claim stop/EOS validation. Word completeness checked separately with ASR.",
+      "timingNote": "Resident request time excludes load and CLI WAV write, includes reference prep/LM/DiT/AudioVAE. First request includes cold reference; subsequent reference reuse. No streaming TTFA measurement.",
+      "wav": {
+        "path": "audio-examples/voxcpm2-local/f16-vulkan-main-n10-s42-docker.wav",
+        "sha256": "619761c914e8378db01cdca74961b8e02280bc01e35a33f1562608205af19eb4",
+        "sampleRate": 48000,
+        "samples": 430080,
+        "durationSeconds": 8.96,
+        "rms": 0.14366636940720864,
+        "peak": 0.855712890625
+      }
+    },
+    {
+      "id": "f16-vulkan-main-n10-s42-gaming",
+      "engine": "voxcpm2-audio.cpp-vulkan",
+      "case": {
+        "id": "gaming",
+        "text": "Ага, теперь пазл сложился: Half-Life — это же Valve! А портативная консоль, которая сейчас очень популярна, — это Steam Deck, ну и VR-шлем Index у них тоже есть. Так что мой ответ — Valve.",
+        "seeds": [
+          42
+        ],
+        "source": "ml/tts/benchmark-cases.json"
+      },
+      "text": "Ага, теперь пазл сложился: Half-Life — это же Valve! А портативная консоль, которая сейчас очень популярна, — это Steam Deck, ну и VR-шлем Index у них тоже есть. Так что мой ответ — Valve.",
+      "effectiveText": "Ага, теперь пазл сложился: Half-Life — это же Valve! А портативная консоль, которая сейчас очень популярна, — это Steam Deck, ну и VR-шлем Index у них тоже есть. Так что мой ответ — Valve.",
+      "valid": true,
+      "parameters": {
+        "backend": "vulkan",
+        "device": 0,
+        "threads": 8,
+        "steps": 10,
+        "seed": 42,
+        "precision": "f16",
+        "guidanceScale": 2.0,
+        "maxTokens": 4096,
+        "minTokens": 2,
+        "retryBadcase": true,
+        "retryBadcaseMaxTimes": 3,
+        "audioVaeWeightType": "native",
+        "textPreparation": "none",
+        "streaming": false
+      },
+      "reference": {
+        "path": "audio-examples/qwen3-tts-benchmark-20261102/python-short.wav",
+        "sha256": "40a11f1c71e5e961fdb62af8a1a10f98050d3141df7b64e8f964fbe983f543be",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "provenance": "Previously generated SYNTHETIC Qwen Aiden Russian reference; not a human recording."
+      },
+      "configSha256": "efde1b3471355ee1e26e0b0eb939d525a59fc0864328b8291dccba23612a0ca5",
+      "modelLockSha256": "6562919f3bd56be6347d42a3c5e290884809860864e318de8d1315da6a26d531",
+      "nativeLockSha256": "dde0a2db193020fa9751798fec739504fba50435413538a5790eaaa6c766eef2",
+      "nativeLockPath": "ml/omnivoice-tts/native-lock.json",
+      "conversionLockSha256": "37f1c46d31730a8c3fbc39d0f8e42e5c7372713e18b61dc7f3fc5e1595f4eb3f",
+      "scriptSha256": "97d9481505004e612341b7696d2e7f5cb72a4439769af215bf220e3f2d1e82f2",
+      "synthesisSeconds": 70.6587,
+      "realTimeFactor": 5.810748355263158,
+      "nativeMetrics": {
+        "voxcpm2.prompt_encode_ms": 0.0,
+        "voxcpm2.prompt_audio_embedding_ms": 0.0,
+        "voxcpm2.audiovae.decoder.workspace_mb": 712.5009765625,
+        "voxcpm2.audiovae.decoder.graph.rebuilt": 1.0,
+        "voxcpm2.audiovae.decoder.graph.reused": 0.0,
+        "voxcpm2.audiovae.decoder.graph.build_ms": 4.5798,
+        "voxcpm2.audiovae.decoder.latent_capacity": 304.0,
+        "voxcpm2.generator_ms": 68224.1011,
+        "voxcpm2.audiovae_decoder_ms": 2209.1558,
+        "session.wall_ms": 70435.7426
+      },
+      "coldReference": false,
+      "batch": {
+        "command": [
+          "D:\\Projects\\aliasai\\.runtime\\audio-cpp-v0.9.3-vulkan\\audiocpp_cli.exe",
+          "--task",
+          "clon",
+          "--family",
+          "voxcpm2",
+          "--model",
+          "D:\\Projects\\aliasai\\.models\\voxcpm2",
+          "--backend",
+          "vulkan",
+          "--threads",
+          "8",
+          "--request-sequence",
+          "D:\\Projects\\aliasai\\audio-examples\\voxcpm2-local\\f16-vulkan-main-n10-s42-1793732811716759600.requests.json",
+          "--out-dir",
+          "D:\\Projects\\aliasai\\audio-examples\\voxcpm2-local",
+          "--batch-manifest-out",
+          "D:\\Projects\\aliasai\\audio-examples\\voxcpm2-local\\f16-vulkan-main-n10-s42-1793732811716759600.requests.batch.json",
+          "--session-option",
+          "voxcpm2.weight_type=f16",
+          "--metrics",
+          "--log",
+          "--device",
+          "0"
+        ],
+        "returnCode": 0,
+        "timedOut": false,
+        "wallSecondsIncludingLoad": 288.9422470999416,
+        "requestFile": "audio-examples/voxcpm2-local/f16-vulkan-main-n10-s42-1793732811716759600.requests.json",
+        "requestSha256": "447e61d214d505f972f65fe697b432f22aff4e194d4d406e636e71c47c3901c9",
+        "log": "audio-examples/voxcpm2-local/f16-vulkan-main-n10-s42-1793732811716759600.requests.log",
+        "logSha256": "5b4a09214af519408ffd1671f7c4f2d7f65dd21f4d0f4f6c6c6ff77d8d85c8fb"
+      },
+      "firstDecodedAudioSeconds": null,
+      "eosVerified": false,
+      "completionNote": "CLI completed request and wrote WAV. This unmodified release does not expose the stop-classifier finish reason or generated patch count; do not claim stop/EOS validation. Word completeness checked separately with ASR.",
+      "timingNote": "Resident request time excludes load and CLI WAV write, includes reference prep/LM/DiT/AudioVAE. First request includes cold reference; subsequent reference reuse. No streaming TTFA measurement.",
+      "wav": {
+        "path": "audio-examples/voxcpm2-local/f16-vulkan-main-n10-s42-gaming.wav",
+        "sha256": "dbc8b08dde591a4ae0329ae666d387e5ab4aea3e9f07223e9bc0244021be9cd2",
+        "sampleRate": 48000,
+        "samples": 583680,
+        "durationSeconds": 12.16,
+        "rms": 0.13267994942404923,
+        "peak": 0.7962646484375
+      }
+    },
+    {
+      "id": "f16-vulkan-main-n10-s42-hardware",
+      "engine": "voxcpm2-audio.cpp-vulkan",
+      "case": {
+        "id": "hardware",
+        "text": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+        "seeds": [
+          42,
+          43
+        ],
+        "source": "ml/tts/number-probes.json"
+      },
+      "text": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+      "effectiveText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+      "valid": true,
+      "parameters": {
+        "backend": "vulkan",
+        "device": 0,
+        "threads": 8,
+        "steps": 10,
+        "seed": 42,
+        "precision": "f16",
+        "guidanceScale": 2.0,
+        "maxTokens": 4096,
+        "minTokens": 2,
+        "retryBadcase": true,
+        "retryBadcaseMaxTimes": 3,
+        "audioVaeWeightType": "native",
+        "textPreparation": "none",
+        "streaming": false
+      },
+      "reference": {
+        "path": "audio-examples/qwen3-tts-benchmark-20261102/python-short.wav",
+        "sha256": "40a11f1c71e5e961fdb62af8a1a10f98050d3141df7b64e8f964fbe983f543be",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "provenance": "Previously generated SYNTHETIC Qwen Aiden Russian reference; not a human recording."
+      },
+      "configSha256": "efde1b3471355ee1e26e0b0eb939d525a59fc0864328b8291dccba23612a0ca5",
+      "modelLockSha256": "6562919f3bd56be6347d42a3c5e290884809860864e318de8d1315da6a26d531",
+      "nativeLockSha256": "dde0a2db193020fa9751798fec739504fba50435413538a5790eaaa6c766eef2",
+      "nativeLockPath": "ml/omnivoice-tts/native-lock.json",
+      "conversionLockSha256": "37f1c46d31730a8c3fbc39d0f8e42e5c7372713e18b61dc7f3fc5e1595f4eb3f",
+      "scriptSha256": "97d9481505004e612341b7696d2e7f5cb72a4439769af215bf220e3f2d1e82f2",
+      "synthesisSeconds": 44.7977,
+      "realTimeFactor": 6.08664402173913,
+      "nativeMetrics": {
+        "voxcpm2.model.weights.ctx_reserved_mb": 3072.0,
+        "voxcpm2.model.weights.ctx_used_mb": 0.20355224609375,
+        "voxcpm2.model.weights.buffer_mb": 4368.2587890625,
+        "voxcpm2.audiovae.weights.ctx_reserved_mb": 768.0,
+        "voxcpm2.audiovae.weights.ctx_used_mb": 0.0817718505859375,
+        "voxcpm2.audiovae.weights.buffer_mb": 357.67608642578125,
+        "voxcpm2.prompt_encode_ms": 1868.1121,
+        "voxcpm2.prompt_audio_embedding_ms": 502.8805,
+        "voxcpm2.audiovae.decoder.workspace_mb": 431.2509765625,
+        "voxcpm2.audiovae.decoder.graph.rebuilt": 1.0,
+        "voxcpm2.audiovae.decoder.graph.reused": 0.0,
+        "voxcpm2.audiovae.decoder.graph.build_ms": 3.7208,
+        "voxcpm2.audiovae.decoder.latent_capacity": 184.0,
+        "voxcpm2.generator_ms": 41475.7161,
+        "voxcpm2.audiovae_decoder_ms": 1335.1092,
+        "session.wall_ms": 44681.478
+      },
+      "coldReference": true,
+      "batch": {
+        "command": [
+          "D:\\Projects\\aliasai\\.runtime\\audio-cpp-v0.9.3-vulkan\\audiocpp_cli.exe",
+          "--task",
+          "clon",
+          "--family",
+          "voxcpm2",
+          "--model",
+          "D:\\Projects\\aliasai\\.models\\voxcpm2",
+          "--backend",
+          "vulkan",
+          "--threads",
+          "8",
+          "--request-sequence",
+          "D:\\Projects\\aliasai\\audio-examples\\voxcpm2-local\\f16-vulkan-main-n10-s42-1793732811716759600.requests.json",
+          "--out-dir",
+          "D:\\Projects\\aliasai\\audio-examples\\voxcpm2-local",
+          "--batch-manifest-out",
+          "D:\\Projects\\aliasai\\audio-examples\\voxcpm2-local\\f16-vulkan-main-n10-s42-1793732811716759600.requests.batch.json",
+          "--session-option",
+          "voxcpm2.weight_type=f16",
+          "--metrics",
+          "--log",
+          "--device",
+          "0"
+        ],
+        "returnCode": 0,
+        "timedOut": false,
+        "wallSecondsIncludingLoad": 288.9422470999416,
+        "requestFile": "audio-examples/voxcpm2-local/f16-vulkan-main-n10-s42-1793732811716759600.requests.json",
+        "requestSha256": "447e61d214d505f972f65fe697b432f22aff4e194d4d406e636e71c47c3901c9",
+        "log": "audio-examples/voxcpm2-local/f16-vulkan-main-n10-s42-1793732811716759600.requests.log",
+        "logSha256": "5b4a09214af519408ffd1671f7c4f2d7f65dd21f4d0f4f6c6c6ff77d8d85c8fb"
+      },
+      "firstDecodedAudioSeconds": null,
+      "eosVerified": false,
+      "completionNote": "CLI completed request and wrote WAV. This unmodified release does not expose the stop-classifier finish reason or generated patch count; do not claim stop/EOS validation. Word completeness checked separately with ASR.",
+      "timingNote": "Resident request time excludes load and CLI WAV write, includes reference prep/LM/DiT/AudioVAE. First request includes cold reference; subsequent reference reuse. No streaming TTFA measurement.",
+      "wav": {
+        "path": "audio-examples/voxcpm2-local/f16-vulkan-main-n10-s42-hardware.wav",
+        "sha256": "0dec38afdc057c1a1d20c8c9d43b32af851eabd81251ee4d69122996315ecf44",
+        "sampleRate": 48000,
+        "samples": 353280,
+        "durationSeconds": 7.36,
+        "rms": 0.1302685454852303,
+        "peak": 0.88153076171875
+      }
+    },
+    {
+      "id": "f16-vulkan-main-n10-s42-iphone",
+      "engine": "voxcpm2-audio.cpp-vulkan",
+      "case": {
+        "id": "iphone",
+        "text": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+        "seeds": [
+          42
+        ],
+        "source": "ml/tts/benchmark-cases.json"
+      },
+      "text": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+      "effectiveText": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+      "valid": true,
+      "parameters": {
+        "backend": "vulkan",
+        "device": 0,
+        "threads": 8,
+        "steps": 10,
+        "seed": 42,
+        "precision": "f16",
+        "guidanceScale": 2.0,
+        "maxTokens": 4096,
+        "minTokens": 2,
+        "retryBadcase": true,
+        "retryBadcaseMaxTimes": 3,
+        "audioVaeWeightType": "native",
+        "textPreparation": "none",
+        "streaming": false
+      },
+      "reference": {
+        "path": "audio-examples/qwen3-tts-benchmark-20261102/python-short.wav",
+        "sha256": "40a11f1c71e5e961fdb62af8a1a10f98050d3141df7b64e8f964fbe983f543be",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "provenance": "Previously generated SYNTHETIC Qwen Aiden Russian reference; not a human recording."
+      },
+      "configSha256": "efde1b3471355ee1e26e0b0eb939d525a59fc0864328b8291dccba23612a0ca5",
+      "modelLockSha256": "6562919f3bd56be6347d42a3c5e290884809860864e318de8d1315da6a26d531",
+      "nativeLockSha256": "dde0a2db193020fa9751798fec739504fba50435413538a5790eaaa6c766eef2",
+      "nativeLockPath": "ml/omnivoice-tts/native-lock.json",
+      "conversionLockSha256": "37f1c46d31730a8c3fbc39d0f8e42e5c7372713e18b61dc7f3fc5e1595f4eb3f",
+      "scriptSha256": "97d9481505004e612341b7696d2e7f5cb72a4439769af215bf220e3f2d1e82f2",
+      "synthesisSeconds": 27.512900000000002,
+      "realTimeFactor": 5.731854166666667,
+      "nativeMetrics": {
+        "voxcpm2.prompt_encode_ms": 0.0,
+        "voxcpm2.prompt_audio_embedding_ms": 0.0,
+        "voxcpm2.audiovae.decoder.workspace_mb": 281.2509765625,
+        "voxcpm2.audiovae.decoder.graph.rebuilt": 1.0,
+        "voxcpm2.audiovae.decoder.graph.reused": 0.0,
+        "voxcpm2.audiovae.decoder.graph.build_ms": 5.2046,
+        "voxcpm2.audiovae.decoder.latent_capacity": 120.0,
+        "voxcpm2.generator_ms": 26705.6246,
+        "voxcpm2.audiovae_decoder_ms": 761.034,
+        "session.wall_ms": 27467.6749
+      },
+      "coldReference": false,
+      "batch": {
+        "command": [
+          "D:\\Projects\\aliasai\\.runtime\\audio-cpp-v0.9.3-vulkan\\audiocpp_cli.exe",
+          "--task",
+          "clon",
+          "--family",
+          "voxcpm2",
+          "--model",
+          "D:\\Projects\\aliasai\\.models\\voxcpm2",
+          "--backend",
+          "vulkan",
+          "--threads",
+          "8",
+          "--request-sequence",
+          "D:\\Projects\\aliasai\\audio-examples\\voxcpm2-local\\f16-vulkan-main-n10-s42-1793732811716759600.requests.json",
+          "--out-dir",
+          "D:\\Projects\\aliasai\\audio-examples\\voxcpm2-local",
+          "--batch-manifest-out",
+          "D:\\Projects\\aliasai\\audio-examples\\voxcpm2-local\\f16-vulkan-main-n10-s42-1793732811716759600.requests.batch.json",
+          "--session-option",
+          "voxcpm2.weight_type=f16",
+          "--metrics",
+          "--log",
+          "--device",
+          "0"
+        ],
+        "returnCode": 0,
+        "timedOut": false,
+        "wallSecondsIncludingLoad": 288.9422470999416,
+        "requestFile": "audio-examples/voxcpm2-local/f16-vulkan-main-n10-s42-1793732811716759600.requests.json",
+        "requestSha256": "447e61d214d505f972f65fe697b432f22aff4e194d4d406e636e71c47c3901c9",
+        "log": "audio-examples/voxcpm2-local/f16-vulkan-main-n10-s42-1793732811716759600.requests.log",
+        "logSha256": "5b4a09214af519408ffd1671f7c4f2d7f65dd21f4d0f4f6c6c6ff77d8d85c8fb"
+      },
+      "firstDecodedAudioSeconds": null,
+      "eosVerified": false,
+      "completionNote": "CLI completed request and wrote WAV. This unmodified release does not expose the stop-classifier finish reason or generated patch count; do not claim stop/EOS validation. Word completeness checked separately with ASR.",
+      "timingNote": "Resident request time excludes load and CLI WAV write, includes reference prep/LM/DiT/AudioVAE. First request includes cold reference; subsequent reference reuse. No streaming TTFA measurement.",
+      "wav": {
+        "path": "audio-examples/voxcpm2-local/f16-vulkan-main-n10-s42-iphone.wav",
+        "sha256": "120f80239baacc763750b6edde59da460a9fca75749030d55a2ff4e57ebee9e9",
+        "sampleRate": 48000,
+        "samples": 230400,
+        "durationSeconds": 4.8,
+        "rms": 0.11416314103905398,
+        "peak": 0.6416015625
+      }
+    },
+    {
+      "id": "f16-vulkan-main-n10-s42-numbers",
+      "engine": "voxcpm2-audio.cpp-vulkan",
+      "case": {
+        "id": "numbers",
+        "text": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+        "seeds": [
+          42,
+          43
+        ],
+        "source": "ml/tts/number-probes.json"
+      },
+      "text": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+      "effectiveText": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+      "valid": true,
+      "parameters": {
+        "backend": "vulkan",
+        "device": 0,
+        "threads": 8,
+        "steps": 10,
+        "seed": 42,
+        "precision": "f16",
+        "guidanceScale": 2.0,
+        "maxTokens": 4096,
+        "minTokens": 2,
+        "retryBadcase": true,
+        "retryBadcaseMaxTimes": 3,
+        "audioVaeWeightType": "native",
+        "textPreparation": "none",
+        "streaming": false
+      },
+      "reference": {
+        "path": "audio-examples/qwen3-tts-benchmark-20261102/python-short.wav",
+        "sha256": "40a11f1c71e5e961fdb62af8a1a10f98050d3141df7b64e8f964fbe983f543be",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "provenance": "Previously generated SYNTHETIC Qwen Aiden Russian reference; not a human recording."
+      },
+      "configSha256": "efde1b3471355ee1e26e0b0eb939d525a59fc0864328b8291dccba23612a0ca5",
+      "modelLockSha256": "6562919f3bd56be6347d42a3c5e290884809860864e318de8d1315da6a26d531",
+      "nativeLockSha256": "dde0a2db193020fa9751798fec739504fba50435413538a5790eaaa6c766eef2",
+      "nativeLockPath": "ml/omnivoice-tts/native-lock.json",
+      "conversionLockSha256": "37f1c46d31730a8c3fbc39d0f8e42e5c7372713e18b61dc7f3fc5e1595f4eb3f",
+      "scriptSha256": "97d9481505004e612341b7696d2e7f5cb72a4439769af215bf220e3f2d1e82f2",
+      "synthesisSeconds": 53.632400000000004,
+      "realTimeFactor": 5.6813983050847465,
+      "nativeMetrics": {
+        "voxcpm2.prompt_encode_ms": 0.0,
+        "voxcpm2.prompt_audio_embedding_ms": 0.0,
+        "voxcpm2.audiovae.decoder.workspace_mb": 553.1259765625,
+        "voxcpm2.audiovae.decoder.graph.rebuilt": 1.0,
+        "voxcpm2.audiovae.decoder.graph.reused": 0.0,
+        "voxcpm2.audiovae.decoder.graph.build_ms": 5.8296,
+        "voxcpm2.audiovae.decoder.latent_capacity": 236.0,
+        "voxcpm2.generator_ms": 51972.0453,
+        "voxcpm2.audiovae_decoder_ms": 1579.4106,
+        "session.wall_ms": 53552.9338
+      },
+      "coldReference": false,
+      "batch": {
+        "command": [
+          "D:\\Projects\\aliasai\\.runtime\\audio-cpp-v0.9.3-vulkan\\audiocpp_cli.exe",
+          "--task",
+          "clon",
+          "--family",
+          "voxcpm2",
+          "--model",
+          "D:\\Projects\\aliasai\\.models\\voxcpm2",
+          "--backend",
+          "vulkan",
+          "--threads",
+          "8",
+          "--request-sequence",
+          "D:\\Projects\\aliasai\\audio-examples\\voxcpm2-local\\f16-vulkan-main-n10-s42-1793732811716759600.requests.json",
+          "--out-dir",
+          "D:\\Projects\\aliasai\\audio-examples\\voxcpm2-local",
+          "--batch-manifest-out",
+          "D:\\Projects\\aliasai\\audio-examples\\voxcpm2-local\\f16-vulkan-main-n10-s42-1793732811716759600.requests.batch.json",
+          "--session-option",
+          "voxcpm2.weight_type=f16",
+          "--metrics",
+          "--log",
+          "--device",
+          "0"
+        ],
+        "returnCode": 0,
+        "timedOut": false,
+        "wallSecondsIncludingLoad": 288.9422470999416,
+        "requestFile": "audio-examples/voxcpm2-local/f16-vulkan-main-n10-s42-1793732811716759600.requests.json",
+        "requestSha256": "447e61d214d505f972f65fe697b432f22aff4e194d4d406e636e71c47c3901c9",
+        "log": "audio-examples/voxcpm2-local/f16-vulkan-main-n10-s42-1793732811716759600.requests.log",
+        "logSha256": "5b4a09214af519408ffd1671f7c4f2d7f65dd21f4d0f4f6c6c6ff77d8d85c8fb"
+      },
+      "firstDecodedAudioSeconds": null,
+      "eosVerified": false,
+      "completionNote": "CLI completed request and wrote WAV. This unmodified release does not expose the stop-classifier finish reason or generated patch count; do not claim stop/EOS validation. Word completeness checked separately with ASR.",
+      "timingNote": "Resident request time excludes load and CLI WAV write, includes reference prep/LM/DiT/AudioVAE. First request includes cold reference; subsequent reference reuse. No streaming TTFA measurement.",
+      "wav": {
+        "path": "audio-examples/voxcpm2-local/f16-vulkan-main-n10-s42-numbers.wav",
+        "sha256": "3dce29e834e61fa71fec6b5593066c91dfa317de66137731dca8db096bf5c814",
+        "sampleRate": 48000,
+        "samples": 453120,
+        "durationSeconds": 9.44,
+        "rms": 0.1650605994369843,
+        "peak": 0.8525390625
+      }
+    },
+    {
+      "id": "f16-vulkan-main-n10-s42-short-repeat",
+      "engine": "voxcpm2-audio.cpp-vulkan",
+      "case": {
+        "id": "short-repeat",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "seeds": [
+          42
+        ],
+        "source": "ml/tts/benchmark-cases.json"
+      },
+      "text": "Это компас? Он помогает определить стороны света.",
+      "effectiveText": "Это компас? Он помогает определить стороны света.",
+      "valid": true,
+      "parameters": {
+        "backend": "vulkan",
+        "device": 0,
+        "threads": 8,
+        "steps": 10,
+        "seed": 42,
+        "precision": "f16",
+        "guidanceScale": 2.0,
+        "maxTokens": 4096,
+        "minTokens": 2,
+        "retryBadcase": true,
+        "retryBadcaseMaxTimes": 3,
+        "audioVaeWeightType": "native",
+        "textPreparation": "none",
+        "streaming": false
+      },
+      "reference": {
+        "path": "audio-examples/qwen3-tts-benchmark-20261102/python-short.wav",
+        "sha256": "40a11f1c71e5e961fdb62af8a1a10f98050d3141df7b64e8f964fbe983f543be",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "provenance": "Previously generated SYNTHETIC Qwen Aiden Russian reference; not a human recording."
+      },
+      "configSha256": "efde1b3471355ee1e26e0b0eb939d525a59fc0864328b8291dccba23612a0ca5",
+      "modelLockSha256": "6562919f3bd56be6347d42a3c5e290884809860864e318de8d1315da6a26d531",
+      "nativeLockSha256": "dde0a2db193020fa9751798fec739504fba50435413538a5790eaaa6c766eef2",
+      "nativeLockPath": "ml/omnivoice-tts/native-lock.json",
+      "conversionLockSha256": "37f1c46d31730a8c3fbc39d0f8e42e5c7372713e18b61dc7f3fc5e1595f4eb3f",
+      "scriptSha256": "97d9481505004e612341b7696d2e7f5cb72a4439769af215bf220e3f2d1e82f2",
+      "synthesisSeconds": 22.607400000000002,
+      "realTimeFactor": 6.4225568181818184,
+      "nativeMetrics": {
+        "voxcpm2.prompt_encode_ms": 0.0,
+        "voxcpm2.prompt_audio_embedding_ms": 0.0,
+        "voxcpm2.audiovae.decoder.workspace_mb": 206.2509765625,
+        "voxcpm2.audiovae.decoder.graph.rebuilt": 1.0,
+        "voxcpm2.audiovae.decoder.graph.reused": 0.0,
+        "voxcpm2.audiovae.decoder.graph.build_ms": 2.5042,
+        "voxcpm2.audiovae.decoder.latent_capacity": 88.0,
+        "voxcpm2.generator_ms": 21787.1692,
+        "voxcpm2.audiovae_decoder_ms": 792.32,
+        "session.wall_ms": 22580.405
+      },
+      "coldReference": false,
+      "batch": {
+        "command": [
+          "D:\\Projects\\aliasai\\.runtime\\audio-cpp-v0.9.3-vulkan\\audiocpp_cli.exe",
+          "--task",
+          "clon",
+          "--family",
+          "voxcpm2",
+          "--model",
+          "D:\\Projects\\aliasai\\.models\\voxcpm2",
+          "--backend",
+          "vulkan",
+          "--threads",
+          "8",
+          "--request-sequence",
+          "D:\\Projects\\aliasai\\audio-examples\\voxcpm2-local\\f16-vulkan-main-n10-s42-1793732811716759600.requests.json",
+          "--out-dir",
+          "D:\\Projects\\aliasai\\audio-examples\\voxcpm2-local",
+          "--batch-manifest-out",
+          "D:\\Projects\\aliasai\\audio-examples\\voxcpm2-local\\f16-vulkan-main-n10-s42-1793732811716759600.requests.batch.json",
+          "--session-option",
+          "voxcpm2.weight_type=f16",
+          "--metrics",
+          "--log",
+          "--device",
+          "0"
+        ],
+        "returnCode": 0,
+        "timedOut": false,
+        "wallSecondsIncludingLoad": 288.9422470999416,
+        "requestFile": "audio-examples/voxcpm2-local/f16-vulkan-main-n10-s42-1793732811716759600.requests.json",
+        "requestSha256": "447e61d214d505f972f65fe697b432f22aff4e194d4d406e636e71c47c3901c9",
+        "log": "audio-examples/voxcpm2-local/f16-vulkan-main-n10-s42-1793732811716759600.requests.log",
+        "logSha256": "5b4a09214af519408ffd1671f7c4f2d7f65dd21f4d0f4f6c6c6ff77d8d85c8fb"
+      },
+      "firstDecodedAudioSeconds": null,
+      "eosVerified": false,
+      "completionNote": "CLI completed request and wrote WAV. This unmodified release does not expose the stop-classifier finish reason or generated patch count; do not claim stop/EOS validation. Word completeness checked separately with ASR.",
+      "timingNote": "Resident request time excludes load and CLI WAV write, includes reference prep/LM/DiT/AudioVAE. First request includes cold reference; subsequent reference reuse. No streaming TTFA measurement.",
+      "wav": {
+        "path": "audio-examples/voxcpm2-local/f16-vulkan-main-n10-s42-short-repeat.wav",
+        "sha256": "279a71e9eecdfee44145642ef5b25ca1bd63ad96b836e4796c53ee11d489c2a0",
+        "sampleRate": 48000,
+        "samples": 168960,
+        "durationSeconds": 3.52,
+        "rms": 0.1753987140687346,
+        "peak": 0.873748779296875
+      }
+    },
+    {
+      "id": "f16-vulkan-main-n10-s42-short",
+      "engine": "voxcpm2-audio.cpp-vulkan",
+      "case": {
+        "id": "short",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "seeds": [
+          42
+        ],
+        "source": "ml/tts/benchmark-cases.json"
+      },
+      "text": "Это компас? Он помогает определить стороны света.",
+      "effectiveText": "Это компас? Он помогает определить стороны света.",
+      "valid": true,
+      "parameters": {
+        "backend": "vulkan",
+        "device": 0,
+        "threads": 8,
+        "steps": 10,
+        "seed": 42,
+        "precision": "f16",
+        "guidanceScale": 2.0,
+        "maxTokens": 4096,
+        "minTokens": 2,
+        "retryBadcase": true,
+        "retryBadcaseMaxTimes": 3,
+        "audioVaeWeightType": "native",
+        "textPreparation": "none",
+        "streaming": false
+      },
+      "reference": {
+        "path": "audio-examples/qwen3-tts-benchmark-20261102/python-short.wav",
+        "sha256": "40a11f1c71e5e961fdb62af8a1a10f98050d3141df7b64e8f964fbe983f543be",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "provenance": "Previously generated SYNTHETIC Qwen Aiden Russian reference; not a human recording."
+      },
+      "configSha256": "efde1b3471355ee1e26e0b0eb939d525a59fc0864328b8291dccba23612a0ca5",
+      "modelLockSha256": "6562919f3bd56be6347d42a3c5e290884809860864e318de8d1315da6a26d531",
+      "nativeLockSha256": "dde0a2db193020fa9751798fec739504fba50435413538a5790eaaa6c766eef2",
+      "nativeLockPath": "ml/omnivoice-tts/native-lock.json",
+      "conversionLockSha256": "37f1c46d31730a8c3fbc39d0f8e42e5c7372713e18b61dc7f3fc5e1595f4eb3f",
+      "scriptSha256": "97d9481505004e612341b7696d2e7f5cb72a4439769af215bf220e3f2d1e82f2",
+      "synthesisSeconds": 26.4384,
+      "realTimeFactor": 7.510909090909092,
+      "nativeMetrics": {
+        "voxcpm2.model.weights.ctx_reserved_mb": 3072.0,
+        "voxcpm2.model.weights.ctx_used_mb": 0.20355224609375,
+        "voxcpm2.model.weights.buffer_mb": 4368.2587890625,
+        "voxcpm2.audiovae.weights.ctx_reserved_mb": 768.0,
+        "voxcpm2.audiovae.weights.ctx_used_mb": 0.0817718505859375,
+        "voxcpm2.audiovae.weights.buffer_mb": 357.67608642578125,
+        "voxcpm2.prompt_encode_ms": 2009.6392,
+        "voxcpm2.prompt_audio_embedding_ms": 2001.6882,
+        "voxcpm2.audiovae.decoder.workspace_mb": 206.2509765625,
+        "voxcpm2.audiovae.decoder.graph.rebuilt": 1.0,
+        "voxcpm2.audiovae.decoder.graph.reused": 0.0,
+        "voxcpm2.audiovae.decoder.graph.build_ms": 3.5031,
+        "voxcpm2.audiovae.decoder.latent_capacity": 88.0,
+        "voxcpm2.generator_ms": 23668.1331,
+        "voxcpm2.audiovae_decoder_ms": 674.4725,
+        "session.wall_ms": 26352.8914
+      },
+      "coldReference": true,
+      "batch": {
+        "command": [
+          "D:\\Projects\\aliasai\\.runtime\\audio-cpp-v0.9.3-vulkan\\audiocpp_cli.exe",
+          "--task",
+          "clon",
+          "--family",
+          "voxcpm2",
+          "--model",
+          "D:\\Projects\\aliasai\\.models\\voxcpm2",
+          "--backend",
+          "vulkan",
+          "--threads",
+          "8",
+          "--request-sequence",
+          "D:\\Projects\\aliasai\\audio-examples\\voxcpm2-local\\f16-vulkan-main-n10-s42-1793732720842672100.requests.json",
+          "--out-dir",
+          "D:\\Projects\\aliasai\\audio-examples\\voxcpm2-local",
+          "--batch-manifest-out",
+          "D:\\Projects\\aliasai\\audio-examples\\voxcpm2-local\\f16-vulkan-main-n10-s42-1793732720842672100.requests.batch.json",
+          "--session-option",
+          "voxcpm2.weight_type=f16",
+          "--metrics",
+          "--log",
+          "--device",
+          "0"
+        ],
+        "returnCode": 0,
+        "timedOut": false,
+        "wallSecondsIncludingLoad": 45.18443949997891,
+        "requestFile": "audio-examples/voxcpm2-local/f16-vulkan-main-n10-s42-1793732720842672100.requests.json",
+        "requestSha256": "58026720f6539589388e22b6deca379a7c0be2566fcaa6eb56356595fe8c2708",
+        "log": "audio-examples/voxcpm2-local/f16-vulkan-main-n10-s42-1793732720842672100.requests.log",
+        "logSha256": "6bf1c9e53c65027bb8dc9271da6041ed8413e72498d20133d27e56b14858c6c6"
+      },
+      "firstDecodedAudioSeconds": null,
+      "eosVerified": false,
+      "completionNote": "CLI completed request and wrote WAV. This unmodified release does not expose the stop-classifier finish reason or generated patch count; do not claim stop/EOS validation. Word completeness checked separately with ASR.",
+      "timingNote": "Resident request time excludes load and CLI WAV write, includes reference prep/LM/DiT/AudioVAE. First request includes cold reference; subsequent reference reuse. No streaming TTFA measurement.",
+      "wav": {
+        "path": "audio-examples/voxcpm2-local/f16-vulkan-main-n10-s42-short.wav",
+        "sha256": "279a71e9eecdfee44145642ef5b25ca1bd63ad96b836e4796c53ee11d489c2a0",
+        "sampleRate": 48000,
+        "samples": 168960,
+        "durationSeconds": 3.52,
+        "rms": 0.1753987140687346,
+        "peak": 0.873748779296875
+      }
+    },
+    {
+      "id": "f16-vulkan-main-n10-s43-hardware",
+      "engine": "voxcpm2-audio.cpp-vulkan",
+      "case": {
+        "id": "hardware",
+        "text": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+        "seeds": [
+          42,
+          43
+        ],
+        "source": "ml/tts/number-probes.json"
+      },
+      "text": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+      "effectiveText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+      "valid": true,
+      "parameters": {
+        "backend": "vulkan",
+        "device": 0,
+        "threads": 8,
+        "steps": 10,
+        "seed": 43,
+        "precision": "f16",
+        "guidanceScale": 2.0,
+        "maxTokens": 4096,
+        "minTokens": 2,
+        "retryBadcase": true,
+        "retryBadcaseMaxTimes": 3,
+        "audioVaeWeightType": "native",
+        "textPreparation": "none",
+        "streaming": false
+      },
+      "reference": {
+        "path": "audio-examples/qwen3-tts-benchmark-20261102/python-short.wav",
+        "sha256": "40a11f1c71e5e961fdb62af8a1a10f98050d3141df7b64e8f964fbe983f543be",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "provenance": "Previously generated SYNTHETIC Qwen Aiden Russian reference; not a human recording."
+      },
+      "configSha256": "efde1b3471355ee1e26e0b0eb939d525a59fc0864328b8291dccba23612a0ca5",
+      "modelLockSha256": "6562919f3bd56be6347d42a3c5e290884809860864e318de8d1315da6a26d531",
+      "nativeLockSha256": "dde0a2db193020fa9751798fec739504fba50435413538a5790eaaa6c766eef2",
+      "nativeLockPath": "ml/omnivoice-tts/native-lock.json",
+      "conversionLockSha256": "37f1c46d31730a8c3fbc39d0f8e42e5c7372713e18b61dc7f3fc5e1595f4eb3f",
+      "scriptSha256": "97d9481505004e612341b7696d2e7f5cb72a4439769af215bf220e3f2d1e82f2",
+      "synthesisSeconds": 43.3583,
+      "realTimeFactor": 6.452127976190477,
+      "nativeMetrics": {
+        "voxcpm2.model.weights.ctx_reserved_mb": 3072.0,
+        "voxcpm2.model.weights.ctx_used_mb": 0.20355224609375,
+        "voxcpm2.model.weights.buffer_mb": 4368.2587890625,
+        "voxcpm2.audiovae.weights.ctx_reserved_mb": 768.0,
+        "voxcpm2.audiovae.weights.ctx_used_mb": 0.0817718505859375,
+        "voxcpm2.audiovae.weights.buffer_mb": 357.67608642578125,
+        "voxcpm2.prompt_encode_ms": 2088.7815,
+        "voxcpm2.prompt_audio_embedding_ms": 716.472,
+        "voxcpm2.audiovae.decoder.workspace_mb": 393.7509765625,
+        "voxcpm2.audiovae.decoder.graph.rebuilt": 1.0,
+        "voxcpm2.audiovae.decoder.graph.reused": 0.0,
+        "voxcpm2.audiovae.decoder.graph.build_ms": 3.427,
+        "voxcpm2.audiovae.decoder.latent_capacity": 168.0,
+        "voxcpm2.generator_ms": 39766.8969,
+        "voxcpm2.audiovae_decoder_ms": 1357.2416,
+        "session.wall_ms": 43215.4669
+      },
+      "coldReference": true,
+      "batch": {
+        "command": [
+          "D:\\Projects\\aliasai\\.runtime\\audio-cpp-v0.9.3-vulkan\\audiocpp_cli.exe",
+          "--task",
+          "clon",
+          "--family",
+          "voxcpm2",
+          "--model",
+          "D:\\Projects\\aliasai\\.models\\voxcpm2",
+          "--backend",
+          "vulkan",
+          "--threads",
+          "8",
+          "--request-sequence",
+          "D:\\Projects\\aliasai\\audio-examples\\voxcpm2-local\\f16-vulkan-main-n10-s43-1793733105552102900.requests.json",
+          "--out-dir",
+          "D:\\Projects\\aliasai\\audio-examples\\voxcpm2-local",
+          "--batch-manifest-out",
+          "D:\\Projects\\aliasai\\audio-examples\\voxcpm2-local\\f16-vulkan-main-n10-s43-1793733105552102900.requests.batch.json",
+          "--session-option",
+          "voxcpm2.weight_type=f16",
+          "--metrics",
+          "--log",
+          "--device",
+          "0"
+        ],
+        "returnCode": 0,
+        "timedOut": false,
+        "wallSecondsIncludingLoad": 115.40806090005208,
+        "requestFile": "audio-examples/voxcpm2-local/f16-vulkan-main-n10-s43-1793733105552102900.requests.json",
+        "requestSha256": "d24e794ee379fe93c7c14aea32d48e3865564214dd4463083b50e3b53ebdc593",
+        "log": "audio-examples/voxcpm2-local/f16-vulkan-main-n10-s43-1793733105552102900.requests.log",
+        "logSha256": "a291dd3b019dc72f7ae48d6c904e7476a27ca4eb6fdd95931ed1c812117ceb7e"
+      },
+      "firstDecodedAudioSeconds": null,
+      "eosVerified": false,
+      "completionNote": "CLI completed request and wrote WAV. This unmodified release does not expose the stop-classifier finish reason or generated patch count; do not claim stop/EOS validation. Word completeness checked separately with ASR.",
+      "timingNote": "Resident request time excludes load and CLI WAV write, includes reference prep/LM/DiT/AudioVAE. First request includes cold reference; subsequent reference reuse. No streaming TTFA measurement.",
+      "wav": {
+        "path": "audio-examples/voxcpm2-local/f16-vulkan-main-n10-s43-hardware.wav",
+        "sha256": "71283e8315f5789f24df13fba27a5cfbc75f47df945e439e49dc4713430ad7e5",
+        "sampleRate": 48000,
+        "samples": 322560,
+        "durationSeconds": 6.72,
+        "rms": 0.14445927710004902,
+        "peak": 0.73388671875
+      }
+    },
+    {
+      "id": "f16-vulkan-main-n10-s43-numbers",
+      "engine": "voxcpm2-audio.cpp-vulkan",
+      "case": {
+        "id": "numbers",
+        "text": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+        "seeds": [
+          42,
+          43
+        ],
+        "source": "ml/tts/number-probes.json"
+      },
+      "text": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+      "effectiveText": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+      "valid": true,
+      "parameters": {
+        "backend": "vulkan",
+        "device": 0,
+        "threads": 8,
+        "steps": 10,
+        "seed": 43,
+        "precision": "f16",
+        "guidanceScale": 2.0,
+        "maxTokens": 4096,
+        "minTokens": 2,
+        "retryBadcase": true,
+        "retryBadcaseMaxTimes": 3,
+        "audioVaeWeightType": "native",
+        "textPreparation": "none",
+        "streaming": false
+      },
+      "reference": {
+        "path": "audio-examples/qwen3-tts-benchmark-20261102/python-short.wav",
+        "sha256": "40a11f1c71e5e961fdb62af8a1a10f98050d3141df7b64e8f964fbe983f543be",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "provenance": "Previously generated SYNTHETIC Qwen Aiden Russian reference; not a human recording."
+      },
+      "configSha256": "efde1b3471355ee1e26e0b0eb939d525a59fc0864328b8291dccba23612a0ca5",
+      "modelLockSha256": "6562919f3bd56be6347d42a3c5e290884809860864e318de8d1315da6a26d531",
+      "nativeLockSha256": "dde0a2db193020fa9751798fec739504fba50435413538a5790eaaa6c766eef2",
+      "nativeLockPath": "ml/omnivoice-tts/native-lock.json",
+      "conversionLockSha256": "37f1c46d31730a8c3fbc39d0f8e42e5c7372713e18b61dc7f3fc5e1595f4eb3f",
+      "scriptSha256": "97d9481505004e612341b7696d2e7f5cb72a4439769af215bf220e3f2d1e82f2",
+      "synthesisSeconds": 49.4289,
+      "realTimeFactor": 5.940973557692307,
+      "nativeMetrics": {
+        "voxcpm2.prompt_encode_ms": 0.0,
+        "voxcpm2.prompt_audio_embedding_ms": 0.0,
+        "voxcpm2.audiovae.decoder.workspace_mb": 487.5009765625,
+        "voxcpm2.audiovae.decoder.graph.rebuilt": 1.0,
+        "voxcpm2.audiovae.decoder.graph.reused": 0.0,
+        "voxcpm2.audiovae.decoder.graph.build_ms": 4.8984,
+        "voxcpm2.audiovae.decoder.latent_capacity": 208.0,
+        "voxcpm2.generator_ms": 47930.6119,
+        "voxcpm2.audiovae_decoder_ms": 1404.9362,
+        "session.wall_ms": 49337.4276
+      },
+      "coldReference": false,
+      "batch": {
+        "command": [
+          "D:\\Projects\\aliasai\\.runtime\\audio-cpp-v0.9.3-vulkan\\audiocpp_cli.exe",
+          "--task",
+          "clon",
+          "--family",
+          "voxcpm2",
+          "--model",
+          "D:\\Projects\\aliasai\\.models\\voxcpm2",
+          "--backend",
+          "vulkan",
+          "--threads",
+          "8",
+          "--request-sequence",
+          "D:\\Projects\\aliasai\\audio-examples\\voxcpm2-local\\f16-vulkan-main-n10-s43-1793733105552102900.requests.json",
+          "--out-dir",
+          "D:\\Projects\\aliasai\\audio-examples\\voxcpm2-local",
+          "--batch-manifest-out",
+          "D:\\Projects\\aliasai\\audio-examples\\voxcpm2-local\\f16-vulkan-main-n10-s43-1793733105552102900.requests.batch.json",
+          "--session-option",
+          "voxcpm2.weight_type=f16",
+          "--metrics",
+          "--log",
+          "--device",
+          "0"
+        ],
+        "returnCode": 0,
+        "timedOut": false,
+        "wallSecondsIncludingLoad": 115.40806090005208,
+        "requestFile": "audio-examples/voxcpm2-local/f16-vulkan-main-n10-s43-1793733105552102900.requests.json",
+        "requestSha256": "d24e794ee379fe93c7c14aea32d48e3865564214dd4463083b50e3b53ebdc593",
+        "log": "audio-examples/voxcpm2-local/f16-vulkan-main-n10-s43-1793733105552102900.requests.log",
+        "logSha256": "a291dd3b019dc72f7ae48d6c904e7476a27ca4eb6fdd95931ed1c812117ceb7e"
+      },
+      "firstDecodedAudioSeconds": null,
+      "eosVerified": false,
+      "completionNote": "CLI completed request and wrote WAV. This unmodified release does not expose the stop-classifier finish reason or generated patch count; do not claim stop/EOS validation. Word completeness checked separately with ASR.",
+      "timingNote": "Resident request time excludes load and CLI WAV write, includes reference prep/LM/DiT/AudioVAE. First request includes cold reference; subsequent reference reuse. No streaming TTFA measurement.",
+      "wav": {
+        "path": "audio-examples/voxcpm2-local/f16-vulkan-main-n10-s43-numbers.wav",
+        "sha256": "dd98abe7ded9abdc4fbbd60716e603ce669e2fb94f48b738ba72a9b075d9ac60",
+        "sampleRate": 48000,
+        "samples": 399360,
+        "durationSeconds": 8.32,
+        "rms": 0.16063445814923616,
+        "peak": 0.895660400390625
+      }
+    },
+    {
+      "id": "python-cpu-s42-hardware",
+      "valid": true,
+      "engine": "official-voxcpm2-python-cpu",
+      "case": {
+        "id": "hardware",
+        "text": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+        "seeds": [
+          42,
+          43
+        ],
+        "source": "ml/tts/number-probes.json"
+      },
+      "text": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+      "effectiveText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+      "reference": {
+        "path": "audio-examples/qwen3-tts-benchmark-20261102/python-short.wav",
+        "sha256": "40a11f1c71e5e961fdb62af8a1a10f98050d3141df7b64e8f964fbe983f543be",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "provenance": "Previously generated SYNTHETIC Qwen Aiden Russian reference; not a human recording."
+      },
+      "seed": 42,
+      "parameters": {
+        "steps": 10,
+        "guidanceScale": 2,
+        "minTokens": 2,
+        "maxTokens": 4096,
+        "normalize": false,
+        "denoise": false,
+        "retryBadcase": true,
+        "retryBadcaseMaxTimes": 3,
+        "streaming": false
+      },
+      "environment": {
+        "torch": "2.10.0+cpu",
+        "transformers": "4.57.6",
+        "device": "cpu",
+        "dtype": "float32",
+        "threads": 8,
+        "interopThreads": 1,
+        "compile": false,
+        "denoiser": false,
+        "minimalInferenceDependencies": true
+      },
+      "generation": {
+        "attempts": [
+          {
+            "patches": 44,
+            "lastStopClass": 1,
+            "minLen": 2,
+            "maxLen": 238,
+            "finishReason": "stop_classifier"
+          }
+        ],
+        "lastSuccessfulSeed": 42
+      },
+      "synthesisSeconds": 83.45270789996721,
+      "realTimeFactor": 11.854077826699887,
+      "firstDecodedAudioSeconds": null,
+      "timingNote": "Resident public generate API, includes reference encoding on every call/LM/DiT/AudioVAE; excludes imports/model load/WAV write. Stop-head observation hook adds a tiny host read per patch. Not a controlled parity/speed experiment versus native.",
+      "modelLockSha256": "6562919f3bd56be6347d42a3c5e290884809860864e318de8d1315da6a26d531",
+      "sourceLockSha256": "d8cb1bda452ec328a7eed6928957c2ede38ef361b5f362d82152410fa50dc651",
+      "configSha256": "efde1b3471355ee1e26e0b0eb939d525a59fc0864328b8291dccba23612a0ca5",
+      "runtimeLockSha256": "107da2e2889498e675c5a88094955856f9178ab45c632bb779d011b8c7a7c7b1",
+      "scriptSha256": "ebb10606983abb219ffcab00ccd2aa055bc9fcbcb76af9a4711c8036f4047a42",
+      "cpuViewLockSha256": "0e28302b248764c7e1dc08924bafb841c0cea29222c8f6181fbcd4b09fe84936",
+      "wav": {
+        "path": "audio-examples/voxcpm2-local/python-cpu-s42-hardware.wav",
+        "sha256": "1951068e79c6f6dceff8f2f8f4fe1d101a73327f917f5919b20a4e7cfef064c4",
+        "sampleRate": 48000,
+        "samples": 337920,
+        "durationSeconds": 7.04,
+        "rms": 0.1697523593902588,
+        "peak": 0.9190104007720947
+      }
+    },
+    {
+      "id": "python-cpu-s42-numbers",
+      "valid": true,
+      "engine": "official-voxcpm2-python-cpu",
+      "case": {
+        "id": "numbers",
+        "text": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+        "seeds": [
+          42,
+          43
+        ],
+        "source": "ml/tts/number-probes.json"
+      },
+      "text": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+      "effectiveText": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+      "reference": {
+        "path": "audio-examples/qwen3-tts-benchmark-20261102/python-short.wav",
+        "sha256": "40a11f1c71e5e961fdb62af8a1a10f98050d3141df7b64e8f964fbe983f543be",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "provenance": "Previously generated SYNTHETIC Qwen Aiden Russian reference; not a human recording."
+      },
+      "seed": 42,
+      "parameters": {
+        "steps": 10,
+        "guidanceScale": 2,
+        "minTokens": 2,
+        "maxTokens": 4096,
+        "normalize": false,
+        "denoise": false,
+        "retryBadcase": true,
+        "retryBadcaseMaxTimes": 3,
+        "streaming": false
+      },
+      "environment": {
+        "torch": "2.10.0+cpu",
+        "transformers": "4.57.6",
+        "device": "cpu",
+        "dtype": "float32",
+        "threads": 8,
+        "interopThreads": 1,
+        "compile": false,
+        "denoiser": false,
+        "minimalInferenceDependencies": true
+      },
+      "generation": {
+        "attempts": [
+          {
+            "patches": 68,
+            "lastStopClass": 1,
+            "minLen": 2,
+            "maxLen": 472,
+            "finishReason": "stop_classifier"
+          }
+        ],
+        "lastSuccessfulSeed": 42
+      },
+      "synthesisSeconds": 128.12113089999184,
+      "realTimeFactor": 11.775839237131603,
+      "firstDecodedAudioSeconds": null,
+      "timingNote": "Resident public generate API, includes reference encoding on every call/LM/DiT/AudioVAE; excludes imports/model load/WAV write. Stop-head observation hook adds a tiny host read per patch. Not a controlled parity/speed experiment versus native.",
+      "modelLockSha256": "6562919f3bd56be6347d42a3c5e290884809860864e318de8d1315da6a26d531",
+      "sourceLockSha256": "d8cb1bda452ec328a7eed6928957c2ede38ef361b5f362d82152410fa50dc651",
+      "configSha256": "efde1b3471355ee1e26e0b0eb939d525a59fc0864328b8291dccba23612a0ca5",
+      "runtimeLockSha256": "107da2e2889498e675c5a88094955856f9178ab45c632bb779d011b8c7a7c7b1",
+      "scriptSha256": "ebb10606983abb219ffcab00ccd2aa055bc9fcbcb76af9a4711c8036f4047a42",
+      "cpuViewLockSha256": "0e28302b248764c7e1dc08924bafb841c0cea29222c8f6181fbcd4b09fe84936",
+      "wav": {
+        "path": "audio-examples/voxcpm2-local/python-cpu-s42-numbers.wav",
+        "sha256": "af55780b0ab7629cebd6b3e392c0b6ad19ed5ecfa60cd56e91d3485fb4adacaf",
+        "sampleRate": 48000,
+        "samples": 522240,
+        "durationSeconds": 10.88,
+        "rms": 0.18513336777687073,
+        "peak": 0.8749439120292664
+      }
+    },
+    {
+      "id": "python-cpu-s42-short",
+      "valid": true,
+      "engine": "official-voxcpm2-python-cpu",
+      "case": {
+        "id": "short",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "seeds": [
+          42
+        ],
+        "source": "ml/tts/benchmark-cases.json"
+      },
+      "text": "Это компас? Он помогает определить стороны света.",
+      "effectiveText": "Это компас? Он помогает определить стороны света.",
+      "reference": {
+        "path": "audio-examples/qwen3-tts-benchmark-20261102/python-short.wav",
+        "sha256": "40a11f1c71e5e961fdb62af8a1a10f98050d3141df7b64e8f964fbe983f543be",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "provenance": "Previously generated SYNTHETIC Qwen Aiden Russian reference; not a human recording."
+      },
+      "seed": 42,
+      "parameters": {
+        "steps": 10,
+        "guidanceScale": 2,
+        "minTokens": 2,
+        "maxTokens": 4096,
+        "normalize": false,
+        "denoise": false,
+        "retryBadcase": true,
+        "retryBadcaseMaxTimes": 3,
+        "streaming": false
+      },
+      "environment": {
+        "torch": "2.10.0+cpu",
+        "transformers": "4.57.6",
+        "device": "cpu",
+        "dtype": "float32",
+        "threads": 8,
+        "interopThreads": 1,
+        "compile": false,
+        "denoiser": false,
+        "minimalInferenceDependencies": true
+      },
+      "generation": {
+        "attempts": [
+          {
+            "patches": 24,
+            "lastStopClass": 1,
+            "minLen": 2,
+            "maxLen": 208,
+            "finishReason": "stop_classifier"
+          }
+        ],
+        "lastSuccessfulSeed": 42
+      },
+      "synthesisSeconds": 74.34059519995935,
+      "realTimeFactor": 19.359529999989416,
+      "firstDecodedAudioSeconds": null,
+      "timingNote": "Resident public generate API, includes reference encoding on every call/LM/DiT/AudioVAE; excludes imports/model load/WAV write. Stop-head observation hook adds a tiny host read per patch. Not a controlled parity/speed experiment versus native.",
+      "modelLockSha256": "6562919f3bd56be6347d42a3c5e290884809860864e318de8d1315da6a26d531",
+      "sourceLockSha256": "d8cb1bda452ec328a7eed6928957c2ede38ef361b5f362d82152410fa50dc651",
+      "configSha256": "efde1b3471355ee1e26e0b0eb939d525a59fc0864328b8291dccba23612a0ca5",
+      "runtimeLockSha256": "107da2e2889498e675c5a88094955856f9178ab45c632bb779d011b8c7a7c7b1",
+      "scriptSha256": "ebb10606983abb219ffcab00ccd2aa055bc9fcbcb76af9a4711c8036f4047a42",
+      "cpuViewLockSha256": "0e28302b248764c7e1dc08924bafb841c0cea29222c8f6181fbcd4b09fe84936",
+      "wav": {
+        "path": "audio-examples/voxcpm2-local/python-cpu-s42-short.wav",
+        "sha256": "ebd8653283bc0e34e634c9bb67cfb18e929021c55400ea68803f8d65e8e65ec6",
+        "sampleRate": 48000,
+        "samples": 184320,
+        "durationSeconds": 3.84,
+        "rms": 0.17944613099098206,
+        "peak": 0.9232466220855713
+      }
+    },
+    {
+      "id": "stream-f16-vulkan-n10-s42-hardware",
+      "valid": true,
+      "engine": "voxcpm2-audio.cpp-vulkan-streaming",
+      "case": {
+        "id": "hardware",
+        "text": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+        "seeds": [
+          42,
+          43
+        ],
+        "source": "ml/tts/number-probes.json"
+      },
+      "text": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+      "effectiveText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+      "reference": {
+        "path": "audio-examples/qwen3-tts-benchmark-20261102/python-short.wav",
+        "sha256": "40a11f1c71e5e961fdb62af8a1a10f98050d3141df7b64e8f964fbe983f543be",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "provenance": "Previously generated SYNTHETIC Qwen Aiden Russian reference; not a human recording."
+      },
+      "parameters": {
+        "precision": "f16",
+        "steps": 10,
+        "guidanceScale": 2,
+        "seed": 42,
+        "streaming": true,
+        "retryBadcase": false,
+        "streamChunkPolicy": "grow",
+        "streamFramesPerEvent": 4,
+        "streamLeftContext": 3
+      },
+      "synthesisSeconds": 46.198513899999995,
+      "realTimeFactor": 6.276971997282608,
+      "firstDecodedAudioSeconds": null,
+      "firstCompleteChunkFileSecondsIncludingLoad": 23.717706999974325,
+      "processWallSecondsIncludingLoad": 67.14391580002848,
+      "nativeMetrics": {
+        "voxcpm2.model.weights.ctx_reserved_mb": 3072.0,
+        "voxcpm2.model.weights.ctx_used_mb": 0.20355224609375,
+        "voxcpm2.model.weights.buffer_mb": 4368.2587890625,
+        "voxcpm2.audiovae.weights.ctx_reserved_mb": 768.0,
+        "voxcpm2.audiovae.weights.ctx_used_mb": 0.0817718505859375,
+        "voxcpm2.audiovae.weights.buffer_mb": 357.67608642578125,
+        "voxcpm2.prompt_encode_ms": 1844.1984,
+        "voxcpm2.prompt_audio_embedding_ms": 491.1834,
+        "voxcpm2.audiovae.decoder.workspace_mb": 159.6318359375,
+        "voxcpm2.audiovae.decoder.graph.rebuilt": 1.0,
+        "voxcpm2.audiovae.decoder.graph.reused": 0.0,
+        "voxcpm2.audiovae.decoder.graph.build_ms": 4.8165,
+        "voxcpm2.audiovae.decoder.latent_capacity": 24.0,
+        "voxcpm2.generator_ms": 41970.6913,
+        "voxcpm2.generator_streaming_callbacks_ms": 44353.5017,
+        "voxcpm2.audiovae_decoder_ms": 2382.8104,
+        "voxcpm2.streaming_chunks": 13.0,
+        "session.wall_ms": 46198.5139
+      },
+      "execution": {
+        "command": [
+          "D:\\Projects\\aliasai\\.runtime\\audio-cpp-v0.9.3-vulkan\\audiocpp_cli.exe",
+          "--family",
+          "voxcpm2",
+          "--task",
+          "clon",
+          "--model",
+          "D:\\Projects\\aliasai\\.models\\voxcpm2",
+          "--backend",
+          "vulkan",
+          "--device",
+          "0",
+          "--threads",
+          "8",
+          "--mode",
+          "streaming",
+          "--text",
+          "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+          "--voice-ref",
+          "D:\\Projects\\aliasai\\audio-examples\\qwen3-tts-benchmark-20261102\\python-short.wav",
+          "--session-option",
+          "voxcpm2.weight_type=f16",
+          "--request-option",
+          "retry_badcase=false",
+          "--request-option",
+          "num_inference_steps=10",
+          "--request-option",
+          "guidance_scale=2",
+          "--request-option",
+          "seed=42",
+          "--out-dir",
+          "D:\\Projects\\aliasai\\audio-examples\\voxcpm2-local\\stream-f16-vulkan-n10-s42-hardware-chunks",
+          "--out",
+          "D:\\Projects\\aliasai\\audio-examples\\voxcpm2-local\\stream-f16-vulkan-n10-s42-hardware.wav",
+          "--log"
+        ],
+        "returnCode": 0,
+        "timedOut": false,
+        "processWallSeconds": 67.14391580002848,
+        "observations": {
+          "chunk_0.wav": {
+            "secondsSinceProcessStart": 23.717706999974325,
+            "durationSeconds": 0.16,
+            "sha256": "f8358a8a773c373c0966193fa8be633125e9ceab9a049f864552935a8712e73c"
+          },
+          "chunk_1.wav": {
+            "secondsSinceProcessStart": 25.605353399994783,
+            "durationSeconds": 0.32,
+            "sha256": "96013b0ac1d390f015116702260ff9a9d0b5651e08d544849f1095706c58e1d8"
+          },
+          "chunk_2.wav": {
+            "secondsSinceProcessStart": 29.282838299986906,
+            "durationSeconds": 0.64,
+            "sha256": "0bef7cb43ad629369cb1a7a4a4b8f4c8b995b0501c72be89ae13c67656c4f601"
+          },
+          "chunk_3.wav": {
+            "secondsSinceProcessStart": 32.95423379994463,
+            "durationSeconds": 0.64,
+            "sha256": "8f42cf8a101ef7fb79a8676a04408e83e15202fde5428e7bc2323c85b34705f3"
+          },
+          "chunk_4.wav": {
+            "secondsSinceProcessStart": 36.59867470001336,
+            "durationSeconds": 0.64,
+            "sha256": "009037538b012a67a9ae91714369757d74729d29a2a9e78ffc7db051ff11e219"
+          },
+          "chunk_5.wav": {
+            "secondsSinceProcessStart": 40.310511799994856,
+            "durationSeconds": 0.64,
+            "sha256": "f771673c8fe80bb4101db93070a2cac7e6025ac90ea9af5785693af05ac94e55"
+          },
+          "chunk_6.wav": {
+            "secondsSinceProcessStart": 44.07028069999069,
+            "durationSeconds": 0.64,
+            "sha256": "9b2824d66e10e031cd5fc99b317f1ac79d95865ed131be69e836f5f00b6a2ec8"
+          },
+          "chunk_7.wav": {
+            "secondsSinceProcessStart": 47.91825170000084,
+            "durationSeconds": 0.64,
+            "sha256": "8848ea60b7798e890e85246e7e2a07a07f90c797cfc5a2b4b1141bccdcc40dcb"
+          },
+          "chunk_8.wav": {
+            "secondsSinceProcessStart": 51.62146129994653,
+            "durationSeconds": 0.64,
+            "sha256": "f8e61b17ec77d62ec5b6c3052503c58eab9017163b329642d17c68e03cb096c2"
+          },
+          "chunk_9.wav": {
+            "secondsSinceProcessStart": 55.382526199915446,
+            "durationSeconds": 0.64,
+            "sha256": "e4a74d0700fc5a3abb81d90412fe6f9517c9ec0f4e43377bf8ad2be2d3cb2d32"
+          },
+          "chunk_10.wav": {
+            "secondsSinceProcessStart": 59.06510539993178,
+            "durationSeconds": 0.64,
+            "sha256": "691b9cc08f805af498d2b5877081d30d399804703507a5554a053d56d10904a2"
+          },
+          "chunk_11.wav": {
+            "secondsSinceProcessStart": 62.73610300000291,
+            "durationSeconds": 0.64,
+            "sha256": "3cf1f87ae93273d446e2280ba6a69466be019fdf488c8fe58cd41f8ee9da354c"
+          },
+          "chunk_12.wav": {
+            "secondsSinceProcessStart": 65.55788620002568,
+            "durationSeconds": 0.48,
+            "sha256": "21bb35d8b61bf75a9daabe8820af4231cd271a85855abdcbb67c18726917974f"
+          }
+        },
+        "logSha256": "7aa261400f17762f2dcc94f13f880e61fa1b1d666fe6174522e867e53f07ef23"
+      },
+      "eosVerified": false,
+      "timingNote": "20ms polling of complete nonempty chunk WAVs; first usable file measured from process start INCLUDING model load/reference prep/encoding/write. This is not warm TTFA, a decoder callback or physical playback latency. Resident session.wall_ms from native log excludes loading. CLI does not expose stop reason.",
+      "modelLockSha256": "6562919f3bd56be6347d42a3c5e290884809860864e318de8d1315da6a26d531",
+      "conversionLockSha256": "37f1c46d31730a8c3fbc39d0f8e42e5c7372713e18b61dc7f3fc5e1595f4eb3f",
+      "nativeLockSha256": "dde0a2db193020fa9751798fec739504fba50435413538a5790eaaa6c766eef2",
+      "scriptSha256": "34c056a5f5dda2cdfba545313ae56f1360d4ce1c6deeb650a267bc9caacd019a",
+      "wav": {
+        "path": "audio-examples/voxcpm2-local/stream-f16-vulkan-n10-s42-hardware.wav",
+        "sha256": "f9c2938ab41f1fa3ac159faf904f600dc61cce89f548eb7e855a04eab7299dfa",
+        "sampleRate": 48000,
+        "samples": 353280,
+        "durationSeconds": 7.36
+      }
+    }
+  ],
+  "asr": {
+    "note": "Full WAV, no source-text hints. GigaAM CTC INT8 and Whisper small INT8 beam5. ASR does not judge accent, stress, timbre or naturalness.",
+    "gigaam": [
+      {
+        "id": "f16-vulkan-main-n10-s42-docker",
+        "sha256": "619761c914e8378db01cdca74961b8e02280bc01e35a33f1562608205af19eb4",
+        "sourceText": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Docker (контейнеризация).",
+        "recognizedText": "о это классика упаковка приложения со всеми зависимостями в единый образ это же докер контейнеризация",
+        "elapsedSeconds": 0.5393758999416605
+      },
+      {
+        "id": "f16-vulkan-main-n10-s42-gaming",
+        "sha256": "dbc8b08dde591a4ae0329ae666d387e5ab4aea3e9f07223e9bc0244021be9cd2",
+        "sourceText": "Ага, теперь пазл сложился: Half-Life — это же Valve! А портативная консоль, которая сейчас очень популярна, — это Steam Deck, ну и VR-шлем Index у них тоже есть. Так что мой ответ — Valve.",
+        "recognizedText": "аа теперь пазл сложился хав лайф это же валф а портативная консоль которая сейчас очень популярна это стимдек ну и виар шлем индекс у них тоже есть так что мой ответ валф",
+        "elapsedSeconds": 0.7351944000693038
+      },
+      {
+        "id": "f16-vulkan-main-n10-s42-hardware",
+        "sha256": "0dec38afdc057c1a1d20c8c9d43b32af851eabd81251ee4d69122996315ecf44",
+        "sourceText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+        "recognizedText": "это эртикс три тысячи яндесят а не эртикс четыре тысячи яндесят на ней восемь гб памяти",
+        "elapsedSeconds": 0.44589700002688915
+      },
+      {
+        "id": "f16-vulkan-main-n10-s42-iphone",
+        "sha256": "120f80239baacc763750b6edde59da460a9fca75749030d55a2ff4e57ebee9e9",
+        "sourceText": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+        "recognizedText": "на айфон можно открыть гидхаб и посмотреть проект на тайпскрипт",
+        "elapsedSeconds": 0.2998513999627903
+      },
+      {
+        "id": "f16-vulkan-main-n10-s42-numbers",
+        "sha256": "3dce29e834e61fa71fec6b5593066c91dfa317de66137731dca8db096bf5c814",
+        "sourceText": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+        "recognizedText": "в две тысячи двадцать шестом году мы записали двенадцать реплик точность выросла на двадцать пять процентов а среднее время ответа составило три четырнадцать секунды",
+        "elapsedSeconds": 0.6311574999708682
+      },
+      {
+        "id": "f16-vulkan-main-n10-s42-short-repeat",
+        "sha256": "279a71e9eecdfee44145642ef5b25ca1bd63ad96b836e4796c53ee11d489c2a0",
+        "sourceText": "Это компас? Он помогает определить стороны света.",
+        "recognizedText": "это компас он помогает определить стороны света",
+        "elapsedSeconds": 0.32415770005900413
+      },
+      {
+        "id": "f16-vulkan-main-n10-s42-short",
+        "sha256": "279a71e9eecdfee44145642ef5b25ca1bd63ad96b836e4796c53ee11d489c2a0",
+        "sourceText": "Это компас? Он помогает определить стороны света.",
+        "recognizedText": "это компас он помогает определить стороны света",
+        "elapsedSeconds": 0.3228561000432819
+      },
+      {
+        "id": "f16-vulkan-main-n10-s43-hardware",
+        "sha256": "71283e8315f5789f24df13fba27a5cfbc75f47df945e439e49dc4713430ad7e5",
+        "sourceText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+        "recognizedText": "это эрти икс три тысячи семьдедяст а не эрти икс четыреста семьдедяст на ней восемь гб памяти",
+        "elapsedSeconds": 0.5161858000792563
+      },
+      {
+        "id": "f16-vulkan-main-n10-s43-numbers",
+        "sha256": "dd98abe7ded9abdc4fbbd60716e603ce669e2fb94f48b738ba72a9b075d9ac60",
+        "sourceText": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+        "recognizedText": "в две тысячи двадцать шестом году мы записали двенадцать реплик точность выросла на двадцать пять процентов а среднее время ответа составило три четркасекунды",
+        "elapsedSeconds": 0.6369343000696972
+      },
+      {
+        "id": "python-cpu-s42-hardware",
+        "sha256": "1951068e79c6f6dceff8f2f8f4fe1d101a73327f917f5919b20a4e7cfef064c4",
+        "sourceText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+        "recognizedText": "это ртикстицтсемдет а не ртиикс четырна ней восемь гб памяти",
+        "elapsedSeconds": 0.5460424000630155
+      },
+      {
+        "id": "python-cpu-s42-numbers",
+        "sha256": "af55780b0ab7629cebd6b3e392c0b6ad19ed5ecfa60cd56e91d3485fb4adacaf",
+        "sourceText": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+        "recognizedText": "в две тысячи двадцать шестом году мы записали двенадцать реплик точность выросла на двадцать пять процентов а среднее время ответа составило три тысячи четырнадцать секунды",
+        "elapsedSeconds": 0.8524137999629602
+      },
+      {
+        "id": "python-cpu-s42-short",
+        "sha256": "ebd8653283bc0e34e634c9bb67cfb18e929021c55400ea68803f8d65e8e65ec6",
+        "sourceText": "Это компас? Он помогает определить стороны света.",
+        "recognizedText": "это компас он помогает определить стороны света",
+        "elapsedSeconds": 0.3648760999785736
+      },
+      {
+        "id": "stream-f16-vulkan-n10-s42-hardware",
+        "sha256": "f9c2938ab41f1fa3ac159faf904f600dc61cce89f548eb7e855a04eab7299dfa",
+        "sourceText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+        "recognizedText": "это эртикс три тысячи яндесят а не эртикс четыре тысячи яндесят на ней восемь гб памяти",
+        "elapsedSeconds": 0.5790078999707475
+      }
+    ],
+    "whisper": [
+      {
+        "id": "f16-vulkan-main-n10-s42-docker",
+        "sha256": "619761c914e8378db01cdca74961b8e02280bc01e35a33f1562608205af19eb4",
+        "sourceText": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Docker (контейнеризация).",
+        "recognizedText": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ – это же доктор континеризации.",
+        "elapsedSeconds": 4.433738399995491
+      },
+      {
+        "id": "f16-vulkan-main-n10-s42-gaming",
+        "sha256": "dbc8b08dde591a4ae0329ae666d387e5ab4aea3e9f07223e9bc0244021be9cd2",
+        "sourceText": "Ага, теперь пазл сложился: Half-Life — это же Valve! А портативная консоль, которая сейчас очень популярна, — это Steam Deck, ну и VR-шлем Index у них тоже есть. Так что мой ответ — Valve.",
+        "recognizedText": "А, теперь пазл сложился. Half-Life – это же Valve. А портативная консоль, которая сейчас очень популярна, этот Steam Deck. Ну и VR-шлем индекс у них тоже есть. Так что мой ответ – Valve.",
+        "elapsedSeconds": 5.122205300023779
+      },
+      {
+        "id": "f16-vulkan-main-n10-s42-hardware",
+        "sha256": "0dec38afdc057c1a1d20c8c9d43b32af851eabd81251ee4d69122996315ecf44",
+        "sourceText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+        "recognizedText": "Это RTX 30910, а не RTX 40910, на ней 8 ГБ памяти.",
+        "elapsedSeconds": 3.6527649000054225
+      },
+      {
+        "id": "f16-vulkan-main-n10-s42-iphone",
+        "sha256": "120f80239baacc763750b6edde59da460a9fca75749030d55a2ff4e57ebee9e9",
+        "sourceText": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+        "recognizedText": "На iPhone можно открыть github и посмотреть проект на TypeScript.",
+        "elapsedSeconds": 4.353118000086397
+      },
+      {
+        "id": "f16-vulkan-main-n10-s42-numbers",
+        "sha256": "3dce29e834e61fa71fec6b5593066c91dfa317de66137731dca8db096bf5c814",
+        "sourceText": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+        "recognizedText": "В 2026 году мы записали 12 реплиг. Точность выросла на 25%, а среднее время ответа составила 3-14 секунды.",
+        "elapsedSeconds": 4.473947999998927
+      },
+      {
+        "id": "f16-vulkan-main-n10-s42-short-repeat",
+        "sha256": "279a71e9eecdfee44145642ef5b25ca1bd63ad96b836e4796c53ee11d489c2a0",
+        "sourceText": "Это компас? Он помогает определить стороны света.",
+        "recognizedText": "Это компас. Он помогает определить стороны света.",
+        "elapsedSeconds": 3.6779974999371916
+      },
+      {
+        "id": "f16-vulkan-main-n10-s42-short",
+        "sha256": "279a71e9eecdfee44145642ef5b25ca1bd63ad96b836e4796c53ee11d489c2a0",
+        "sourceText": "Это компас? Он помогает определить стороны света.",
+        "recognizedText": "Это компас. Он помогает определить стороны света.",
+        "elapsedSeconds": 3.5437452000332996
+      },
+      {
+        "id": "f16-vulkan-main-n10-s43-hardware",
+        "sha256": "71283e8315f5789f24df13fba27a5cfbc75f47df945e439e49dc4713430ad7e5",
+        "sourceText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+        "recognizedText": "Это RTX 3070, а не RTX 4070, на ней 8 ГБ памяти.",
+        "elapsedSeconds": 3.696206400054507
+      },
+      {
+        "id": "f16-vulkan-main-n10-s43-numbers",
+        "sha256": "dd98abe7ded9abdc4fbbd60716e603ce669e2fb94f48b738ba72a9b075d9ac60",
+        "sourceText": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+        "recognizedText": "В 2026 году мы записали 12 реплиг. Точность выросла на 25%, а среднее время ответа составила 3,13 секунды.",
+        "elapsedSeconds": 4.554578399984166
+      },
+      {
+        "id": "python-cpu-s42-hardware",
+        "sha256": "1951068e79c6f6dceff8f2f8f4fe1d101a73327f917f5919b20a4e7cfef064c4",
+        "sourceText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+        "recognizedText": "Это RTX 37D, а не RTX 47E Tennis, на ней 8 ГБ памяти.",
+        "elapsedSeconds": 3.699868700001389
+      },
+      {
+        "id": "python-cpu-s42-numbers",
+        "sha256": "af55780b0ab7629cebd6b3e392c0b6ad19ed5ecfa60cd56e91d3485fb4adacaf",
+        "sourceText": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+        "recognizedText": "В 2026 году мы записали 12 реплиг, точность выросла на 25%, а среднее время ответа составила 3014 секунды.",
+        "elapsedSeconds": 4.202176500111818
+      },
+      {
+        "id": "python-cpu-s42-short",
+        "sha256": "ebd8653283bc0e34e634c9bb67cfb18e929021c55400ea68803f8d65e8e65ec6",
+        "sourceText": "Это компас? Он помогает определить стороны света.",
+        "recognizedText": "Это компас. Он помогает определить стороны света.",
+        "elapsedSeconds": 3.5356742999283597
+      },
+      {
+        "id": "stream-f16-vulkan-n10-s42-hardware",
+        "sha256": "f9c2938ab41f1fa3ac159faf904f600dc61cce89f548eb7e855a04eab7299dfa",
+        "sourceText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+        "recognizedText": "Это RTX 30910, а не RTX 40910, на ней 8Gb памяти.",
+        "elapsedSeconds": 3.860253599938005
+      }
+    ],
+    "modelLockSha256": {
+      "gigaam": "1141ecf0263929227bc180c08f1ab9b15c8fd6f5326469317695d7e176a58be1",
+      "whisper": "8589cf2fa17b8aedbd66f971fb3137c70e4c176aa46d3c644c38ba492032fac7"
+    },
+    "options": {
+      "gigaam": {
+        "threads": 8,
+        "vad": false,
+        "hotwords": null
+      },
+      "whisper": {
+        "language": "ru",
+        "beam_size": 5,
+        "best_of": 5,
+        "temperature": 0.0,
+        "condition_on_previous_text": false,
+        "vad_filter": false,
+        "initial_prompt": null,
+        "prefix": null,
+        "hotwords": null
+      }
+    }
+  },
+  "officialLifecycle": {
+    "timings": {
+      "importsSeconds": 6.3428881000727415,
+      "modelLoadSeconds": 19.08275409997441
+    },
+    "environment": {
+      "torch": "2.10.0+cpu",
+      "transformers": "4.57.6",
+      "device": "cpu",
+      "dtype": "float32",
+      "threads": 8,
+      "interopThreads": 1,
+      "compile": false,
+      "denoiser": false,
+      "minimalInferenceDependencies": true
+    },
+    "cpuView": {
+      "directory": ".models/voxcpm2-cpu-fp32",
+      "sourceModelLockSha256": "6562919f3bd56be6347d42a3c5e290884809860864e318de8d1315da6a26d531",
+      "configSha256": "a320f97c2d610a98f115c81eda6880ae519a872c6dcbfaf2a9bba014dd433bf7",
+      "configOverride": {
+        "dtype": "float32"
+      },
+      "files": {
+        "README.md": "c18d2ffbfb2f0aec770481c967842aee6c200cde65f6b033efd892a849986fda",
+        "model.safetensors": "f7f964cfa9da23653baec6e6f7750719977ad944ed9f95fe52fe3a620506891d",
+        "audiovae.pth": "94b5d51e107e0507d4acc976cfdadb64edd6fd06d1f751dadbf2fd1594274bf1",
+        "special_tokens_map.json": "068594063e37662c02b21acf42ebb334ef6a74fb810e68a2368f88f08351de76",
+        "tokenization_voxcpm2.py": "84489ea32b6ee0cae22ed5480cacb6df85c46624c3119be9a2021c3649a12729",
+        "tokenizer.json": "f8984687e4a92a3503d521396d454b7d68e9fdaab2a0288eb3536c7c1aa4bc20",
+        "tokenizer_config.json": "e78a3ebb48a0b9437efd1823b6b726c823da89e49dd8bcc90c02419d9baa772b",
+        "audiovae.safetensors": "36486f05e5c841139f9a3c6b33d7d84d61e2b85f7ce154bd668a7bc6b5eebdf5"
+      },
+      "note": "Read-only usage of byte-identical hardlinks; only config.json is a separate file. Original checkpoint and upstream source unchanged."
+    }
+  },
+  "systemEnvironment": {
+    "timestamp": "2026-11-03T22:58:26.0333253+04:00",
+    "cpu": "13th Gen Intel(R) Core(TM) i7-1355U",
+    "cores": 10,
+    "logicalProcessors": 12,
+    "memoryGiB": 31.63,
+    "os": "Майкрософт Windows 11 Pro",
+    "osVersion": "10.0.26200",
+    "graphics": [
+      {
+        "Name": "Intel(R) Iris(R) Xe Graphics",
+        "DriverVersion": "31.0.101.5333"
+      }
+    ],
+    "powerPlan": "GUID схемы питания: 381b4222-f694-41f0-9685-ff5bb260df2e  (Сбалансированная)",
+    "note": "Snapshot only. Background load, clocks and thermals not controlled."
+  },
+  "methodology": [
+    "Официальные openbmb/VoxCPM2, закреплённые исходники и веса. Native audio.cpp v0.9.3 Vulkan0/8threads: LM f16, AudioVAE native dtype, без GGUF/Q8. Аудиодекодер pth→safetensors: каждый тензор проверен torch.equal с сохранением имён/shape/dtype.",
+    "Семь записей C++ seed42, включая повтор, и две дополнительные RTX/числа seed43. Официальный Python CPU FP32/8threads/interop1 — короткая фраза, RTX и числа seed42; отдельное минимальное inference-окружение, исходники не изменены, optimize/compile/denoiser выключены. Upstream сохраняет BF16 на CPU: FP32 задан явно в отдельном config view, остальные файлы — только читаемые побитово одинаковые hardlinks; cpu-view-lock закрепляет override.",
+    "Сырые тексты совпадают с предыдущими тестами. normalize=False, внешней подготовки чисел/транслитерации/LLM нет. CFG2/10steps/min2/max4096, offline badcase retry штатные три попытки; 4096 — заданный стендом потолок, upstream также ограничивает длину по text/audio ratio.",
+    "Прежний СИНТЕТИЧЕСКИЙ русский Qwen Aiden 4.08с как isolated speaker reference, без prompt transcript. Компас совпадает с reference и служит контролем клонирования; остальные пять текстов отличаются. Записей людей нет.",
+    "Резидентное время native включает кодирование reference (кэш в рамках сессии), LM/DiT/AudioVAE; загрузка и запись WAV отдельно в batch execution. CPU public generate заново готовит reference каждый раз; сравнение скорости/семплов не доказывает численный паритет native/Python. Разные RNG и точность могут менять произношение.",
+    "Python stop-head hook только наблюдает классификатор остановки; финальный stop=1 проверен до приёма WAV. Немодифицированный native CLI не публикует stop reason/число patches: завершение CLI и WAV проверены, EOS/естественная остановка native не утверждается.",
+    "Streaming — отдельный RTX seed42, retry=False, grow1→2→4 patches, left context3. 20мс опрос полных chunk WAV от старта процесса: первая пригодная порция ВКЛЮЧАЕТ загрузку модели и запись файла. Это не warm TTFA и не первый слышимый звук; session.wall_ms отдельно из native.",
+    "Только после TTS: полный WAV, без текстовых подсказок, GigaAM CTC INT8 и независимый Whisper small INT8 beam5. ASR не проверяет акцент, тембр, естественность или правильное склонение дроби — это оценивает пользователь.",
+    "Исторические скорости при другом фоне/температуре/частотах ноутбука, описательное сравнение. Нет интеграции в приложение, платных запросов или чтения remote-api.txt. Все попытки/логи сохранены."
+  ],
+  "previousFilesVerified": 1361,
+  "repeatControl": {
+    "sameWavSha256": true,
+    "note": "Same seed/reference/text; independent native sessions, different cache/load/background state. Compass also matches reference transcript."
+  },
+  "setupFailure": {
+    "stage": "official CPU initialization, before first generation",
+    "type": "harness_assertion",
+    "expectedDtype": "float32",
+    "actualUpstreamDtype": "bfloat16",
+    "generatedWavs": 0,
+    "resolution": "Explicit float32 config in separate model view; source and original weights unchanged",
+    "log": "audio-examples/voxcpm2-local/initial-run-failed.log",
+    "logSha256": "090679550a136576f1f48dba54405fd137a1bc413c9b4e3794ecf479bd27097b"
+  },
+  "assessment": "Agent inspected measurements and ASR, not human listening. User has not yet assessed VoxCPM2. OmniVoice remains their prior quality reference.",
+  "findings": [
+    "Native Vulkan: девять offline WAV,22.61–70.66с на3.52–12.16с речи,RTF5.68–7.51. Python CPU FP32:74.34/83.45/128.12с на3.84/7.04/10.88с,RTF19.36/11.85/11.78. Imports6.34с/model load19.08с отдельно. Это описательные измерения с разной длиной выходов и подготовкой reference, не контролируемая оценка ускорения.",
+    "RTX нестабилен: native seed42 Whisper30910/40910 и искажённые числительные GigaAM; seed43 Whisper3070/4070, но GigaAM также искажает числительные. Python Whisper37D/47E Tennis и неразборчивые числовые фрагменты GigaAM. Один удачный нормализованный Whisper transcript не доказывает правильного произношения.",
+    "2026/12/25 в обеих реализациях в основном восстанавливаются. Дробь ненадёжна: native42 «три четырнадцать»/3-14, native43 «три четркасекунды»/3,13; Python «три тысячи четырнадцать»/3014. Поэтому проблема не ограничивается одним C++-переносом. Это ASR-диагностика, не человеческое прослушивание или утверждение о потолке модели с любыми настройками/нормализатором.",
+    "Компас и повтор распознаются правильно; native WAV побитово совпадают. iPhone/GitHub/TypeScript и игровые названия восстанавливаются в Whisper, GigaAM показывает фонетические отличия. Docker: GigaAM «докер», Whisper «доктор» — пример расхождения ASR, который надо оценить на слух.",
+    "Streaming RTX:46.20с на7.36с аудио,13полных порций; первый chunk WAV через23.72с от запуска с загрузкой модели. Конкатенация всех chunk PCM побитово равна итоговому WAV. При RTF6.28 сама потоковая выдача не обеспечивает непрерывную речь в реальном времени; warm TTFA не измерен."
+  ]
+}

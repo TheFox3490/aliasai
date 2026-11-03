@@ -1,0 +1,19 @@
+{
+  "directory": ".models/voxcpm2-cpu-fp32",
+  "sourceModelLockSha256": "6562919f3bd56be6347d42a3c5e290884809860864e318de8d1315da6a26d531",
+  "configSha256": "a320f97c2d610a98f115c81eda6880ae519a872c6dcbfaf2a9bba014dd433bf7",
+  "configOverride": {
+    "dtype": "float32"
+  },
+  "files": {
+    "README.md": "c18d2ffbfb2f0aec770481c967842aee6c200cde65f6b033efd892a849986fda",
+    "model.safetensors": "f7f964cfa9da23653baec6e6f7750719977ad944ed9f95fe52fe3a620506891d",
+    "audiovae.pth": "94b5d51e107e0507d4acc976cfdadb64edd6fd06d1f751dadbf2fd1594274bf1",
+    "special_tokens_map.json": "068594063e37662c02b21acf42ebb334ef6a74fb810e68a2368f88f08351de76",
+    "tokenization_voxcpm2.py": "84489ea32b6ee0cae22ed5480cacb6df85c46624c3119be9a2021c3649a12729",
+    "tokenizer.json": "f8984687e4a92a3503d521396d454b7d68e9fdaab2a0288eb3536c7c1aa4bc20",
+    "tokenizer_config.json": "e78a3ebb48a0b9437efd1823b6b726c823da89e49dd8bcc90c02419d9baa772b",
+    "audiovae.safetensors": "36486f05e5c841139f9a3c6b33d7d84d61e2b85f7ce154bd668a7bc6b5eebdf5"
+  },
+  "note": "Read-only usage of byte-identical hardlinks; only config.json is a separate file. Original checkpoint and upstream source unchanged."
+}
