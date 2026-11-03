@@ -19,14 +19,14 @@ REPORT = ROOT / 'docs/research/2026-11-04-tts-gallery.json'
 sys.stdout.reconfigure(encoding='utf-8', line_buffering=True)
 
 MODELS = [
-    ('omni', 'OmniVoice', 'Лучший по качеству, но слишком медленный.', 'omnivoice-cpu'),
-    ('qwen06', 'Qwen3-TTS · 0.6B', 'Хорош на простом русском тексте; RTX и дроби вас не устроили.', 'qwen3-tts-benchmark-20261102'),
-    ('qwen17', 'Qwen3-TTS · 1.7B', 'Увеличение модели не решило проблему чисел по вашей оценке.', 'qwen3-tts-1.7b-20261103'),
+    ('omni', 'OmniVoice', 'Наиболее удачное звучание среди проверенных вариантов, но медленный синтез.', 'omnivoice-cpu'),
+    ('qwen06', 'Qwen3-TTS · 0.6B', 'Хорош на простом русском тексте; ошибки в RTX и дробях.', 'qwen3-tts-benchmark-20261102'),
+    ('qwen17', 'Qwen3-TTS · 1.7B', 'Увеличение размера модели не решило проблему числительных.', 'qwen3-tts-1.7b-20261103'),
     ('silero', 'Silero · v5_6_ru', 'Быстрый, но роботизированный; латиница требует подготовки.', 'silero-tts-v5_6-ru'),
-    ('moss', 'MOSS-TTS-Nano', 'Отклонён вами: английский акцент и ошибки чисел.', 'moss-tts-nano-onnx'),
-    ('cosy', 'CosyVoice3', 'Обычный текст приемлем; дроби и числа вас не устроили.', 'cosyvoice3-local'),
-    ('chatter', 'Chatterbox · V3', 'Отклонён вами: воспринимается китайский акцент, числа искажены.', 'chatterbox-multilingual-v3'),
-    ('vox', 'VoxCPM2', 'Отклонён вами: числительные превращаются в кашу.', 'voxcpm2-local'),
+    ('moss', 'MOSS-TTS-Nano', 'Выраженный английский акцент; ошибки в числительных.', 'moss-tts-nano-onnx'),
+    ('cosy', 'CosyVoice3', 'Обычный текст звучит приемлемо; дроби и числа нестабильны.', 'cosyvoice3-local'),
+    ('chatter', 'Chatterbox · V3', 'Воспринимается китайский акцент; числительные искажены.', 'chatterbox-multilingual-v3'),
+    ('vox', 'VoxCPM2', 'Числительные часто звучат неразборчиво.', 'voxcpm2-local'),
 ]
 TITLES = {'short': 'Компас · короткая реплика', 'hardware': 'RTX 3070 / 4070 · 8 ГБ',
           'numbers': '2026 · 12 · 25% · 3,14 секунды', 'iphone': 'iPhone · GitHub · TypeScript',

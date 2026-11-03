@@ -97,7 +97,7 @@
       const key=state.phrase+':'+model.id;
       let selected=variants.find(r=>r.id===state.variants.get(key))||variants[0];
       state.variants.set(key,selected.id);
-      output+=`<article class="card" data-model="${model.id}"><div class="card-top"><span class="model-mark" aria-hidden="true"></span><h3>${esc(model.name)}</h3><span class="variant-count">${variants.length} вариантов</span></div><p class="feedback">Ваша оценка: ${esc(model.feedback)}</p><label class="variant-label">Вариант записи<select class="variant-select" data-model="${model.id}" aria-label="Вариант ${esc(model.name)}" title="${esc(selected.profile)}">${variants.map(r=>`<option value="${esc(r.id)}" ${r.id===selected.id?'selected':''}>${esc(r.profile)} · ${esc(r.name)}</option>`).join('')}</select></label><div class="card-body">${content(selected)}</div></article>`;
+      output+=`<article class="card" data-model="${model.id}"><div class="card-top"><span class="model-mark" aria-hidden="true"></span><h3>${esc(model.name)}</h3><span class="variant-count">${variants.length} вариантов</span></div><p class="feedback">Субъективные впечатления: ${esc(model.feedback)}</p><label class="variant-label">Вариант записи<select class="variant-select" data-model="${model.id}" aria-label="Вариант ${esc(model.name)}" title="${esc(selected.profile)}">${variants.map(r=>`<option value="${esc(r.id)}" ${r.id===selected.id?'selected':''}>${esc(r.profile)} · ${esc(r.name)}</option>`).join('')}</select></label><div class="card-body">${content(selected)}</div></article>`;
     }
     $('results').innerHTML=output+'</div>';
   }
