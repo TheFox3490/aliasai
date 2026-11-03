@@ -134,3 +134,26 @@ probe_native_cpu.py --id <новый-ID>. Системные инструмен�
 SHA/quantize-команды — voice-parity-model-lock.json. Конвертер поддерживает
 opt-in --float32-text-projection / --outtype / --output-dir для этих контролей.
 Три/шесть seed, F0 и ASR не доказывают идентичность тембра: требуется прослушивание.
+
+## RTX и числа: дополнение к сравнению с OmniVoice
+
+Две исходные фразы из `number-probes.json`, без нормализации текста, озвучены
+голосом Aiden/Russian/seed42 в исправленном Vulkan и официальном Python FP32.
+Четыре новых WAV: `audio-examples/qwen3-tts-number-probes-20261103`.
+Общий плеер: `audio-examples/omnivoice-cpu/index.html`, секции RTX и чисел.
+Обе ASR под спойлерами. Подробности/ограничения/флаги ошибок:
+`docs/research/2026-11-03-qwen-tts-number-probes.md`.
+
+Последовательно, без параллельного инференса:
+
+```powershell
+./ml/tts/run_number_probes.ps1
+./.venv/Scripts/python.exe ml/tts/check_number_probes.py
+./ml/tts/.venv/Scripts/python.exe ml/tts/summarize_number_probes.py
+./ml/tts/.venv/Scripts/python.exe ml/omnivoice-tts/summarize.py
+```
+
+Runner проверяет старые SHA/исходные фразы и пропускает готовые WAV только
+при совпадении метаданных/хешей. Native — отдельный процесс на запрос,
+Python — resident worker; RTF исключает загрузку, wall-время сохранено отдельно.
+Старые записи не заменяются. Приложение не менялось; выбор TTS ещё открыт.

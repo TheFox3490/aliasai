@@ -3464,6 +3464,1018 @@
       }
     ]
   },
+  "qwenNumberComparison": {
+    "path": "docs/research/2026-11-03-qwen-tts-number-probes.json",
+    "sha256": "44c325edc9499db28b621acff96147cfd9e14ff09caf7bf44185e2b21eea5690",
+    "results": [
+      {
+        "id": "vulkan-all-hardware",
+        "engine": "vulkan-all",
+        "case": "hardware",
+        "text": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+        "voice": "aiden",
+        "seed": 42,
+        "synthesisSeconds": 18.34,
+        "durationSeconds": 9.36,
+        "realTimeFactor": 1.9594017094017095,
+        "wav": {
+          "path": "audio-examples/qwen3-tts-number-probes-20261103/vulkan-all-hardware.wav",
+          "sha256": "6387eac8f0138757800a6050d94152e7ea1f9a74cdb554e81f040b135a7a7ae1",
+          "durationSeconds": 9.36
+        },
+        "sourceMetadata": {
+          "id": "vulkan-all-hardware",
+          "engine": "vulkan-all",
+          "case": {
+            "id": "hardware",
+            "text": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+            "source": "Exact unmodified OmniVoice hardware probe"
+          },
+          "textUtf8Sha256": "519d2db3399d538de025e4540ec97a0c0eb977848f34ebcf268a2d1b662b3671",
+          "seed": 42,
+          "voice": "aiden",
+          "command": [
+            "D:\\Projects\\aliasai\\.runtime\\llama-qwen-tts-corrected-release-ggml\\bin\\llama-tts.exe",
+            "-m",
+            "D:\\Projects\\aliasai\\.models\\qwen3-tts-parity-embf32\\talker-Q8_0-embF32.gguf",
+            "--mmproj",
+            "D:\\Projects\\aliasai\\.models\\qwen3-tts-0.6b-customvoice-llamacpp\\mmproj-customvoice-F16.gguf",
+            "-p",
+            "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+            "--tts-lang",
+            "ru",
+            "--tts-voice",
+            "aiden",
+            "-c",
+            "2048",
+            "-b",
+            "512",
+            "-ub",
+            "512",
+            "-n",
+            "1024",
+            "-t",
+            "8",
+            "-tb",
+            "8",
+            "-ngl",
+            "99",
+            "--temp",
+            "0.9",
+            "--top-k",
+            "50",
+            "--top-p",
+            "1",
+            "--min-p",
+            "0",
+            "--repeat-penalty",
+            "1.05",
+            "--repeat-last-n",
+            "2048",
+            "--seed",
+            "42",
+            "-fit",
+            "off",
+            "--verbosity",
+            "5",
+            "--output",
+            "D:\\Projects\\aliasai\\audio-examples\\qwen3-tts-number-probes-20261103\\vulkan-all-hardware.wav",
+            "--device",
+            "Vulkan0"
+          ],
+          "build": {
+            "revision": "dde879bc4f954b809892fd0d660515f42536394a",
+            "patchSha256": "d5b425908c121bd6db556814602364ba709a516b0cb2cdad39e8f309c3008eb6",
+            "configureArguments": [
+              "-S",
+              "D:\\Projects\\aliasai\\.runtime\\llama-qwen-tts-corrected-src",
+              "-B",
+              "D:\\Projects\\aliasai\\.runtime\\llama-qwen-tts-corrected-vulkan",
+              "-G",
+              "Ninja",
+              "-DCMAKE_MAKE_PROGRAM=D:\\Projects\\aliasai\\.runtime\\qwen-tts-native-tools\\ninja-1.13.2\\ninja.exe",
+              "-DCMAKE_C_COMPILER=D:\\Projects\\aliasai\\.runtime\\qwen-tts-native-tools\\llvm-mingw-20261020-ucrt-x86_64\\bin/x86_64-w64-mingw32-clang.exe",
+              "-DCMAKE_CXX_COMPILER=D:\\Projects\\aliasai\\.runtime\\qwen-tts-native-tools\\llvm-mingw-20261020-ucrt-x86_64\\bin/x86_64-w64-mingw32-clang++.exe",
+              "-DCMAKE_BUILD_TYPE=Release",
+              "-DCMAKE_EXE_LINKER_FLAGS=-static-libstdc++ -static-libgcc",
+              "-DCMAKE_SHARED_LINKER_FLAGS=-static-libstdc++ -static-libgcc",
+              "-DCMAKE_C_FLAGS=-D_WIN32_WINNT=0x0A00",
+              "-DCMAKE_CXX_FLAGS=-D_WIN32_WINNT=0x0A00",
+              "-DBUILD_SHARED_LIBS=ON",
+              "-DGGML_BACKEND_DL=ON",
+              "-DGGML_VULKAN=OFF",
+              "-DGGML_NATIVE=OFF",
+              "-DGGML_AVX2=ON",
+              "-DGGML_FMA=ON",
+              "-DGGML_F16C=ON",
+              "-DGGML_OPENMP=OFF",
+              "-DLLAMA_OPENSSL=OFF",
+              "-DLLAMA_SUBPROCESS=OFF",
+              "-DMTMD_VIDEO=OFF",
+              "-DLLAMA_BUILD_TESTS=OFF",
+              "-DLLAMA_BUILD_EXAMPLES=OFF",
+              "-DLLAMA_BUILD_SERVER=OFF",
+              "-DLLAMA_BUILD_APP=OFF",
+              "-DLLAMA_BUILD_TOOLS=ON"
+            ],
+            "elapsedSeconds": 1.7528872,
+            "compilerVersion": [
+              "clang version 23.1.4 (https://github.com/llvm/llvm-project.git 7a941dfb2877a0b8cf30323fefa85ad019e0b0f5)",
+              "Target: x86_64-w64-windows-gnu",
+              "Thread model: posix",
+              "InstalledDir: D:/Projects/aliasai/.runtime/qwen-tts-native-tools/llvm-mingw-20261020-ucrt-x86_64/bin",
+              "Configuration file: D:/Projects/aliasai/.runtime/qwen-tts-native-tools/llvm-mingw-20261020-ucrt-x86_64/bin/x86_64-w64-windows-gnu.cfg"
+            ],
+            "cmakeVersion": [
+              "cmake version 4.4.5",
+              "",
+              "CMake suite maintained and supported by Kitware (kitware.com/cmake)."
+            ],
+            "ninjaVersion": [
+              "1.13.2"
+            ],
+            "binary": "bin/llama-tts.exe",
+            "binarySha256": "3d4fa7c12ad25f6cdfd34047ed3a6ca7269790904b1176ce63ae04311d71b7d2",
+            "binaryBytes": 1467392,
+            "backendPlugin": {
+              "source": "D:\\Projects\\aliasai\\.runtime\\llama-b12032-vulkan\\ggml-vulkan.dll",
+              "sha256": "e722a2f906d22a976f434e5055b94434379567e5e8fca6fbb445462cb04aed46",
+              "mechanism": "Pinned b12032 Vulkan backend loaded via ggml C plugin API"
+            },
+            "dlls": [
+              {
+                "name": "ggml-base.dll",
+                "bytes": 827904,
+                "sha256": "45703aee2f00e637ed51e8fed4e9ed92872992a175be32a23e37459067d504d1"
+              },
+              {
+                "name": "ggml-cpu-alderlake.dll",
+                "bytes": 1442816,
+                "sha256": "e8d17104af5a3e5a14ba0013375bbb0f098d1eabd60741bfafc7b792dde07867"
+              },
+              {
+                "name": "ggml-cpu-cannonlake.dll",
+                "bytes": 1637888,
+                "sha256": "d31c0819d902ed2fbd774b747c3d3e2c87d9888e912475fef3785bd82ea14796"
+              },
+              {
+                "name": "ggml-cpu-cascadelake.dll",
+                "bytes": 1611776,
+                "sha256": "c9c3829bee8cc427f8a687e294920a7d61ee76a575156bd5784e03fc98aa8f37"
+              },
+              {
+                "name": "ggml-cpu-cooperlake.dll",
+                "bytes": 1620992,
+                "sha256": "369eb400a9bc420b4a5047ee5982376db34a490f3aade2c4a0d1a7005f00513b"
+              },
+              {
+                "name": "ggml-cpu-haswell.dll",
+                "bytes": 1447424,
+                "sha256": "368786db3da83d51d0196d42cd73fb49e9e1edd2eb1a234e9a9cec4a41933557"
+              },
+              {
+                "name": "ggml-cpu-icelake.dll",
+                "bytes": 1617920,
+                "sha256": "270a676f38881bf6a6bc7dad7b7a1a5d2fc56d3959a6877b5b4f9f5433223d5c"
+              },
+              {
+                "name": "ggml-cpu-ivybridge.dll",
+                "bytes": 1328640,
+                "sha256": "5825b564b5773d17d06254dccad1d113c4700a8ddb9186c559432ed6f01c6353"
+              },
+              {
+                "name": "ggml-cpu-piledriver.dll",
+                "bytes": 1321472,
+                "sha256": "1f7b289ebb89f743418cd8aebdded69fb1c67b308d9b0bf5a4e02b7426e9cc1f"
+              },
+              {
+                "name": "ggml-cpu-sandybridge.dll",
+                "bytes": 1319424,
+                "sha256": "27fb0135c01e84ff0dc5a938facde843729bf5df42c708f024df6539774ae1e7"
+              },
+              {
+                "name": "ggml-cpu-sapphirerapids.dll",
+                "bytes": 1897472,
+                "sha256": "c45a4896efdea13faefa7f6fe75e2571b5597e0ae8df49a0047a87f871b4319f"
+              },
+              {
+                "name": "ggml-cpu-skylakex.dll",
+                "bytes": 1631744,
+                "sha256": "2f28921eb5c71d90028d89308fe21ed6d9a128533d3ca7507974e45f26a099ab"
+              },
+              {
+                "name": "ggml-cpu-sse42.dll",
+                "bytes": 944128,
+                "sha256": "746fdfb7f44f9400e92e444821c3ea9e2faf82c39e4c5cbbf118a39ad24ab71a"
+              },
+              {
+                "name": "ggml-cpu-x64.dll",
+                "bytes": 935936,
+                "sha256": "95c98b2a7ba6d94f9d8a2cfdd341e8d501f0ef7b7545e29cf4355bcd0d1b128e"
+              },
+              {
+                "name": "ggml-cpu-zen4.dll",
+                "bytes": 1627648,
+                "sha256": "fdfbc28be8d0926bf17bae04f359bec1d177687cba4b60052725b1d219512752"
+              },
+              {
+                "name": "ggml-rpc.dll",
+                "bytes": 231424,
+                "sha256": "05cbbd7e6806a06eddd346aadeded32e73e0d264d81dfa42432a88821a2bc545"
+              },
+              {
+                "name": "ggml-vulkan.dll",
+                "bytes": 41985024,
+                "sha256": "e722a2f906d22a976f434e5055b94434379567e5e8fca6fbb445462cb04aed46"
+              },
+              {
+                "name": "ggml.dll",
+                "bytes": 78848,
+                "sha256": "216ac54f1633abf9d4c690c4002f66bc6fb8def628b7727e4498660ac3543591"
+              },
+              {
+                "name": "libllama-common.dll",
+                "bytes": 7609344,
+                "sha256": "274158eceef93354d462f48026aea115c436c9dd3d7d23f031c8b5307f85ca45"
+              },
+              {
+                "name": "libllama.dll",
+                "bytes": 5861376,
+                "sha256": "3e59d02434bc13dfe2b047fbcb5d615d1216d6a5e857b566015a09543afc946b"
+              },
+              {
+                "name": "libmtmd.dll",
+                "bytes": 3291648,
+                "sha256": "988bfb7e0ec4db19c01150fc209f5cfb214a1d387125d6cc18bc42da9ec4a9b6"
+              },
+              {
+                "name": "libomp.dll",
+                "bytes": 768000,
+                "sha256": "a12116ba72d1d6820407cf30be23da04ce79d6bb8a71a5ee71759c5a1faa6f1c"
+              }
+            ],
+            "ggmlCore": "All ggml core/CPU/Vulkan DLLs from pinned official b12032 release; patched llama/mtmd built locally against the same C API revision"
+          },
+          "modelSha256": "339b32ce802cd6d02f06f4814988a4ece1ad525998881f45bfe21e49f726d9d3",
+          "mmprojSha256": "51bc7b9889772819be5f0473e75b7d78a21b6f6f4131394a7b12902d5045788e",
+          "exitCode": 0,
+          "timedOut": false,
+          "wallSeconds": 22.42973420000635,
+          "peakWorkingSetBytes": 4344205312,
+          "eos": true,
+          "speaker": true,
+          "logSha256": "22869952dbb6e2b79e74d8809275f3a5ec9919feecfa40f3b297a2b7bfeefe77",
+          "gpuEvidence": [
+            "0.00.100.304 I load_backend: loaded RPC backend from D:\\Projects\\aliasai\\.runtime\\llama-qwen-tts-corrected-release-ggml\\bin\\ggml-rpc.dll",
+            "0.00.100.469 I load_backend: loaded Vulkan backend from D:\\Projects\\aliasai\\.runtime\\llama-qwen-tts-corrected-release-ggml\\bin\\ggml-vulkan.dll",
+            "0.00.113.158 I load_backend: loaded CPU backend from D:\\Projects\\aliasai\\.runtime\\llama-qwen-tts-corrected-release-ggml\\bin\\ggml-cpu-alderlake.dll",
+            "0.00.149.436 I llama_prepare_model_devices: using device Vulkan0 (Intel(R) Iris(R) Xe Graphics) (unknown id) - 15424 MiB free",
+            "0.00.764.590 D load_tensors: layer   0 assigned to device Vulkan0, is_swa = 0",
+            "0.00.764.591 D load_tensors: layer   1 assigned to device Vulkan0, is_swa = 0",
+            "0.00.764.591 D load_tensors: layer   2 assigned to device Vulkan0, is_swa = 0",
+            "0.00.764.592 D load_tensors: layer   3 assigned to device Vulkan0, is_swa = 0",
+            "0.00.764.592 D load_tensors: layer   4 assigned to device Vulkan0, is_swa = 0",
+            "0.00.764.593 D load_tensors: layer   5 assigned to device Vulkan0, is_swa = 0",
+            "0.00.764.593 D load_tensors: layer   6 assigned to device Vulkan0, is_swa = 0",
+            "0.00.764.593 D load_tensors: layer   7 assigned to device Vulkan0, is_swa = 0",
+            "0.00.764.594 D load_tensors: layer   8 assigned to device Vulkan0, is_swa = 0",
+            "0.00.764.594 D load_tensors: layer   9 assigned to device Vulkan0, is_swa = 0",
+            "0.00.764.595 D load_tensors: layer  10 assigned to device Vulkan0, is_swa = 0",
+            "0.00.764.595 D load_tensors: layer  11 assigned to device Vulkan0, is_swa = 0",
+            "0.00.764.596 D load_tensors: layer  12 assigned to device Vulkan0, is_swa = 0",
+            "0.00.764.596 D load_tensors: layer  13 assigned to device Vulkan0, is_swa = 0",
+            "0.00.764.597 D load_tensors: layer  14 assigned to device Vulkan0, is_swa = 0",
+            "0.00.764.597 D load_tensors: layer  15 assigned to device Vulkan0, is_swa = 0",
+            "0.00.764.597 D load_tensors: layer  16 assigned to device Vulkan0, is_swa = 0",
+            "0.00.764.598 D load_tensors: layer  17 assigned to device Vulkan0, is_swa = 0",
+            "0.00.764.598 D load_tensors: layer  18 assigned to device Vulkan0, is_swa = 0",
+            "0.00.764.599 D load_tensors: layer  19 assigned to device Vulkan0, is_swa = 0",
+            "0.00.764.599 D load_tensors: layer  20 assigned to device Vulkan0, is_swa = 0",
+            "0.00.764.600 D load_tensors: layer  21 assigned to device Vulkan0, is_swa = 0",
+            "0.00.764.600 D load_tensors: layer  22 assigned to device Vulkan0, is_swa = 0",
+            "0.00.764.600 D load_tensors: layer  23 assigned to device Vulkan0, is_swa = 0",
+            "0.00.764.601 D load_tensors: layer  24 assigned to device Vulkan0, is_swa = 0",
+            "0.00.764.601 D load_tensors: layer  25 assigned to device Vulkan0, is_swa = 0",
+            "0.00.764.602 D load_tensors: layer  26 assigned to device Vulkan0, is_swa = 0",
+            "0.00.764.602 D load_tensors: layer  27 assigned to device Vulkan0, is_swa = 0",
+            "0.00.764.603 D load_tensors: layer  28 assigned to device Vulkan0, is_swa = 0",
+            "0.01.185.765 I load_tensors: offloading output layer to GPU",
+            "0.01.185.771 I load_tensors: offloading 27 repeating layers to GPU",
+            "0.01.185.771 I load_tensors: offloaded 29/29 layers to GPU",
+            "0.01.185.775 I load_tensors:      Vulkan0 model buffer size =   449.69 MiB",
+            "0.01.185.776 I load_tensors:  Vulkan_Host model buffer size =   605.50 MiB",
+            "0.01.318.944 D load_all_data: using async uploads for device Vulkan0, buffer type Vulkan0, backend Vulkan0",
+            "..........................................0.01.501.715 D load_all_data: buffer type Vulkan_Host is not the default buffer type for device Vulkan0 for async uploads",
+            "0.01.658.279 I llama_context: Vulkan_Host  output buffer size =     0.60 MiB",
+            "0.01.658.344 D llama_kv_cache: layer   0: dev = Vulkan0",
+            "0.01.658.356 D llama_kv_cache: layer   1: dev = Vulkan0",
+            "0.01.658.358 D llama_kv_cache: layer   2: dev = Vulkan0",
+            "0.01.658.361 D llama_kv_cache: layer   3: dev = Vulkan0",
+            "0.01.658.362 D llama_kv_cache: layer   4: dev = Vulkan0",
+            "0.01.658.365 D llama_kv_cache: layer   5: dev = Vulkan0",
+            "0.01.658.367 D llama_kv_cache: layer   6: dev = Vulkan0",
+            "0.01.658.368 D llama_kv_cache: layer   7: dev = Vulkan0",
+            "0.01.658.370 D llama_kv_cache: layer   8: dev = Vulkan0",
+            "0.01.658.371 D llama_kv_cache: layer   9: dev = Vulkan0",
+            "0.01.658.372 D llama_kv_cache: layer  10: dev = Vulkan0",
+            "0.01.658.375 D llama_kv_cache: layer  11: dev = Vulkan0",
+            "0.01.658.376 D llama_kv_cache: layer  12: dev = Vulkan0",
+            "0.01.658.377 D llama_kv_cache: layer  13: dev = Vulkan0",
+            "0.01.658.379 D llama_kv_cache: layer  14: dev = Vulkan0",
+            "0.01.658.380 D llama_kv_cache: layer  15: dev = Vulkan0",
+            "0.01.658.381 D llama_kv_cache: layer  16: dev = Vulkan0",
+            "0.01.658.384 D llama_kv_cache: layer  17: dev = Vulkan0",
+            "0.01.658.385 D llama_kv_cache: layer  18: dev = Vulkan0",
+            "0.01.658.387 D llama_kv_cache: layer  19: dev = Vulkan0",
+            "0.01.658.388 D llama_kv_cache: layer  20: dev = Vulkan0",
+            "0.01.658.389 D llama_kv_cache: layer  21: dev = Vulkan0",
+            "0.01.658.392 D llama_kv_cache: layer  22: dev = Vulkan0",
+            "0.01.658.393 D llama_kv_cache: layer  23: dev = Vulkan0",
+            "0.01.658.394 D llama_kv_cache: layer  24: dev = Vulkan0",
+            "0.01.658.396 D llama_kv_cache: layer  25: dev = Vulkan0",
+            "0.01.658.397 D llama_kv_cache: layer  26: dev = Vulkan0",
+            "0.01.658.398 D llama_kv_cache: layer  27: dev = Vulkan0",
+            "0.01.856.194 I llama_kv_cache:    Vulkan0 KV buffer size =   224.00 MiB",
+            "0.01.856.224 D llama_context: enumerating backends",
+            "0.01.856.232 D llama_context: backend_ptrs.size() = 2",
+            "0.02.229.962 I sched_reserve:    Vulkan0 compute buffer size =   615.52 MiB",
+            "0.02.229.964 I sched_reserve: Vulkan_Host compute buffer size =    10.03 MiB",
+            "0.02.636.239 I clip_ctx: CLIP using Vulkan0 backend",
+            "0.03.618.943 D ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 30 to 60",
+            "0.03.618.993 D ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 60 to 120",
+            "0.03.631.115 I reserve_compute_meta:    Vulkan0 compute buffer size =   869.34 MiB",
+            "0.21.797.123 I wrote D:\\Projects\\aliasai\\audio-examples\\qwen3-tts-number-probes-20261103\\vulkan-all-hardware.wav",
+            "0.22.040.905 D ~llama_context:    Vulkan0 compute buffer size is 615.5215 MiB, matches expectation of 615.5215 MiB",
+            "0.22.040.913 D ~llama_context: Vulkan_Host compute buffer size is  10.0254 MiB, matches expectation of  10.0254 MiB"
+          ],
+          "scriptSha256": "aff89b3e8e79e1d5b10de45caf40fc24ba7115ca8660e9082e80d825e8fa391e",
+          "configPath": "ml/tts/number-probes.json",
+          "configSha256": "bfd4372af5361016766fe604ab88ef090db450b90acf9a04d087f6e78bc67f62",
+          "timingCaveat": "New process per native request; OS/shader caches not cleared. generation includes windowed vocoder; finalVocoder is only the final remainder. Non-synthesis overhead includes startup/model load/setup/write/teardown, not pure model load. No streaming TTFA measurement.",
+          "timing": {
+            "promptSeconds": 0.16,
+            "generationSeconds": 17.24,
+            "finalVocoderSeconds": 0.94,
+            "synthesisSeconds": 18.34,
+            "nonSynthesisSeconds": 4.089734200006351,
+            "realTimeFactor": 1.9594017094017095,
+            "wallRealTimeFactor": 2.3963391239323024
+          },
+          "wav": {
+            "path": "audio-examples\\qwen3-tts-number-probes-20261103\\vulkan-all-hardware.wav",
+            "sha256": "6387eac8f0138757800a6050d94152e7ea1f9a74cdb554e81f040b135a7a7ae1",
+            "durationSeconds": 9.36,
+            "frames": 117,
+            "rms": 0.12543911762326915,
+            "peak": 0.63751220703125
+          },
+          "valid": true
+        }
+      },
+      {
+        "id": "vulkan-all-numbers",
+        "engine": "vulkan-all",
+        "case": "numbers",
+        "text": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+        "voice": "aiden",
+        "seed": 42,
+        "synthesisSeconds": 23.89,
+        "durationSeconds": 11.6,
+        "realTimeFactor": 2.05948275862069,
+        "wav": {
+          "path": "audio-examples/qwen3-tts-number-probes-20261103/vulkan-all-numbers.wav",
+          "sha256": "4bae90d5e160e94e7a4c866b22703df7b0f55ee619c9e6c0d8e5f547107e290b",
+          "durationSeconds": 11.6
+        },
+        "sourceMetadata": {
+          "id": "vulkan-all-numbers",
+          "engine": "vulkan-all",
+          "case": {
+            "id": "numbers",
+            "text": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+            "source": "Exact unmodified OmniVoice numbers probe"
+          },
+          "textUtf8Sha256": "a1742af725f3ca50d87630b83192e0b9f8e1f9a21659a636566802a6f89cf703",
+          "seed": 42,
+          "voice": "aiden",
+          "command": [
+            "D:\\Projects\\aliasai\\.runtime\\llama-qwen-tts-corrected-release-ggml\\bin\\llama-tts.exe",
+            "-m",
+            "D:\\Projects\\aliasai\\.models\\qwen3-tts-parity-embf32\\talker-Q8_0-embF32.gguf",
+            "--mmproj",
+            "D:\\Projects\\aliasai\\.models\\qwen3-tts-0.6b-customvoice-llamacpp\\mmproj-customvoice-F16.gguf",
+            "-p",
+            "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+            "--tts-lang",
+            "ru",
+            "--tts-voice",
+            "aiden",
+            "-c",
+            "2048",
+            "-b",
+            "512",
+            "-ub",
+            "512",
+            "-n",
+            "1024",
+            "-t",
+            "8",
+            "-tb",
+            "8",
+            "-ngl",
+            "99",
+            "--temp",
+            "0.9",
+            "--top-k",
+            "50",
+            "--top-p",
+            "1",
+            "--min-p",
+            "0",
+            "--repeat-penalty",
+            "1.05",
+            "--repeat-last-n",
+            "2048",
+            "--seed",
+            "42",
+            "-fit",
+            "off",
+            "--verbosity",
+            "5",
+            "--output",
+            "D:\\Projects\\aliasai\\audio-examples\\qwen3-tts-number-probes-20261103\\vulkan-all-numbers.wav",
+            "--device",
+            "Vulkan0"
+          ],
+          "build": {
+            "revision": "dde879bc4f954b809892fd0d660515f42536394a",
+            "patchSha256": "d5b425908c121bd6db556814602364ba709a516b0cb2cdad39e8f309c3008eb6",
+            "configureArguments": [
+              "-S",
+              "D:\\Projects\\aliasai\\.runtime\\llama-qwen-tts-corrected-src",
+              "-B",
+              "D:\\Projects\\aliasai\\.runtime\\llama-qwen-tts-corrected-vulkan",
+              "-G",
+              "Ninja",
+              "-DCMAKE_MAKE_PROGRAM=D:\\Projects\\aliasai\\.runtime\\qwen-tts-native-tools\\ninja-1.13.2\\ninja.exe",
+              "-DCMAKE_C_COMPILER=D:\\Projects\\aliasai\\.runtime\\qwen-tts-native-tools\\llvm-mingw-20261020-ucrt-x86_64\\bin/x86_64-w64-mingw32-clang.exe",
+              "-DCMAKE_CXX_COMPILER=D:\\Projects\\aliasai\\.runtime\\qwen-tts-native-tools\\llvm-mingw-20261020-ucrt-x86_64\\bin/x86_64-w64-mingw32-clang++.exe",
+              "-DCMAKE_BUILD_TYPE=Release",
+              "-DCMAKE_EXE_LINKER_FLAGS=-static-libstdc++ -static-libgcc",
+              "-DCMAKE_SHARED_LINKER_FLAGS=-static-libstdc++ -static-libgcc",
+              "-DCMAKE_C_FLAGS=-D_WIN32_WINNT=0x0A00",
+              "-DCMAKE_CXX_FLAGS=-D_WIN32_WINNT=0x0A00",
+              "-DBUILD_SHARED_LIBS=ON",
+              "-DGGML_BACKEND_DL=ON",
+              "-DGGML_VULKAN=OFF",
+              "-DGGML_NATIVE=OFF",
+              "-DGGML_AVX2=ON",
+              "-DGGML_FMA=ON",
+              "-DGGML_F16C=ON",
+              "-DGGML_OPENMP=OFF",
+              "-DLLAMA_OPENSSL=OFF",
+              "-DLLAMA_SUBPROCESS=OFF",
+              "-DMTMD_VIDEO=OFF",
+              "-DLLAMA_BUILD_TESTS=OFF",
+              "-DLLAMA_BUILD_EXAMPLES=OFF",
+              "-DLLAMA_BUILD_SERVER=OFF",
+              "-DLLAMA_BUILD_APP=OFF",
+              "-DLLAMA_BUILD_TOOLS=ON"
+            ],
+            "elapsedSeconds": 1.7528872,
+            "compilerVersion": [
+              "clang version 23.1.4 (https://github.com/llvm/llvm-project.git 7a941dfb2877a0b8cf30323fefa85ad019e0b0f5)",
+              "Target: x86_64-w64-windows-gnu",
+              "Thread model: posix",
+              "InstalledDir: D:/Projects/aliasai/.runtime/qwen-tts-native-tools/llvm-mingw-20261020-ucrt-x86_64/bin",
+              "Configuration file: D:/Projects/aliasai/.runtime/qwen-tts-native-tools/llvm-mingw-20261020-ucrt-x86_64/bin/x86_64-w64-windows-gnu.cfg"
+            ],
+            "cmakeVersion": [
+              "cmake version 4.4.5",
+              "",
+              "CMake suite maintained and supported by Kitware (kitware.com/cmake)."
+            ],
+            "ninjaVersion": [
+              "1.13.2"
+            ],
+            "binary": "bin/llama-tts.exe",
+            "binarySha256": "3d4fa7c12ad25f6cdfd34047ed3a6ca7269790904b1176ce63ae04311d71b7d2",
+            "binaryBytes": 1467392,
+            "backendPlugin": {
+              "source": "D:\\Projects\\aliasai\\.runtime\\llama-b12032-vulkan\\ggml-vulkan.dll",
+              "sha256": "e722a2f906d22a976f434e5055b94434379567e5e8fca6fbb445462cb04aed46",
+              "mechanism": "Pinned b12032 Vulkan backend loaded via ggml C plugin API"
+            },
+            "dlls": [
+              {
+                "name": "ggml-base.dll",
+                "bytes": 827904,
+                "sha256": "45703aee2f00e637ed51e8fed4e9ed92872992a175be32a23e37459067d504d1"
+              },
+              {
+                "name": "ggml-cpu-alderlake.dll",
+                "bytes": 1442816,
+                "sha256": "e8d17104af5a3e5a14ba0013375bbb0f098d1eabd60741bfafc7b792dde07867"
+              },
+              {
+                "name": "ggml-cpu-cannonlake.dll",
+                "bytes": 1637888,
+                "sha256": "d31c0819d902ed2fbd774b747c3d3e2c87d9888e912475fef3785bd82ea14796"
+              },
+              {
+                "name": "ggml-cpu-cascadelake.dll",
+                "bytes": 1611776,
+                "sha256": "c9c3829bee8cc427f8a687e294920a7d61ee76a575156bd5784e03fc98aa8f37"
+              },
+              {
+                "name": "ggml-cpu-cooperlake.dll",
+                "bytes": 1620992,
+                "sha256": "369eb400a9bc420b4a5047ee5982376db34a490f3aade2c4a0d1a7005f00513b"
+              },
+              {
+                "name": "ggml-cpu-haswell.dll",
+                "bytes": 1447424,
+                "sha256": "368786db3da83d51d0196d42cd73fb49e9e1edd2eb1a234e9a9cec4a41933557"
+              },
+              {
+                "name": "ggml-cpu-icelake.dll",
+                "bytes": 1617920,
+                "sha256": "270a676f38881bf6a6bc7dad7b7a1a5d2fc56d3959a6877b5b4f9f5433223d5c"
+              },
+              {
+                "name": "ggml-cpu-ivybridge.dll",
+                "bytes": 1328640,
+                "sha256": "5825b564b5773d17d06254dccad1d113c4700a8ddb9186c559432ed6f01c6353"
+              },
+              {
+                "name": "ggml-cpu-piledriver.dll",
+                "bytes": 1321472,
+                "sha256": "1f7b289ebb89f743418cd8aebdded69fb1c67b308d9b0bf5a4e02b7426e9cc1f"
+              },
+              {
+                "name": "ggml-cpu-sandybridge.dll",
+                "bytes": 1319424,
+                "sha256": "27fb0135c01e84ff0dc5a938facde843729bf5df42c708f024df6539774ae1e7"
+              },
+              {
+                "name": "ggml-cpu-sapphirerapids.dll",
+                "bytes": 1897472,
+                "sha256": "c45a4896efdea13faefa7f6fe75e2571b5597e0ae8df49a0047a87f871b4319f"
+              },
+              {
+                "name": "ggml-cpu-skylakex.dll",
+                "bytes": 1631744,
+                "sha256": "2f28921eb5c71d90028d89308fe21ed6d9a128533d3ca7507974e45f26a099ab"
+              },
+              {
+                "name": "ggml-cpu-sse42.dll",
+                "bytes": 944128,
+                "sha256": "746fdfb7f44f9400e92e444821c3ea9e2faf82c39e4c5cbbf118a39ad24ab71a"
+              },
+              {
+                "name": "ggml-cpu-x64.dll",
+                "bytes": 935936,
+                "sha256": "95c98b2a7ba6d94f9d8a2cfdd341e8d501f0ef7b7545e29cf4355bcd0d1b128e"
+              },
+              {
+                "name": "ggml-cpu-zen4.dll",
+                "bytes": 1627648,
+                "sha256": "fdfbc28be8d0926bf17bae04f359bec1d177687cba4b60052725b1d219512752"
+              },
+              {
+                "name": "ggml-rpc.dll",
+                "bytes": 231424,
+                "sha256": "05cbbd7e6806a06eddd346aadeded32e73e0d264d81dfa42432a88821a2bc545"
+              },
+              {
+                "name": "ggml-vulkan.dll",
+                "bytes": 41985024,
+                "sha256": "e722a2f906d22a976f434e5055b94434379567e5e8fca6fbb445462cb04aed46"
+              },
+              {
+                "name": "ggml.dll",
+                "bytes": 78848,
+                "sha256": "216ac54f1633abf9d4c690c4002f66bc6fb8def628b7727e4498660ac3543591"
+              },
+              {
+                "name": "libllama-common.dll",
+                "bytes": 7609344,
+                "sha256": "274158eceef93354d462f48026aea115c436c9dd3d7d23f031c8b5307f85ca45"
+              },
+              {
+                "name": "libllama.dll",
+                "bytes": 5861376,
+                "sha256": "3e59d02434bc13dfe2b047fbcb5d615d1216d6a5e857b566015a09543afc946b"
+              },
+              {
+                "name": "libmtmd.dll",
+                "bytes": 3291648,
+                "sha256": "988bfb7e0ec4db19c01150fc209f5cfb214a1d387125d6cc18bc42da9ec4a9b6"
+              },
+              {
+                "name": "libomp.dll",
+                "bytes": 768000,
+                "sha256": "a12116ba72d1d6820407cf30be23da04ce79d6bb8a71a5ee71759c5a1faa6f1c"
+              }
+            ],
+            "ggmlCore": "All ggml core/CPU/Vulkan DLLs from pinned official b12032 release; patched llama/mtmd built locally against the same C API revision"
+          },
+          "modelSha256": "339b32ce802cd6d02f06f4814988a4ece1ad525998881f45bfe21e49f726d9d3",
+          "mmprojSha256": "51bc7b9889772819be5f0473e75b7d78a21b6f6f4131394a7b12902d5045788e",
+          "exitCode": 0,
+          "timedOut": false,
+          "wallSeconds": 27.030571599956602,
+          "peakWorkingSetBytes": 4357218304,
+          "eos": true,
+          "speaker": true,
+          "logSha256": "8747e6a63b4d4fbbda0ff83765c16cb72a9d3b077c7be7bacb5722b42a1964ad",
+          "gpuEvidence": [
+            "0.00.078.603 I load_backend: loaded RPC backend from D:\\Projects\\aliasai\\.runtime\\llama-qwen-tts-corrected-release-ggml\\bin\\ggml-rpc.dll",
+            "0.00.078.743 I load_backend: loaded Vulkan backend from D:\\Projects\\aliasai\\.runtime\\llama-qwen-tts-corrected-release-ggml\\bin\\ggml-vulkan.dll",
+            "0.00.091.368 I load_backend: loaded CPU backend from D:\\Projects\\aliasai\\.runtime\\llama-qwen-tts-corrected-release-ggml\\bin\\ggml-cpu-alderlake.dll",
+            "0.00.125.665 I llama_prepare_model_devices: using device Vulkan0 (Intel(R) Iris(R) Xe Graphics) (unknown id) - 15424 MiB free",
+            "0.00.723.453 D load_tensors: layer   0 assigned to device Vulkan0, is_swa = 0",
+            "0.00.723.459 D load_tensors: layer   1 assigned to device Vulkan0, is_swa = 0",
+            "0.00.723.460 D load_tensors: layer   2 assigned to device Vulkan0, is_swa = 0",
+            "0.00.723.460 D load_tensors: layer   3 assigned to device Vulkan0, is_swa = 0",
+            "0.00.723.461 D load_tensors: layer   4 assigned to device Vulkan0, is_swa = 0",
+            "0.00.723.461 D load_tensors: layer   5 assigned to device Vulkan0, is_swa = 0",
+            "0.00.723.462 D load_tensors: layer   6 assigned to device Vulkan0, is_swa = 0",
+            "0.00.723.462 D load_tensors: layer   7 assigned to device Vulkan0, is_swa = 0",
+            "0.00.723.463 D load_tensors: layer   8 assigned to device Vulkan0, is_swa = 0",
+            "0.00.723.463 D load_tensors: layer   9 assigned to device Vulkan0, is_swa = 0",
+            "0.00.723.464 D load_tensors: layer  10 assigned to device Vulkan0, is_swa = 0",
+            "0.00.723.464 D load_tensors: layer  11 assigned to device Vulkan0, is_swa = 0",
+            "0.00.723.464 D load_tensors: layer  12 assigned to device Vulkan0, is_swa = 0",
+            "0.00.723.465 D load_tensors: layer  13 assigned to device Vulkan0, is_swa = 0",
+            "0.00.723.465 D load_tensors: layer  14 assigned to device Vulkan0, is_swa = 0",
+            "0.00.723.466 D load_tensors: layer  15 assigned to device Vulkan0, is_swa = 0",
+            "0.00.723.466 D load_tensors: layer  16 assigned to device Vulkan0, is_swa = 0",
+            "0.00.723.466 D load_tensors: layer  17 assigned to device Vulkan0, is_swa = 0",
+            "0.00.723.467 D load_tensors: layer  18 assigned to device Vulkan0, is_swa = 0",
+            "0.00.723.467 D load_tensors: layer  19 assigned to device Vulkan0, is_swa = 0",
+            "0.00.723.468 D load_tensors: layer  20 assigned to device Vulkan0, is_swa = 0",
+            "0.00.723.468 D load_tensors: layer  21 assigned to device Vulkan0, is_swa = 0",
+            "0.00.723.469 D load_tensors: layer  22 assigned to device Vulkan0, is_swa = 0",
+            "0.00.723.469 D load_tensors: layer  23 assigned to device Vulkan0, is_swa = 0",
+            "0.00.723.470 D load_tensors: layer  24 assigned to device Vulkan0, is_swa = 0",
+            "0.00.723.470 D load_tensors: layer  25 assigned to device Vulkan0, is_swa = 0",
+            "0.00.723.471 D load_tensors: layer  26 assigned to device Vulkan0, is_swa = 0",
+            "0.00.723.471 D load_tensors: layer  27 assigned to device Vulkan0, is_swa = 0",
+            "0.00.723.472 D load_tensors: layer  28 assigned to device Vulkan0, is_swa = 0",
+            "0.00.845.647 I load_tensors: offloading output layer to GPU",
+            "0.00.845.648 I load_tensors: offloading 27 repeating layers to GPU",
+            "0.00.845.649 I load_tensors: offloaded 29/29 layers to GPU",
+            "0.00.845.652 I load_tensors:      Vulkan0 model buffer size =   449.69 MiB",
+            "0.00.845.653 I load_tensors:  Vulkan_Host model buffer size =   605.50 MiB",
+            "0.00.901.975 D load_all_data: using async uploads for device Vulkan0, buffer type Vulkan0, backend Vulkan0",
+            "..........................................0.01.084.058 D load_all_data: buffer type Vulkan_Host is not the default buffer type for device Vulkan0 for async uploads",
+            "0.01.239.748 I llama_context: Vulkan_Host  output buffer size =     0.60 MiB",
+            "0.01.239.782 D llama_kv_cache: layer   0: dev = Vulkan0",
+            "0.01.239.794 D llama_kv_cache: layer   1: dev = Vulkan0",
+            "0.01.239.795 D llama_kv_cache: layer   2: dev = Vulkan0",
+            "0.01.239.799 D llama_kv_cache: layer   3: dev = Vulkan0",
+            "0.01.239.800 D llama_kv_cache: layer   4: dev = Vulkan0",
+            "0.01.239.801 D llama_kv_cache: layer   5: dev = Vulkan0",
+            "0.01.239.803 D llama_kv_cache: layer   6: dev = Vulkan0",
+            "0.01.239.804 D llama_kv_cache: layer   7: dev = Vulkan0",
+            "0.01.239.805 D llama_kv_cache: layer   8: dev = Vulkan0",
+            "0.01.239.807 D llama_kv_cache: layer   9: dev = Vulkan0",
+            "0.01.239.808 D llama_kv_cache: layer  10: dev = Vulkan0",
+            "0.01.239.809 D llama_kv_cache: layer  11: dev = Vulkan0",
+            "0.01.239.811 D llama_kv_cache: layer  12: dev = Vulkan0",
+            "0.01.239.812 D llama_kv_cache: layer  13: dev = Vulkan0",
+            "0.01.239.813 D llama_kv_cache: layer  14: dev = Vulkan0",
+            "0.01.239.814 D llama_kv_cache: layer  15: dev = Vulkan0",
+            "0.01.239.815 D llama_kv_cache: layer  16: dev = Vulkan0",
+            "0.01.239.817 D llama_kv_cache: layer  17: dev = Vulkan0",
+            "0.01.239.818 D llama_kv_cache: layer  18: dev = Vulkan0",
+            "0.01.239.819 D llama_kv_cache: layer  19: dev = Vulkan0",
+            "0.01.239.821 D llama_kv_cache: layer  20: dev = Vulkan0",
+            "0.01.239.822 D llama_kv_cache: layer  21: dev = Vulkan0",
+            "0.01.239.823 D llama_kv_cache: layer  22: dev = Vulkan0",
+            "0.01.239.825 D llama_kv_cache: layer  23: dev = Vulkan0",
+            "0.01.239.826 D llama_kv_cache: layer  24: dev = Vulkan0",
+            "0.01.239.827 D llama_kv_cache: layer  25: dev = Vulkan0",
+            "0.01.239.828 D llama_kv_cache: layer  26: dev = Vulkan0",
+            "0.01.239.829 D llama_kv_cache: layer  27: dev = Vulkan0",
+            "0.01.272.061 I llama_kv_cache:    Vulkan0 KV buffer size =   224.00 MiB",
+            "0.01.272.088 D llama_context: enumerating backends",
+            "0.01.272.095 D llama_context: backend_ptrs.size() = 2",
+            "0.01.534.611 I sched_reserve:    Vulkan0 compute buffer size =   615.52 MiB",
+            "0.01.534.613 I sched_reserve: Vulkan_Host compute buffer size =    10.03 MiB",
+            "0.01.709.460 I clip_ctx: CLIP using Vulkan0 backend",
+            "0.02.613.948 D ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 30 to 60",
+            "0.02.613.993 D ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 60 to 120",
+            "0.02.628.341 I reserve_compute_meta:    Vulkan0 compute buffer size =   869.34 MiB",
+            "0.26.332.569 I wrote D:\\Projects\\aliasai\\audio-examples\\qwen3-tts-number-probes-20261103\\vulkan-all-numbers.wav",
+            "0.26.602.902 D ~llama_context:    Vulkan0 compute buffer size is 615.5215 MiB, matches expectation of 615.5215 MiB",
+            "0.26.602.911 D ~llama_context: Vulkan_Host compute buffer size is  10.0254 MiB, matches expectation of  10.0254 MiB"
+          ],
+          "scriptSha256": "aff89b3e8e79e1d5b10de45caf40fc24ba7115ca8660e9082e80d825e8fa391e",
+          "configPath": "ml/tts/number-probes.json",
+          "configSha256": "bfd4372af5361016766fe604ab88ef090db450b90acf9a04d087f6e78bc67f62",
+          "timingCaveat": "New process per native request; OS/shader caches not cleared. generation includes windowed vocoder; finalVocoder is only the final remainder. Non-synthesis overhead includes startup/model load/setup/write/teardown, not pure model load. No streaming TTFA measurement.",
+          "timing": {
+            "promptSeconds": 0.17,
+            "generationSeconds": 22.63,
+            "finalVocoderSeconds": 1.09,
+            "synthesisSeconds": 23.89,
+            "nonSynthesisSeconds": 3.1405715999566013,
+            "realTimeFactor": 2.05948275862069,
+            "wallRealTimeFactor": 2.3302216896514314
+          },
+          "wav": {
+            "path": "audio-examples\\qwen3-tts-number-probes-20261103\\vulkan-all-numbers.wav",
+            "sha256": "4bae90d5e160e94e7a4c866b22703df7b0f55ee619c9e6c0d8e5f547107e290b",
+            "durationSeconds": 11.6,
+            "frames": 145,
+            "rms": 0.10618288775565582,
+            "peak": 0.6614990234375
+          },
+          "valid": true
+        }
+      },
+      {
+        "id": "python-hardware",
+        "engine": "python",
+        "case": "hardware",
+        "text": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+        "voice": "aiden",
+        "seed": 42,
+        "synthesisSeconds": 45.27401699998882,
+        "durationSeconds": 7.36,
+        "realTimeFactor": 6.151361005433263,
+        "wav": {
+          "path": "audio-examples/qwen3-tts-number-probes-20261103/python-hardware.wav",
+          "sha256": "7aa1d39a87d6cef6233139c92b1e2956020e6d9ab82861974f25171cc72f8c0d",
+          "durationSeconds": 7.36
+        },
+        "sourceMetadata": {
+          "id": "python-hardware",
+          "engine": "python",
+          "case": {
+            "id": "hardware",
+            "text": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+            "source": "Exact unmodified OmniVoice hardware probe"
+          },
+          "textUtf8Sha256": "519d2db3399d538de025e4540ec97a0c0eb977848f34ebcf268a2d1b662b3671",
+          "seed": 42,
+          "voice": "aiden",
+          "wallSeconds": 91.79927620000001,
+          "requestId": "python-hardware",
+          "audioPath": "D:\\Projects\\aliasai\\audio-examples\\qwen3-tts-number-probes-20261103\\python-hardware.wav",
+          "sha256": "7aa1d39a87d6cef6233139c92b1e2956020e6d9ab82861974f25171cc72f8c0d",
+          "sampleRate": 24000,
+          "durationSeconds": 7.36,
+          "coldModel": true,
+          "environment": {
+            "python": "3.12.12",
+            "platform": "Windows-11-10.0.26200-SP0",
+            "repository": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+            "revision": "85e237c12c027371202489a0ec509ded67b5e4b5",
+            "device": "cpu",
+            "dtype": "float32",
+            "attention": "sdpa",
+            "runtimeLockSha256": "01fc8637908c162116d75052dee3799cc7fffbb904a2ae9200355f216734ddf3",
+            "modelLockSha256": "d5c755176c843599fc831b6fc3fa254f1ab648571f929c0e2fec447272d2b0ef",
+            "packages": {
+              "qwen-tts": "0.1.1",
+              "torch": "2.10.0+cpu",
+              "torchaudio": "2.10.0+cpu",
+              "transformers": "4.57.3",
+              "numpy": "2.5.4",
+              "soundfile": "0.14.0"
+            },
+            "voice": "aiden",
+            "language": "Russian",
+            "threads": 8,
+            "seed": 42,
+            "nonStreamingMode": true,
+            "maxNewTokens": 1024,
+            "generationDefaults": {
+              "do_sample": true,
+              "repetition_penalty": 1.05,
+              "temperature": 0.9,
+              "top_p": 1,
+              "top_k": 50,
+              "subtalker_dosample": true,
+              "subtalker_temperature": 0.9,
+              "subtalker_top_p": 1,
+              "subtalker_top_k": 50,
+              "max_new_tokens": 8192
+            },
+            "generatedTokens": 93,
+            "finishReason": "eos",
+            "memoryMiB": {
+              "workingSet": 4863.78515625,
+              "peakWorkingSet": 5616.265625
+            }
+          },
+          "timing": {
+            "readyMs": 43759.4332,
+            "modelLoadMs": 2698.0024999938905,
+            "synthesisMs": 45274.01699998882,
+            "saveMs": 5.023899953812361,
+            "totalMs": 91798.23150000001,
+            "realTimeFactor": 6.151361005433263
+          },
+          "wav": {
+            "path": "audio-examples\\qwen3-tts-number-probes-20261103\\python-hardware.wav",
+            "sha256": "7aa1d39a87d6cef6233139c92b1e2956020e6d9ab82861974f25171cc72f8c0d",
+            "durationSeconds": 7.36
+          },
+          "valid": true,
+          "scriptSha256": "02d8721341f2151ee7387578a8c0c116d95200658b602eaba3061d777bfd33f8",
+          "configPath": "ml\\tts\\number-probes.json",
+          "configSha256": "bfd4372af5361016766fe604ab88ef090db450b90acf9a04d087f6e78bc67f62",
+          "timingCaveat": "Resident worker; first request includes imports/hash/model load, later requests reuse loaded model. No streaming TTFA measurement. Generation/decode RTF is comparable to native synthesis; native CLI has no resident reuse in this experiment."
+        }
+      },
+      {
+        "id": "python-numbers",
+        "engine": "python",
+        "case": "numbers",
+        "text": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+        "voice": "aiden",
+        "seed": 42,
+        "synthesisSeconds": 77.19758459995501,
+        "durationSeconds": 11.92,
+        "realTimeFactor": 6.476307432882131,
+        "wav": {
+          "path": "audio-examples/qwen3-tts-number-probes-20261103/python-numbers.wav",
+          "sha256": "326cddeadc04a13d65e881932f77862eec2c907480a83bc15681c81f96ee9d0b",
+          "durationSeconds": 11.92
+        },
+        "sourceMetadata": {
+          "id": "python-numbers",
+          "engine": "python",
+          "case": {
+            "id": "numbers",
+            "text": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+            "source": "Exact unmodified OmniVoice numbers probe"
+          },
+          "textUtf8Sha256": "a1742af725f3ca50d87630b83192e0b9f8e1f9a21659a636566802a6f89cf703",
+          "seed": 42,
+          "voice": "aiden",
+          "wallSeconds": 77.2197383,
+          "requestId": "python-numbers",
+          "audioPath": "D:\\Projects\\aliasai\\audio-examples\\qwen3-tts-number-probes-20261103\\python-numbers.wav",
+          "sha256": "326cddeadc04a13d65e881932f77862eec2c907480a83bc15681c81f96ee9d0b",
+          "sampleRate": 24000,
+          "durationSeconds": 11.92,
+          "coldModel": false,
+          "environment": {
+            "python": "3.12.12",
+            "platform": "Windows-11-10.0.26200-SP0",
+            "repository": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+            "revision": "85e237c12c027371202489a0ec509ded67b5e4b5",
+            "device": "cpu",
+            "dtype": "float32",
+            "attention": "sdpa",
+            "runtimeLockSha256": "01fc8637908c162116d75052dee3799cc7fffbb904a2ae9200355f216734ddf3",
+            "modelLockSha256": "d5c755176c843599fc831b6fc3fa254f1ab648571f929c0e2fec447272d2b0ef",
+            "packages": {
+              "qwen-tts": "0.1.1",
+              "torch": "2.10.0+cpu",
+              "torchaudio": "2.10.0+cpu",
+              "transformers": "4.57.3",
+              "numpy": "2.5.4",
+              "soundfile": "0.14.0"
+            },
+            "voice": "aiden",
+            "language": "Russian",
+            "threads": 8,
+            "seed": 42,
+            "nonStreamingMode": true,
+            "maxNewTokens": 1024,
+            "generationDefaults": {
+              "do_sample": true,
+              "repetition_penalty": 1.05,
+              "temperature": 0.9,
+              "top_p": 1,
+              "top_k": 50,
+              "subtalker_dosample": true,
+              "subtalker_temperature": 0.9,
+              "subtalker_top_p": 1,
+              "subtalker_top_k": 50,
+              "max_new_tokens": 8192
+            },
+            "generatedTokens": 150,
+            "finishReason": "eos",
+            "memoryMiB": {
+              "workingSet": 5631.24609375,
+              "peakWorkingSet": 5632.66796875
+            }
+          },
+          "timing": {
+            "readyMs": 0.30289999999513384,
+            "modelLoadMs": 0,
+            "synthesisMs": 77197.58459995501,
+            "saveMs": 7.83159991260618,
+            "totalMs": 77219.41249999999,
+            "realTimeFactor": 6.476307432882131
+          },
+          "wav": {
+            "path": "audio-examples\\qwen3-tts-number-probes-20261103\\python-numbers.wav",
+            "sha256": "326cddeadc04a13d65e881932f77862eec2c907480a83bc15681c81f96ee9d0b",
+            "durationSeconds": 11.92
+          },
+          "valid": true,
+          "scriptSha256": "02d8721341f2151ee7387578a8c0c116d95200658b602eaba3061d777bfd33f8",
+          "configPath": "ml\\tts\\number-probes.json",
+          "configSha256": "bfd4372af5361016766fe604ab88ef090db450b90acf9a04d087f6e78bc67f62",
+          "timingCaveat": "Resident worker; first request includes imports/hash/model load, later requests reuse loaded model. No streaming TTFA measurement. Generation/decode RTF is comparable to native synthesis; native CLI has no resident reuse in this experiment."
+        }
+      }
+    ],
+    "asr": {
+      "note": "Full WAV, no source-text hints. GigaAM CTC INT8 and Whisper small INT8 beam5. ASR does not judge accent, stress, timbre or naturalness.",
+      "gigaam": [
+        {
+          "id": "vulkan-all-hardware",
+          "sha256": "6387eac8f0138757800a6050d94152e7ea1f9a74cdb554e81f040b135a7a7ae1",
+          "sourceText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+          "recognizedText": "это артиэкс тридцать семьдесят а не артиэкс четыреста семьдесят на ней восемь гб памяти",
+          "elapsedSeconds": 0.5478276999201626
+        },
+        {
+          "id": "vulkan-all-numbers",
+          "sha256": "4bae90d5e160e94e7a4c866b22703df7b0f55ee619c9e6c0d8e5f547107e290b",
+          "sourceText": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+          "recognizedText": "в две тысячи двадцать шесть году мы записали двенадцать реплик точность выросла на двадцать пять процентов а среднее время ответа составило три кизеч четырнадцать секунды",
+          "elapsedSeconds": 0.7032652000198141
+        },
+        {
+          "id": "python-hardware",
+          "sha256": "7aa1d39a87d6cef6233139c92b1e2956020e6d9ab82861974f25171cc72f8c0d",
+          "sourceText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+          "recognizedText": "это эртиикс тридцать семьдесят а не эртикс сорок семьдесят на ней восемь гиб памяти",
+          "elapsedSeconds": 0.4423654000274837
+        },
+        {
+          "id": "python-numbers",
+          "sha256": "326cddeadc04a13d65e881932f77862eec2c907480a83bc15681c81f96ee9d0b",
+          "sourceText": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+          "recognizedText": "в две тысячи двадцать шесть году мы записали двенадцать и дведцать реплик точность выросла на дведцать пять процентов а среднее время ответа составило три бостюка четырнадцать секунды",
+          "elapsedSeconds": 0.7350534000433981
+        }
+      ],
+      "whisper": [
+        {
+          "id": "vulkan-all-hardware",
+          "sha256": "6387eac8f0138757800a6050d94152e7ea1f9a74cdb554e81f040b135a7a7ae1",
+          "sourceText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+          "recognizedText": "Это RTX 3070, а не RTX 470, на ней 8GB памяти.",
+          "elapsedSeconds": 3.331412100000307
+        },
+        {
+          "id": "vulkan-all-numbers",
+          "sha256": "4bae90d5e160e94e7a4c866b22703df7b0f55ee619c9e6c0d8e5f547107e290b",
+          "sourceText": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+          "recognizedText": "В 2026 году мы записали 12 реплиг. Точность выросла на 25%, а среднее время ответа составила 3 кизетч 14 секунды.",
+          "elapsedSeconds": 3.4639138999627903
+        },
+        {
+          "id": "python-hardware",
+          "sha256": "7aa1d39a87d6cef6233139c92b1e2956020e6d9ab82861974f25171cc72f8c0d",
+          "sourceText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+          "recognizedText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБЭ памяти.",
+          "elapsedSeconds": 3.5357829000568017
+        },
+        {
+          "id": "python-numbers",
+          "sha256": "326cddeadc04a13d65e881932f77862eec2c907480a83bc15681c81f96ee9d0b",
+          "sourceText": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+          "recognizedText": "В 2026 году мы записали 12,20 реплик. Точность выросла на 25%. А среднее время ответа составила 3,14 секунды.",
+          "elapsedSeconds": 3.568457300076261
+        }
+      ],
+      "modelLockSha256": {
+        "gigaam": "1141ecf0263929227bc180c08f1ab9b15c8fd6f5326469317695d7e176a58be1",
+        "whisper": "8589cf2fa17b8aedbd66f971fb3137c70e4c176aa46d3c644c38ba492032fac7"
+      },
+      "options": {
+        "gigaam": {
+          "threads": 8,
+          "vad": false,
+          "hotwords": null
+        },
+        "whisper": {
+          "language": "ru",
+          "beam_size": 5,
+          "best_of": 5,
+          "temperature": 0.0,
+          "condition_on_previous_text": false,
+          "vad_filter": false,
+          "initial_prompt": null,
+          "prefix": null,
+          "hotwords": null
+        }
+      }
+    }
+  },
+  "userListeningFeedback": "User listening: raw 8-step OmniVoice does not correctly read/inflect 3.14 either. Official number expansion additionally introduces a stumble and broken intonation. The earlier assistant interpretation of the raw fraction as acceptable was too strong.",
   "assessment": {
     "source": "Assistant analysis of recorded timings and ASR; not human listening",
     "findings": [

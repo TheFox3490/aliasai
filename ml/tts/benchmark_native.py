@@ -36,15 +36,23 @@ def main():
     parser.add_argument('--timeout', type=int, default=600)
     parser.add_argument('--debug-logs', action='store_true')
     parser.add_argument('--build', help='Isolated runtime directory name override')
+    parser.add_argument('--cases-file', default='ml/tts/benchmark-cases.json')
+    parser.add_argument('--output-dir', default=str(FOLDER.relative_to(ROOT)))
     args = parser.parse_args()
-    config = json.loads((ROOT / 'ml/tts/benchmark-cases.json').read_text(encoding='utf-8'))
+    config_path = (ROOT / args.cases_file).resolve()
+    folder = (ROOT / args.output_dir).resolve()
+    if not config_path.is_relative_to(ROOT) or not folder.is_relative_to(ROOT / 'audio-examples'):
+        parser.error('Case file/output directory must stay in the workspace audio experiment')
+    config = json.loads(config_path.read_text(encoding='utf-8'))
+    if (config['voice'], config['language'], config['threads']) != ('aiden', 'Russian', 8):
+        parser.error('This native benchmark uses Aiden, Russian, eight CPU threads')
     case = next(item for item in config['cases'] if item['id'] == args.case)
     identifier = args.id or f'{args.engine}-{args.case}'
     if not re.fullmatch(r'[a-zA-Z0-9_-]{1,90}', identifier):
         parser.error('Invalid output ID')
-    FOLDER.mkdir(parents=True, exist_ok=True)
-    prefix = FOLDER / identifier
-    if any(FOLDER.glob(identifier + '.*')):
+    folder.mkdir(parents=True, exist_ok=True)
+    prefix = folder / identifier
+    if any(folder.glob(identifier + '.*')):
         raise FileExistsError(prefix)
     if args.build and not re.fullmatch(r'[a-zA-Z0-9_-]+', args.build):
         parser.error('Invalid build name')
@@ -108,6 +116,7 @@ def main():
         'modelSha256':artifact['sha256'], 'mmprojSha256':sha(mmproj), 'exitCode':child.returncode,
         'timedOut':timed_out, 'wallSeconds':wall, 'peakWorkingSetBytes':peak, 'eos':eos, 'speaker':speaker,
         'logSha256':sha(log_path), 'gpuEvidence':gpu_lines, 'scriptSha256':sha(Path(__file__)),
+        'configPath':config_path.relative_to(ROOT).as_posix(), 'configSha256':sha(config_path),
         'timingCaveat':'New process per native request; OS/shader caches not cleared. generation includes windowed vocoder; finalVocoder is only the final remainder. Non-synthesis overhead includes startup/model load/setup/write/teardown, not pure model load. No streaming TTFA measurement.'}
     if matched:
         report['timing'] = dict(zip(('promptSeconds','generationSeconds','finalVocoderSeconds','synthesisSeconds'), map(float, matched.groups())))

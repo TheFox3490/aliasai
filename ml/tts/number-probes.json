@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "voice": "aiden",
+  "language": "Russian",
+  "seed": 42,
+  "threads": 8,
+  "maxNewTokens": 1024,
+  "sourceCasesFile": "ml/moss-tts/listening-cases.json",
+  "cases": [
+    {"id":"hardware","text":"Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.","source":"Exact unmodified OmniVoice hardware probe"},
+    {"id":"numbers","text":"В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.","source":"Exact unmodified OmniVoice numbers probe"}
+  ]
+}
