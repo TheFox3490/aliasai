@@ -2529,6 +2529,96 @@ run.ps1/README/uv.lock. Старые443 файла проверены по SHA. 
 решением; свободные названия и акцент останутся отдельными вопросами.
 Новая интеграция или установка следующей модели этим отзывом не поручена.
 
+## 7.46. После отказа от MOSS проверен OmniVoice: CPU, portable C++/Vulkan, примеры
+
+Пользователь поручил оставить MOSS и идти дальше; продолжена предложенная очередь
+с OmniVoice. MOSS дальше не тестировать без нового поручения. Qwen остаётся
+оценённым пользователем лучшим по качеству; новая модель пока не выбрана.
+
+Официальный source .runtime/omnivoice-source revision
+08be0b4ccbac3e13e374e86fbfead4b4cac343e2. HF k2-fsa/OmniVoice revision
+c5fdb5ccb189668d56333f77ba2629f4cd7535f4, .models/omnivoice,11 закреплённых
+файлов (без .gitattributes/cache),3267467171байт, включая встроенный Higgs codec.
+ml/omnivoice-tts/model-lock.json: source/веса/revision/SHA/лицензии и synthetic
+reference. Код Apache-2.0, основные веса CC-BY-NC, codec имеет отдельный Boson
+Higgs Audio2 license. Изолированное ml/omnivoice-tts/.venv,Python3.12.12,
+torch/torchaudio2.10CPU,transformers5.3.0,accelerate1.12.0,numpy2.5.4,
+soundfile0.13.1,pydub0.25.1,num2words0.5.14,HFhub1.33.0,uv.lock.
+Исходный Python-пакет импортируется из pinned source; лишние training/UI extras
+не устанавливались. ffmpeg не ставили: pydub предупреждает о его отсутствии,
+но используемые PCM WAV читаются soundfile, весь опыт прошёл.
+
+Официальный Python CPU FP32/SDPA,4потока,seed42,32шага: контроль компаса
+3.84с речи,160.66с synthesis (RTF41.84),168.90с cold ready-to-WAV.
+Из-за скорости полная Python-матрица не запускалась. Текст/референс известны,
+load_asr=False, Whisper внутри OmniVoice не загружался. Reference — прежний
+синтетический русский Qwen Aiden python-short, не запись человека.
+
+Для приемлемого времени подготовки примеров скачана готовая portable audio.cpp
+v0.9.3 (0xShug0), source commit41c1f8ffa0d13a1b7e366e30ea5fe5ab8d169d48,
+.runtime/audio-cpp-v0.9.3-vulkan. GitHub archive SHA
+d1741e16154f99ef96382a36d5e89ccf12fd4fda6ec7dcdcdbd122d82f525c11;
+native-lock.json фиксирует все250 файлов. Исходники для проверки метрик/API
+склонированы отдельно .runtime/audio-cpp-source-v0.9.3, сборки/SDK не требовалось.
+Движок видит IrisXe Vulkan0, оба weight buffer реально Vulkan0. Читает исходные
+SafeTensors: дополнительные GGUF не качались, исходные веса не менялись.
+Основные native-пробы: generator storageF16 при загрузке, codec native,
+opt-in omnivoice.perf_mode=flash_attention,4CPUпотока,language ru,seed42,CFG2.
+
+13 основных WAV: Python32 short; native32 short/iPhone/thermopaste/RTX;
+native8 raw thermopaste/numbers/RTX; native8 normalized numbers/RTX;
+native8 auto thermopaste без образца; native16 short/iPhone.
+Ещё2 standalone probe F32/default attention иF16/FlashAttention наshort.
+Все WAV PCM16mono24кГц. Python проверяет32forwardшага и отсутствие mask;
+native — decode_steps в логе каждого запроса. Здесь НЕТ EOS по концу текста:
+длина аудио оценивается заранее, полный набор шагов не гарантирует все слова.
+Штатные cleanup/RMS/fade/padding оставлены включёнными, доп.pitch/tempo/volume нет.
+
+Native — последовательные resident batch через request-sequence; request wall
+исключает загрузку и CLI-save.32шага с референсом:74.62–163.47с,
+RTF21.08–27.57.16шагов short34.05с/iPhone67.97с.8шагов сырые с референсом:
+34.05–70.24с,RTF5.73–6.40. Auto8 без образца14.83с на5.28с речи,RTF2.81;
+это другой голос/контекст/оценка длины, не чистая метрика overhead референса.
+Standalone native32 shortF32 synthesis51.51с,fullwall59.09с;F16FA synthesis28.78с,
+fullwall29.36с. F16FA standalone и batch short дали ПОБИТОВО ОДИН WAV,
+но время выросло28.78→74.62с. Фон/частоты/температуры не фиксировались:
+не обещать стабильное ускорение, не выводить чистый рейтинг runtime.
+F32 exploratory probe пересёкся с source checkout по диску. Основные TTS
+и ASR не запускались одновременно; ранние smoke ASR — между батчами.
+Native TTFA/динамики/потоковая выдача не измерялись, Python first decode≈160.65с.
+Upstream Python не имеет model-native streaming, audio.cpp поддерживает
+псевдостриминг по текстовым чанкам — здесь не испытывался.
+
+Сырой текст не переписывается. В separately labelled normalized перед native
+применяется официальная Python normalize_text(...,'ru') через num2words.
+Это не LLM/не словарь произношений; функция заменяет последовательности цифр,
+не решает склонение/дроби/единицы/семантику моделей. Реально даёт
+«В две тысячи двадцать шесть году» и «три,четырнадцать секунды»; не включать
+по умолчанию как согласованное решение. Исходный и фактический текст сохранены.
+
+GigaAM проверила13 полных WAV, Whisper smallINT8 beam5 —7 важных проб,
+без source hints/обрезки/capture-изменений. Термопаста связно восстанавливается
+на32/8 шагах. На32 шагах обе ASR восстанавливают исходные RTX3070/4070/8ГБ;
+на8 шагах3070 искажается.2026/12/25 в сырых числах8 восстанавливаются,
+но3,14 спорна (Whisper3,4). iPhone/TypeScript сохраняются, GitHub обе ASR
+передают примерно «гитхоп». Оценку фонетики/акцента/естественности и тембра
+должен дать пользователь: агент человеческое прослушивание не проводил.
+Пока это примеры для выбора, не одобрение замены Qwen или интеграции.
+
+Плеер audio-examples/omnivoice-cpu/index.html (название папки историческое,
+основная серия Vulkan):13 основных образцов/2контроля, сохранённый Qwen Vulkan,
+32/16/8 шагов, raw/normalized/auto, спойлеры обеих ASR. Отчёт
+docs/research/2026-11-03-omnivoice-local-tts.md/.json. Стенд ml/omnivoice-tts:
+prepare/prepare_native/benchmark/native/preservation/check_audio/diagnose_whisper/
+summarize.py,run.ps1,probe_native.ps1,README,model/native-lock,uv.lock.
+Сохранность638 старых файлов проверена. В приложение TTS не интегрировался,
+Judge/озвучка остаются заглушками, вкладка «Синтез» пока спецификация.
+Новых платных API-вызовов нет, remote-api.txt не читался.
+Проверены15 плееров/30 локальных ссылок, синтаксис Python/PowerShell,
+frozen uv.lock и SHA исходных весов/всех250 runtime-файлов. Прежние3 TTS-теста
+контракта/ошибок/прерывания прошли. Полный build приложения не требовался:
+код приложения не менялся.
+
 ## 8. Согласованное направление и следующий этап
 
 1. Свободный голосовой диалог по §7.21 реализован:
@@ -2551,9 +2641,11 @@ run.ps1/README/uv.lock. Старые443 файла проверены по SHA. 
    но raw-латиницу удаляет; голос/ударения/кириллические подсказки оценить в плеере.
    MOSS-TTS-Nano ONNX CPU проверен отдельно (§7.45): 50 WAV, скорость близка
    к real time в части профилей, но сырые числа/термины дают проблемы у двух ASR.
-   Пользователь прослушал MOSS: сильный английский акцент, сбои на числах;
-   Qwen считает лучшим из прослушанных. OmniVoice предложен следующим,
-   пока не установлен. Причинная A/B-проверка чисел прописью ещё не выполнена.
+   Пользователь отверг MOSS: сильный английский акцент, сбои на числах;
+   Qwen считает лучшим из прослушанных. По следующему поручению OmniVoice
+   установлен/проверен (§7.46), примеры готовы для прослушивания. На32 шагах
+   сырые RTX-числа восстанавливаются двумя ASR, но скорость низкая. Есть8/16шагов
+   и auto-проба. Выбор модели и следующая интеграция ждут оценки пользователя.
    Сначала пользователь выбирает TTS, затем вкладка «Синтез». Она пока только
    спецификация. Полную надёжность модели/промпта не утверждать.
    Алгоритм судейства ещё открыт. Оптимизация KV cache/

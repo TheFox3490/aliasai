@@ -1,0 +1,3477 @@
+{
+  "date": "2026-11-03",
+  "modelLock": {
+    "repository": "k2-fsa/OmniVoice",
+    "revision": "c5fdb5ccb189668d56333f77ba2629f4cd7535f4",
+    "directory": ".models/omnivoice",
+    "files": {
+      "audio_tokenizer/config.json": {
+        "bytes": 2531,
+        "sha256": "eefb20806f7104e77c9a5277c9df0f9bb8826b08eb1d4e8ab2b9829b6ef9fac1"
+      },
+      "audio_tokenizer/LICENSE": {
+        "bytes": 9171,
+        "sha256": "ac933dc084d119bd20401956b90d11ae87c248b2da62622cd580d82cdf2fa049"
+      },
+      "audio_tokenizer/model.safetensors": {
+        "bytes": 805665628,
+        "sha256": "fe7c5e8785e0a05833e1bfc3e002ec7f55af21e306b2e7154a448c1f54ccfb0d"
+      },
+      "audio_tokenizer/preprocessor_config.json": {
+        "bytes": 206,
+        "sha256": "ae61eea88558608ee2fa86d2aec9fce8d99a5ff75d09cb7651ccce21ae1d9084"
+      },
+      "audio_tokenizer/README.md": {
+        "bytes": 5174,
+        "sha256": "0336368f8274a5ed09f54cee8d56a851ecee96026d9f391a6735762c16608a60"
+      },
+      "chat_template.jinja": {
+        "bytes": 4168,
+        "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+      },
+      "config.json": {
+        "bytes": 2238,
+        "sha256": "5e359117e13b420c5e0c925d4aba650d624767131f1d1746928f8b850d5dc372"
+      },
+      "model.safetensors": {
+        "bytes": 2450344112,
+        "sha256": "730839316de585f4c8298ec0e1712efc10fb19c6fa4e36eb741cb8d51ebcf6aa"
+      },
+      "README.md": {
+        "bytes": 9424,
+        "sha256": "b5d645a1874baa96a460a0e3a7d5a262811d682d04ce235878a16d5fed287fd3"
+      },
+      "tokenizer.json": {
+        "bytes": 11423986,
+        "sha256": "408f669b7e2b045fdf54201d815bd364e6667dbd845115da81239c40bc6dcfd1"
+      },
+      "tokenizer_config.json": {
+        "bytes": 533,
+        "sha256": "49f78845596a82bf15c83673794bdf9f76f812b11f60ab6a2239d9be65b00676"
+      }
+    },
+    "sourceRepository": "https://github.com/k2-fsa/OmniVoice",
+    "sourceRevision": "08be0b4ccbac3e13e374e86fbfead4b4cac343e2",
+    "sourceDirectory": ".runtime/omnivoice-source",
+    "sourceFiles": {
+      "LICENSE": {
+        "bytes": 11543,
+        "sha256": "a2cebcab65626a8a87b571bd477fd0878fccaca6b14e9e07647ab735862eddc6"
+      },
+      "README.md": {
+        "bytes": 17252,
+        "sha256": "3268543c68e4633d7b127108dd2fdf9dcd457d405a7817cc8223f903c5c91cf5"
+      },
+      "pyproject.toml": {
+        "bytes": 3107,
+        "sha256": "922e94875657fb1761319c113fc4d24062df9a686fced8d4639a44a3c11c4943"
+      },
+      "omnivoice/__init__.py": {
+        "bytes": 773,
+        "sha256": "b6e0661f09eda2cccf483ae281ab1e431e380d421a7eb1ef635cb6ca1046a77d"
+      },
+      "omnivoice/cli/__init__.py": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "omnivoice/cli/demo.py": {
+        "bytes": 19467,
+        "sha256": "847e836d616c2befa7a47ecc053a352aefce9ed1394d07b1967a233750c06b52"
+      },
+      "omnivoice/cli/infer.py": {
+        "bytes": 5213,
+        "sha256": "beb4a9da3afda00e25c8c9817659804fc18ab9ddd4cf32e77108829844bbc988"
+      },
+      "omnivoice/cli/infer_batch.py": {
+        "bytes": 19485,
+        "sha256": "af9ae59f7374772bc58195ce0d90fc2a93101947a5b561cb451124cd81569b12"
+      },
+      "omnivoice/cli/merge_lora.py": {
+        "bytes": 4560,
+        "sha256": "fe906e9314ed7248460c21372ae84168cdb5c17c9f0d68fb8f380c4dd2dffb3a"
+      },
+      "omnivoice/cli/train.py": {
+        "bytes": 2500,
+        "sha256": "20956e5a4276a14045d4b456142205a01b761c866f30ac190cf2dfb0cfb78083"
+      },
+      "omnivoice/data/__init__.py": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "omnivoice/data/batching.py": {
+        "bytes": 6970,
+        "sha256": "15b7ad9f06b15cb980e93995e8107a689f0289db227b900759cd1c0c9a24f5b4"
+      },
+      "omnivoice/data/collator.py": {
+        "bytes": 6582,
+        "sha256": "a3ef5a58e7f19c11f495bda646bd104791d88cf67ed59bb168cf3ae93f912519"
+      },
+      "omnivoice/data/dataset.py": {
+        "bytes": 18209,
+        "sha256": "6c7e1e2b6b958eddf12a90a5da71e7e0a0193685d1992e76cd278c2a427c373c"
+      },
+      "omnivoice/data/processor.py": {
+        "bytes": 9696,
+        "sha256": "3c498ba8054a67a30c925b956a4cc81394edc643bb8d4b0168767abab2d3d09a"
+      },
+      "omnivoice/eval/__init__.py": {
+        "bytes": 159,
+        "sha256": "b62985c70ba36a8b605b75e83fa8fb3b1bce972bffdce93b4d245477d35e8d12"
+      },
+      "omnivoice/eval/models/ecapa_tdnn_wavlm.py": {
+        "bytes": 11428,
+        "sha256": "a33c8eae077f8fa36f11d40c93b79ae2140c521840f67e27daf7f8e6c04b7d46"
+      },
+      "omnivoice/eval/models/utmos.py": {
+        "bytes": 12550,
+        "sha256": "b449594156260bcb3052889413e5156a716ced7384879c671da4cb48b9d803ed"
+      },
+      "omnivoice/eval/mos/utmos.py": {
+        "bytes": 10171,
+        "sha256": "26d2d052a5cae6d55b1c97f4c52c735e3fa557f56472f4f036ea7180a92d175d"
+      },
+      "omnivoice/eval/speaker_similarity/sim.py": {
+        "bytes": 10807,
+        "sha256": "fba00fc02932e621343381464792b3534d8b1e3127180529074d0841c1426d6a"
+      },
+      "omnivoice/eval/utils.py": {
+        "bytes": 2982,
+        "sha256": "8599cea81f6ba2c3bf2ea8f7f9fa20100a9c835a3e6d2cdc0cdf22d971faccb6"
+      },
+      "omnivoice/eval/wer/common.py": {
+        "bytes": 3420,
+        "sha256": "ac5aa5bff07c4b617b345c841e651b2acd14d30d0b55b883735fb0c5fd43b346"
+      },
+      "omnivoice/eval/wer/fleurs.py": {
+        "bytes": 17282,
+        "sha256": "9885dc1afde949f736bdcfcf492cff1b0e80a0955c341eccb03b4e11279fbf1b"
+      },
+      "omnivoice/eval/wer/hubert.py": {
+        "bytes": 9853,
+        "sha256": "3eba8bfde05e6b2e406240d3ee9a452d164b02499c8330275d270aafb4b5a84c"
+      },
+      "omnivoice/eval/wer/minimax.py": {
+        "bytes": 19608,
+        "sha256": "44f9e2cda3f9a54e0d63fc81b8156d37d7f81fd93ffbe8555c3d38937f1da9f0"
+      },
+      "omnivoice/eval/wer/norm_config_module.py": {
+        "bytes": 7382,
+        "sha256": "ba03c4f35cc3a9a85b9b2e4846c1f4eee2f45e768b4a2f0cb42132fcaf7fd8b2"
+      },
+      "omnivoice/eval/wer/seedtts.py": {
+        "bytes": 13317,
+        "sha256": "626009d122ed2a7ffbdd7ce186ecb28bdecb97164ca7a1f53981c8a2631b0729"
+      },
+      "omnivoice/eval/wer/sensevoice.py": {
+        "bytes": 10362,
+        "sha256": "98ecf804411c2001f5b8d350180d7f572a91aa5585c08e3abbc50d596158f96a"
+      },
+      "omnivoice/eval/wer/text_norm_omni.py": {
+        "bytes": 3454,
+        "sha256": "47fd6002be80fdc651765f4efb3780de0cee5879bcd102a4f7dcca67c487070b"
+      },
+      "omnivoice/models/__init__.py": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "omnivoice/models/omnivoice.py": {
+        "bytes": 68237,
+        "sha256": "5b790ce64fb95e4ca87b7a9060af02d3d90b84166dc2771edf5ad0212809871f"
+      },
+      "omnivoice/models/omnivoice_flashinfer.py": {
+        "bytes": 26069,
+        "sha256": "1b4c4b24486be0665264d00a9f47f5af3a0a1b64472c65dddb07260aa6f303a0"
+      },
+      "omnivoice/scripts/__init__.py": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "omnivoice/scripts/denoise_audio.py": {
+        "bytes": 37235,
+        "sha256": "7dc177d34d7bbfa56a9b3e78abea14bfc2d92a1df48b0c3521c9ed881d8db1cf"
+      },
+      "omnivoice/scripts/extract_audio_tokens.py": {
+        "bytes": 22836,
+        "sha256": "1bb134578cf6ff531021315a172b48351533140d38e1201ef6455795ebfa9280"
+      },
+      "omnivoice/scripts/extract_audio_tokens_add_noise.py": {
+        "bytes": 30241,
+        "sha256": "67207ed3708e0b00bff639e7a81494c8097268745ba9d83597d94f54657f1dcd"
+      },
+      "omnivoice/scripts/jsonl_to_webdataset.py": {
+        "bytes": 13869,
+        "sha256": "d1d8869bdabed468cadd048860309d3a7ef88b6c558c0565bf37cbaf9ecd3cb8"
+      },
+      "omnivoice/training/__init__.py": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "omnivoice/training/builder.py": {
+        "bytes": 9846,
+        "sha256": "a2a950271fe7272b6439980920c41d97aa7aef093d6bc1c9ce2f7cf0c77b37ed"
+      },
+      "omnivoice/training/checkpoint.py": {
+        "bytes": 6125,
+        "sha256": "cee2e456c59ce9009e0ef7321304047379b2b5f55bad71297f1a35b87cbfb4d8"
+      },
+      "omnivoice/training/config.py": {
+        "bytes": 4264,
+        "sha256": "b9194f279f3ba6e5a568a05907955f8042c0874b7f5d6c511d6676fd19b61cda"
+      },
+      "omnivoice/training/trainer.py": {
+        "bytes": 13869,
+        "sha256": "7084da3385d165e5e7b8dee34481e5e3ce697b5a89c7d534700a862ec6f50fa1"
+      },
+      "omnivoice/utils/__init__.py": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "omnivoice/utils/audio.py": {
+        "bytes": 10628,
+        "sha256": "64bdfbe0b65e523a4adba14da6109162738c1301ea711f76cf888596c60ef734"
+      },
+      "omnivoice/utils/common.py": {
+        "bytes": 2542,
+        "sha256": "e0ef5ea11c1a3f13199817860b1f678bd5896f8f5b86717e284ff34976730b62"
+      },
+      "omnivoice/utils/data_utils.py": {
+        "bytes": 2474,
+        "sha256": "3c1bb1f249fd05d3584fca52aa04ddd2dcb2d1d07a0c931ab3331e5d01ae9e6a"
+      },
+      "omnivoice/utils/duration.py": {
+        "bytes": 11923,
+        "sha256": "60c8098336727428b196988ea4f6fa38aff5c99bdf5b055eaffcb272d0660dc0"
+      },
+      "omnivoice/utils/lang_map.py": {
+        "bytes": 18424,
+        "sha256": "a2710effacec1684e17bdaa7241018e66262196f66acd296e918217ed5699262"
+      },
+      "omnivoice/utils/lora.py": {
+        "bytes": 2288,
+        "sha256": "dd1d02e39b40dd69de25dc551b1c3ef09b5e6adce67f235680bc2049d9220ea0"
+      },
+      "omnivoice/utils/text.py": {
+        "bytes": 14162,
+        "sha256": "2831f234abf1b692bd2f71f8a6f8ad4fad5e7f28cc1040858ffb2b0d00013796"
+      },
+      "omnivoice/utils/voice_design.py": {
+        "bytes": 3118,
+        "sha256": "8e25e6c9807e2e60b85ba217dc5f1f68abe281487155aa281ba5085fe738ee76"
+      }
+    },
+    "reference": {
+      "path": "audio-examples/qwen3-tts-benchmark-20261102/python-short.wav",
+      "sha256": "40a11f1c71e5e961fdb62af8a1a10f98050d3141df7b64e8f964fbe983f543be",
+      "text": "Это компас? Он помогает определить стороны света.",
+      "provenance": "Previously generated SYNTHETIC Qwen Aiden Russian reference; not a human recording."
+    },
+    "licenseNote": "Code Apache-2.0; model card states CC-BY-NC for main weights. Separate audio_tokenizer/LICENSE is preserved. Research experiment only."
+  },
+  "nativeLock": {
+    "repository": "0xShug0/audio.cpp",
+    "release": "v0.9.3",
+    "archiveUrl": "https://github.com/0xShug0/audio.cpp/releases/download/v0.9.3/audio-v0.9.3-bin-windows-x64-vulkan.zip",
+    "archiveSha256": "d1741e16154f99ef96382a36d5e89ccf12fd4fda6ec7dcdcdbd122d82f525c11",
+    "directory": ".runtime/audio-cpp-v0.9.3-vulkan",
+    "files": {
+      "audiocpp_cli.exe": {
+        "bytes": 86267392,
+        "sha256": "141577451320810d12f3de4ff41a1c1b2d72ea29334cebe34efbe66f5ce3ed0b"
+      },
+      "audiocpp_gguf.exe": {
+        "bytes": 60532224,
+        "sha256": "ca3d8d7d177731ea0f19bb1dedb39c30cab72fa9958a0025131de845f78a15dd"
+      },
+      "audiocpp_server.exe": {
+        "bytes": 95504896,
+        "sha256": "8e215642b60288f6fa844b941a81506ff81e7d81f83c750aa66a2a10930afc28"
+      },
+      "LICENSE": {
+        "bytes": 10466,
+        "sha256": "7e125adced85b7f84c04371179d15d51fbd702cefd060a37043fe38d6eb1722e"
+      },
+      "model_specs/ace_step.json": {
+        "bytes": 17976,
+        "sha256": "4355edb81138107ffe6f59397e2464d45e74d7184873615c800334d3536937d1"
+      },
+      "model_specs/apollo.json": {
+        "bytes": 2986,
+        "sha256": "7b0662e2ae4ef26d729d0306307b973871c5e014fd06361112a718eab80dfdc7"
+      },
+      "model_specs/ast_audioset.json": {
+        "bytes": 2920,
+        "sha256": "75e6318bf502abf9614a9af2fd5e8f4019052323f0c2f2e2186e3fad5d522754"
+      },
+      "model_specs/audio8_asr.json": {
+        "bytes": 5729,
+        "sha256": "a87c24098e0e9127cca752995c3727409175e9df18498a99fa4bd873b95d2877"
+      },
+      "model_specs/audio8_tts.json": {
+        "bytes": 6883,
+        "sha256": "cd9a1f1b3d40e18d38d8465b36bfb6ebe3f0df41f832ddf4a30bb1bacb9606cc"
+      },
+      "model_specs/audio_flamingo.json": {
+        "bytes": 6050,
+        "sha256": "c7aa36d1871b5ee32e85ef031da32bc72a6f919ada0878ddd84a70b0bf717e21"
+      },
+      "model_specs/audiosr.json": {
+        "bytes": 3543,
+        "sha256": "212b31de491b44da387eb2ed4440ff04b883f743fcd8eecf589a8c5ae8ae49f5"
+      },
+      "model_specs/auk.json": {
+        "bytes": 7932,
+        "sha256": "a583a8a11deaf5d00f3fb9bbd99baf25ec91ed113943aa891dd84ee18c57382b"
+      },
+      "model_specs/breeze_tts.json": {
+        "bytes": 10984,
+        "sha256": "14cdb55da388509ee70c7a00c770ffdaa464386815f4aa1559f76467f7caa9e2"
+      },
+      "model_specs/bs_roformer.json": {
+        "bytes": 2629,
+        "sha256": "ebb30cf584cecae0154098a87e754f0ef132be853311734dd09a682e964fcf24"
+      },
+      "model_specs/builtin_audio_utils.json": {
+        "bytes": 1082,
+        "sha256": "79796f785b76df7fa7b0d34d1b94a3a9364fafce1d53dff2969968ca568f9b4b"
+      },
+      "model_specs/canary_asr.json": {
+        "bytes": 4667,
+        "sha256": "d8b295e163a30a53838dd52c5b7ed63b12528af0aaaec2aef35dbd7ff2d2106a"
+      },
+      "model_specs/ced.json": {
+        "bytes": 3698,
+        "sha256": "c573f18379442cae843cd1f48f1b27e8514298a8988f5eb848d6f309671e62ee"
+      },
+      "model_specs/chatterbox.json": {
+        "bytes": 10029,
+        "sha256": "a52b85ccbc328c514d2c02692ee3a220a9a7266f8b52b3f3942abd8c3d9397fd"
+      },
+      "model_specs/chatterbox_turbo.json": {
+        "bytes": 3875,
+        "sha256": "1c826335a9f9c27d1976c8697e9c2c75b277e4c044d0caa73e17bcf967ddc57f"
+      },
+      "model_specs/citrinet_asr.json": {
+        "bytes": 2183,
+        "sha256": "49c166b0847d8d7a94566ddf283bc559cc1500b6c6c1f278f40bef6ab8d8c312"
+      },
+      "model_specs/cohere_asr.json": {
+        "bytes": 4448,
+        "sha256": "e42c96bbae68cfea8b0088a1380027d143b69aabb64567f8acac44f406b3b4ba"
+      },
+      "model_specs/confucius4_r2t2.json": {
+        "bytes": 8831,
+        "sha256": "f17826b7ccdc3ad292f79d718b7bf5dc8cd5fb5cee298c3f7cf66e8b0a2d33da"
+      },
+      "model_specs/confucius4_tts.json": {
+        "bytes": 9491,
+        "sha256": "837753597d3abaaf6f2c1d1e1cbd2843d54abe8714cedeb7a84721a9ad4a60df"
+      },
+      "model_specs/controlfoley.json": {
+        "bytes": 4791,
+        "sha256": "2dcf918a4102bcfcb34374fa79da6a13a03574feee914ab2808e5d1a0037b005"
+      },
+      "model_specs/cosyvoice3.json": {
+        "bytes": 8250,
+        "sha256": "47d5f48e1c392f9b18a59dc2969376e955b218e618556adf08828c5cf5315bbe"
+      },
+      "model_specs/crisperwhisper.json": {
+        "bytes": 6689,
+        "sha256": "15e8c566d8cea54bbeec44c02d70538d5d7695ade18169b2ac2010cfe1464226"
+      },
+      "model_specs/dots_tts.json": {
+        "bytes": 13266,
+        "sha256": "32ef174d16f90d3507621566f5570ae4b91d2e85e378d49d784eebf3fe790214"
+      },
+      "model_specs/dramabox.json": {
+        "bytes": 7270,
+        "sha256": "6c12f148d3d463108a089e9036cb3317ce66e45fcd23e238ee9cde2467b8474c"
+      },
+      "model_specs/echo_tts.json": {
+        "bytes": 7786,
+        "sha256": "4325118e5d32a522508b90bbce8189bc7aaf9b0dc449f2ba352698c127c34568"
+      },
+      "model_specs/f5_tts.json": {
+        "bytes": 10729,
+        "sha256": "5ed4ada243d6faefd012ae9653cf35cc91b13a5dc91500437148fdd3110e7a07"
+      },
+      "model_specs/firered_audio.json": {
+        "bytes": 7734,
+        "sha256": "0f0e09b4d6372159dacf153f1b10c930f8e2219134b125c68f4e76099b1c78e9"
+      },
+      "model_specs/firered_vad.json": {
+        "bytes": 4769,
+        "sha256": "860797b51085782707c72ff2895401373e5d892659469a124603df615c467f15"
+      },
+      "model_specs/fireredtts3.json": {
+        "bytes": 9182,
+        "sha256": "91e84383e43693bc67daed576a7d8878cc055c31aa6de35b2589cc6628a69ce6"
+      },
+      "model_specs/fish_audio.json": {
+        "bytes": 7761,
+        "sha256": "dc6c01602fdd69150c6efd3bca4392e17bc574de129d6944fcd08677466ad636"
+      },
+      "model_specs/fish_drama3.json": {
+        "bytes": 13629,
+        "sha256": "e5698f5088a2b2b3df65f8f21b87d0d958e46893344d93b723d539b6e459e43b"
+      },
+      "model_specs/fun_asr_nano.json": {
+        "bytes": 7742,
+        "sha256": "d87cae22fd0de44d67d2bab173a464d08132698c7a8cb3bfd3b4604d3579b86a"
+      },
+      "model_specs/gigaam_asr.json": {
+        "bytes": 5523,
+        "sha256": "c1dd8d845e0090ba2330e6e193eaac5632845c445dad2b8784325fc571c8074b"
+      },
+      "model_specs/glm_tts.json": {
+        "bytes": 8071,
+        "sha256": "9cb34ab39502ccc249fad6ae59c7253759711850defea3b56b744a1ce32ce8b5"
+      },
+      "model_specs/gradium_phonon.json": {
+        "bytes": 9912,
+        "sha256": "54d3404b5548265ceb6869abaae5f106a91ad0a0b301269e7ca33595d9a59622"
+      },
+      "model_specs/granite5asr.json": {
+        "bytes": 5014,
+        "sha256": "1007b35d11889219b2bc25fc337edf01ad655b70d047507f82e2812ff371c82b"
+      },
+      "model_specs/heartmula.json": {
+        "bytes": 9893,
+        "sha256": "739d3476a80ec3a90335073255d0369a617916cb54487a94f356d3d46c87cd5d"
+      },
+      "model_specs/higgs_audio_stt.json": {
+        "bytes": 5914,
+        "sha256": "d6169d5b412734d548dd3bef668ea08081e75c18a75ff575470dc61cd99dd7da"
+      },
+      "model_specs/higgs_audio_tts.json": {
+        "bytes": 8900,
+        "sha256": "d5c0f2b0caa8cda499f1be375f271dc4e2ca17b458a5b40686742bc397d06c54"
+      },
+      "model_specs/htdemucs.json": {
+        "bytes": 2733,
+        "sha256": "e59f48160fbf56ed5b3a0272a551424aa700d0c9e6b2f8ae855ad8323bcba28a"
+      },
+      "model_specs/htdemucs_6stems.json": {
+        "bytes": 2853,
+        "sha256": "1af46325fdfe9a5641855c2bac32eaac23838b560dcac2a43b14ca33c2f07514"
+      },
+      "model_specs/hviske_asr.json": {
+        "bytes": 6945,
+        "sha256": "a443d08c3df11ba7ca5a9ed85e49d54ea0153eb096367963941d0f25849d6490"
+      },
+      "model_specs/hviske_asr_v6.json": {
+        "bytes": 4745,
+        "sha256": "8c5e7dd4e7bf940c11172d6b557a69d14e333693fe1157967e8b00dc3a9ba59d"
+      },
+      "model_specs/index_echo.json": {
+        "bytes": 5624,
+        "sha256": "02354041105336cc9a32795ac84544093380415e47a07a7f11be05596dad8a27"
+      },
+      "model_specs/index_tts2.json": {
+        "bytes": 15204,
+        "sha256": "8956085c82b3270c3e5827b830ddc9b0ed175e3f4e235f4f3a24edbbe9ebbd53"
+      },
+      "model_specs/inflect_v2.json": {
+        "bytes": 4043,
+        "sha256": "5392a0192c0217132aec80e1d1cd2868414bb36bf2644c63c2196b0d41d011f1"
+      },
+      "model_specs/irodori_tts.json": {
+        "bytes": 16647,
+        "sha256": "b6c19e312cd808d7b0511cacd55b8c7753daf71a50f991e1a74f465d73d6f30f"
+      },
+      "model_specs/kitten_tts.json": {
+        "bytes": 5402,
+        "sha256": "bf8a204e3987eb5d68ab0e7dac507bc778ee6435466f12a377d7d1e416259585"
+      },
+      "model_specs/kitten_tts2.json": {
+        "bytes": 13114,
+        "sha256": "2cc1b7ba7bd02d4ec4e775ec6f871325362d1c38e7dcdecb377bf5e00e454190"
+      },
+      "model_specs/kokoro_tts.json": {
+        "bytes": 9506,
+        "sha256": "c6e15f9f74c4890c0f61174152449a8690cdda76c41b7e5affa0958b0aff893e"
+      },
+      "model_specs/kroko_asr.json": {
+        "bytes": 4828,
+        "sha256": "08bdd198823322adddfb3cb42ac52a25d53cba582db39d841047be7d11234018"
+      },
+      "model_specs/kugelaudio.json": {
+        "bytes": 5937,
+        "sha256": "27c82800bb7174d5853dc60a9215c5ec5c8f07a38a4f496ab0d386210ae47d0d"
+      },
+      "model_specs/latentsync.json": {
+        "bytes": 5323,
+        "sha256": "a08e41623a4c9930b9a13acde0639c404be440b86e8f4be32f6f05d76c646ad2"
+      },
+      "model_specs/lfm2_audio.json": {
+        "bytes": 13568,
+        "sha256": "b8827ec0a5fab23b6ea45e1af4f55c5bf81431dcb8688b77f51e36d8752b393f"
+      },
+      "model_specs/liveavatar.json": {
+        "bytes": 8251,
+        "sha256": "5eb01701b3dbc510d27e9a2b40516d697cc0b466176667e95d306fe9b17d3022"
+      },
+      "model_specs/magpie_tts.json": {
+        "bytes": 8059,
+        "sha256": "f60a1e1a3896bad02db4ab8e1da2ae42172cac13c9e04ea0cb8e424cfd3c9911"
+      },
+      "model_specs/maya1.json": {
+        "bytes": 5954,
+        "sha256": "08f4b8b173bfbccffba4cd526a2ca0ffbd09aae4a30708e9c272906c1b204310"
+      },
+      "model_specs/meanvc2.json": {
+        "bytes": 2666,
+        "sha256": "46ac73ae39b30fd5bc55d66937b9b49269d1a3a51860c2dacdb8dba2be6f89e4"
+      },
+      "model_specs/mel_band_roformer.json": {
+        "bytes": 3380,
+        "sha256": "796201f194f7f5237a674cd558543dda4b6c8592568314813a2253a2a1e789ef"
+      },
+      "model_specs/micro_wake_word.json": {
+        "bytes": 2984,
+        "sha256": "59ed02d2f4cc905b8921fea1de000dfd3c45cea7bdb306161ac0f72666d825c1"
+      },
+      "model_specs/midashenglm_gen.json": {
+        "bytes": 4098,
+        "sha256": "bb9b830f0195c61643884c3591e1b728c7a26124679889a7e684832db3cc2959"
+      },
+      "model_specs/ming3_audio.json": {
+        "bytes": 30187,
+        "sha256": "1ea60670401eb6bba625002fe1483c310c62819fd5985c7df374f645cb866677"
+      },
+      "model_specs/ming3_tts.json": {
+        "bytes": 9892,
+        "sha256": "10ae10c631115ca116b20e7427003d6127d192eeef4213ab9b5fc60230a59436"
+      },
+      "model_specs/minimax_h3.json": {
+        "bytes": 12606,
+        "sha256": "43de8cbea8f7c11c1f5949d542374ac0e5e1d8b7352ae503a480fbfbc71e309f"
+      },
+      "model_specs/minimax_music3.json": {
+        "bytes": 11192,
+        "sha256": "f956c7f93b80d982f3b55d0e027e2352194d958fa99b70466d80467fdb0be4cf"
+      },
+      "model_specs/miocodec.json": {
+        "bytes": 4407,
+        "sha256": "3bf590aa0199c60972245f32ea5446333424d07516be192809d9af97bcd7f58a"
+      },
+      "model_specs/miotts.json": {
+        "bytes": 9186,
+        "sha256": "25faad4ceb440e15e56cba8ac5ad31b158c4dd452f313e69c962297b5801b6be"
+      },
+      "model_specs/mira_tts.json": {
+        "bytes": 5808,
+        "sha256": "0910a27b4d1ad1827f15b67ddd963f64060b3ca1a290b52a36af4eae54773ecf"
+      },
+      "model_specs/mms_forced_aligner.json": {
+        "bytes": 7240,
+        "sha256": "f23d0d928debb72e0ccb2f0116f2b71fb1487e27039880183c9436235a083f66"
+      },
+      "model_specs/moonshine_asr.json": {
+        "bytes": 7926,
+        "sha256": "f7ea8e604c9808746e3f1808c81a91a4800b81d25a6c3108e3a3723d851b6596"
+      },
+      "model_specs/moss_transcribe_diarize.json": {
+        "bytes": 3396,
+        "sha256": "5ab1c7f52b0b90708a0dcd6ad51b7f8696fae6b3e7a87751540fb409564ea3be"
+      },
+      "model_specs/moss_tts_local.json": {
+        "bytes": 6976,
+        "sha256": "eab8d43960d856f45c0b2d86bc59c903ff890fd26584a7127bd00a82c3f21dbc"
+      },
+      "model_specs/moss_tts_nano.json": {
+        "bytes": 9480,
+        "sha256": "1d6bbd3ada50da09071468ceef5fff41f7b1e8ec9a737731075f4f5738af6b43"
+      },
+      "model_specs/moss_tts_v15.json": {
+        "bytes": 7262,
+        "sha256": "6e92b11808d3e95b250b784f25ee3fef9c6e66bbc0a71e48f1f9083f013f4104"
+      },
+      "model_specs/moss_ttsd.json": {
+        "bytes": 6975,
+        "sha256": "a559ed488bf4c79ddebfd9c1528850864600bcbe07a4cf6dbc934b7e97947daf"
+      },
+      "model_specs/moss_voicegen.json": {
+        "bytes": 5297,
+        "sha256": "63f09e564c4b4679aedb71698eda0c3c60be5cce266f264174c564d4325b1f1b"
+      },
+      "model_specs/mossformer2.json": {
+        "bytes": 2946,
+        "sha256": "0b022964f3794ee74424f61a880425085c3002e0f9e98e57a96bbfc2b8af711e"
+      },
+      "model_specs/muscriptor.json": {
+        "bytes": 6242,
+        "sha256": "5f3e597a8bc4678c0abbf4fe3c8bf1ca43c4fbe83089f9628a91561725197931"
+      },
+      "model_specs/nemotron_3_diar.json": {
+        "bytes": 6087,
+        "sha256": "6ebc934225289433a65c5ece35435e4c39c249b53e287ee3cb8d15cb72d7b457"
+      },
+      "model_specs/nemotron_asr.json": {
+        "bytes": 8788,
+        "sha256": "2f4c9d786bf3ab3a1f95abb8ddc4a1c62e57be5134520039aede2059e4dca0a9"
+      },
+      "model_specs/neutts.json": {
+        "bytes": 8357,
+        "sha256": "cfb09764b601298beee36f186eb862642cd5f5dcc4d3d47cc47cc0631cca336f"
+      },
+      "model_specs/niagara_asr.json": {
+        "bytes": 3457,
+        "sha256": "0a77f95f9eb3698c3456e8e44a08c9b02efc87a3a66d4dbb0dbf7efbbc7c8f7c"
+      },
+      "model_specs/omnivoice.json": {
+        "bytes": 12512,
+        "sha256": "d1afe2e654758a2fbeb9b2668e7c349406dee4e900e448ad8841a52ebdc97e53"
+      },
+      "model_specs/open_wake_word.json": {
+        "bytes": 2351,
+        "sha256": "ed19a7e49f479b529be53b5abeb3534c77062b8fce811d3f8787aa3cb5c5f476"
+      },
+      "model_specs/outetts.json": {
+        "bytes": 9572,
+        "sha256": "b32445826f086ad9fb59d264acef0a0a8fa1478cbc3d9ac279440181638ccaa0"
+      },
+      "model_specs/owsm.json": {
+        "bytes": 8447,
+        "sha256": "1394191a9413c6a2efbc6fcd6e6222612a860b3b82406a616fc5ad10bbfa853c"
+      },
+      "model_specs/owsm_ctc.json": {
+        "bytes": 5238,
+        "sha256": "5786a9cf5dca4a2186d5834fa3ebdb176d753ff14794f6f2620abdae1e4512a6"
+      },
+      "model_specs/parakeet_tdt.json": {
+        "bytes": 10276,
+        "sha256": "cfe3df79c8bf84bf70be592e3778bc7a69f7e67f116c7b1ff7d848408529065e"
+      },
+      "model_specs/personaplex.json": {
+        "bytes": 8994,
+        "sha256": "1a7d9845086f50aae40add3ca7504db20adde660feb8d528b9c421776424c1ca"
+      },
+      "model_specs/piper_tts.json": {
+        "bytes": 5404,
+        "sha256": "0f9dd75f84321ab1dce8a58b993cbc431ac59c2895553c9fd13c0e723f8c231c"
+      },
+      "model_specs/plapre.json": {
+        "bytes": 7363,
+        "sha256": "40ae5c7535cc05d301649cad35b065e1eef026e93fcfa9e0aaeed1af2a7e16c6"
+      },
+      "model_specs/pocket_tts.json": {
+        "bytes": 16387,
+        "sha256": "6bacaf7c640af0510be6729e0828dfff3d6e86607ad9c0c1b96e1e942d005160"
+      },
+      "model_specs/pulsevad.json": {
+        "bytes": 3455,
+        "sha256": "8bc0388178e06c43ae4153a43d676f8039a1d36035585ca11353b63232667d0c"
+      },
+      "model_specs/qwen3_asr.json": {
+        "bytes": 12524,
+        "sha256": "3f6181cb6751dbdf29b7f7f57d4e3330fdaee9851ff6fbbbdd38db8d684d8e92"
+      },
+      "model_specs/qwen3_forced_aligner.json": {
+        "bytes": 6284,
+        "sha256": "86c394c91a88917661a0593e61e7858862dfcef18cb21afa926c4cde150827f7"
+      },
+      "model_specs/qwen3_tts.json": {
+        "bytes": 21001,
+        "sha256": "87cc4504923200702b20914fc2a23f91e4802601d2723f1f288c91a554219666"
+      },
+      "model_specs/reuse.json": {
+        "bytes": 3148,
+        "sha256": "019e3ae5157db84e5aa5364631d472a7413a20f744db015df95a6c498b762b19"
+      },
+      "model_specs/rvc.json": {
+        "bytes": 9580,
+        "sha256": "8311b8b09e63ad9aa875da601347e86947c420432107d8e51fad0507663fb520"
+      },
+      "model_specs/sam_audio.json": {
+        "bytes": 5399,
+        "sha256": "ccd18e0e1f17f5dd05db45511b69b33e6d23f39c2d517f5e92b30e065adc0fbb"
+      },
+      "model_specs/samsone.json": {
+        "bytes": 3786,
+        "sha256": "55b9c510a676e28f09d87701f01a8acaf51af4ea28e798692bd1c71d120b1692"
+      },
+      "model_specs/sanotts.json": {
+        "bytes": 10832,
+        "sha256": "9531c69ab63b860a91f84577d6e60c36f08f106487d6fd1fb2602d78bc128f96"
+      },
+      "model_specs/seed_vc.json": {
+        "bytes": 12040,
+        "sha256": "c4d7f050a1640374c836e0968e5c7dbe3f07932e71c7210925bcba30a319d470"
+      },
+      "model_specs/sense_asr.json": {
+        "bytes": 4273,
+        "sha256": "b16150fcbc10207be8b4989292d80a39b0e8caf732c16884d796e0b3286f4bc7"
+      },
+      "model_specs/sheetsage2.json": {
+        "bytes": 3009,
+        "sha256": "d32f252f34cc8dadfa2037a69f994a49933ba9f5cf31b6adeface773ba3e545a"
+      },
+      "model_specs/sherpa_kws.json": {
+        "bytes": 3551,
+        "sha256": "758dc293ebf54c4549fca810ed0168098fe19bbbe0c621fe231cddd6c3061e90"
+      },
+      "model_specs/sidon.json": {
+        "bytes": 1517,
+        "sha256": "d9c019421b76d5cfa95e547646dd9e451c2beca26b8c82105cc5d3ccd39d88d0"
+      },
+      "model_specs/smart_turn.json": {
+        "bytes": 1910,
+        "sha256": "4719a8f8385b551634babea3b6526378c07178b34fdae366e9d0fd47c16abd3f"
+      },
+      "model_specs/soprano_tts.json": {
+        "bytes": 5317,
+        "sha256": "125da041f4902ec9536c0a1be2867c9e895974670e61996a9d11689fbb7bfd82"
+      },
+      "model_specs/sopro_tts.json": {
+        "bytes": 7345,
+        "sha256": "30759e21754a5cb4cdcca2a8417e7d5eff3aef28a9ae9ec8e6fd1fed1344a095"
+      },
+      "model_specs/sortformer_diar.json": {
+        "bytes": 6506,
+        "sha256": "7c80d74584f2c1d6a5d186f9c406ec99bd6e7af22c1eb0e260a8bb085087ab75"
+      },
+      "model_specs/sortformer_diar_v2.json": {
+        "bytes": 5930,
+        "sha256": "f9bb12dfd2ea395c647048dad71b2c593038c4bea3088c379d3493aa200010a4"
+      },
+      "model_specs/stable_audio.json": {
+        "bytes": 10347,
+        "sha256": "26173fcd76060e78b3112a501d752c78a27785067b4311ad4d7b0a34eb6f7937"
+      },
+      "model_specs/supertonic.json": {
+        "bytes": 7131,
+        "sha256": "026d064efb2cdaf99e15b67bf2a86f70d51e3409d10aae6fda8592958a34d10c"
+      },
+      "model_specs/tf_gridnet.json": {
+        "bytes": 3142,
+        "sha256": "b71001311b4c32a4df38746c0e771202923d91426ff15557f7f418af7728bcc6"
+      },
+      "model_specs/tone_color_vc.json": {
+        "bytes": 2828,
+        "sha256": "f7c1e86c399cf9f9bb797cb05f250413777f5fb832ad3b215f205a5a496f92b9"
+      },
+      "model_specs/universr.json": {
+        "bytes": 3965,
+        "sha256": "75214182f6fc352d4f08eddbb829dd94cb16ccd3522d78c2b8ce38a1cac557e7"
+      },
+      "model_specs/vevo2.json": {
+        "bytes": 13669,
+        "sha256": "b091a517bb9102ea0007c639bf4914d314ea89f61c0d95643b1354b879fbc597"
+      },
+      "model_specs/vibeasr.json": {
+        "bytes": 3846,
+        "sha256": "8c5e90a92504be2c9345e35ca90f42c86912434b6a4724fd33bab814eaaa9000"
+      },
+      "model_specs/vibevoice.json": {
+        "bytes": 7785,
+        "sha256": "7cb8ee1304a78013eb36839e112181bec41e407f2eb4b20fbc3f36d6b3797705"
+      },
+      "model_specs/vibevoice_asr.json": {
+        "bytes": 7487,
+        "sha256": "02acd656d39750538bb591ae781911d31e4fb69d1256611bc8ebe426325bf9f0"
+      },
+      "model_specs/vibevoice_asr_streaming.json": {
+        "bytes": 9599,
+        "sha256": "4e16425bd137c202c2d082546af75275fcf6238985eb29d51ba95e61f83f7dd6"
+      },
+      "model_specs/vieneu_v3_turbo.json": {
+        "bytes": 12684,
+        "sha256": "b37d1bc32e226084f64a3681f61b9755c1fb19d2beb2a19d4fba97cd406279dc"
+      },
+      "model_specs/voxcpm1.json": {
+        "bytes": 8802,
+        "sha256": "479b99b89402b19850f4a460d40865fbc9a7394a3f55de5171238f391e35d272"
+      },
+      "model_specs/voxcpm2.json": {
+        "bytes": 13733,
+        "sha256": "bbbf88cafdefd7afd0a8733e465108795575fa7897704203a63152fc4a9465b4"
+      },
+      "model_specs/voxtral_realtime.json": {
+        "bytes": 8182,
+        "sha256": "a91212594d3c9bc1894d57b8620617fa02d4bfcf177df81b4f96083f04b4d108"
+      },
+      "model_specs/voxtral_tts.json": {
+        "bytes": 6878,
+        "sha256": "1ef77386281d084cf1a4dc1d5b61336b83c6833a4491879b745ef399d305226a"
+      },
+      "model_specs/whistle_asr.json": {
+        "bytes": 2940,
+        "sha256": "9997cd5b748387e163267f98b9ad39940301b52f6cd764aa39cf3c14ea909841"
+      },
+      "model_specs/xtts_v2.json": {
+        "bytes": 5248,
+        "sha256": "b388be70e7a937d35c1ce685faff014351e9ba18f1138b4d7983cfe6fa1ab81a"
+      },
+      "model_specs/yue2.json": {
+        "bytes": 16481,
+        "sha256": "0d17dd87a7d9318119ca3235f06723175f10180b6ac040692dad54fb54b92406"
+      },
+      "model_specs/zipvoice.json": {
+        "bytes": 7297,
+        "sha256": "e3c576642ec84c6b4737e451a1af2e7605a79fb8e76dc090119ec5e675b22246"
+      },
+      "msvcp140.dll": {
+        "bytes": 557728,
+        "sha256": "0f885b509a685d2bbfa652fed26b5fb31d88fbdab0a978c641d1c7b8aa460aa9"
+      },
+      "msvcp140_1.dll": {
+        "bytes": 35952,
+        "sha256": "bfad5aef4c63a669e3c140655cdfdf395b6c979b400a447bd5dcb65ed8826c3d"
+      },
+      "msvcp140_2.dll": {
+        "bytes": 280200,
+        "sha256": "3ea06f0ee098b4823cb79599df3780e7f23cce52c19aac31d2a0d47efe33a5e9"
+      },
+      "msvcp140_atomic_wait.dll": {
+        "bytes": 50304,
+        "sha256": "640b2aefced484d0368eea5bdd06addd0658a3a70a49256e560d6923b404a479"
+      },
+      "msvcp140_codecvt_ids.dll": {
+        "bytes": 31872,
+        "sha256": "f2069a52880ec885ee7f0511186100eb7fada0411a2b4948fafea7735b878a18"
+      },
+      "tools/asr_wer.py": {
+        "bytes": 5725,
+        "sha256": "4b3b0036bbe5c941c8870ffdcb11445419b30e5fdb1273a904bb828d97e060b1"
+      },
+      "tools/audiocpp_cli/audiocpp_cli_longform_music_gen_cases.json": {
+        "bytes": 18924,
+        "sha256": "5ad464b54b54fb50edec77ced701f426bf659dc3b1b5cad2614d8e4a5fc373b3"
+      },
+      "tools/audiocpp_cli/audiocpp_cli_longform_source_sep_cases.json": {
+        "bytes": 2298,
+        "sha256": "3103bfd913ca1c09ea9643c32fc38617bb8c1f45385f41baf21fca5934d804f5"
+      },
+      "tools/audiocpp_cli/audiocpp_cli_longform_tts_clone_cases.json": {
+        "bytes": 151111,
+        "sha256": "9374497f64a48fadf295291575c63e2b877baae892240c7e73c6668bef3e4d9d"
+      },
+      "tools/audiocpp_cli/audiocpp_cli_longform_vibevoice_cases.json": {
+        "bytes": 2759,
+        "sha256": "7fe8ca8124af94464e6437c4d0bc3841bb04695bdc9e0ae211a995bfd83ff361"
+      },
+      "tools/audiocpp_cli/audiocpp_cli_path_cases.json": {
+        "bytes": 202455,
+        "sha256": "1de556501f82fb45d0c5416efc3880e8b6eafab6bad17f0cfbfeb5972f3eed4f"
+      },
+      "tools/audiocpp_cli/compare_audiocpp_cli_path_results.py": {
+        "bytes": 18144,
+        "sha256": "94bab784e16ae5856a52328eb8fec84319e8947ff32fd8647419e7e40d40eeec"
+      },
+      "tools/audiocpp_cli/compare_word_timestamps.py": {
+        "bytes": 11477,
+        "sha256": "5f1b5478854acb7024b1ca7003ca3880c0f81c0e5c72a87f3fa5f72ce974705d"
+      },
+      "tools/audiocpp_cli/personaplex_path_cases.json": {
+        "bytes": 5815,
+        "sha256": "62c901940691356271f21de64ab4275ad764216710be35e6236e34aea67bd1f1"
+      },
+      "tools/audiocpp_cli/run_audiocpp_cli_path_tests.py": {
+        "bytes": 25553,
+        "sha256": "7869703cb6a260dddccfd24ffba0d2819b9b8d30c808d9346db227841db70245"
+      },
+      "tools/check_loader_catalog_sync.py": {
+        "bytes": 12863,
+        "sha256": "5e8b891fa6d184675bc7d4154be03bfb5ccec001ecb4a368495e9b9efd2606e4"
+      },
+      "tools/check_moss_codec_contexts.py": {
+        "bytes": 3192,
+        "sha256": "6b59206aabf5bc308c61062cac9297409a391dab86ab24bc2b84cbb071b9dfa2"
+      },
+      "tools/cmake/audiocpp_utf8.manifest": {
+        "bytes": 459,
+        "sha256": "60f61ff26f854384c37736dd0ed19149d01ee71ee16619fda6b129519d011d6a"
+      },
+      "tools/cmake/espeak_patch.cmake": {
+        "bytes": 781,
+        "sha256": "a19ae15750885e07443352876cf33656621a58f7df750742ecf43edc0fda1947"
+      },
+      "tools/cmake/espeak_static.cmake": {
+        "bytes": 4525,
+        "sha256": "51a86daa4953d08c8a97434ee2d4505347d0ebc3139d3f7969d2509278fe56d8"
+      },
+      "tools/community_models/audio8_asr/audio8_asr_reference.py": {
+        "bytes": 4016,
+        "sha256": "417b417d7450568454a5c288d624871d43d70288b9fbebca3c44de20199949c4"
+      },
+      "tools/community_models/audio8_asr/audio8_asr_stages.py": {
+        "bytes": 3687,
+        "sha256": "f9cb2110d5dfce765decb8845ed513fa29364b6706c875e93d5599c55023d673"
+      },
+      "tools/community_models/audio8_asr/convert_audio8_asr.py": {
+        "bytes": 4150,
+        "sha256": "5f2c87f9a094830c99a0a17a3883c8224a92cf58559042023efbeccb76e93691"
+      },
+      "tools/community_models/chatterbox_turbo/repack_chatterbox_turbo_gguf.py": {
+        "bytes": 13620,
+        "sha256": "83abce75676be5fb3aac3687df0b4269db75a35f93d1f514f63b02a4755df03e"
+      },
+      "tools/community_models/compare_mira_tts_outputs.py": {
+        "bytes": 4416,
+        "sha256": "7b74233d169b61bed04147679c77338731f1abaa3bd2cbbc8de4eaf27df43e90"
+      },
+      "tools/community_models/controlfoley/convert_controlfoley_gguf.py": {
+        "bytes": 8178,
+        "sha256": "fb402e191c76fdc760448c73e7746403df7679bed4912f43c819fd0b9b2c0884"
+      },
+      "tools/community_models/convert_audio8_tts.py": {
+        "bytes": 4810,
+        "sha256": "fc3edfb86c4bc372f442edda0dca7ae131ce7d251e2397fc8b206194c1235564"
+      },
+      "tools/community_models/convert_audio8_tts_codec.py": {
+        "bytes": 9737,
+        "sha256": "dbb1e48fd4467ae7b40026b3fdbb7442eb58c24318a232f1d477605a25a20e2e"
+      },
+      "tools/community_models/convert_f5_tts.py": {
+        "bytes": 6231,
+        "sha256": "0e0ddc5661b3000ce377f24f1e436c3621b92f7f2613768887f6f92fcf4c9e4a"
+      },
+      "tools/community_models/convert_fish_drama3.py": {
+        "bytes": 10035,
+        "sha256": "76d82c7a046fa95042eb3232c216005aa159d99cb70731add16f5310e890987a"
+      },
+      "tools/community_models/convert_glm_tts.py": {
+        "bytes": 12024,
+        "sha256": "b2482f52d0b84d9ec141d743098ada5b9692026d45e02679d9fab90f87b05332"
+      },
+      "tools/community_models/convert_granite5asr.py": {
+        "bytes": 3384,
+        "sha256": "6ca123e7a591deb7c285e5112ea1b8000f7999507bf57fac392a17d022d6aa1f"
+      },
+      "tools/community_models/convert_index_tts2_5.py": {
+        "bytes": 16011,
+        "sha256": "6bb2998604992965122859fdadcb4d9a3f36e77dd7e7b018be2235d0a183e93d"
+      },
+      "tools/community_models/convert_inflect_v2.py": {
+        "bytes": 9623,
+        "sha256": "51c54d89b183697d9e7998aa1a1f77421cbbcbf03472ade09b7d087ab5d29577"
+      },
+      "tools/community_models/convert_kroko_onnx.py": {
+        "bytes": 17787,
+        "sha256": "bc7fc518f4d8bcc95247bf2ab682f09f1a2a4732e5105190d9c433e5db5c1015"
+      },
+      "tools/community_models/convert_mira_tts.py": {
+        "bytes": 10654,
+        "sha256": "32811a74afcc83427ef342d13a4ef62a230006fc61f4ba3d1d8f12aed0bdbb98"
+      },
+      "tools/community_models/convert_moonshine_asr.py": {
+        "bytes": 3839,
+        "sha256": "b381f163807e1fc003afb7fac0d52702609df8475dfc73ac2a02565ad3c2cd20"
+      },
+      "tools/community_models/convert_orukeet.py": {
+        "bytes": 22650,
+        "sha256": "d4ee08fd418ff54f08598d4e6d9d05dae84eabee3d786d86247366ff5d31c119"
+      },
+      "tools/community_models/convert_phonon2.py": {
+        "bytes": 26719,
+        "sha256": "bdbfdf6f50e6fccbefb61f9a86b8adc5cb1803be2656fd47002365083b957f31"
+      },
+      "tools/community_models/convert_sortformer_v2_1.py": {
+        "bytes": 25792,
+        "sha256": "3227f50f66af3340cf0fc8ae6005c312208a541894b3bb4ffb2c44479d364681"
+      },
+      "tools/community_models/convert_vibeasr_gguf.py": {
+        "bytes": 9158,
+        "sha256": "77f14c425e7bbeb2d55790ae600dc9f1ae487bf20155785f8769c6bd889ff521"
+      },
+      "tools/community_models/convert_voxcpm1.py": {
+        "bytes": 12117,
+        "sha256": "198fec888cd207b5dbe3ef7cdbff66b9e8811a24387408c9ae25b23ade908d38"
+      },
+      "tools/community_models/convert_xtts_v2_to_gguf.py": {
+        "bytes": 23038,
+        "sha256": "6c623ee4217f4c2e07d9b096be1e6ad80532b8bf4c0f5e67a24963de884efce8"
+      },
+      "tools/community_models/convert_zipvoice.py": {
+        "bytes": 8615,
+        "sha256": "2df1a4786a5cf9218e485a34a3dedc9a94c40c9f4e2745482867f9cb807028a3"
+      },
+      "tools/community_models/echo_tts/convert_echo_tts.py": {
+        "bytes": 28280,
+        "sha256": "e4b5b3c49731ecdee34719f639df5163802339b0bb895fcba0a09969d7aa930f"
+      },
+      "tools/community_models/echo_tts/echo_tts_manifest.py": {
+        "bytes": 7329,
+        "sha256": "68ae83810b43edf890ee86d364d8d02ff15e67ee00191b3779a737489af02d04"
+      },
+      "tools/community_models/echo_tts/echo_tts_pack_reference.py": {
+        "bytes": 3192,
+        "sha256": "35ecb873befce382428921825fa4ef8fdddd48b0df94dd6d14e9982e26ff1d1f"
+      },
+      "tools/community_models/echo_tts/echo_tts_reference.py": {
+        "bytes": 10725,
+        "sha256": "4c4b700562550305cdd1bee900f3026a64ae7f38dba4bb391eceb78d96f6e5bd"
+      },
+      "tools/community_models/echo_tts/verify_echo_gguf.py": {
+        "bytes": 15022,
+        "sha256": "5c39b814f99d94ba7d805de7cc1101a1928c5defbc9967d708a7ff0d299f64fa"
+      },
+      "tools/community_models/export_zipvoice_zh_dict.py": {
+        "bytes": 10358,
+        "sha256": "9a0fe14a1a8704b1ce4ec6db596d2ca796c0be742d6a5b3de951ebe4630a9c95"
+      },
+      "tools/community_models/irodori_tts/convert_irodori_v4_1_anime_gguf.py": {
+        "bytes": 8887,
+        "sha256": "9d71c71c9448014653fdac6f2cd934038e441687a31bb0d6236560d58af3240b"
+      },
+      "tools/community_models/kitten_tts2_weights.py": {
+        "bytes": 8761,
+        "sha256": "7172f4e61b863ddca2f6c65b9e5ee016e9e96700e970bb5710dfa26c05866ac2"
+      },
+      "tools/community_models/minimax_h3/convert_dit_gguf.py": {
+        "bytes": 36936,
+        "sha256": "942d275240ad181404fb8ea1a541fe41535f955af1710354279795f1cd8559c3"
+      },
+      "tools/community_models/minimax_h3/convert_fold_audio_vae_gguf.py": {
+        "bytes": 7868,
+        "sha256": "a9d016ea80213070418e6314539337a3f478c97c8f56c9087a9f85cfaa73a639"
+      },
+      "tools/community_models/minimax_music3/convert_gguf.py": {
+        "bytes": 8262,
+        "sha256": "b210db5e9b4386386e0edd494622a6d32ce593c6291a5d3cda6ec8fea9b39977"
+      },
+      "tools/community_models/minimax_music3/repack_lm_head_gguf.py": {
+        "bytes": 9088,
+        "sha256": "914a1b039e40de73f2629fdd94c9466ad81e0d8d987966fbaa945e39ef0748e9"
+      },
+      "tools/community_models/mira_tts_reference_bench.py": {
+        "bytes": 4980,
+        "sha256": "c720be1200d30ab838f2b4ae24208d457f8a252da5c55544e0260ce194e07571"
+      },
+      "tools/community_models/mira_tts_reference_smoke.py": {
+        "bytes": 4772,
+        "sha256": "833f38d14b391bd2d468d2c044c18de2491fb502419c6e4848d3f4819029fb03"
+      },
+      "tools/community_models/moss_tts_local/moss_tts_local_codec_parity.py": {
+        "bytes": 4026,
+        "sha256": "0fbc895f458fb9064a5421fc4c4c8998c56258e2076c656cace6e3f56e23cba2"
+      },
+      "tools/community_models/moss_tts_local/moss_tts_local_reference.py": {
+        "bytes": 12454,
+        "sha256": "da92f5f57f5405218601d861d8dce295c390060819bf7ca447c86c90acbf3b1a"
+      },
+      "tools/community_models/moss_tts_local/moss_tts_local_report.py": {
+        "bytes": 7043,
+        "sha256": "93a47634b303480f4f3414f5971a32d3e7b2df0fc8da5036210e2cd69822e2cc"
+      },
+      "tools/community_models/moss_tts_local/moss_tts_local_session_probe.py": {
+        "bytes": 9538,
+        "sha256": "f247014dd29a82353092f71c060225f5d507578dd1f1fa29f79d561d40e712c0"
+      },
+      "tools/community_models/moss_voicegen/moss_voicegen_reference_codec.py": {
+        "bytes": 2143,
+        "sha256": "2f73e20b9002a1954635c553c2084db237ce9ce4c83d0c0cdcdbda6ed2c2c643"
+      },
+      "tools/community_models/moss_voicegen/moss_voicegen_reference_generation.py": {
+        "bytes": 2477,
+        "sha256": "7ff2547ce137a5c09dff6f4af2aceb67f336870a24dc78f32f515d3b76a8c585"
+      },
+      "tools/community_models/moss_voicegen/moss_voicegen_reference_hidden.py": {
+        "bytes": 2658,
+        "sha256": "202a2d4b91da284ce211f027f9060f06a77efdb172a19340ff0c5dfe25b54095"
+      },
+      "tools/community_models/moss_voicegen/moss_voicegen_reference_lengths.py": {
+        "bytes": 3092,
+        "sha256": "c7478f303460eb3272054e48cef8a9312f5ba5cbd131a7e1a50ae4ebcbcfc578"
+      },
+      "tools/community_models/moss_voicegen/moss_voicegen_reference_prompt.py": {
+        "bytes": 3312,
+        "sha256": "ca6c7a4c7738cc4c57291c52982273eee22fdd6d57fb04b7aaa4082d1ac62a03"
+      },
+      "tools/community_models/moss_voicegen/moss_voicegen_report.py": {
+        "bytes": 3202,
+        "sha256": "1257655e0029d733dd898c1ece583147b26dccd5cc9441afe538303a289ed0ac"
+      },
+      "tools/community_models/moss_voicegen/moss_voicegen_session_soak.py": {
+        "bytes": 6823,
+        "sha256": "11c1ef514621f98d742805194c8134e68aadaf1faab297c8bf011fad80109dbc"
+      },
+      "tools/community_models/outetts/convert_outetts_dac.py": {
+        "bytes": 1922,
+        "sha256": "78250efe878a3c2e99d188babed20dee6dd5cb038a32e0ff4a8178388445bbef"
+      },
+      "tools/community_models/outetts/outetts_reference.py": {
+        "bytes": 10433,
+        "sha256": "ef1f13d910ee253acb482dbd670ad29ce509701b7af2d8918b790150894dabcc"
+      },
+      "tools/community_models/prepare_kitten_tts2_gguf.py": {
+        "bytes": 11382,
+        "sha256": "839c559f36262e468f21fe1a1e296b895da086aad4ab8bfb399d75d9beacd0c9"
+      },
+      "tools/community_models/prepare_kitten_tts2_voices.cpp": {
+        "bytes": 5336,
+        "sha256": "028288ec35c2c1cdecc4a80004fb49628ad7722b2cd74471ddb7c79b4971ea63"
+      },
+      "tools/community_models/sheetsage2/convert_sheetsage2_gguf.py": {
+        "bytes": 4759,
+        "sha256": "0c9d993cd0dc6a9df686404b7907b89ed602308e92aba8cefc333770cfaf9132"
+      },
+      "tools/community_models/soprano_tts/compare_parity.py": {
+        "bytes": 5030,
+        "sha256": "987587d50470073abb6f38a685a7a1481006a48cabc75c99abe2d23b5d634f6c"
+      },
+      "tools/community_models/soprano_tts/convert_soprano.py": {
+        "bytes": 9563,
+        "sha256": "90f46880ca1d0bcf77bfda0c8a988f7aae32392832ff1905d879acfbaae30bdc"
+      },
+      "tools/community_models/soprano_tts/run_official.py": {
+        "bytes": 1708,
+        "sha256": "903fa37c0f5b177a6a8307ad6f63d069e1f236c5f3f7d68e254172434e37ba3c"
+      },
+      "tools/community_models/SORTFORMER_THIRD_PARTY_NOTICES.md": {
+        "bytes": 2460,
+        "sha256": "e3f0deee759e12d11313cdb4372b4dfb8a0b9a053556df088ab2c7f22db4934f"
+      },
+      "tools/community_models/whistle_asr/convert.py": {
+        "bytes": 4007,
+        "sha256": "83a7251ab016bf6671b2decf5bfa5392a221c944a5231b2715c3838ff87ad046"
+      },
+      "tools/community_models/whistle_asr/extract_assets.py": {
+        "bytes": 2335,
+        "sha256": "2d5dea124024ef31a3144606aeee829c5ba89195570a135a3d5815d396f960fa"
+      },
+      "tools/community_models/whistle_asr/PROVENANCE.md": {
+        "bytes": 4708,
+        "sha256": "84cb230cae74b31e986ee71cba0206952e933b28b10837fd2d2ddea3360a7fae"
+      },
+      "tools/community_models/yue2/convert_yue2_gguf.py": {
+        "bytes": 4548,
+        "sha256": "36bf2a6575384d186781bddba28d9f27d900d4534f4827980fa287f7e77d6b14"
+      },
+      "tools/espeak_data_pack.cpp": {
+        "bytes": 371,
+        "sha256": "21b9dcef4e2c523a67deb0d6a18c422051b6f032eb84287dc9db74fd4f7d6c91"
+      },
+      "tools/lora/bindings.py": {
+        "bytes": 12641,
+        "sha256": "8f044a6d026f5ae306f3694828deb04906d50d9242b44e49add40b7501bb80cf"
+      },
+      "tools/lora/checkpoint.py": {
+        "bytes": 1290,
+        "sha256": "0134fee8880f6098e7a0abc8a46604c96fd4cf55650210aa6b4f5e459d8abeba"
+      },
+      "tools/lora/merge_lora.py": {
+        "bytes": 17821,
+        "sha256": "fe3d97b14ffaa6fe036041f078bfea0574994785ee6976b7dc8a4237fa9d8951"
+      },
+      "tools/lora/prepare_fish_audio_adapter.py": {
+        "bytes": 3394,
+        "sha256": "9560e762a3d9618f46f9b6d417bd4337d20b6dd4ef4084a2de587ee1c6017807"
+      },
+      "tools/model_manager_deprecated.py": {
+        "bytes": 115460,
+        "sha256": "bc42e24ae57ec21286fd22dceddb17f496366b9a275b08db7402b1b1d632551c"
+      },
+      "tools/model_manager_v2.py": {
+        "bytes": 39157,
+        "sha256": "d5b15b2aeee00d733a34c49ff26fd009ff186da61f764078df2daabf49e0d9c3"
+      },
+      "tools/models/convert_ced_gguf.py": {
+        "bytes": 3021,
+        "sha256": "f9f3aa6f6d4feb45e3a0a4a317d1fa3c77705d7ff0168e7951d9f06bf5b6fad2"
+      },
+      "tools/models/convert_irodori_gguf.py": {
+        "bytes": 2547,
+        "sha256": "9b4e6afe77d893948685f65b5d1c480c203742eee29882290021919b753f1a17"
+      },
+      "tools/models/convert_micro_wake_word_gguf.py": {
+        "bytes": 15246,
+        "sha256": "c176ff8f60feb09f8c8f27f69f4a550d5428a85656417f542b5ffae5f6dbaca7"
+      },
+      "tools/models/convert_ming3_audio_gguf.py": {
+        "bytes": 7394,
+        "sha256": "3b70f61c80400dab2c8e928f9934877a3bcacf1dec69717f57007e78aabcbda0"
+      },
+      "tools/models/convert_ming3_tts_gguf.py": {
+        "bytes": 4272,
+        "sha256": "382d77338458001c8af698c2edb9fd99941a53b770cae1b37d46ab86f5da6df5"
+      },
+      "tools/models/convert_plapre_gguf.py": {
+        "bytes": 6320,
+        "sha256": "ff9367f9c9e974b953a45032d63bb93c98a68faf54e3cf5b2af2d7afb72c7748"
+      },
+      "tools/models/convert_sherpa_kws_gguf.py": {
+        "bytes": 5592,
+        "sha256": "ab73608b54d4794e093b1eb32ca80238530c88ee2cce539b4dc65bbf9a44f550"
+      },
+      "tools/models/prepare_kokoro_gguf.py": {
+        "bytes": 11970,
+        "sha256": "1e1574a30d100516c96f304514349a5a2f2213270bc96bddbc99d734ff67a2d7"
+      },
+      "tools/models/prepare_vibevoice_asr_streaming_gguf.py": {
+        "bytes": 9133,
+        "sha256": "30010bbf7a85f25cb1e774fda9a455fc9b343785c8f038bcfa7d38138943d4eb"
+      },
+      "tools/omtd/CMakeLists.txt": {
+        "bytes": 589,
+        "sha256": "88fa2bf63de5c3e7335d23371347b22c15a443f25d1e8bf7c31c3111da535d98"
+      },
+      "tools/omtd/omtd.cpp": {
+        "bytes": 2179,
+        "sha256": "a52738433ecd4e5a624cc610f3078230a2b83dae765b37b2555f7f13ddd99dde"
+      },
+      "tools/omtd/omtd.h": {
+        "bytes": 2406,
+        "sha256": "5588cff13a7806e619fd5ca6afd6c39f6a26902246c10cd4c9efccf69e952f6d"
+      },
+      "tools/omtd/README.md": {
+        "bytes": 2399,
+        "sha256": "f96c1cdd380eb736ea97b104762ecc726728d660fb54dbd00e2b2851dcf009c5"
+      },
+      "tools/rknn/prepare_cosyvoice3_rknn_flow.py": {
+        "bytes": 12603,
+        "sha256": "e4aad4e47f71a6b3538a43fb5c2bcd2670a239446ce5531b851fcfe375a8abaa"
+      },
+      "tools/rknn/prepare_inflect_v2_rknn_decoder.py": {
+        "bytes": 27321,
+        "sha256": "8333634cb84ac8f47f59eca42b757f3c223846cf366dea027498d31b4b5cb403"
+      },
+      "tools/rknn/prepare_kokoro_tts_rknn_generator.py": {
+        "bytes": 46630,
+        "sha256": "6c8c7e2ee3a16f76828a240a57266da8e683bb3c7d174c277cc47939d30f31ba"
+      },
+      "tools/rknn/prepare_piper_tts_rknn_vocoder.py": {
+        "bytes": 40177,
+        "sha256": "5f453c9d1a2ab7c6293bb859fb3c8f9222eca85049d548f4301297a9fcb9b694"
+      },
+      "tools/rknn/prepare_qwen3_tts_rknn_vocoder.py": {
+        "bytes": 22331,
+        "sha256": "0b03613cbfa74b1892f7f38035e2cb0b603448a8be0f5de5123fbc56fa93750b"
+      },
+      "tools/rknn/rknn_build.py": {
+        "bytes": 3022,
+        "sha256": "0ac6213ffd40b3350277aea0f5282d04c9fa8c42912aecef40c4135342e63b0e"
+      },
+      "tools/rknn/rknn_build_log.py": {
+        "bytes": 4284,
+        "sha256": "04f2db45e636ef0ad5550eed7e500ad4e7cdaea85d68d6a98c492daf129c2295"
+      },
+      "tools/rknn/rknn_graph.py": {
+        "bytes": 1433,
+        "sha256": "a5b3111ec4e8431eb603bf08a655050cf67710d6625dee2c0100c7100c2925a8"
+      },
+      "tools/streaming/measure_asr_streaming_client.py": {
+        "bytes": 23879,
+        "sha256": "8fd3d558deacd3dd5ca9b6ed1319a3184a0ae02f05b6c6751d6a2898d1a7adad"
+      },
+      "tools/streaming/measure_tts_streaming_client.py": {
+        "bytes": 16690,
+        "sha256": "4f61a1ffd474c274e49bbd6e1fdb65ac49f751e480056200db93bb74f0dcb548"
+      },
+      "vcomp140.dll": {
+        "bytes": 193152,
+        "sha256": "55aba23cdcd6484fbb06f4155b8ca75adfce7a881f10afd0c49457165e677164"
+      },
+      "vcruntime140.dll": {
+        "bytes": 124544,
+        "sha256": "d5e4d9a3e835fa679450145d6a7d94e36573a509317111904d9b3712c30d9066"
+      },
+      "vcruntime140_1.dll": {
+        "bytes": 49792,
+        "sha256": "1f2d41c4aa5db0bc33ebf7b66d72943a817d7ce6cbe880502a9403823633093f"
+      },
+      "vcruntime140_threads.dll": {
+        "bytes": 38528,
+        "sha256": "219915cf20822f34d5e7c1fdd4e21ae7f3396881096c51036225fb8f84b47afa"
+      }
+    }
+  },
+  "nativeSourceCommit": "41c1f8ffa0d13a1b7e366e30ea5fe5ab8d169d48",
+  "runtimeLockSha256": "a81af077d422c9ed22a4f0223924c23309381a5b13b54cf994601418b798d16d",
+  "machine": {
+    "date": "2026-11-03",
+    "cpu": {
+      "Name": "13th Gen Intel(R) Core(TM) i7-1355U",
+      "NumberOfCores": 10,
+      "NumberOfLogicalProcessors": 12
+    },
+    "memory": {
+      "TotalPhysicalMemory": 33958002688
+    },
+    "gpu": {
+      "Name": "Intel(R) Iris(R) Xe Graphics",
+      "DriverVersion": "31.0.101.5333"
+    },
+    "power": "GUID схемы питания: 381b4222-f694-41f0-9685-ff5bb260df2e  (Сбалансированная)",
+    "note": "Ordinary desktop; frequency, thermal and background load uncontrolled. Large repeat latency variation on bit-identical native WAV."
+  },
+  "methodology": [
+    "Official Python CPU FP32/SDPA was checked on one short utterance. It was too slow for a full matrix, so additional samples use portable audio.cpp v0.9.3 on Intel Iris Xe Vulkan, F16 generator storage and opt-in Flash Attention. The codec keeps native precision. Original SafeTensors files are shared and unchanged.",
+    "Python and C++ RNG/arithmetic/preprocessing differ; equal seed does not imply identical speech across engines. The reference is a previous SYNTHETIC Russian Qwen Aiden clip, not a human recording. Auto mode has no reference and is a separately labelled probe.",
+    "Auto mode uses a shorter unconditioned input and a different estimated duration/voice. Its faster single timing is not a controlled measurement of reference overhead or proof of stable speaker identity across a dialogue.",
+    "32 is the default diffusion step count. Reduced 16/8-step results are explicit speed/quality experiments. These complete a fixed estimated audio duration, not EOS-terminated text generation. Step completion is verified but does not prove word completeness.",
+    "Primary texts are unmodified. The separately labelled normalized variants apply the pinned official Python normalize_text function with num2words ru BEFORE the native call. This is not an LLM call or a pronunciation dictionary. It replaces digit sequences; punctuation, units, grammatical agreement and model-name semantics are not fully handled.",
+    "Upstream default reference/output processing remains enabled (silence cleanup, RMS adjustment, fades and edge padding). No additional pitch/tempo/volume processing is applied by this experiment.",
+    "Python synthesis timing includes first reference encoding and internal audio decoding/postprocessing; native resident request time includes preparation/inference/decoding/postprocessing, excludes model load and CLI WAV save. Batch total includes load. Short standalone native probes have separate load-inclusive CLI metrics.",
+    "Internal first decoded audio was observed in the Python control only; native streaming TTFA and speaker-device latency were not measured. Neither path exposes model-native incremental audio in this experiment; audio.cpp offers text-chunk pseudo-streaming, not tested here.",
+    "Ordinary balanced-power desktop, no fixed frequency/temperature/background workload controls. Bit-identical native short WAV had very different standalone/batch latency. Do not infer stable acceleration factors or a guaranteed worst-case delay from these single passes.",
+    "GigaAM/Whisper never run concurrently with TTS timings. Initial smoke word checks were performed between completed batches; the final pass follows all generation. No source-text hints. ASR cannot assess naturalness, voice identity, stress or exact English pronunciation. Human listening by the user remains necessary."
+  ],
+  "results": [
+    {
+      "id": "bench-t4-n32-short",
+      "group": "bench",
+      "case": {
+        "id": "short",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "source": "Previously verified parity control"
+      },
+      "text": "Это компас? Он помогает определить стороны света.",
+      "parameters": {
+        "device": "cpu",
+        "dtype": "float32",
+        "language": "ru",
+        "seed": 42,
+        "threads": 4,
+        "interopThreads": 1,
+        "steps": 32,
+        "normalizeText": false,
+        "voiceMode": "synthetic-qwen-russian-reference",
+        "attention": "sdpa"
+      },
+      "modelLockSha256": "8e329f0794a6b9999d9149d352fdd0d8655dc434b1c7eea37d111ec89f31106f",
+      "scriptSha256": "527a234203ec564da8106fb4d69819cc0cb2bcad92be772f86971bb50b142299",
+      "coldModel": true,
+      "casesSha256": {
+        "ml/tts/benchmark-cases.json": "bb8264f2feb1493312b8866c100d81eb6d873aaf2e4f3eda529819667749a937"
+      },
+      "environment": {
+        "python": "3.12.12",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "packages": {
+          "torch": "2.10.0+cpu",
+          "torchaudio": "2.10.0+cpu",
+          "transformers": "5.3.0",
+          "accelerate": "1.12.0",
+          "numpy": "2.5.4",
+          "soundfile": "0.13.1",
+          "num2words": "0.5.14",
+          "huggingface-hub": "1.33.0"
+        },
+        "modelDevice": "cpu",
+        "modelDtype": "torch.float32",
+        "codecDevice": "cpu",
+        "codecDtype": "torch.float32",
+        "sampleRate": 24000,
+        "modelLoadSeconds": 1.4414806000422686,
+        "importVerifyAndLoadSeconds": 8.238716699997894,
+        "runtimeLockSha256": "a81af077d422c9ed22a4f0223924c23309381a5b13b54cf994601418b798d16d",
+        "generationConfig": {
+          "num_step": 32,
+          "guidance_scale": 2.0,
+          "t_shift": 0.1,
+          "layer_penalty_factor": 5.0,
+          "position_temperature": 5.0,
+          "class_temperature": 0.0,
+          "denoise": true,
+          "preprocess_prompt": true,
+          "postprocess_output": true,
+          "audio_chunk_duration": 15.0,
+          "audio_chunk_threshold": 30.0,
+          "pad_duration": 0.1,
+          "fade_duration": 0.1
+        }
+      },
+      "reference": {
+        "path": "audio-examples/qwen3-tts-benchmark-20261102/python-short.wav",
+        "sha256": "40a11f1c71e5e961fdb62af8a1a10f98050d3141df7b64e8f964fbe983f543be",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "provenance": "Previously generated SYNTHETIC Qwen Aiden Russian reference; not a human recording."
+      },
+      "inputPolicy": "Exact original text passed to official generate. Optional built-in number normalization is separately labelled; no LLM calls or manual substitutions.",
+      "referenceEncodeSecondsThisRequest": 1.6403954999987036,
+      "status": "ok",
+      "synthesisSeconds": 160.6593573000282,
+      "saveSeconds": 0.0038128000451251864,
+      "realTimeFactor": 41.83837429688235,
+      "readyToWavSeconds": 168.90188680007122,
+      "firstDecodedAudioSeconds": 160.64855230005924,
+      "decodedBlocks": [
+        {
+          "atSeconds": 160.64855230005924,
+          "samples": 89280
+        }
+      ],
+      "iterativeCalls": [
+        {
+          "texts": [
+            "Это компас? Он помогает определить стороны света."
+          ],
+          "languages": [
+            "ru"
+          ],
+          "targetFrames": [
+            93
+          ],
+          "generatedFrames": [
+            93
+          ],
+          "remainingMasks": [
+            0
+          ],
+          "forwardSteps": 32,
+          "scheduledSteps": 32
+        }
+      ],
+      "finishReason": "all_scheduled_diffusion_steps_completed",
+      "completenessCaveat": "Output duration is estimated, not EOS-terminated. Completing all diffusion steps does not prove every word was spoken.",
+      "memory": {
+        "workingSetBytes": 3134287872,
+        "peakWorkingSetBytes": 3149778944
+      },
+      "wav": {
+        "path": "audio-examples/omnivoice-cpu/bench-t4-n32-short.wav",
+        "sha256": "20ae997e5a43e258b1af91c037d6d9217c43ff42f5219dbb6bbca9a988e3fc9d",
+        "sampleRate": 24000,
+        "samples": 92160,
+        "durationSeconds": 3.84,
+        "rms": 0.1558838847356847,
+        "peak": 0.654388427734375,
+        "clippedSampleFraction": 0.0
+      }
+    },
+    {
+      "id": "native-f16-fa-bench-n32-short",
+      "group": "bench",
+      "engine": "audio.cpp-vulkan",
+      "case": {
+        "id": "short",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "source": "Previously verified parity control"
+      },
+      "text": "Это компас? Он помогает определить стороны света.",
+      "effectiveText": "Это компас? Он помогает определить стороны света.",
+      "parameters": {
+        "backend": "vulkan",
+        "device": 0,
+        "threads": 4,
+        "steps": 32,
+        "seed": 42,
+        "language": "ru",
+        "generatorWeightType": "f16",
+        "codecWeightType": "native",
+        "perfMode": "flash_attention",
+        "normalizeText": false,
+        "voiceMode": "synthetic-qwen-russian-reference"
+      },
+      "coldModel": true,
+      "modelLockSha256": "8e329f0794a6b9999d9149d352fdd0d8655dc434b1c7eea37d111ec89f31106f",
+      "nativeLockSha256": "dde0a2db193020fa9751798fec739504fba50435413538a5790eaaa6c766eef2",
+      "scriptSha256": "03ea51c887ab1b0855fa5e9d9d433335c581b6c2e0d64cf17a7cacfeb84b368d",
+      "command": [
+        "D:\\Projects\\aliasai\\.runtime\\audio-cpp-v0.9.3-vulkan\\audiocpp_cli.exe",
+        "--task",
+        "tts",
+        "--family",
+        "omnivoice",
+        "--model",
+        "D:\\Projects\\aliasai\\.models\\omnivoice",
+        "--backend",
+        "vulkan",
+        "--device",
+        "0",
+        "--threads",
+        "4",
+        "--request-sequence",
+        "D:\\Projects\\aliasai\\audio-examples\\omnivoice-cpu\\native-f16-fa-bench-n32-1793710972628175400.requests.json",
+        "--out-dir",
+        "D:\\Projects\\aliasai\\audio-examples\\omnivoice-cpu",
+        "--batch-manifest-out",
+        "D:\\Projects\\aliasai\\audio-examples\\omnivoice-cpu\\native-f16-fa-bench-n32-1793710972628175400.batch.json",
+        "--metrics",
+        "--log",
+        "--session-option",
+        "omnivoice.generator_weight_type=f16",
+        "--session-option",
+        "omnivoice.perf_mode=flash_attention"
+      ],
+      "batch": {
+        "requestFile": "audio-examples/omnivoice-cpu/native-f16-fa-bench-n32-1793710972628175400.requests.json",
+        "requestSha256": "3b1b9194f7c3d1004db0b76d5ac762da5fa53364644dbe10789ac3d145ab80fb",
+        "log": "audio-examples/omnivoice-cpu/native-f16-fa-bench-n32-1793710972628175400.log",
+        "logSha256": "f4f88e13be91a51f9acfb2c4fe92f062bada033d0118f457c96ed7d38dfbf870",
+        "manifest": "audio-examples/omnivoice-cpu/native-f16-fa-bench-n32-1793710972628175400.batch.json",
+        "wallSecondsIncludingLoad": 215.01724479999393
+      },
+      "reference": {
+        "path": "audio-examples/qwen3-tts-benchmark-20261102/python-short.wav",
+        "sha256": "40a11f1c71e5e961fdb62af8a1a10f98050d3141df7b64e8f964fbe983f543be",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "provenance": "Previously generated SYNTHETIC Qwen Aiden Russian reference; not a human recording."
+      },
+      "synthesisSeconds": 74.6226,
+      "realTimeFactor": 21.07983050847458,
+      "nativeMetrics": {
+        "omnivoice.audio_tokenizer.weights.ctx_reserved_mb": 128.0,
+        "omnivoice.audio_tokenizer.weights.ctx_used_mb": 0.18670654296875,
+        "omnivoice.audio_tokenizer.weights.buffer_mb": 702.2728881835938,
+        "omnivoice.generator.weights.ctx_reserved_mb": 256.0,
+        "omnivoice.generator.weights.ctx_used_mb": 0.1094970703125,
+        "omnivoice.generator.weights.buffer_mb": 1168.5234375,
+        "omnivoice.generator.forward_ms": 73216.4807,
+        "omnivoice.generator.upload_ms": 852.3361,
+        "omnivoice.generator.compute_ms": 72145.1843,
+        "omnivoice.generator.readback_ms": 218.9603,
+        "omnivoice.generator.scoring_ms": 460.0252999999999,
+        "omnivoice.generator.update_ms": 845.6487999999998,
+        "omnivoice.generator.decode_steps": 32.0,
+        "omnivoice.reference.encode_ms": 2.5646,
+        "omnivoice.encoder.graph.rebuilt": 1.0,
+        "omnivoice.session.prompt_ms": 4.5739,
+        "omnivoice.session.generate_ms": 73712.4687,
+        "omnivoice.generator.graph.rebuilt": 1.0,
+        "omnivoice.generator.graph.rebuild_ms": 32.5557,
+        "omnivoice.session.decode_ms": 887.1511,
+        "omnivoice.decoder.graph.rebuilt": 1.0,
+        "omnivoice.decoder.graph.rebuild_ms": 3.1537,
+        "omnivoice.session.postprocess_ms": 14.5873,
+        "session.wall_ms": 74621.6242
+      },
+      "firstDecodedAudioSeconds": null,
+      "status": "ok",
+      "iterativeCalls": [
+        {
+          "texts": [
+            "Это компас? Он помогает определить стороны света."
+          ],
+          "scheduledSteps": 32,
+          "observedDecodeSteps": 32
+        }
+      ],
+      "finishReason": "all_scheduled_diffusion_steps_completed",
+      "timingNote": "Resident request wall includes encoding/prompt/generation/decode/postprocessing, excludes model load and CLI WAV save. Internal first-audio latency not measured. No EOS: estimated audio duration.",
+      "wav": {
+        "path": "audio-examples/omnivoice-cpu/native-f16-fa-bench-n32-short.wav",
+        "sha256": "18960c4a7efe8e21a1000fc34f90255b70efab7521b53b87c80c8538c3c47633",
+        "sampleRate": 24000,
+        "samples": 84960,
+        "durationSeconds": 3.54,
+        "rms": 0.17280240495892576,
+        "peak": 0.758758544921875
+      }
+    },
+    {
+      "id": "native-f16-fa-bench-n32-iphone",
+      "group": "bench",
+      "engine": "audio.cpp-vulkan",
+      "case": {
+        "id": "iphone",
+        "text": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+        "source": "Prepared pronunciation probe, not a DeepSeek response"
+      },
+      "text": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+      "effectiveText": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+      "parameters": {
+        "backend": "vulkan",
+        "device": 0,
+        "threads": 4,
+        "steps": 32,
+        "seed": 42,
+        "language": "ru",
+        "generatorWeightType": "f16",
+        "codecWeightType": "native",
+        "perfMode": "flash_attention",
+        "normalizeText": false,
+        "voiceMode": "synthetic-qwen-russian-reference"
+      },
+      "coldModel": false,
+      "modelLockSha256": "8e329f0794a6b9999d9149d352fdd0d8655dc434b1c7eea37d111ec89f31106f",
+      "nativeLockSha256": "dde0a2db193020fa9751798fec739504fba50435413538a5790eaaa6c766eef2",
+      "scriptSha256": "03ea51c887ab1b0855fa5e9d9d433335c581b6c2e0d64cf17a7cacfeb84b368d",
+      "command": [
+        "D:\\Projects\\aliasai\\.runtime\\audio-cpp-v0.9.3-vulkan\\audiocpp_cli.exe",
+        "--task",
+        "tts",
+        "--family",
+        "omnivoice",
+        "--model",
+        "D:\\Projects\\aliasai\\.models\\omnivoice",
+        "--backend",
+        "vulkan",
+        "--device",
+        "0",
+        "--threads",
+        "4",
+        "--request-sequence",
+        "D:\\Projects\\aliasai\\audio-examples\\omnivoice-cpu\\native-f16-fa-bench-n32-1793710972628175400.requests.json",
+        "--out-dir",
+        "D:\\Projects\\aliasai\\audio-examples\\omnivoice-cpu",
+        "--batch-manifest-out",
+        "D:\\Projects\\aliasai\\audio-examples\\omnivoice-cpu\\native-f16-fa-bench-n32-1793710972628175400.batch.json",
+        "--metrics",
+        "--log",
+        "--session-option",
+        "omnivoice.generator_weight_type=f16",
+        "--session-option",
+        "omnivoice.perf_mode=flash_attention"
+      ],
+      "batch": {
+        "requestFile": "audio-examples/omnivoice-cpu/native-f16-fa-bench-n32-1793710972628175400.requests.json",
+        "requestSha256": "3b1b9194f7c3d1004db0b76d5ac762da5fa53364644dbe10789ac3d145ab80fb",
+        "log": "audio-examples/omnivoice-cpu/native-f16-fa-bench-n32-1793710972628175400.log",
+        "logSha256": "f4f88e13be91a51f9acfb2c4fe92f062bada033d0118f457c96ed7d38dfbf870",
+        "manifest": "audio-examples/omnivoice-cpu/native-f16-fa-bench-n32-1793710972628175400.batch.json",
+        "wallSecondsIncludingLoad": 215.01724479999393
+      },
+      "reference": {
+        "path": "audio-examples/qwen3-tts-benchmark-20261102/python-short.wav",
+        "sha256": "40a11f1c71e5e961fdb62af8a1a10f98050d3141df7b64e8f964fbe983f543be",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "provenance": "Previously generated SYNTHETIC Qwen Aiden Russian reference; not a human recording."
+      },
+      "synthesisSeconds": 114.497,
+      "realTimeFactor": 26.75163551401869,
+      "nativeMetrics": {
+        "omnivoice.generator.forward_ms": 112724.50409999996,
+        "omnivoice.generator.upload_ms": 792.0437,
+        "omnivoice.generator.compute_ms": 111817.14769999997,
+        "omnivoice.generator.readback_ms": 115.3127,
+        "omnivoice.generator.scoring_ms": 590.6769000000002,
+        "omnivoice.generator.update_ms": 780.3777999999999,
+        "omnivoice.generator.decode_steps": 32.0,
+        "omnivoice.reference.encode_ms": 4.4293,
+        "omnivoice.encoder.graph.rebuilt": 1.0,
+        "omnivoice.session.prompt_ms": 2.9406,
+        "omnivoice.session.generate_ms": 113374.6094,
+        "omnivoice.generator.graph.rebuilt": 1.0,
+        "omnivoice.generator.graph.rebuild_ms": 51.1973,
+        "omnivoice.session.decode_ms": 1064.8868,
+        "omnivoice.decoder.graph.rebuilt": 1.0,
+        "omnivoice.decoder.graph.rebuild_ms": 9.3734,
+        "omnivoice.session.postprocess_ms": 44.2518,
+        "session.wall_ms": 114491.6318
+      },
+      "firstDecodedAudioSeconds": null,
+      "status": "ok",
+      "iterativeCalls": [
+        {
+          "texts": [
+            "На iPhone можно открыть GitHub и посмотреть проект на TypeScript."
+          ],
+          "scheduledSteps": 32,
+          "observedDecodeSteps": 32
+        }
+      ],
+      "finishReason": "all_scheduled_diffusion_steps_completed",
+      "timingNote": "Resident request wall includes encoding/prompt/generation/decode/postprocessing, excludes model load and CLI WAV save. Internal first-audio latency not measured. No EOS: estimated audio duration.",
+      "wav": {
+        "path": "audio-examples/omnivoice-cpu/native-f16-fa-bench-n32-iphone.wav",
+        "sha256": "20da7a92a67777aec113b8031f7b206b79f1b6a87c7b74e86aa02d2d430ec2ec",
+        "sampleRate": 24000,
+        "samples": 102720,
+        "durationSeconds": 4.28,
+        "rms": 0.164538670596516,
+        "peak": 0.752197265625
+      }
+    },
+    {
+      "id": "native-f16-fa-listening-n8-thermopaste",
+      "group": "listening",
+      "engine": "audio.cpp-vulkan",
+      "case": {
+        "id": "thermopaste",
+        "text": "О, это я знаю — термопаста! Её как раз мажут тонким слоем между процессором и кулером.",
+        "source": "docs/research/2026-11-02-deepseek-comparison.json",
+        "scenario": "new-mixed-intent",
+        "index": 1,
+        "originalText": "О, это я знаю — термопаста! Её как раз мажут тонким слоем между процессором и кулером.",
+        "responseId": "rai-1793577508-DbQHv5B0HG3Rsfe4ZLiD"
+      },
+      "text": "О, это я знаю — термопаста! Её как раз мажут тонким слоем между процессором и кулером.",
+      "effectiveText": "О, это я знаю — термопаста! Её как раз мажут тонким слоем между процессором и кулером.",
+      "parameters": {
+        "backend": "vulkan",
+        "device": 0,
+        "threads": 4,
+        "steps": 8,
+        "seed": 42,
+        "language": "ru",
+        "generatorWeightType": "f16",
+        "codecWeightType": "native",
+        "perfMode": "flash_attention",
+        "normalizeText": false,
+        "voiceMode": "synthetic-qwen-russian-reference"
+      },
+      "coldModel": true,
+      "modelLockSha256": "8e329f0794a6b9999d9149d352fdd0d8655dc434b1c7eea37d111ec89f31106f",
+      "nativeLockSha256": "dde0a2db193020fa9751798fec739504fba50435413538a5790eaaa6c766eef2",
+      "scriptSha256": "03ea51c887ab1b0855fa5e9d9d433335c581b6c2e0d64cf17a7cacfeb84b368d",
+      "command": [
+        "D:\\Projects\\aliasai\\.runtime\\audio-cpp-v0.9.3-vulkan\\audiocpp_cli.exe",
+        "--task",
+        "tts",
+        "--family",
+        "omnivoice",
+        "--model",
+        "D:\\Projects\\aliasai\\.models\\omnivoice",
+        "--backend",
+        "vulkan",
+        "--device",
+        "0",
+        "--threads",
+        "4",
+        "--request-sequence",
+        "D:\\Projects\\aliasai\\audio-examples\\omnivoice-cpu\\native-f16-fa-listening-n8-1793711285969270100.requests.json",
+        "--out-dir",
+        "D:\\Projects\\aliasai\\audio-examples\\omnivoice-cpu",
+        "--batch-manifest-out",
+        "D:\\Projects\\aliasai\\audio-examples\\omnivoice-cpu\\native-f16-fa-listening-n8-1793711285969270100.batch.json",
+        "--metrics",
+        "--log",
+        "--session-option",
+        "omnivoice.generator_weight_type=f16",
+        "--session-option",
+        "omnivoice.perf_mode=flash_attention"
+      ],
+      "batch": {
+        "requestFile": "audio-examples/omnivoice-cpu/native-f16-fa-listening-n8-1793711285969270100.requests.json",
+        "requestSha256": "d0023a0b0277b13e0e0799fb7690a167904b6b1d52b867bfe43efe11b7a6e34e",
+        "log": "audio-examples/omnivoice-cpu/native-f16-fa-listening-n8-1793711285969270100.log",
+        "logSha256": "bf4b7ef6a8612d272d49919fafea131a9457cfa4702a335ba8f4678874cdc525",
+        "manifest": "audio-examples/omnivoice-cpu/native-f16-fa-listening-n8-1793711285969270100.batch.json",
+        "wallSecondsIncludingLoad": 167.82991660002153
+      },
+      "reference": {
+        "path": "audio-examples/qwen3-tts-benchmark-20261102/python-short.wav",
+        "sha256": "40a11f1c71e5e961fdb62af8a1a10f98050d3141df7b64e8f964fbe983f543be",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "provenance": "Previously generated SYNTHETIC Qwen Aiden Russian reference; not a human recording."
+      },
+      "synthesisSeconds": 36.6862,
+      "realTimeFactor": 5.7322187499999995,
+      "nativeMetrics": {
+        "omnivoice.audio_tokenizer.weights.ctx_reserved_mb": 128.0,
+        "omnivoice.audio_tokenizer.weights.ctx_used_mb": 0.18670654296875,
+        "omnivoice.audio_tokenizer.weights.buffer_mb": 702.2728881835938,
+        "omnivoice.generator.weights.ctx_reserved_mb": 256.0,
+        "omnivoice.generator.weights.ctx_used_mb": 0.1094970703125,
+        "omnivoice.generator.weights.buffer_mb": 1168.5234375,
+        "omnivoice.generator.forward_ms": 34252.752,
+        "omnivoice.generator.upload_ms": 196.3114,
+        "omnivoice.generator.compute_ms": 34000.9341,
+        "omnivoice.generator.readback_ms": 55.5065,
+        "omnivoice.generator.scoring_ms": 138.82529999999997,
+        "omnivoice.generator.update_ms": 187.1822,
+        "omnivoice.generator.decode_steps": 8.0,
+        "omnivoice.reference.encode_ms": 2.7055,
+        "omnivoice.encoder.graph.rebuilt": 1.0,
+        "omnivoice.session.prompt_ms": 4.6989,
+        "omnivoice.session.generate_ms": 34411.6461,
+        "omnivoice.generator.graph.rebuilt": 1.0,
+        "omnivoice.generator.graph.rebuild_ms": 15.6351,
+        "omnivoice.session.decode_ms": 2230.8517,
+        "omnivoice.decoder.graph.rebuilt": 1.0,
+        "omnivoice.decoder.graph.rebuild_ms": 4.8284,
+        "omnivoice.session.postprocess_ms": 34.6022,
+        "session.wall_ms": 36684.8429
+      },
+      "firstDecodedAudioSeconds": null,
+      "status": "ok",
+      "iterativeCalls": [
+        {
+          "texts": [
+            "О, это я знаю — термопаста! Её как раз мажут тонким слоем между процессором и кулером."
+          ],
+          "scheduledSteps": 8,
+          "observedDecodeSteps": 8
+        }
+      ],
+      "finishReason": "all_scheduled_diffusion_steps_completed",
+      "timingNote": "Resident request wall includes encoding/prompt/generation/decode/postprocessing, excludes model load and CLI WAV save. Internal first-audio latency not measured. No EOS: estimated audio duration.",
+      "wav": {
+        "path": "audio-examples/omnivoice-cpu/native-f16-fa-listening-n8-thermopaste.wav",
+        "sha256": "b3e4912869f9fd830266396529f4aadb5d3940d043e3fe556f6e88ea31605ce4",
+        "sampleRate": 24000,
+        "samples": 153600,
+        "durationSeconds": 6.4,
+        "rms": 0.15336799202132873,
+        "peak": 0.73712158203125
+      }
+    },
+    {
+      "id": "native-f16-fa-listening-n8-numbers",
+      "group": "listening",
+      "engine": "audio.cpp-vulkan",
+      "case": {
+        "id": "numbers",
+        "text": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+        "source": "Prepared numbers probe, not a DeepSeek response"
+      },
+      "text": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+      "effectiveText": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+      "parameters": {
+        "backend": "vulkan",
+        "device": 0,
+        "threads": 4,
+        "steps": 8,
+        "seed": 42,
+        "language": "ru",
+        "generatorWeightType": "f16",
+        "codecWeightType": "native",
+        "perfMode": "flash_attention",
+        "normalizeText": false,
+        "voiceMode": "synthetic-qwen-russian-reference"
+      },
+      "coldModel": false,
+      "modelLockSha256": "8e329f0794a6b9999d9149d352fdd0d8655dc434b1c7eea37d111ec89f31106f",
+      "nativeLockSha256": "dde0a2db193020fa9751798fec739504fba50435413538a5790eaaa6c766eef2",
+      "scriptSha256": "03ea51c887ab1b0855fa5e9d9d433335c581b6c2e0d64cf17a7cacfeb84b368d",
+      "command": [
+        "D:\\Projects\\aliasai\\.runtime\\audio-cpp-v0.9.3-vulkan\\audiocpp_cli.exe",
+        "--task",
+        "tts",
+        "--family",
+        "omnivoice",
+        "--model",
+        "D:\\Projects\\aliasai\\.models\\omnivoice",
+        "--backend",
+        "vulkan",
+        "--device",
+        "0",
+        "--threads",
+        "4",
+        "--request-sequence",
+        "D:\\Projects\\aliasai\\audio-examples\\omnivoice-cpu\\native-f16-fa-listening-n8-1793711285969270100.requests.json",
+        "--out-dir",
+        "D:\\Projects\\aliasai\\audio-examples\\omnivoice-cpu",
+        "--batch-manifest-out",
+        "D:\\Projects\\aliasai\\audio-examples\\omnivoice-cpu\\native-f16-fa-listening-n8-1793711285969270100.batch.json",
+        "--metrics",
+        "--log",
+        "--session-option",
+        "omnivoice.generator_weight_type=f16",
+        "--session-option",
+        "omnivoice.perf_mode=flash_attention"
+      ],
+      "batch": {
+        "requestFile": "audio-examples/omnivoice-cpu/native-f16-fa-listening-n8-1793711285969270100.requests.json",
+        "requestSha256": "d0023a0b0277b13e0e0799fb7690a167904b6b1d52b867bfe43efe11b7a6e34e",
+        "log": "audio-examples/omnivoice-cpu/native-f16-fa-listening-n8-1793711285969270100.log",
+        "logSha256": "bf4b7ef6a8612d272d49919fafea131a9457cfa4702a335ba8f4678874cdc525",
+        "manifest": "audio-examples/omnivoice-cpu/native-f16-fa-listening-n8-1793711285969270100.batch.json",
+        "wallSecondsIncludingLoad": 167.82991660002153
+      },
+      "reference": {
+        "path": "audio-examples/qwen3-tts-benchmark-20261102/python-short.wav",
+        "sha256": "40a11f1c71e5e961fdb62af8a1a10f98050d3141df7b64e8f964fbe983f543be",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "provenance": "Previously generated SYNTHETIC Qwen Aiden Russian reference; not a human recording."
+      },
+      "synthesisSeconds": 70.24130000000001,
+      "realTimeFactor": 6.391383075523204,
+      "nativeMetrics": {
+        "omnivoice.generator.forward_ms": 66760.91649999999,
+        "omnivoice.generator.upload_ms": 125.1053,
+        "omnivoice.generator.compute_ms": 66579.1887,
+        "omnivoice.generator.readback_ms": 56.6225,
+        "omnivoice.generator.scoring_ms": 261.9155,
+        "omnivoice.generator.update_ms": 113.1966,
+        "omnivoice.generator.decode_steps": 8.0,
+        "omnivoice.reference.encode_ms": 3.2486,
+        "omnivoice.encoder.graph.rebuilt": 1.0,
+        "omnivoice.session.prompt_ms": 2.1974,
+        "omnivoice.session.generate_ms": 67061.8111,
+        "omnivoice.generator.graph.rebuilt": 1.0,
+        "omnivoice.generator.graph.rebuild_ms": 32.1609,
+        "omnivoice.session.decode_ms": 3115.541,
+        "omnivoice.decoder.graph.rebuilt": 1.0,
+        "omnivoice.decoder.graph.rebuild_ms": 5.8097,
+        "omnivoice.session.postprocess_ms": 55.933,
+        "session.wall_ms": 70238.9922
+      },
+      "firstDecodedAudioSeconds": null,
+      "status": "ok",
+      "iterativeCalls": [
+        {
+          "texts": [
+            "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды."
+          ],
+          "scheduledSteps": 8,
+          "observedDecodeSteps": 8
+        }
+      ],
+      "finishReason": "all_scheduled_diffusion_steps_completed",
+      "timingNote": "Resident request wall includes encoding/prompt/generation/decode/postprocessing, excludes model load and CLI WAV save. Internal first-audio latency not measured. No EOS: estimated audio duration.",
+      "wav": {
+        "path": "audio-examples/omnivoice-cpu/native-f16-fa-listening-n8-numbers.wav",
+        "sha256": "3a580e87f1aae69cd21fa7db86f183a2ae9c0100dd1e34ba36f4a698c3e56a19",
+        "sampleRate": 24000,
+        "samples": 263760,
+        "durationSeconds": 10.99,
+        "rms": 0.1467408122265797,
+        "peak": 0.928863525390625
+      }
+    },
+    {
+      "id": "native-f16-fa-listening-n8-hardware",
+      "group": "listening",
+      "engine": "audio.cpp-vulkan",
+      "case": {
+        "id": "hardware",
+        "text": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+        "source": "Prepared alphanumeric names probe, not a DeepSeek response"
+      },
+      "text": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+      "effectiveText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+      "parameters": {
+        "backend": "vulkan",
+        "device": 0,
+        "threads": 4,
+        "steps": 8,
+        "seed": 42,
+        "language": "ru",
+        "generatorWeightType": "f16",
+        "codecWeightType": "native",
+        "perfMode": "flash_attention",
+        "normalizeText": false,
+        "voiceMode": "synthetic-qwen-russian-reference"
+      },
+      "coldModel": false,
+      "modelLockSha256": "8e329f0794a6b9999d9149d352fdd0d8655dc434b1c7eea37d111ec89f31106f",
+      "nativeLockSha256": "dde0a2db193020fa9751798fec739504fba50435413538a5790eaaa6c766eef2",
+      "scriptSha256": "03ea51c887ab1b0855fa5e9d9d433335c581b6c2e0d64cf17a7cacfeb84b368d",
+      "command": [
+        "D:\\Projects\\aliasai\\.runtime\\audio-cpp-v0.9.3-vulkan\\audiocpp_cli.exe",
+        "--task",
+        "tts",
+        "--family",
+        "omnivoice",
+        "--model",
+        "D:\\Projects\\aliasai\\.models\\omnivoice",
+        "--backend",
+        "vulkan",
+        "--device",
+        "0",
+        "--threads",
+        "4",
+        "--request-sequence",
+        "D:\\Projects\\aliasai\\audio-examples\\omnivoice-cpu\\native-f16-fa-listening-n8-1793711285969270100.requests.json",
+        "--out-dir",
+        "D:\\Projects\\aliasai\\audio-examples\\omnivoice-cpu",
+        "--batch-manifest-out",
+        "D:\\Projects\\aliasai\\audio-examples\\omnivoice-cpu\\native-f16-fa-listening-n8-1793711285969270100.batch.json",
+        "--metrics",
+        "--log",
+        "--session-option",
+        "omnivoice.generator_weight_type=f16",
+        "--session-option",
+        "omnivoice.perf_mode=flash_attention"
+      ],
+      "batch": {
+        "requestFile": "audio-examples/omnivoice-cpu/native-f16-fa-listening-n8-1793711285969270100.requests.json",
+        "requestSha256": "d0023a0b0277b13e0e0799fb7690a167904b6b1d52b867bfe43efe11b7a6e34e",
+        "log": "audio-examples/omnivoice-cpu/native-f16-fa-listening-n8-1793711285969270100.log",
+        "logSha256": "bf4b7ef6a8612d272d49919fafea131a9457cfa4702a335ba8f4678874cdc525",
+        "manifest": "audio-examples/omnivoice-cpu/native-f16-fa-listening-n8-1793711285969270100.batch.json",
+        "wallSecondsIncludingLoad": 167.82991660002153
+      },
+      "reference": {
+        "path": "audio-examples/qwen3-tts-benchmark-20261102/python-short.wav",
+        "sha256": "40a11f1c71e5e961fdb62af8a1a10f98050d3141df7b64e8f964fbe983f543be",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "provenance": "Previously generated SYNTHETIC Qwen Aiden Russian reference; not a human recording."
+      },
+      "synthesisSeconds": 34.054199999999994,
+      "realTimeFactor": 6.401165413533834,
+      "nativeMetrics": {
+        "omnivoice.generator.forward_ms": 32441.9485,
+        "omnivoice.generator.upload_ms": 181.17100000000002,
+        "omnivoice.generator.compute_ms": 32198.2948,
+        "omnivoice.generator.readback_ms": 62.48270000000001,
+        "omnivoice.generator.scoring_ms": 115.95029999999998,
+        "omnivoice.generator.update_ms": 173.55560000000003,
+        "omnivoice.generator.decode_steps": 8.0,
+        "omnivoice.reference.encode_ms": 2.2759,
+        "omnivoice.encoder.graph.rebuilt": 1.0,
+        "omnivoice.session.prompt_ms": 0.9586,
+        "omnivoice.session.generate_ms": 32572.6659,
+        "omnivoice.generator.graph.rebuilt": 1.0,
+        "omnivoice.generator.graph.rebuild_ms": 12.5487,
+        "omnivoice.session.decode_ms": 1452.5056,
+        "omnivoice.decoder.graph.rebuilt": 1.0,
+        "omnivoice.decoder.graph.rebuild_ms": 2.0258,
+        "omnivoice.session.postprocess_ms": 24.6459,
+        "session.wall_ms": 34053.2678
+      },
+      "firstDecodedAudioSeconds": null,
+      "status": "ok",
+      "iterativeCalls": [
+        {
+          "texts": [
+            "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти."
+          ],
+          "scheduledSteps": 8,
+          "observedDecodeSteps": 8
+        }
+      ],
+      "finishReason": "all_scheduled_diffusion_steps_completed",
+      "timingNote": "Resident request wall includes encoding/prompt/generation/decode/postprocessing, excludes model load and CLI WAV save. Internal first-audio latency not measured. No EOS: estimated audio duration.",
+      "wav": {
+        "path": "audio-examples/omnivoice-cpu/native-f16-fa-listening-n8-hardware.wav",
+        "sha256": "4f454bc1c1d2e03a8a407db779d66ee2fb19a9bbbbff3f8f666deffb0757afa7",
+        "sampleRate": 24000,
+        "samples": 127680,
+        "durationSeconds": 5.32,
+        "rms": 0.14792747419500693,
+        "peak": 0.723663330078125
+      }
+    },
+    {
+      "id": "native-f16-fa-listening-n32-thermopaste",
+      "group": "listening",
+      "engine": "audio.cpp-vulkan",
+      "case": {
+        "id": "thermopaste",
+        "text": "О, это я знаю — термопаста! Её как раз мажут тонким слоем между процессором и кулером.",
+        "source": "docs/research/2026-11-02-deepseek-comparison.json",
+        "scenario": "new-mixed-intent",
+        "index": 1,
+        "originalText": "О, это я знаю — термопаста! Её как раз мажут тонким слоем между процессором и кулером.",
+        "responseId": "rai-1793577508-DbQHv5B0HG3Rsfe4ZLiD"
+      },
+      "text": "О, это я знаю — термопаста! Её как раз мажут тонким слоем между процессором и кулером.",
+      "effectiveText": "О, это я знаю — термопаста! Её как раз мажут тонким слоем между процессором и кулером.",
+      "parameters": {
+        "backend": "vulkan",
+        "device": 0,
+        "threads": 4,
+        "steps": 32,
+        "seed": 42,
+        "language": "ru",
+        "generatorWeightType": "f16",
+        "codecWeightType": "native",
+        "perfMode": "flash_attention",
+        "normalizeText": false,
+        "voiceMode": "synthetic-qwen-russian-reference"
+      },
+      "coldModel": true,
+      "modelLockSha256": "8e329f0794a6b9999d9149d352fdd0d8655dc434b1c7eea37d111ec89f31106f",
+      "nativeLockSha256": "dde0a2db193020fa9751798fec739504fba50435413538a5790eaaa6c766eef2",
+      "scriptSha256": "03ea51c887ab1b0855fa5e9d9d433335c581b6c2e0d64cf17a7cacfeb84b368d",
+      "command": [
+        "D:\\Projects\\aliasai\\.runtime\\audio-cpp-v0.9.3-vulkan\\audiocpp_cli.exe",
+        "--task",
+        "tts",
+        "--family",
+        "omnivoice",
+        "--model",
+        "D:\\Projects\\aliasai\\.models\\omnivoice",
+        "--backend",
+        "vulkan",
+        "--device",
+        "0",
+        "--threads",
+        "4",
+        "--request-sequence",
+        "D:\\Projects\\aliasai\\audio-examples\\omnivoice-cpu\\native-f16-fa-listening-n32-1793711682850881600.requests.json",
+        "--out-dir",
+        "D:\\Projects\\aliasai\\audio-examples\\omnivoice-cpu",
+        "--batch-manifest-out",
+        "D:\\Projects\\aliasai\\audio-examples\\omnivoice-cpu\\native-f16-fa-listening-n32-1793711682850881600.batch.json",
+        "--metrics",
+        "--log",
+        "--session-option",
+        "omnivoice.generator_weight_type=f16",
+        "--session-option",
+        "omnivoice.perf_mode=flash_attention"
+      ],
+      "batch": {
+        "requestFile": "audio-examples/omnivoice-cpu/native-f16-fa-listening-n32-1793711682850881600.requests.json",
+        "requestSha256": "9dd46dfc71df6cbb1f12d99b0a9769c1044efad1ebdfe0ee2f5897edb39ffe7f",
+        "log": "audio-examples/omnivoice-cpu/native-f16-fa-listening-n32-1793711682850881600.log",
+        "logSha256": "d34f3dd96936ac5f4b73c25efab67d05f4fb186a03e92c9e7d32780f055e6933",
+        "manifest": "audio-examples/omnivoice-cpu/native-f16-fa-listening-n32-1793711682850881600.batch.json",
+        "wallSecondsIncludingLoad": 336.63190159993246
+      },
+      "reference": {
+        "path": "audio-examples/qwen3-tts-benchmark-20261102/python-short.wav",
+        "sha256": "40a11f1c71e5e961fdb62af8a1a10f98050d3141df7b64e8f964fbe983f543be",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "provenance": "Previously generated SYNTHETIC Qwen Aiden Russian reference; not a human recording."
+      },
+      "synthesisSeconds": 163.467,
+      "realTimeFactor": 27.1089552238806,
+      "nativeMetrics": {
+        "omnivoice.audio_tokenizer.weights.ctx_reserved_mb": 128.0,
+        "omnivoice.audio_tokenizer.weights.ctx_used_mb": 0.18670654296875,
+        "omnivoice.audio_tokenizer.weights.buffer_mb": 702.2728881835938,
+        "omnivoice.generator.weights.ctx_reserved_mb": 256.0,
+        "omnivoice.generator.weights.ctx_used_mb": 0.1094970703125,
+        "omnivoice.generator.weights.buffer_mb": 1168.5234375,
+        "omnivoice.generator.forward_ms": 161061.6151,
+        "omnivoice.generator.upload_ms": 933.0477,
+        "omnivoice.generator.compute_ms": 159970.415,
+        "omnivoice.generator.readback_ms": 158.1524,
+        "omnivoice.generator.scoring_ms": 530.2057000000001,
+        "omnivoice.generator.update_ms": 924.0321999999998,
+        "omnivoice.generator.decode_steps": 32.0,
+        "omnivoice.reference.encode_ms": 2.2014,
+        "omnivoice.encoder.graph.rebuilt": 1.0,
+        "omnivoice.session.prompt_ms": 4.6125,
+        "omnivoice.session.generate_ms": 161621.7119,
+        "omnivoice.generator.graph.rebuilt": 1.0,
+        "omnivoice.generator.graph.rebuild_ms": 24.9436,
+        "omnivoice.session.decode_ms": 1806.6241,
+        "omnivoice.decoder.graph.rebuilt": 1.0,
+        "omnivoice.decoder.graph.rebuild_ms": 3.6689,
+        "omnivoice.session.postprocess_ms": 30.3314,
+        "session.wall_ms": 163465.8249
+      },
+      "firstDecodedAudioSeconds": null,
+      "status": "ok",
+      "iterativeCalls": [
+        {
+          "texts": [
+            "О, это я знаю — термопаста! Её как раз мажут тонким слоем между процессором и кулером."
+          ],
+          "scheduledSteps": 32,
+          "observedDecodeSteps": 32
+        }
+      ],
+      "finishReason": "all_scheduled_diffusion_steps_completed",
+      "timingNote": "Resident request wall includes encoding/prompt/generation/decode/postprocessing, excludes model load and CLI WAV save. Internal first-audio latency not measured. No EOS: estimated audio duration.",
+      "wav": {
+        "path": "audio-examples/omnivoice-cpu/native-f16-fa-listening-n32-thermopaste.wav",
+        "sha256": "22d255069bdbae3751efc486be7ca706f42934727c9f95befedd0e86e67299dc",
+        "sampleRate": 24000,
+        "samples": 144720,
+        "durationSeconds": 6.03,
+        "rms": 0.17203359033016163,
+        "peak": 0.826385498046875
+      }
+    },
+    {
+      "id": "native-f16-fa-listening-n32-hardware",
+      "group": "listening",
+      "engine": "audio.cpp-vulkan",
+      "case": {
+        "id": "hardware",
+        "text": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+        "source": "Prepared alphanumeric names probe, not a DeepSeek response"
+      },
+      "text": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+      "effectiveText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+      "parameters": {
+        "backend": "vulkan",
+        "device": 0,
+        "threads": 4,
+        "steps": 32,
+        "seed": 42,
+        "language": "ru",
+        "generatorWeightType": "f16",
+        "codecWeightType": "native",
+        "perfMode": "flash_attention",
+        "normalizeText": false,
+        "voiceMode": "synthetic-qwen-russian-reference"
+      },
+      "coldModel": false,
+      "modelLockSha256": "8e329f0794a6b9999d9149d352fdd0d8655dc434b1c7eea37d111ec89f31106f",
+      "nativeLockSha256": "dde0a2db193020fa9751798fec739504fba50435413538a5790eaaa6c766eef2",
+      "scriptSha256": "03ea51c887ab1b0855fa5e9d9d433335c581b6c2e0d64cf17a7cacfeb84b368d",
+      "command": [
+        "D:\\Projects\\aliasai\\.runtime\\audio-cpp-v0.9.3-vulkan\\audiocpp_cli.exe",
+        "--task",
+        "tts",
+        "--family",
+        "omnivoice",
+        "--model",
+        "D:\\Projects\\aliasai\\.models\\omnivoice",
+        "--backend",
+        "vulkan",
+        "--device",
+        "0",
+        "--threads",
+        "4",
+        "--request-sequence",
+        "D:\\Projects\\aliasai\\audio-examples\\omnivoice-cpu\\native-f16-fa-listening-n32-1793711682850881600.requests.json",
+        "--out-dir",
+        "D:\\Projects\\aliasai\\audio-examples\\omnivoice-cpu",
+        "--batch-manifest-out",
+        "D:\\Projects\\aliasai\\audio-examples\\omnivoice-cpu\\native-f16-fa-listening-n32-1793711682850881600.batch.json",
+        "--metrics",
+        "--log",
+        "--session-option",
+        "omnivoice.generator_weight_type=f16",
+        "--session-option",
+        "omnivoice.perf_mode=flash_attention"
+      ],
+      "batch": {
+        "requestFile": "audio-examples/omnivoice-cpu/native-f16-fa-listening-n32-1793711682850881600.requests.json",
+        "requestSha256": "9dd46dfc71df6cbb1f12d99b0a9769c1044efad1ebdfe0ee2f5897edb39ffe7f",
+        "log": "audio-examples/omnivoice-cpu/native-f16-fa-listening-n32-1793711682850881600.log",
+        "logSha256": "d34f3dd96936ac5f4b73c25efab67d05f4fb186a03e92c9e7d32780f055e6933",
+        "manifest": "audio-examples/omnivoice-cpu/native-f16-fa-listening-n32-1793711682850881600.batch.json",
+        "wallSecondsIncludingLoad": 336.63190159993246
+      },
+      "reference": {
+        "path": "audio-examples/qwen3-tts-benchmark-20261102/python-short.wav",
+        "sha256": "40a11f1c71e5e961fdb62af8a1a10f98050d3141df7b64e8f964fbe983f543be",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "provenance": "Previously generated SYNTHETIC Qwen Aiden Russian reference; not a human recording."
+      },
+      "synthesisSeconds": 147.773,
+      "realTimeFactor": 27.569589552238803,
+      "nativeMetrics": {
+        "omnivoice.generator.forward_ms": 145299.51140000002,
+        "omnivoice.generator.upload_ms": 914.7917999999999,
+        "omnivoice.generator.compute_ms": 144191.89760000003,
+        "omnivoice.generator.readback_ms": 192.82200000000003,
+        "omnivoice.generator.scoring_ms": 654.9008,
+        "omnivoice.generator.update_ms": 883.5749,
+        "omnivoice.generator.decode_steps": 32.0,
+        "omnivoice.reference.encode_ms": 2.6876,
+        "omnivoice.encoder.graph.rebuilt": 1.0,
+        "omnivoice.session.prompt_ms": 1.2543,
+        "omnivoice.session.generate_ms": 146005.3982,
+        "omnivoice.generator.graph.rebuilt": 1.0,
+        "omnivoice.generator.graph.rebuild_ms": 47.7498,
+        "omnivoice.session.decode_ms": 1731.8661,
+        "omnivoice.decoder.graph.rebuilt": 1.0,
+        "omnivoice.decoder.graph.rebuild_ms": 2.0829,
+        "omnivoice.session.postprocess_ms": 28.7967,
+        "session.wall_ms": 147770.3962
+      },
+      "firstDecodedAudioSeconds": null,
+      "status": "ok",
+      "iterativeCalls": [
+        {
+          "texts": [
+            "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти."
+          ],
+          "scheduledSteps": 32,
+          "observedDecodeSteps": 32
+        }
+      ],
+      "finishReason": "all_scheduled_diffusion_steps_completed",
+      "timingNote": "Resident request wall includes encoding/prompt/generation/decode/postprocessing, excludes model load and CLI WAV save. Internal first-audio latency not measured. No EOS: estimated audio duration.",
+      "wav": {
+        "path": "audio-examples/omnivoice-cpu/native-f16-fa-listening-n32-hardware.wav",
+        "sha256": "d7ed2ace47d33eac32d43a2ec723b0ded3f7f25e9ce30433a3a649b91a506f4b",
+        "sampleRate": 24000,
+        "samples": 128640,
+        "durationSeconds": 5.36,
+        "rms": 0.15809907386354477,
+        "peak": 0.781158447265625
+      }
+    },
+    {
+      "id": "native-f16-fa-normalized-n8-numbers",
+      "group": "normalized",
+      "engine": "audio.cpp-vulkan",
+      "case": {
+        "id": "numbers",
+        "text": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+        "source": "Prepared numbers probe, not a DeepSeek response"
+      },
+      "text": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+      "effectiveText": "В две тысячи двадцать шесть году мы записали двенадцать реплик. Точность выросла на двадцать пять процентов, а среднее время ответа составило три,четырнадцать секунды.",
+      "parameters": {
+        "backend": "vulkan",
+        "device": 0,
+        "threads": 4,
+        "steps": 8,
+        "seed": 42,
+        "language": "ru",
+        "generatorWeightType": "f16",
+        "codecWeightType": "native",
+        "perfMode": "flash_attention",
+        "normalizeText": true,
+        "voiceMode": "synthetic-qwen-russian-reference"
+      },
+      "coldModel": true,
+      "modelLockSha256": "8e329f0794a6b9999d9149d352fdd0d8655dc434b1c7eea37d111ec89f31106f",
+      "nativeLockSha256": "dde0a2db193020fa9751798fec739504fba50435413538a5790eaaa6c766eef2",
+      "scriptSha256": "03ea51c887ab1b0855fa5e9d9d433335c581b6c2e0d64cf17a7cacfeb84b368d",
+      "command": [
+        "D:\\Projects\\aliasai\\.runtime\\audio-cpp-v0.9.3-vulkan\\audiocpp_cli.exe",
+        "--task",
+        "tts",
+        "--family",
+        "omnivoice",
+        "--model",
+        "D:\\Projects\\aliasai\\.models\\omnivoice",
+        "--backend",
+        "vulkan",
+        "--device",
+        "0",
+        "--threads",
+        "4",
+        "--request-sequence",
+        "D:\\Projects\\aliasai\\audio-examples\\omnivoice-cpu\\native-f16-fa-normalized-n8-1793712056216930400.requests.json",
+        "--out-dir",
+        "D:\\Projects\\aliasai\\audio-examples\\omnivoice-cpu",
+        "--batch-manifest-out",
+        "D:\\Projects\\aliasai\\audio-examples\\omnivoice-cpu\\native-f16-fa-normalized-n8-1793712056216930400.batch.json",
+        "--metrics",
+        "--log",
+        "--session-option",
+        "omnivoice.generator_weight_type=f16",
+        "--session-option",
+        "omnivoice.perf_mode=flash_attention"
+      ],
+      "batch": {
+        "requestFile": "audio-examples/omnivoice-cpu/native-f16-fa-normalized-n8-1793712056216930400.requests.json",
+        "requestSha256": "756a0e30e6adf3b5d1b0f0ab26633fe1d73f35a4bb776dd77f3cc048ff850f26",
+        "log": "audio-examples/omnivoice-cpu/native-f16-fa-normalized-n8-1793712056216930400.log",
+        "logSha256": "cfa77b200233ae5a3a5f7008ed5f79d7b70d5310c47c2c822c5bbfc34c2f58a5",
+        "manifest": "audio-examples/omnivoice-cpu/native-f16-fa-normalized-n8-1793712056216930400.batch.json",
+        "wallSecondsIncludingLoad": 117.81233820004854
+      },
+      "reference": {
+        "path": "audio-examples/qwen3-tts-benchmark-20261102/python-short.wav",
+        "sha256": "40a11f1c71e5e961fdb62af8a1a10f98050d3141df7b64e8f964fbe983f543be",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "provenance": "Previously generated SYNTHETIC Qwen Aiden Russian reference; not a human recording."
+      },
+      "synthesisSeconds": 46.812599999999996,
+      "realTimeFactor": 3.8945590682196336,
+      "nativeMetrics": {
+        "omnivoice.audio_tokenizer.weights.ctx_reserved_mb": 128.0,
+        "omnivoice.audio_tokenizer.weights.ctx_used_mb": 0.18670654296875,
+        "omnivoice.audio_tokenizer.weights.buffer_mb": 702.2728881835938,
+        "omnivoice.generator.weights.ctx_reserved_mb": 256.0,
+        "omnivoice.generator.weights.ctx_used_mb": 0.1094970703125,
+        "omnivoice.generator.weights.buffer_mb": 1168.5234375,
+        "omnivoice.generator.forward_ms": 41796.398700000005,
+        "omnivoice.generator.upload_ms": 116.55049999999999,
+        "omnivoice.generator.compute_ms": 41614.53920000001,
+        "omnivoice.generator.readback_ms": 65.309,
+        "omnivoice.generator.scoring_ms": 197.68009999999998,
+        "omnivoice.generator.update_ms": 99.11919999999999,
+        "omnivoice.generator.decode_steps": 8.0,
+        "omnivoice.reference.encode_ms": 2.6657,
+        "omnivoice.encoder.graph.rebuilt": 1.0,
+        "omnivoice.session.prompt_ms": 5.7547,
+        "omnivoice.session.generate_ms": 42031.2058,
+        "omnivoice.generator.graph.rebuilt": 1.0,
+        "omnivoice.generator.graph.rebuild_ms": 30.4998,
+        "omnivoice.session.decode_ms": 4702.4675,
+        "omnivoice.decoder.graph.rebuilt": 1.0,
+        "omnivoice.decoder.graph.rebuild_ms": 6.6821,
+        "omnivoice.session.postprocess_ms": 68.0013,
+        "session.wall_ms": 46810.4184
+      },
+      "firstDecodedAudioSeconds": null,
+      "status": "ok",
+      "iterativeCalls": [
+        {
+          "texts": [
+            "В две тысячи двадцать шесть году мы записали двенадцать реплик. Точность выросла на двадцать пять процентов, а среднее время ответа составило три,четырнадцать секунды."
+          ],
+          "scheduledSteps": 8,
+          "observedDecodeSteps": 8
+        }
+      ],
+      "finishReason": "all_scheduled_diffusion_steps_completed",
+      "timingNote": "Resident request wall includes encoding/prompt/generation/decode/postprocessing, excludes model load and CLI WAV save. Internal first-audio latency not measured. No EOS: estimated audio duration.",
+      "wav": {
+        "path": "audio-examples/omnivoice-cpu/native-f16-fa-normalized-n8-numbers.wav",
+        "sha256": "45d7e2bbcd50010d751a5709ff4e2989a42723e8936ef1c6b1522225b9c0e204",
+        "sampleRate": 24000,
+        "samples": 288480,
+        "durationSeconds": 12.02,
+        "rms": 0.13771864924241192,
+        "peak": 0.989532470703125
+      }
+    },
+    {
+      "id": "native-f16-fa-normalized-n8-hardware",
+      "group": "normalized",
+      "engine": "audio.cpp-vulkan",
+      "case": {
+        "id": "hardware",
+        "text": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+        "source": "Prepared alphanumeric names probe, not a DeepSeek response"
+      },
+      "text": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+      "effectiveText": "Это RTX три тысячи семьдесят, а не RTX четыре тысячи семьдесят. На ней восемь ГБ памяти.",
+      "parameters": {
+        "backend": "vulkan",
+        "device": 0,
+        "threads": 4,
+        "steps": 8,
+        "seed": 42,
+        "language": "ru",
+        "generatorWeightType": "f16",
+        "codecWeightType": "native",
+        "perfMode": "flash_attention",
+        "normalizeText": true,
+        "voiceMode": "synthetic-qwen-russian-reference"
+      },
+      "coldModel": false,
+      "modelLockSha256": "8e329f0794a6b9999d9149d352fdd0d8655dc434b1c7eea37d111ec89f31106f",
+      "nativeLockSha256": "dde0a2db193020fa9751798fec739504fba50435413538a5790eaaa6c766eef2",
+      "scriptSha256": "03ea51c887ab1b0855fa5e9d9d433335c581b6c2e0d64cf17a7cacfeb84b368d",
+      "command": [
+        "D:\\Projects\\aliasai\\.runtime\\audio-cpp-v0.9.3-vulkan\\audiocpp_cli.exe",
+        "--task",
+        "tts",
+        "--family",
+        "omnivoice",
+        "--model",
+        "D:\\Projects\\aliasai\\.models\\omnivoice",
+        "--backend",
+        "vulkan",
+        "--device",
+        "0",
+        "--threads",
+        "4",
+        "--request-sequence",
+        "D:\\Projects\\aliasai\\audio-examples\\omnivoice-cpu\\native-f16-fa-normalized-n8-1793712056216930400.requests.json",
+        "--out-dir",
+        "D:\\Projects\\aliasai\\audio-examples\\omnivoice-cpu",
+        "--batch-manifest-out",
+        "D:\\Projects\\aliasai\\audio-examples\\omnivoice-cpu\\native-f16-fa-normalized-n8-1793712056216930400.batch.json",
+        "--metrics",
+        "--log",
+        "--session-option",
+        "omnivoice.generator_weight_type=f16",
+        "--session-option",
+        "omnivoice.perf_mode=flash_attention"
+      ],
+      "batch": {
+        "requestFile": "audio-examples/omnivoice-cpu/native-f16-fa-normalized-n8-1793712056216930400.requests.json",
+        "requestSha256": "756a0e30e6adf3b5d1b0f0ab26633fe1d73f35a4bb776dd77f3cc048ff850f26",
+        "log": "audio-examples/omnivoice-cpu/native-f16-fa-normalized-n8-1793712056216930400.log",
+        "logSha256": "cfa77b200233ae5a3a5f7008ed5f79d7b70d5310c47c2c822c5bbfc34c2f58a5",
+        "manifest": "audio-examples/omnivoice-cpu/native-f16-fa-normalized-n8-1793712056216930400.batch.json",
+        "wallSecondsIncludingLoad": 117.81233820004854
+      },
+      "reference": {
+        "path": "audio-examples/qwen3-tts-benchmark-20261102/python-short.wav",
+        "sha256": "40a11f1c71e5e961fdb62af8a1a10f98050d3141df7b64e8f964fbe983f543be",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "provenance": "Previously generated SYNTHETIC Qwen Aiden Russian reference; not a human recording."
+      },
+      "synthesisSeconds": 43.8245,
+      "realTimeFactor": 6.640075757575758,
+      "nativeMetrics": {
+        "omnivoice.generator.forward_ms": 41945.5112,
+        "omnivoice.generator.upload_ms": 256.2168,
+        "omnivoice.generator.compute_ms": 41607.3205,
+        "omnivoice.generator.readback_ms": 81.9739,
+        "omnivoice.generator.scoring_ms": 136.76319999999998,
+        "omnivoice.generator.update_ms": 195.72729999999999,
+        "omnivoice.generator.decode_steps": 8.0,
+        "omnivoice.reference.encode_ms": 3.2203,
+        "omnivoice.encoder.graph.rebuilt": 1.0,
+        "omnivoice.session.prompt_ms": 2.1347,
+        "omnivoice.session.generate_ms": 42111.7458,
+        "omnivoice.generator.graph.rebuilt": 1.0,
+        "omnivoice.generator.graph.rebuild_ms": 26.7745,
+        "omnivoice.session.decode_ms": 1673.138,
+        "omnivoice.decoder.graph.rebuilt": 1.0,
+        "omnivoice.decoder.graph.rebuild_ms": 1.956,
+        "omnivoice.session.postprocess_ms": 33.1682,
+        "session.wall_ms": 43823.6644
+      },
+      "firstDecodedAudioSeconds": null,
+      "status": "ok",
+      "iterativeCalls": [
+        {
+          "texts": [
+            "Это RTX три тысячи семьдесят, а не RTX четыре тысячи семьдесят. На ней восемь ГБ памяти."
+          ],
+          "scheduledSteps": 8,
+          "observedDecodeSteps": 8
+        }
+      ],
+      "finishReason": "all_scheduled_diffusion_steps_completed",
+      "timingNote": "Resident request wall includes encoding/prompt/generation/decode/postprocessing, excludes model load and CLI WAV save. Internal first-audio latency not measured. No EOS: estimated audio duration.",
+      "wav": {
+        "path": "audio-examples/omnivoice-cpu/native-f16-fa-normalized-n8-hardware.wav",
+        "sha256": "8ab874fb8b80d995b09fde133b80463ba5c700794d676a3d1c0c2e171fcc4381",
+        "sampleRate": 24000,
+        "samples": 158400,
+        "durationSeconds": 6.6,
+        "rms": 0.1368222376779638,
+        "peak": 0.805511474609375
+      }
+    },
+    {
+      "id": "native-f16-fa-auto-n8-thermopaste",
+      "group": "auto",
+      "engine": "audio.cpp-vulkan",
+      "case": {
+        "id": "thermopaste",
+        "text": "О, это я знаю — термопаста! Её как раз мажут тонким слоем между процессором и кулером.",
+        "source": "docs/research/2026-11-02-deepseek-comparison.json",
+        "scenario": "new-mixed-intent",
+        "index": 1,
+        "originalText": "О, это я знаю — термопаста! Её как раз мажут тонким слоем между процессором и кулером.",
+        "responseId": "rai-1793577508-DbQHv5B0HG3Rsfe4ZLiD"
+      },
+      "text": "О, это я знаю — термопаста! Её как раз мажут тонким слоем между процессором и кулером.",
+      "effectiveText": "О, это я знаю — термопаста! Её как раз мажут тонким слоем между процессором и кулером.",
+      "parameters": {
+        "backend": "vulkan",
+        "device": 0,
+        "threads": 4,
+        "steps": 8,
+        "seed": 42,
+        "language": "ru",
+        "generatorWeightType": "f16",
+        "codecWeightType": "native",
+        "perfMode": "flash_attention",
+        "normalizeText": false,
+        "voiceMode": "auto"
+      },
+      "coldModel": true,
+      "modelLockSha256": "8e329f0794a6b9999d9149d352fdd0d8655dc434b1c7eea37d111ec89f31106f",
+      "nativeLockSha256": "dde0a2db193020fa9751798fec739504fba50435413538a5790eaaa6c766eef2",
+      "scriptSha256": "03ea51c887ab1b0855fa5e9d9d433335c581b6c2e0d64cf17a7cacfeb84b368d",
+      "command": [
+        "D:\\Projects\\aliasai\\.runtime\\audio-cpp-v0.9.3-vulkan\\audiocpp_cli.exe",
+        "--task",
+        "tts",
+        "--family",
+        "omnivoice",
+        "--model",
+        "D:\\Projects\\aliasai\\.models\\omnivoice",
+        "--backend",
+        "vulkan",
+        "--device",
+        "0",
+        "--threads",
+        "4",
+        "--request-sequence",
+        "D:\\Projects\\aliasai\\audio-examples\\omnivoice-cpu\\native-f16-fa-auto-n8-1793712183737976300.requests.json",
+        "--out-dir",
+        "D:\\Projects\\aliasai\\audio-examples\\omnivoice-cpu",
+        "--batch-manifest-out",
+        "D:\\Projects\\aliasai\\audio-examples\\omnivoice-cpu\\native-f16-fa-auto-n8-1793712183737976300.batch.json",
+        "--metrics",
+        "--log",
+        "--session-option",
+        "omnivoice.generator_weight_type=f16",
+        "--session-option",
+        "omnivoice.perf_mode=flash_attention"
+      ],
+      "batch": {
+        "requestFile": "audio-examples/omnivoice-cpu/native-f16-fa-auto-n8-1793712183737976300.requests.json",
+        "requestSha256": "23507e01d845b7fcea879eb078034289603683add8248aa84e92ee32de69e87b",
+        "log": "audio-examples/omnivoice-cpu/native-f16-fa-auto-n8-1793712183737976300.log",
+        "logSha256": "16b937f18d0073db5c890d8b88450f037eb92de046863896ff7fc001c054e9b7",
+        "manifest": "audio-examples/omnivoice-cpu/native-f16-fa-auto-n8-1793712183737976300.batch.json",
+        "wallSecondsIncludingLoad": 38.10643680009525
+      },
+      "reference": null,
+      "synthesisSeconds": 14.8335,
+      "realTimeFactor": 2.809375,
+      "nativeMetrics": {
+        "omnivoice.audio_tokenizer.weights.ctx_reserved_mb": 128.0,
+        "omnivoice.audio_tokenizer.weights.ctx_used_mb": 0.18670654296875,
+        "omnivoice.audio_tokenizer.weights.buffer_mb": 702.2728881835938,
+        "omnivoice.generator.weights.ctx_reserved_mb": 256.0,
+        "omnivoice.generator.weights.ctx_used_mb": 0.1094970703125,
+        "omnivoice.generator.weights.buffer_mb": 1168.5234375,
+        "omnivoice.generator.forward_ms": 13733.515700000002,
+        "omnivoice.generator.upload_ms": 162.3237,
+        "omnivoice.generator.compute_ms": 13512.460200000001,
+        "omnivoice.generator.readback_ms": 58.7318,
+        "omnivoice.generator.scoring_ms": 135.9119,
+        "omnivoice.generator.update_ms": 148.62969999999999,
+        "omnivoice.generator.decode_steps": 8.0,
+        "omnivoice.session.prompt_ms": 3.9323,
+        "omnivoice.session.generate_ms": 13881.2325,
+        "omnivoice.generator.graph.rebuilt": 1.0,
+        "omnivoice.generator.graph.rebuild_ms": 8.4019,
+        "omnivoice.session.decode_ms": 920.5526,
+        "omnivoice.decoder.graph.rebuilt": 1.0,
+        "omnivoice.decoder.graph.rebuild_ms": 3.6569,
+        "omnivoice.session.postprocess_ms": 26.8814,
+        "session.wall_ms": 14832.7233
+      },
+      "firstDecodedAudioSeconds": null,
+      "status": "ok",
+      "iterativeCalls": [
+        {
+          "texts": [
+            "О, это я знаю — термопаста! Её как раз мажут тонким слоем между процессором и кулером."
+          ],
+          "scheduledSteps": 8,
+          "observedDecodeSteps": 8
+        }
+      ],
+      "finishReason": "all_scheduled_diffusion_steps_completed",
+      "timingNote": "Resident request wall includes encoding/prompt/generation/decode/postprocessing, excludes model load and CLI WAV save. Internal first-audio latency not measured. No EOS: estimated audio duration.",
+      "wav": {
+        "path": "audio-examples/omnivoice-cpu/native-f16-fa-auto-n8-thermopaste.wav",
+        "sha256": "a9ea8f039995fd68612f5cb79668044da99aa390ea5376f55910e235fb36534d",
+        "sampleRate": 24000,
+        "samples": 126720,
+        "durationSeconds": 5.28,
+        "rms": 0.08772575465033808,
+        "peak": 0.5
+      }
+    },
+    {
+      "id": "native-f16-fa-fast-n16-short",
+      "group": "fast",
+      "engine": "audio.cpp-vulkan",
+      "case": {
+        "id": "short",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "source": "Previously verified parity control"
+      },
+      "text": "Это компас? Он помогает определить стороны света.",
+      "effectiveText": "Это компас? Он помогает определить стороны света.",
+      "parameters": {
+        "backend": "vulkan",
+        "device": 0,
+        "threads": 4,
+        "steps": 16,
+        "seed": 42,
+        "language": "ru",
+        "generatorWeightType": "f16",
+        "codecWeightType": "native",
+        "perfMode": "flash_attention",
+        "normalizeText": false,
+        "voiceMode": "synthetic-qwen-russian-reference"
+      },
+      "coldModel": true,
+      "modelLockSha256": "8e329f0794a6b9999d9149d352fdd0d8655dc434b1c7eea37d111ec89f31106f",
+      "nativeLockSha256": "dde0a2db193020fa9751798fec739504fba50435413538a5790eaaa6c766eef2",
+      "scriptSha256": "03ea51c887ab1b0855fa5e9d9d433335c581b6c2e0d64cf17a7cacfeb84b368d",
+      "command": [
+        "D:\\Projects\\aliasai\\.runtime\\audio-cpp-v0.9.3-vulkan\\audiocpp_cli.exe",
+        "--task",
+        "tts",
+        "--family",
+        "omnivoice",
+        "--model",
+        "D:\\Projects\\aliasai\\.models\\omnivoice",
+        "--backend",
+        "vulkan",
+        "--device",
+        "0",
+        "--threads",
+        "4",
+        "--request-sequence",
+        "D:\\Projects\\aliasai\\audio-examples\\omnivoice-cpu\\native-f16-fa-fast-n16-1793712229109363800.requests.json",
+        "--out-dir",
+        "D:\\Projects\\aliasai\\audio-examples\\omnivoice-cpu",
+        "--batch-manifest-out",
+        "D:\\Projects\\aliasai\\audio-examples\\omnivoice-cpu\\native-f16-fa-fast-n16-1793712229109363800.batch.json",
+        "--metrics",
+        "--log",
+        "--session-option",
+        "omnivoice.generator_weight_type=f16",
+        "--session-option",
+        "omnivoice.perf_mode=flash_attention"
+      ],
+      "batch": {
+        "requestFile": "audio-examples/omnivoice-cpu/native-f16-fa-fast-n16-1793712229109363800.requests.json",
+        "requestSha256": "8de470c7f10658e50676c9578c1395d2065b957ac0bf962fdf620c83dfee6d44",
+        "log": "audio-examples/omnivoice-cpu/native-f16-fa-fast-n16-1793712229109363800.log",
+        "logSha256": "74dadc3a4e8b897420ab20a168cffca08aff4bafd9df12fc03ad5ba55bbf1e29",
+        "manifest": "audio-examples/omnivoice-cpu/native-f16-fa-fast-n16-1793712229109363800.batch.json",
+        "wallSecondsIncludingLoad": 125.36797480005771
+      },
+      "reference": {
+        "path": "audio-examples/qwen3-tts-benchmark-20261102/python-short.wav",
+        "sha256": "40a11f1c71e5e961fdb62af8a1a10f98050d3141df7b64e8f964fbe983f543be",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "provenance": "Previously generated SYNTHETIC Qwen Aiden Russian reference; not a human recording."
+      },
+      "synthesisSeconds": 34.0485,
+      "realTimeFactor": 9.59112676056338,
+      "nativeMetrics": {
+        "omnivoice.audio_tokenizer.weights.ctx_reserved_mb": 128.0,
+        "omnivoice.audio_tokenizer.weights.ctx_used_mb": 0.18670654296875,
+        "omnivoice.audio_tokenizer.weights.buffer_mb": 702.2728881835938,
+        "omnivoice.generator.weights.ctx_reserved_mb": 256.0,
+        "omnivoice.generator.weights.ctx_used_mb": 0.1094970703125,
+        "omnivoice.generator.weights.buffer_mb": 1168.5234375,
+        "omnivoice.generator.forward_ms": 33072.2126,
+        "omnivoice.generator.upload_ms": 397.6116,
+        "omnivoice.generator.compute_ms": 32548.595299999997,
+        "omnivoice.generator.readback_ms": 126.00569999999999,
+        "omnivoice.generator.scoring_ms": 190.18529999999998,
+        "omnivoice.generator.update_ms": 389.3179,
+        "omnivoice.generator.decode_steps": 16.0,
+        "omnivoice.reference.encode_ms": 2.8036,
+        "omnivoice.encoder.graph.rebuilt": 1.0,
+        "omnivoice.session.prompt_ms": 4.191,
+        "omnivoice.session.generate_ms": 33285.4372,
+        "omnivoice.generator.graph.rebuilt": 1.0,
+        "omnivoice.generator.graph.rebuild_ms": 20.3137,
+        "omnivoice.session.decode_ms": 721.7688,
+        "omnivoice.decoder.graph.rebuilt": 1.0,
+        "omnivoice.decoder.graph.rebuild_ms": 3.1364,
+        "omnivoice.session.postprocess_ms": 32.3731,
+        "session.wall_ms": 34047.2132
+      },
+      "firstDecodedAudioSeconds": null,
+      "status": "ok",
+      "iterativeCalls": [
+        {
+          "texts": [
+            "Это компас? Он помогает определить стороны света."
+          ],
+          "scheduledSteps": 16,
+          "observedDecodeSteps": 16
+        }
+      ],
+      "finishReason": "all_scheduled_diffusion_steps_completed",
+      "timingNote": "Resident request wall includes encoding/prompt/generation/decode/postprocessing, excludes model load and CLI WAV save. Internal first-audio latency not measured. No EOS: estimated audio duration.",
+      "wav": {
+        "path": "audio-examples/omnivoice-cpu/native-f16-fa-fast-n16-short.wav",
+        "sha256": "14e2ab871c219044a490aeec87618cd993b22a7532a268e6e875f45866b66951",
+        "sampleRate": 24000,
+        "samples": 85200,
+        "durationSeconds": 3.55,
+        "rms": 0.1640336071212413,
+        "peak": 0.7432861328125
+      }
+    },
+    {
+      "id": "native-f16-fa-fast-n16-iphone",
+      "group": "fast",
+      "engine": "audio.cpp-vulkan",
+      "case": {
+        "id": "iphone",
+        "text": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+        "source": "Prepared pronunciation probe, not a DeepSeek response"
+      },
+      "text": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+      "effectiveText": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+      "parameters": {
+        "backend": "vulkan",
+        "device": 0,
+        "threads": 4,
+        "steps": 16,
+        "seed": 42,
+        "language": "ru",
+        "generatorWeightType": "f16",
+        "codecWeightType": "native",
+        "perfMode": "flash_attention",
+        "normalizeText": false,
+        "voiceMode": "synthetic-qwen-russian-reference"
+      },
+      "coldModel": false,
+      "modelLockSha256": "8e329f0794a6b9999d9149d352fdd0d8655dc434b1c7eea37d111ec89f31106f",
+      "nativeLockSha256": "dde0a2db193020fa9751798fec739504fba50435413538a5790eaaa6c766eef2",
+      "scriptSha256": "03ea51c887ab1b0855fa5e9d9d433335c581b6c2e0d64cf17a7cacfeb84b368d",
+      "command": [
+        "D:\\Projects\\aliasai\\.runtime\\audio-cpp-v0.9.3-vulkan\\audiocpp_cli.exe",
+        "--task",
+        "tts",
+        "--family",
+        "omnivoice",
+        "--model",
+        "D:\\Projects\\aliasai\\.models\\omnivoice",
+        "--backend",
+        "vulkan",
+        "--device",
+        "0",
+        "--threads",
+        "4",
+        "--request-sequence",
+        "D:\\Projects\\aliasai\\audio-examples\\omnivoice-cpu\\native-f16-fa-fast-n16-1793712229109363800.requests.json",
+        "--out-dir",
+        "D:\\Projects\\aliasai\\audio-examples\\omnivoice-cpu",
+        "--batch-manifest-out",
+        "D:\\Projects\\aliasai\\audio-examples\\omnivoice-cpu\\native-f16-fa-fast-n16-1793712229109363800.batch.json",
+        "--metrics",
+        "--log",
+        "--session-option",
+        "omnivoice.generator_weight_type=f16",
+        "--session-option",
+        "omnivoice.perf_mode=flash_attention"
+      ],
+      "batch": {
+        "requestFile": "audio-examples/omnivoice-cpu/native-f16-fa-fast-n16-1793712229109363800.requests.json",
+        "requestSha256": "8de470c7f10658e50676c9578c1395d2065b957ac0bf962fdf620c83dfee6d44",
+        "log": "audio-examples/omnivoice-cpu/native-f16-fa-fast-n16-1793712229109363800.log",
+        "logSha256": "74dadc3a4e8b897420ab20a168cffca08aff4bafd9df12fc03ad5ba55bbf1e29",
+        "manifest": "audio-examples/omnivoice-cpu/native-f16-fa-fast-n16-1793712229109363800.batch.json",
+        "wallSecondsIncludingLoad": 125.36797480005771
+      },
+      "reference": {
+        "path": "audio-examples/qwen3-tts-benchmark-20261102/python-short.wav",
+        "sha256": "40a11f1c71e5e961fdb62af8a1a10f98050d3141df7b64e8f964fbe983f543be",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "provenance": "Previously generated SYNTHETIC Qwen Aiden Russian reference; not a human recording."
+      },
+      "synthesisSeconds": 67.9668,
+      "realTimeFactor": 14.937758241758244,
+      "nativeMetrics": {
+        "omnivoice.generator.forward_ms": 66059.39829999999,
+        "omnivoice.generator.upload_ms": 633.9802,
+        "omnivoice.generator.compute_ms": 65290.02329999999,
+        "omnivoice.generator.readback_ms": 135.3948,
+        "omnivoice.generator.scoring_ms": 626.6234000000001,
+        "omnivoice.generator.update_ms": 626.1386,
+        "omnivoice.generator.decode_steps": 16.0,
+        "omnivoice.reference.encode_ms": 2.8948,
+        "omnivoice.encoder.graph.rebuilt": 1.0,
+        "omnivoice.session.prompt_ms": 1.9989,
+        "omnivoice.session.generate_ms": 66713.4533,
+        "omnivoice.generator.graph.rebuilt": 1.0,
+        "omnivoice.generator.graph.rebuild_ms": 22.6642,
+        "omnivoice.session.decode_ms": 1233.858,
+        "omnivoice.decoder.graph.rebuilt": 1.0,
+        "omnivoice.decoder.graph.rebuild_ms": 5.2243,
+        "omnivoice.session.postprocess_ms": 13.8059,
+        "session.wall_ms": 67966.4061
+      },
+      "firstDecodedAudioSeconds": null,
+      "status": "ok",
+      "iterativeCalls": [
+        {
+          "texts": [
+            "На iPhone можно открыть GitHub и посмотреть проект на TypeScript."
+          ],
+          "scheduledSteps": 16,
+          "observedDecodeSteps": 16
+        }
+      ],
+      "finishReason": "all_scheduled_diffusion_steps_completed",
+      "timingNote": "Resident request wall includes encoding/prompt/generation/decode/postprocessing, excludes model load and CLI WAV save. Internal first-audio latency not measured. No EOS: estimated audio duration.",
+      "wav": {
+        "path": "audio-examples/omnivoice-cpu/native-f16-fa-fast-n16-iphone.wav",
+        "sha256": "27ace1ff23c748d6bb34129d94a6adb9bd4a72ef6440f1b4cca1f1e601f52a96",
+        "sampleRate": 24000,
+        "samples": 109200,
+        "durationSeconds": 4.55,
+        "rms": 0.16188808302475524,
+        "peak": 0.783203125
+      }
+    }
+  ],
+  "probes": [
+    {
+      "profile": "F32, attention default",
+      "wav": {
+        "samples": 85440,
+        "durationSeconds": 3.56,
+        "sampleRate": 24000,
+        "sha256": "111b1911986b9a577f9e0a248e28f5043c200fac59e9ed95633c66e0b413ff0c",
+        "path": "audio-examples/omnivoice-cpu/omnivoice-vulkan-probe.wav"
+      },
+      "cliMetrics": {
+        "metrics.wall_ms": 59087.9,
+        "metrics.memory.peak_rss_mb": 6848.0,
+        "metrics.memory.peak_footprint_mb": 5026.0,
+        "metrics.audio_duration_ms": 3560.0,
+        "metrics.rtf": 16.5977,
+        "metrics.x_realtime": 0.0602492,
+        "metrics.sample_rate": 24000.0,
+        "metrics.channels": 1.0
+      },
+      "synthesisSeconds": 51.5059513,
+      "logSha256": "1fd40c35611ddf6612c9dce0eed7ace46765e3246d7f1ded0377231e8c61d541",
+      "note": "Exploratory standalone process, not a resident batch request. F32 probe overlapped source checkout I/O."
+    },
+    {
+      "profile": "F16 + Flash Attention",
+      "wav": {
+        "samples": 84960,
+        "durationSeconds": 3.54,
+        "sampleRate": 24000,
+        "sha256": "18960c4a7efe8e21a1000fc34f90255b70efab7521b53b87c80c8538c3c47633",
+        "path": "audio-examples/omnivoice-cpu/omnivoice-vulkan-f16-fa-probe.wav"
+      },
+      "cliMetrics": {
+        "metrics.wall_ms": 29357.9,
+        "metrics.memory.peak_rss_mb": 5352.0,
+        "metrics.memory.peak_footprint_mb": 3636.0,
+        "metrics.audio_duration_ms": 3540.0,
+        "metrics.rtf": 8.2932,
+        "metrics.x_realtime": 0.120581,
+        "metrics.sample_rate": 24000.0,
+        "metrics.channels": 1.0
+      },
+      "synthesisSeconds": 28.7793197,
+      "logSha256": "525a49c602322ca75e8bcd43bab02ec1d2dae9a9d01bcd92996b9a220b9058cf",
+      "note": "Exploratory standalone process, not a resident batch request. F32 probe overlapped source checkout I/O."
+    }
+  ],
+  "asr": {
+    "model": "istupakov/gigaam-v3-onnx",
+    "revision": "322c3b29492673eb7d0b434bfa9dfb8653e34d02",
+    "modelLockSha256": "1141ecf0263929227bc180c08f1ab9b15c8fd6f5326469317695d7e176a58be1",
+    "options": {
+      "threads": 8,
+      "decoder": "ctc-greedy",
+      "vad": false,
+      "hotwords": null
+    },
+    "note": "Full WAV, PyAV mono16kHz preprocessing; no text hints, hotwords or app capture changes. ASR does not score timbre, naturalness, stress or English pronunciation.",
+    "results": [
+      {
+        "id": "bench-t4-n32-short",
+        "sha256": "20ae997e5a43e258b1af91c037d6d9217c43ff42f5219dbb6bbca9a988e3fc9d",
+        "sourceText": "Это компас? Он помогает определить стороны света.",
+        "effectiveTexts": [
+          [
+            "Это компас? Он помогает определить стороны света."
+          ]
+        ],
+        "recognizedText": "это компас он помогает определить стороны света",
+        "elapsedSeconds": 3.392008600058034
+      },
+      {
+        "id": "native-f16-fa-bench-n32-iphone",
+        "sha256": "20da7a92a67777aec113b8031f7b206b79f1b6a87c7b74e86aa02d2d430ec2ec",
+        "sourceText": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+        "effectiveTexts": [
+          [
+            "На iPhone можно открыть GitHub и посмотреть проект на TypeScript."
+          ]
+        ],
+        "recognizedText": "на айфон можно открыть гидхоп и посмотреть проект на тайпскрипт",
+        "elapsedSeconds": 3.4262976000318304
+      },
+      {
+        "id": "native-f16-fa-bench-n32-short",
+        "sha256": "18960c4a7efe8e21a1000fc34f90255b70efab7521b53b87c80c8538c3c47633",
+        "sourceText": "Это компас? Он помогает определить стороны света.",
+        "effectiveTexts": [
+          [
+            "Это компас? Он помогает определить стороны света."
+          ]
+        ],
+        "recognizedText": "это компас он помогает определить стороны света",
+        "elapsedSeconds": 1.5881473999470472
+      },
+      {
+        "id": "native-f16-fa-listening-n8-hardware",
+        "sha256": "4f454bc1c1d2e03a8a407db779d66ee2fb19a9bbbbff3f8f666deffb0757afa7",
+        "sourceText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+        "effectiveTexts": [
+          [
+            "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти."
+          ]
+        ],
+        "recognizedText": "это эртиикс тридцать семьситет а не эрти икс сорок семьдесят на ней восемь гигабайт памяти",
+        "elapsedSeconds": 2.5252782000461593
+      },
+      {
+        "id": "native-f16-fa-listening-n8-numbers",
+        "sha256": "3a580e87f1aae69cd21fa7db86f183a2ae9c0100dd1e34ba36f4a698c3e56a19",
+        "sourceText": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+        "effectiveTexts": [
+          [
+            "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды."
+          ]
+        ],
+        "recognizedText": "в две тысячи двадцать шестом году мы записали двенадцать реплик точность выросла на двадцать пять процентов а среднее время ответа составило три целых четырнадцат секунды",
+        "elapsedSeconds": 2.901972300023772
+      },
+      {
+        "id": "native-f16-fa-listening-n8-thermopaste",
+        "sha256": "b3e4912869f9fd830266396529f4aadb5d3940d043e3fe556f6e88ea31605ce4",
+        "sourceText": "О, это я знаю — термопаста! Её как раз мажут тонким слоем между процессором и кулером.",
+        "effectiveTexts": [
+          [
+            "О, это я знаю — термопаста! Её как раз мажут тонким слоем между процессором и кулером."
+          ]
+        ],
+        "recognizedText": "о это я знаю термопаста ее как раз мажут тонким слоем между процессором и кулером",
+        "elapsedSeconds": 1.6499422000488266
+      },
+      {
+        "id": "native-f16-fa-auto-n8-thermopaste",
+        "sha256": "a9ea8f039995fd68612f5cb79668044da99aa390ea5376f55910e235fb36534d",
+        "sourceText": "О, это я знаю — термопаста! Её как раз мажут тонким слоем между процессором и кулером.",
+        "effectiveTexts": [
+          [
+            "О, это я знаю — термопаста! Её как раз мажут тонким слоем между процессором и кулером."
+          ]
+        ],
+        "recognizedText": "о это я знаю термопаста ее как раз мажут тонким слоем между процессором и кулером",
+        "elapsedSeconds": 4.109881199896336
+      },
+      {
+        "id": "native-f16-fa-fast-n16-iphone",
+        "sha256": "27ace1ff23c748d6bb34129d94a6adb9bd4a72ef6440f1b4cca1f1e601f52a96",
+        "sourceText": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+        "effectiveTexts": [
+          [
+            "На iPhone можно открыть GitHub и посмотреть проект на TypeScript."
+          ]
+        ],
+        "recognizedText": "на айфон можно открыть гитхоп и посмотреть проект на тайпскрипт",
+        "elapsedSeconds": 2.1350304998923093
+      },
+      {
+        "id": "native-f16-fa-fast-n16-short",
+        "sha256": "14e2ab871c219044a490aeec87618cd993b22a7532a268e6e875f45866b66951",
+        "sourceText": "Это компас? Он помогает определить стороны света.",
+        "effectiveTexts": [
+          [
+            "Это компас? Он помогает определить стороны света."
+          ]
+        ],
+        "recognizedText": "это компас он помогает определить стороны света",
+        "elapsedSeconds": 1.104212800040841
+      },
+      {
+        "id": "native-f16-fa-listening-n32-hardware",
+        "sha256": "d7ed2ace47d33eac32d43a2ec723b0ded3f7f25e9ce30433a3a649b91a506f4b",
+        "sourceText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+        "effectiveTexts": [
+          [
+            "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти."
+          ]
+        ],
+        "recognizedText": "это эрти икс тридцать семьдесят а не эрти икс сорок семьдесят на ней восемь гигабайт памяти",
+        "elapsedSeconds": 1.7715672999620438
+      },
+      {
+        "id": "native-f16-fa-listening-n32-thermopaste",
+        "sha256": "22d255069bdbae3751efc486be7ca706f42934727c9f95befedd0e86e67299dc",
+        "sourceText": "О, это я знаю — термопаста! Её как раз мажут тонким слоем между процессором и кулером.",
+        "effectiveTexts": [
+          [
+            "О, это я знаю — термопаста! Её как раз мажут тонким слоем между процессором и кулером."
+          ]
+        ],
+        "recognizedText": "о это я знаю термопаста ее как раз мажут тонким слоем между процессором и кулером",
+        "elapsedSeconds": 1.5892900999169797
+      },
+      {
+        "id": "native-f16-fa-normalized-n8-hardware",
+        "sha256": "8ab874fb8b80d995b09fde133b80463ba5c700794d676a3d1c0c2e171fcc4381",
+        "sourceText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+        "effectiveTexts": [
+          [
+            "Это RTX три тысячи семьдесят, а не RTX четыре тысячи семьдесят. На ней восемь ГБ памяти."
+          ]
+        ],
+        "recognizedText": "это эрти икс три тысячи семьдесят а не эрти икс четыре тысячи семьдесят на ней восемь гб память",
+        "elapsedSeconds": 1.646885999944061
+      },
+      {
+        "id": "native-f16-fa-normalized-n8-numbers",
+        "sha256": "45d7e2bbcd50010d751a5709ff4e2989a42723e8936ef1c6b1522225b9c0e204",
+        "sourceText": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+        "effectiveTexts": [
+          [
+            "В две тысячи двадцать шесть году мы записали двенадцать реплик. Точность выросла на двадцать пять процентов, а среднее время ответа составило три,четырнадцать секунды."
+          ]
+        ],
+        "recognizedText": "в две тысячи двадцать шесть году мы записали двенадцать реплик точность выросла на двадцать пять процентов а среднее время ответа составило три четырнадцать секунд секунды",
+        "elapsedSeconds": 4.698793499963358
+      }
+    ]
+  },
+  "whisperDiagnostics": {
+    "model": "Systran/faster-whisper-small",
+    "revision": "536b0662742c02347bc0e980a01041f333bce120",
+    "modelLockSha256": "8589cf2fa17b8aedbd66f971fb3137c70e4c176aa46d3c644c38ba492032fac7",
+    "options": {
+      "language": "ru",
+      "beam_size": 5,
+      "best_of": 5,
+      "temperature": 0.0,
+      "condition_on_previous_text": false,
+      "vad_filter": false,
+      "initial_prompt": null,
+      "prefix": null,
+      "hotwords": null
+    },
+    "results": [
+      {
+        "id": "native-f16-fa-bench-n32-iphone",
+        "sha256": "20da7a92a67777aec113b8031f7b206b79f1b6a87c7b74e86aa02d2d430ec2ec",
+        "sourceText": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+        "effectiveText": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+        "recognizedText": "На iPhone можно открыть гид-хоп и посмотреть проект на TypeScript.",
+        "elapsedSeconds": 7.0964460000395775
+      },
+      {
+        "id": "native-f16-fa-fast-n16-iphone",
+        "sha256": "27ace1ff23c748d6bb34129d94a6adb9bd4a72ef6440f1b4cca1f1e601f52a96",
+        "sourceText": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+        "effectiveText": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+        "recognizedText": "На iPhone можно открыть гитхоп и посмотреть проект на TypeScript.",
+        "elapsedSeconds": 11.874131900025532
+      },
+      {
+        "id": "native-f16-fa-listening-n8-numbers",
+        "sha256": "3a580e87f1aae69cd21fa7db86f183a2ae9c0100dd1e34ba36f4a698c3e56a19",
+        "sourceText": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+        "effectiveText": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+        "recognizedText": "В 2026 году мы записали 12 реплиг. Точность выросла на 25%, а среднее время ответа составила 3,4 секунды.",
+        "elapsedSeconds": 12.543768199975602
+      },
+      {
+        "id": "native-f16-fa-listening-n8-hardware",
+        "sha256": "4f454bc1c1d2e03a8a407db779d66ee2fb19a9bbbbff3f8f666deffb0757afa7",
+        "sourceText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+        "effectiveText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+        "recognizedText": "Это RTX 37 ситит, а не RTX 4070, на ней 8 гигабай памяти.",
+        "elapsedSeconds": 9.219486400019377
+      },
+      {
+        "id": "native-f16-fa-normalized-n8-numbers",
+        "sha256": "45d7e2bbcd50010d751a5709ff4e2989a42723e8936ef1c6b1522225b9c0e204",
+        "sourceText": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+        "effectiveText": "В две тысячи двадцать шесть году мы записали двенадцать реплик. Точность выросла на двадцать пять процентов, а среднее время ответа составило три,четырнадцать секунды.",
+        "recognizedText": "В 2026 году мы записали 12 реплиг. Точность выросла на 25%, а среднее время ответа составила 3-14 секунды.",
+        "elapsedSeconds": 11.843672499991953
+      },
+      {
+        "id": "native-f16-fa-normalized-n8-hardware",
+        "sha256": "8ab874fb8b80d995b09fde133b80463ba5c700794d676a3d1c0c2e171fcc4381",
+        "sourceText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+        "effectiveText": "Это RTX три тысячи семьдесят, а не RTX четыре тысячи семьдесят. На ней восемь ГБ памяти.",
+        "recognizedText": "Это RTX 3070, а не RTX 4070, на ней 8 ГБ память.",
+        "elapsedSeconds": 12.99119560001418
+      },
+      {
+        "id": "native-f16-fa-listening-n32-hardware",
+        "sha256": "d7ed2ace47d33eac32d43a2ec723b0ded3f7f25e9ce30433a3a649b91a506f4b",
+        "sourceText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+        "effectiveText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+        "recognizedText": "Это RTX 3070, а не RTX 4070. На ней 8 гигабайт памяти.",
+        "elapsedSeconds": 13.668458999949507
+      }
+    ],
+    "note": "Independent full WAV, no source-text hints. ASR is not a human listening assessment."
+  },
+  "previousFilesVerified": 638,
+  "qwenReference": {
+    "path": "docs/research/2026-11-02-qwen-tts-performance.json",
+    "sha256": "75440ae456b1b9a3f9e1d9985b39bc05e33fc0fe80af5be09d4ca9c8f63f4981",
+    "results": [
+      {
+        "id": "run-vulkan-all-short",
+        "engine": "vulkan-all",
+        "case": "short",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "durationSeconds": 4.16,
+        "synthesisSeconds": 11.48,
+        "wallSeconds": 15.495435099990573,
+        "realTimeFactor": 2.7596153846153846,
+        "peakHostWorkingSetBytes": 4329558016,
+        "wav": {
+          "path": "audio-examples\\qwen3-tts-benchmark-20261102\\run-vulkan-all-short.wav",
+          "sha256": "0b351f34293b0c1afa756688bda833e2ca6266186cf0e4a4779ef7ea49b87eb6",
+          "durationSeconds": 4.16,
+          "frames": 52,
+          "rms": 0.13495311705889898,
+          "peak": 0.69085693359375
+        },
+        "rawResultSha256": "6884020103dbe91c7525ddef7127c12836a5809bb21d1f89f75adbdf8960877e",
+        "timing": {
+          "promptSeconds": 0.18,
+          "generationSeconds": 10.05,
+          "finalVocoderSeconds": 1.24,
+          "synthesisSeconds": 11.48,
+          "nonSynthesisSeconds": 4.015435099990572,
+          "realTimeFactor": 2.7596153846153846,
+          "wallRealTimeFactor": 3.724864206728503
+        },
+        "command": [
+          "D:\\Projects\\aliasai\\.runtime\\llama-qwen-tts-corrected-release-ggml\\bin\\llama-tts.exe",
+          "-m",
+          "D:\\Projects\\aliasai\\.models\\qwen3-tts-parity-embf32\\talker-Q8_0-embF32.gguf",
+          "--mmproj",
+          "D:\\Projects\\aliasai\\.models\\qwen3-tts-0.6b-customvoice-llamacpp\\mmproj-customvoice-F16.gguf",
+          "-p",
+          "Это компас? Он помогает определить стороны света.",
+          "--tts-lang",
+          "ru",
+          "--tts-voice",
+          "aiden",
+          "-c",
+          "2048",
+          "-b",
+          "512",
+          "-ub",
+          "512",
+          "-n",
+          "1024",
+          "-t",
+          "8",
+          "-tb",
+          "8",
+          "-ngl",
+          "99",
+          "--temp",
+          "0.9",
+          "--top-k",
+          "50",
+          "--top-p",
+          "1",
+          "--min-p",
+          "0",
+          "--repeat-penalty",
+          "1.05",
+          "--repeat-last-n",
+          "2048",
+          "--seed",
+          "42",
+          "-fit",
+          "off",
+          "--verbosity",
+          "5",
+          "--output",
+          "D:\\Projects\\aliasai\\audio-examples\\qwen3-tts-benchmark-20261102\\run-vulkan-all-short.wav",
+          "--device",
+          "Vulkan0"
+        ],
+        "gpuEvidence": [
+          "0.00.084.363 I load_backend: loaded RPC backend from D:\\Projects\\aliasai\\.runtime\\llama-qwen-tts-corrected-release-ggml\\bin\\ggml-rpc.dll",
+          "0.00.084.532 I load_backend: loaded Vulkan backend from D:\\Projects\\aliasai\\.runtime\\llama-qwen-tts-corrected-release-ggml\\bin\\ggml-vulkan.dll",
+          "0.00.097.520 I load_backend: loaded CPU backend from D:\\Projects\\aliasai\\.runtime\\llama-qwen-tts-corrected-release-ggml\\bin\\ggml-cpu-alderlake.dll",
+          "0.00.138.760 I llama_prepare_model_devices: using device Vulkan0 (Intel(R) Iris(R) Xe Graphics) (unknown id) - 15424 MiB free",
+          "0.00.821.838 D load_tensors: layer   0 assigned to device Vulkan0, is_swa = 0",
+          "0.00.821.856 D load_tensors: layer   1 assigned to device Vulkan0, is_swa = 0",
+          "0.00.821.857 D load_tensors: layer   2 assigned to device Vulkan0, is_swa = 0",
+          "0.00.821.857 D load_tensors: layer   3 assigned to device Vulkan0, is_swa = 0",
+          "0.00.821.858 D load_tensors: layer   4 assigned to device Vulkan0, is_swa = 0",
+          "0.00.821.858 D load_tensors: layer   5 assigned to device Vulkan0, is_swa = 0",
+          "0.00.821.859 D load_tensors: layer   6 assigned to device Vulkan0, is_swa = 0",
+          "0.00.821.859 D load_tensors: layer   7 assigned to device Vulkan0, is_swa = 0",
+          "0.00.821.860 D load_tensors: layer   8 assigned to device Vulkan0, is_swa = 0",
+          "0.00.821.860 D load_tensors: layer   9 assigned to device Vulkan0, is_swa = 0",
+          "0.00.821.861 D load_tensors: layer  10 assigned to device Vulkan0, is_swa = 0",
+          "0.00.821.861 D load_tensors: layer  11 assigned to device Vulkan0, is_swa = 0",
+          "0.00.821.862 D load_tensors: layer  12 assigned to device Vulkan0, is_swa = 0",
+          "0.00.821.862 D load_tensors: layer  13 assigned to device Vulkan0, is_swa = 0",
+          "0.00.821.863 D load_tensors: layer  14 assigned to device Vulkan0, is_swa = 0",
+          "0.00.821.863 D load_tensors: layer  15 assigned to device Vulkan0, is_swa = 0",
+          "0.00.821.864 D load_tensors: layer  16 assigned to device Vulkan0, is_swa = 0",
+          "0.00.821.864 D load_tensors: layer  17 assigned to device Vulkan0, is_swa = 0",
+          "0.00.821.865 D load_tensors: layer  18 assigned to device Vulkan0, is_swa = 0",
+          "0.00.821.866 D load_tensors: layer  19 assigned to device Vulkan0, is_swa = 0",
+          "0.00.821.866 D load_tensors: layer  20 assigned to device Vulkan0, is_swa = 0",
+          "0.00.821.867 D load_tensors: layer  21 assigned to device Vulkan0, is_swa = 0",
+          "0.00.821.867 D load_tensors: layer  22 assigned to device Vulkan0, is_swa = 0",
+          "0.00.821.868 D load_tensors: layer  23 assigned to device Vulkan0, is_swa = 0",
+          "0.00.821.868 D load_tensors: layer  24 assigned to device Vulkan0, is_swa = 0",
+          "0.00.821.869 D load_tensors: layer  25 assigned to device Vulkan0, is_swa = 0",
+          "0.00.821.869 D load_tensors: layer  26 assigned to device Vulkan0, is_swa = 0",
+          "0.00.821.870 D load_tensors: layer  27 assigned to device Vulkan0, is_swa = 0",
+          "0.00.821.871 D load_tensors: layer  28 assigned to device Vulkan0, is_swa = 0",
+          "0.00.953.689 I load_tensors: offloading output layer to GPU",
+          "0.00.953.690 I load_tensors: offloading 27 repeating layers to GPU",
+          "0.00.953.690 I load_tensors: offloaded 29/29 layers to GPU",
+          "0.00.953.694 I load_tensors:      Vulkan0 model buffer size =   449.69 MiB",
+          "0.00.953.695 I load_tensors:  Vulkan_Host model buffer size =   605.50 MiB",
+          "0.01.000.540 D load_all_data: using async uploads for device Vulkan0, buffer type Vulkan0, backend Vulkan0",
+          "..........................................0.01.168.935 D load_all_data: buffer type Vulkan_Host is not the default buffer type for device Vulkan0 for async uploads",
+          "0.01.351.158 I llama_context: Vulkan_Host  output buffer size =     0.60 MiB",
+          "0.01.351.229 D llama_kv_cache: layer   0: dev = Vulkan0",
+          "0.01.351.243 D llama_kv_cache: layer   1: dev = Vulkan0",
+          "0.01.351.246 D llama_kv_cache: layer   2: dev = Vulkan0",
+          "0.01.351.249 D llama_kv_cache: layer   3: dev = Vulkan0",
+          "0.01.351.250 D llama_kv_cache: layer   4: dev = Vulkan0",
+          "0.01.351.253 D llama_kv_cache: layer   5: dev = Vulkan0",
+          "0.01.351.254 D llama_kv_cache: layer   6: dev = Vulkan0",
+          "0.01.351.256 D llama_kv_cache: layer   7: dev = Vulkan0",
+          "0.01.351.258 D llama_kv_cache: layer   8: dev = Vulkan0",
+          "0.01.351.260 D llama_kv_cache: layer   9: dev = Vulkan0",
+          "0.01.351.263 D llama_kv_cache: layer  10: dev = Vulkan0",
+          "0.01.351.264 D llama_kv_cache: layer  11: dev = Vulkan0",
+          "0.01.351.266 D llama_kv_cache: layer  12: dev = Vulkan0",
+          "0.01.351.268 D llama_kv_cache: layer  13: dev = Vulkan0",
+          "0.01.351.269 D llama_kv_cache: layer  14: dev = Vulkan0",
+          "0.01.351.271 D llama_kv_cache: layer  15: dev = Vulkan0",
+          "0.01.351.273 D llama_kv_cache: layer  16: dev = Vulkan0",
+          "0.01.351.275 D llama_kv_cache: layer  17: dev = Vulkan0",
+          "0.01.351.276 D llama_kv_cache: layer  18: dev = Vulkan0",
+          "0.01.351.279 D llama_kv_cache: layer  19: dev = Vulkan0",
+          "0.01.351.280 D llama_kv_cache: layer  20: dev = Vulkan0",
+          "0.01.351.283 D llama_kv_cache: layer  21: dev = Vulkan0",
+          "0.01.351.284 D llama_kv_cache: layer  22: dev = Vulkan0",
+          "0.01.351.285 D llama_kv_cache: layer  23: dev = Vulkan0",
+          "0.01.351.289 D llama_kv_cache: layer  24: dev = Vulkan0",
+          "0.01.351.290 D llama_kv_cache: layer  25: dev = Vulkan0",
+          "0.01.351.291 D llama_kv_cache: layer  26: dev = Vulkan0",
+          "0.01.351.292 D llama_kv_cache: layer  27: dev = Vulkan0",
+          "0.01.367.023 I llama_kv_cache:    Vulkan0 KV buffer size =   224.00 MiB",
+          "0.01.367.065 D llama_context: enumerating backends",
+          "0.01.367.074 D llama_context: backend_ptrs.size() = 2",
+          "0.01.769.128 I sched_reserve:    Vulkan0 compute buffer size =   615.52 MiB",
+          "0.01.769.131 I sched_reserve: Vulkan_Host compute buffer size =    10.03 MiB",
+          "0.02.046.910 I clip_ctx: CLIP using Vulkan0 backend",
+          "0.02.997.837 D ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 30 to 60",
+          "0.02.997.951 D ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 60 to 120",
+          "0.03.038.764 I reserve_compute_meta:    Vulkan0 compute buffer size =   869.34 MiB",
+          "0.14.289.392 I wrote D:\\Projects\\aliasai\\audio-examples\\qwen3-tts-benchmark-20261102\\run-vulkan-all-short.wav",
+          "0.14.847.779 D ~llama_context:    Vulkan0 compute buffer size is 615.5215 MiB, matches expectation of 615.5215 MiB",
+          "0.14.847.801 D ~llama_context: Vulkan_Host compute buffer size is  10.0254 MiB, matches expectation of  10.0254 MiB"
+        ],
+        "logSha256": "116ff9b70e829fb0516834baab7fdbed9d5187c9f5ecffd95401eff0a8d302ab"
+      },
+      {
+        "id": "run-vulkan-all-iphone",
+        "engine": "vulkan-all",
+        "case": "iphone",
+        "text": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+        "durationSeconds": 4.0,
+        "synthesisSeconds": 11.59,
+        "wallSeconds": 17.576589199947193,
+        "realTimeFactor": 2.8975,
+        "peakHostWorkingSetBytes": 4327604224,
+        "wav": {
+          "path": "audio-examples\\qwen3-tts-benchmark-20261102\\run-vulkan-all-iphone.wav",
+          "sha256": "a9cb2d463ddb4d357ba0ac14f02c37ea03f8a892a16d0d4abd3f82ffe5e0e0b9",
+          "durationSeconds": 4.0,
+          "frames": 50,
+          "rms": 0.13018208994952757,
+          "peak": 0.739410400390625
+        },
+        "rawResultSha256": "c9868ddaa88238a114d5370e04cceceb0bcff5aaf4705794bf59e5da7d29df0b",
+        "timing": {
+          "promptSeconds": 0.21,
+          "generationSeconds": 9.97,
+          "finalVocoderSeconds": 1.42,
+          "synthesisSeconds": 11.59,
+          "nonSynthesisSeconds": 5.986589199947193,
+          "realTimeFactor": 2.8975,
+          "wallRealTimeFactor": 4.394147299986798
+        },
+        "command": [
+          "D:\\Projects\\aliasai\\.runtime\\llama-qwen-tts-corrected-release-ggml\\bin\\llama-tts.exe",
+          "-m",
+          "D:\\Projects\\aliasai\\.models\\qwen3-tts-parity-embf32\\talker-Q8_0-embF32.gguf",
+          "--mmproj",
+          "D:\\Projects\\aliasai\\.models\\qwen3-tts-0.6b-customvoice-llamacpp\\mmproj-customvoice-F16.gguf",
+          "-p",
+          "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+          "--tts-lang",
+          "ru",
+          "--tts-voice",
+          "aiden",
+          "-c",
+          "2048",
+          "-b",
+          "512",
+          "-ub",
+          "512",
+          "-n",
+          "1024",
+          "-t",
+          "8",
+          "-tb",
+          "8",
+          "-ngl",
+          "99",
+          "--temp",
+          "0.9",
+          "--top-k",
+          "50",
+          "--top-p",
+          "1",
+          "--min-p",
+          "0",
+          "--repeat-penalty",
+          "1.05",
+          "--repeat-last-n",
+          "2048",
+          "--seed",
+          "42",
+          "-fit",
+          "off",
+          "--verbosity",
+          "5",
+          "--output",
+          "D:\\Projects\\aliasai\\audio-examples\\qwen3-tts-benchmark-20261102\\run-vulkan-all-iphone.wav",
+          "--device",
+          "Vulkan0"
+        ],
+        "gpuEvidence": [
+          "0.00.217.299 I load_backend: loaded RPC backend from D:\\Projects\\aliasai\\.runtime\\llama-qwen-tts-corrected-release-ggml\\bin\\ggml-rpc.dll",
+          "0.00.217.585 I load_backend: loaded Vulkan backend from D:\\Projects\\aliasai\\.runtime\\llama-qwen-tts-corrected-release-ggml\\bin\\ggml-vulkan.dll",
+          "0.00.253.204 I load_backend: loaded CPU backend from D:\\Projects\\aliasai\\.runtime\\llama-qwen-tts-corrected-release-ggml\\bin\\ggml-cpu-alderlake.dll",
+          "0.00.338.349 I llama_prepare_model_devices: using device Vulkan0 (Intel(R) Iris(R) Xe Graphics) (unknown id) - 15424 MiB free",
+          "0.01.709.351 D load_tensors: layer   0 assigned to device Vulkan0, is_swa = 0",
+          "0.01.709.371 D load_tensors: layer   1 assigned to device Vulkan0, is_swa = 0",
+          "0.01.709.372 D load_tensors: layer   2 assigned to device Vulkan0, is_swa = 0",
+          "0.01.709.374 D load_tensors: layer   3 assigned to device Vulkan0, is_swa = 0",
+          "0.01.709.375 D load_tensors: layer   4 assigned to device Vulkan0, is_swa = 0",
+          "0.01.709.376 D load_tensors: layer   5 assigned to device Vulkan0, is_swa = 0",
+          "0.01.709.377 D load_tensors: layer   6 assigned to device Vulkan0, is_swa = 0",
+          "0.01.709.378 D load_tensors: layer   7 assigned to device Vulkan0, is_swa = 0",
+          "0.01.709.379 D load_tensors: layer   8 assigned to device Vulkan0, is_swa = 0",
+          "0.01.709.380 D load_tensors: layer   9 assigned to device Vulkan0, is_swa = 0",
+          "0.01.709.381 D load_tensors: layer  10 assigned to device Vulkan0, is_swa = 0",
+          "0.01.709.383 D load_tensors: layer  11 assigned to device Vulkan0, is_swa = 0",
+          "0.01.709.384 D load_tensors: layer  12 assigned to device Vulkan0, is_swa = 0",
+          "0.01.709.385 D load_tensors: layer  13 assigned to device Vulkan0, is_swa = 0",
+          "0.01.709.386 D load_tensors: layer  14 assigned to device Vulkan0, is_swa = 0",
+          "0.01.709.387 D load_tensors: layer  15 assigned to device Vulkan0, is_swa = 0",
+          "0.01.709.391 D load_tensors: layer  16 assigned to device Vulkan0, is_swa = 0",
+          "0.01.709.392 D load_tensors: layer  17 assigned to device Vulkan0, is_swa = 0",
+          "0.01.709.393 D load_tensors: layer  18 assigned to device Vulkan0, is_swa = 0",
+          "0.01.709.394 D load_tensors: layer  19 assigned to device Vulkan0, is_swa = 0",
+          "0.01.709.395 D load_tensors: layer  20 assigned to device Vulkan0, is_swa = 0",
+          "0.01.709.396 D load_tensors: layer  21 assigned to device Vulkan0, is_swa = 0",
+          "0.01.709.397 D load_tensors: layer  22 assigned to device Vulkan0, is_swa = 0",
+          "0.01.709.399 D load_tensors: layer  23 assigned to device Vulkan0, is_swa = 0",
+          "0.01.709.400 D load_tensors: layer  24 assigned to device Vulkan0, is_swa = 0",
+          "0.01.709.401 D load_tensors: layer  25 assigned to device Vulkan0, is_swa = 0",
+          "0.01.709.402 D load_tensors: layer  26 assigned to device Vulkan0, is_swa = 0",
+          "0.01.709.403 D load_tensors: layer  27 assigned to device Vulkan0, is_swa = 0",
+          "0.01.709.404 D load_tensors: layer  28 assigned to device Vulkan0, is_swa = 0",
+          "0.01.926.937 I load_tensors: offloading output layer to GPU",
+          "0.01.926.938 I load_tensors: offloading 27 repeating layers to GPU",
+          "0.01.926.939 I load_tensors: offloaded 29/29 layers to GPU",
+          "0.01.926.945 I load_tensors:      Vulkan0 model buffer size =   449.69 MiB",
+          "0.01.926.946 I load_tensors:  Vulkan_Host model buffer size =   605.50 MiB",
+          "0.01.991.968 D load_all_data: using async uploads for device Vulkan0, buffer type Vulkan0, backend Vulkan0",
+          "..........................................0.02.220.187 D load_all_data: buffer type Vulkan_Host is not the default buffer type for device Vulkan0 for async uploads",
+          "0.02.487.406 I llama_context: Vulkan_Host  output buffer size =     0.60 MiB",
+          "0.02.487.540 D llama_kv_cache: layer   0: dev = Vulkan0",
+          "0.02.487.571 D llama_kv_cache: layer   1: dev = Vulkan0",
+          "0.02.487.579 D llama_kv_cache: layer   2: dev = Vulkan0",
+          "0.02.487.585 D llama_kv_cache: layer   3: dev = Vulkan0",
+          "0.02.487.588 D llama_kv_cache: layer   4: dev = Vulkan0",
+          "0.02.487.596 D llama_kv_cache: layer   5: dev = Vulkan0",
+          "0.02.487.600 D llama_kv_cache: layer   6: dev = Vulkan0",
+          "0.02.487.603 D llama_kv_cache: layer   7: dev = Vulkan0",
+          "0.02.487.609 D llama_kv_cache: layer   8: dev = Vulkan0",
+          "0.02.487.614 D llama_kv_cache: layer   9: dev = Vulkan0",
+          "0.02.487.617 D llama_kv_cache: layer  10: dev = Vulkan0",
+          "0.02.487.623 D llama_kv_cache: layer  11: dev = Vulkan0",
+          "0.02.487.627 D llama_kv_cache: layer  12: dev = Vulkan0",
+          "0.02.487.630 D llama_kv_cache: layer  13: dev = Vulkan0",
+          "0.02.487.636 D llama_kv_cache: layer  14: dev = Vulkan0",
+          "0.02.487.639 D llama_kv_cache: layer  15: dev = Vulkan0",
+          "0.02.487.645 D llama_kv_cache: layer  16: dev = Vulkan0",
+          "0.02.487.650 D llama_kv_cache: layer  17: dev = Vulkan0",
+          "0.02.487.653 D llama_kv_cache: layer  18: dev = Vulkan0",
+          "0.02.487.659 D llama_kv_cache: layer  19: dev = Vulkan0",
+          "0.02.487.662 D llama_kv_cache: layer  20: dev = Vulkan0",
+          "0.02.487.666 D llama_kv_cache: layer  21: dev = Vulkan0",
+          "0.02.487.672 D llama_kv_cache: layer  22: dev = Vulkan0",
+          "0.02.487.675 D llama_kv_cache: layer  23: dev = Vulkan0",
+          "0.02.487.679 D llama_kv_cache: layer  24: dev = Vulkan0",
+          "0.02.487.685 D llama_kv_cache: layer  25: dev = Vulkan0",
+          "0.02.487.688 D llama_kv_cache: layer  26: dev = Vulkan0",
+          "0.02.487.691 D llama_kv_cache: layer  27: dev = Vulkan0",
+          "0.02.513.259 I llama_kv_cache:    Vulkan0 KV buffer size =   224.00 MiB",
+          "0.02.513.322 D llama_context: enumerating backends",
+          "0.02.513.335 D llama_context: backend_ptrs.size() = 2",
+          "0.03.083.656 I sched_reserve:    Vulkan0 compute buffer size =   615.52 MiB",
+          "0.03.083.660 I sched_reserve: Vulkan_Host compute buffer size =    10.03 MiB",
+          "0.03.652.958 I clip_ctx: CLIP using Vulkan0 backend",
+          "0.04.884.517 D ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 30 to 60",
+          "0.04.884.619 D ggml_backend_sched_split_inputs_grow: increasing split inputs capacity from 60 to 120",
+          "0.04.915.280 I reserve_compute_meta:    Vulkan0 compute buffer size =   869.34 MiB",
+          "0.16.268.408 I wrote D:\\Projects\\aliasai\\audio-examples\\qwen3-tts-benchmark-20261102\\run-vulkan-all-iphone.wav",
+          "0.16.805.633 D ~llama_context:    Vulkan0 compute buffer size is 615.5215 MiB, matches expectation of 615.5215 MiB",
+          "0.16.805.655 D ~llama_context: Vulkan_Host compute buffer size is  10.0254 MiB, matches expectation of  10.0254 MiB"
+        ],
+        "logSha256": "98d892d73edd92e4fcab66d8a6570e9caa1622505dbba4c0a4bce4f80333d253"
+      }
+    ]
+  },
+  "assessment": {
+    "source": "Assistant analysis of recorded timings and ASR; not human listening",
+    "findings": [
+      "Ordinary thermopaste speech is recovered by GigaAM at both 32 and 8 steps. Raw RTX3070/RTX4070/8GB is recovered by both ASR at 32 steps. At 8 steps the 3070 phrase degrades in both transcripts.",
+      "Raw 8-step numbers preserve 2026,12,25 in transcripts; the decimal 3.14 is ambiguous (Whisper writes 3.4). Mixed English probes preserve iPhone/TypeScript but both ASR render GitHub approximately as git-hop; exact pronunciation requires listening.",
+      "The built-in ru normalizer produces grammatical/semantic problems before synthesis: В две тысячи двадцать шесть году and три,четырнадцать секунды. Its RTX expansion improves the 8-step model-number transcripts on these samples, but it is not a universal improvement or a production frontend choice.",
+      "Python CPU short:160.66s for3.84s speech. Primary 32-step cloned Vulkan requests:74.62-163.47s,RTF21.08-27.57. Raw 8-step cloned requests:34.05-70.24s,RTF5.73-6.40. One auto-voice 8-step request:14.83s for5.28s,RTF2.81. Native16-step short/iPhone:34.05/67.97s. Standard settings remain slow on this laptop.",
+      "Assistant recommendation: listen to voice/accents before model selection. Preserve Qwen as the user-selected quality reference. This is not an approved switch of the app model; no TTS integration has been made."
+    ]
+  }
+}

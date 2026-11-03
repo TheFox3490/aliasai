@@ -1,0 +1,267 @@
+{
+  "repository": "k2-fsa/OmniVoice",
+  "revision": "c5fdb5ccb189668d56333f77ba2629f4cd7535f4",
+  "directory": ".models/omnivoice",
+  "files": {
+    "audio_tokenizer/config.json": {
+      "bytes": 2531,
+      "sha256": "eefb20806f7104e77c9a5277c9df0f9bb8826b08eb1d4e8ab2b9829b6ef9fac1"
+    },
+    "audio_tokenizer/LICENSE": {
+      "bytes": 9171,
+      "sha256": "ac933dc084d119bd20401956b90d11ae87c248b2da62622cd580d82cdf2fa049"
+    },
+    "audio_tokenizer/model.safetensors": {
+      "bytes": 805665628,
+      "sha256": "fe7c5e8785e0a05833e1bfc3e002ec7f55af21e306b2e7154a448c1f54ccfb0d"
+    },
+    "audio_tokenizer/preprocessor_config.json": {
+      "bytes": 206,
+      "sha256": "ae61eea88558608ee2fa86d2aec9fce8d99a5ff75d09cb7651ccce21ae1d9084"
+    },
+    "audio_tokenizer/README.md": {
+      "bytes": 5174,
+      "sha256": "0336368f8274a5ed09f54cee8d56a851ecee96026d9f391a6735762c16608a60"
+    },
+    "chat_template.jinja": {
+      "bytes": 4168,
+      "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+    },
+    "config.json": {
+      "bytes": 2238,
+      "sha256": "5e359117e13b420c5e0c925d4aba650d624767131f1d1746928f8b850d5dc372"
+    },
+    "model.safetensors": {
+      "bytes": 2450344112,
+      "sha256": "730839316de585f4c8298ec0e1712efc10fb19c6fa4e36eb741cb8d51ebcf6aa"
+    },
+    "README.md": {
+      "bytes": 9424,
+      "sha256": "b5d645a1874baa96a460a0e3a7d5a262811d682d04ce235878a16d5fed287fd3"
+    },
+    "tokenizer.json": {
+      "bytes": 11423986,
+      "sha256": "408f669b7e2b045fdf54201d815bd364e6667dbd845115da81239c40bc6dcfd1"
+    },
+    "tokenizer_config.json": {
+      "bytes": 533,
+      "sha256": "49f78845596a82bf15c83673794bdf9f76f812b11f60ab6a2239d9be65b00676"
+    }
+  },
+  "sourceRepository": "https://github.com/k2-fsa/OmniVoice",
+  "sourceRevision": "08be0b4ccbac3e13e374e86fbfead4b4cac343e2",
+  "sourceDirectory": ".runtime/omnivoice-source",
+  "sourceFiles": {
+    "LICENSE": {
+      "bytes": 11543,
+      "sha256": "a2cebcab65626a8a87b571bd477fd0878fccaca6b14e9e07647ab735862eddc6"
+    },
+    "README.md": {
+      "bytes": 17252,
+      "sha256": "3268543c68e4633d7b127108dd2fdf9dcd457d405a7817cc8223f903c5c91cf5"
+    },
+    "pyproject.toml": {
+      "bytes": 3107,
+      "sha256": "922e94875657fb1761319c113fc4d24062df9a686fced8d4639a44a3c11c4943"
+    },
+    "omnivoice/__init__.py": {
+      "bytes": 773,
+      "sha256": "b6e0661f09eda2cccf483ae281ab1e431e380d421a7eb1ef635cb6ca1046a77d"
+    },
+    "omnivoice/cli/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "omnivoice/cli/demo.py": {
+      "bytes": 19467,
+      "sha256": "847e836d616c2befa7a47ecc053a352aefce9ed1394d07b1967a233750c06b52"
+    },
+    "omnivoice/cli/infer.py": {
+      "bytes": 5213,
+      "sha256": "beb4a9da3afda00e25c8c9817659804fc18ab9ddd4cf32e77108829844bbc988"
+    },
+    "omnivoice/cli/infer_batch.py": {
+      "bytes": 19485,
+      "sha256": "af9ae59f7374772bc58195ce0d90fc2a93101947a5b561cb451124cd81569b12"
+    },
+    "omnivoice/cli/merge_lora.py": {
+      "bytes": 4560,
+      "sha256": "fe906e9314ed7248460c21372ae84168cdb5c17c9f0d68fb8f380c4dd2dffb3a"
+    },
+    "omnivoice/cli/train.py": {
+      "bytes": 2500,
+      "sha256": "20956e5a4276a14045d4b456142205a01b761c866f30ac190cf2dfb0cfb78083"
+    },
+    "omnivoice/data/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "omnivoice/data/batching.py": {
+      "bytes": 6970,
+      "sha256": "15b7ad9f06b15cb980e93995e8107a689f0289db227b900759cd1c0c9a24f5b4"
+    },
+    "omnivoice/data/collator.py": {
+      "bytes": 6582,
+      "sha256": "a3ef5a58e7f19c11f495bda646bd104791d88cf67ed59bb168cf3ae93f912519"
+    },
+    "omnivoice/data/dataset.py": {
+      "bytes": 18209,
+      "sha256": "6c7e1e2b6b958eddf12a90a5da71e7e0a0193685d1992e76cd278c2a427c373c"
+    },
+    "omnivoice/data/processor.py": {
+      "bytes": 9696,
+      "sha256": "3c498ba8054a67a30c925b956a4cc81394edc643bb8d4b0168767abab2d3d09a"
+    },
+    "omnivoice/eval/__init__.py": {
+      "bytes": 159,
+      "sha256": "b62985c70ba36a8b605b75e83fa8fb3b1bce972bffdce93b4d245477d35e8d12"
+    },
+    "omnivoice/eval/models/ecapa_tdnn_wavlm.py": {
+      "bytes": 11428,
+      "sha256": "a33c8eae077f8fa36f11d40c93b79ae2140c521840f67e27daf7f8e6c04b7d46"
+    },
+    "omnivoice/eval/models/utmos.py": {
+      "bytes": 12550,
+      "sha256": "b449594156260bcb3052889413e5156a716ced7384879c671da4cb48b9d803ed"
+    },
+    "omnivoice/eval/mos/utmos.py": {
+      "bytes": 10171,
+      "sha256": "26d2d052a5cae6d55b1c97f4c52c735e3fa557f56472f4f036ea7180a92d175d"
+    },
+    "omnivoice/eval/speaker_similarity/sim.py": {
+      "bytes": 10807,
+      "sha256": "fba00fc02932e621343381464792b3534d8b1e3127180529074d0841c1426d6a"
+    },
+    "omnivoice/eval/utils.py": {
+      "bytes": 2982,
+      "sha256": "8599cea81f6ba2c3bf2ea8f7f9fa20100a9c835a3e6d2cdc0cdf22d971faccb6"
+    },
+    "omnivoice/eval/wer/common.py": {
+      "bytes": 3420,
+      "sha256": "ac5aa5bff07c4b617b345c841e651b2acd14d30d0b55b883735fb0c5fd43b346"
+    },
+    "omnivoice/eval/wer/fleurs.py": {
+      "bytes": 17282,
+      "sha256": "9885dc1afde949f736bdcfcf492cff1b0e80a0955c341eccb03b4e11279fbf1b"
+    },
+    "omnivoice/eval/wer/hubert.py": {
+      "bytes": 9853,
+      "sha256": "3eba8bfde05e6b2e406240d3ee9a452d164b02499c8330275d270aafb4b5a84c"
+    },
+    "omnivoice/eval/wer/minimax.py": {
+      "bytes": 19608,
+      "sha256": "44f9e2cda3f9a54e0d63fc81b8156d37d7f81fd93ffbe8555c3d38937f1da9f0"
+    },
+    "omnivoice/eval/wer/norm_config_module.py": {
+      "bytes": 7382,
+      "sha256": "ba03c4f35cc3a9a85b9b2e4846c1f4eee2f45e768b4a2f0cb42132fcaf7fd8b2"
+    },
+    "omnivoice/eval/wer/seedtts.py": {
+      "bytes": 13317,
+      "sha256": "626009d122ed2a7ffbdd7ce186ecb28bdecb97164ca7a1f53981c8a2631b0729"
+    },
+    "omnivoice/eval/wer/sensevoice.py": {
+      "bytes": 10362,
+      "sha256": "98ecf804411c2001f5b8d350180d7f572a91aa5585c08e3abbc50d596158f96a"
+    },
+    "omnivoice/eval/wer/text_norm_omni.py": {
+      "bytes": 3454,
+      "sha256": "47fd6002be80fdc651765f4efb3780de0cee5879bcd102a4f7dcca67c487070b"
+    },
+    "omnivoice/models/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "omnivoice/models/omnivoice.py": {
+      "bytes": 68237,
+      "sha256": "5b790ce64fb95e4ca87b7a9060af02d3d90b84166dc2771edf5ad0212809871f"
+    },
+    "omnivoice/models/omnivoice_flashinfer.py": {
+      "bytes": 26069,
+      "sha256": "1b4c4b24486be0665264d00a9f47f5af3a0a1b64472c65dddb07260aa6f303a0"
+    },
+    "omnivoice/scripts/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "omnivoice/scripts/denoise_audio.py": {
+      "bytes": 37235,
+      "sha256": "7dc177d34d7bbfa56a9b3e78abea14bfc2d92a1df48b0c3521c9ed881d8db1cf"
+    },
+    "omnivoice/scripts/extract_audio_tokens.py": {
+      "bytes": 22836,
+      "sha256": "1bb134578cf6ff531021315a172b48351533140d38e1201ef6455795ebfa9280"
+    },
+    "omnivoice/scripts/extract_audio_tokens_add_noise.py": {
+      "bytes": 30241,
+      "sha256": "67207ed3708e0b00bff639e7a81494c8097268745ba9d83597d94f54657f1dcd"
+    },
+    "omnivoice/scripts/jsonl_to_webdataset.py": {
+      "bytes": 13869,
+      "sha256": "d1d8869bdabed468cadd048860309d3a7ef88b6c558c0565bf37cbaf9ecd3cb8"
+    },
+    "omnivoice/training/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "omnivoice/training/builder.py": {
+      "bytes": 9846,
+      "sha256": "a2a950271fe7272b6439980920c41d97aa7aef093d6bc1c9ce2f7cf0c77b37ed"
+    },
+    "omnivoice/training/checkpoint.py": {
+      "bytes": 6125,
+      "sha256": "cee2e456c59ce9009e0ef7321304047379b2b5f55bad71297f1a35b87cbfb4d8"
+    },
+    "omnivoice/training/config.py": {
+      "bytes": 4264,
+      "sha256": "b9194f279f3ba6e5a568a05907955f8042c0874b7f5d6c511d6676fd19b61cda"
+    },
+    "omnivoice/training/trainer.py": {
+      "bytes": 13869,
+      "sha256": "7084da3385d165e5e7b8dee34481e5e3ce697b5a89c7d534700a862ec6f50fa1"
+    },
+    "omnivoice/utils/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "omnivoice/utils/audio.py": {
+      "bytes": 10628,
+      "sha256": "64bdfbe0b65e523a4adba14da6109162738c1301ea711f76cf888596c60ef734"
+    },
+    "omnivoice/utils/common.py": {
+      "bytes": 2542,
+      "sha256": "e0ef5ea11c1a3f13199817860b1f678bd5896f8f5b86717e284ff34976730b62"
+    },
+    "omnivoice/utils/data_utils.py": {
+      "bytes": 2474,
+      "sha256": "3c1bb1f249fd05d3584fca52aa04ddd2dcb2d1d07a0c931ab3331e5d01ae9e6a"
+    },
+    "omnivoice/utils/duration.py": {
+      "bytes": 11923,
+      "sha256": "60c8098336727428b196988ea4f6fa38aff5c99bdf5b055eaffcb272d0660dc0"
+    },
+    "omnivoice/utils/lang_map.py": {
+      "bytes": 18424,
+      "sha256": "a2710effacec1684e17bdaa7241018e66262196f66acd296e918217ed5699262"
+    },
+    "omnivoice/utils/lora.py": {
+      "bytes": 2288,
+      "sha256": "dd1d02e39b40dd69de25dc551b1c3ef09b5e6adce67f235680bc2049d9220ea0"
+    },
+    "omnivoice/utils/text.py": {
+      "bytes": 14162,
+      "sha256": "2831f234abf1b692bd2f71f8a6f8ad4fad5e7f28cc1040858ffb2b0d00013796"
+    },
+    "omnivoice/utils/voice_design.py": {
+      "bytes": 3118,
+      "sha256": "8e25e6c9807e2e60b85ba217dc5f1f68abe281487155aa281ba5085fe738ee76"
+    }
+  },
+  "reference": {
+    "path": "audio-examples/qwen3-tts-benchmark-20261102/python-short.wav",
+    "sha256": "40a11f1c71e5e961fdb62af8a1a10f98050d3141df7b64e8f964fbe983f543be",
+    "text": "Это компас? Он помогает определить стороны света.",
+    "provenance": "Previously generated SYNTHETIC Qwen Aiden Russian reference; not a human recording."
+  },
+  "licenseNote": "Code Apache-2.0; model card states CC-BY-NC for main weights. Separate audio_tokenizer/LICENSE is preserved. Research experiment only."
+}
