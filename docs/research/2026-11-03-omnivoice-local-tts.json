@@ -4487,7 +4487,12 @@
       "python-1.7b-iphone-s42"
     ]
   },
-  "userListeningFeedback": "User listening: raw 8-step OmniVoice does not correctly read/inflect 3.14 either. Official number expansion additionally introduces a stumble and broken intonation. The earlier assistant interpretation of the raw fraction as acceptable was too strong.",
+  "userListeningFeedback": "User listening: raw 8-step OmniVoice does not correctly read/inflect 3.14 either. Official number expansion additionally introduces a stumble and broken intonation. The earlier assistant interpretation of the raw fraction as acceptable was too strong. After later stress probes the user preferred OmniVoice over Qwen0.6B and1.7B in quality, but finds OmniVoice latency unacceptable for dialogue.",
+  "cosyvoiceComparison": {
+    "path": "docs/research/2026-11-03-cosyvoice3-local.json",
+    "sha256": "d81e02d497ec5d302b31439b1a77db6c241df63e0f802dab2dcf98782e933496",
+    "player": "audio-examples/cosyvoice3-local/index.html"
+  },
   "assessment": {
     "source": "Assistant analysis of recorded timings and ASR; not human listening",
     "findings": [
@@ -4495,7 +4500,7 @@
       "Raw 8-step numbers preserve 2026,12,25 in transcripts; the decimal 3.14 is ambiguous (Whisper writes 3.4). Mixed English probes preserve iPhone/TypeScript but both ASR render GitHub approximately as git-hop; exact pronunciation requires listening.",
       "The built-in ru normalizer produces grammatical/semantic problems before synthesis: В две тысячи двадцать шесть году and три,четырнадцать секунды. Its RTX expansion improves the 8-step model-number transcripts on these samples, but it is not a universal improvement or a production frontend choice.",
       "Python CPU short:160.66s for3.84s speech. Primary 32-step cloned Vulkan requests:74.62-163.47s,RTF21.08-27.57. Raw 8-step cloned requests:34.05-70.24s,RTF5.73-6.40. One auto-voice 8-step request:14.83s for5.28s,RTF2.81. Native16-step short/iPhone:34.05/67.97s. Standard settings remain slow on this laptop.",
-      "Assistant recommendation: listen to voice/accents before model selection. Preserve Qwen as the user-selected quality reference. This is not an approved switch of the app model; no TTS integration has been made."
+      "Later user listening preferred OmniVoice over Qwen0.6B and1.7B on the hard phrases, but current OmniVoice latency is unacceptable for dialogue. Qwen remains the historical synthetic voice reference; it is no longer the user quality leader. No final app model selection or TTS integration."
     ]
   }
 }

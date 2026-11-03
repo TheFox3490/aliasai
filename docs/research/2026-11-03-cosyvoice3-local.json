@@ -1,0 +1,1723 @@
+{
+  "date": "2026-11-03",
+  "model": "CosyVoice3 native GGUF",
+  "modelLocks": {
+    "q8_0": {
+      "repository": "audio-cpp/audio.cpp-gguf",
+      "revision": "874fcb41ececda20bcbc0782d6b4ea7f7d069ea8",
+      "precision": "q8_0",
+      "upstreamModel": "FunAudioLLM/Fun-CosyVoice3-0.5B-2512",
+      "provenanceNote": "Third-party converted audio.cpp GGUF; original upstream Python inference not implied. Embedded model configuration is inspected separately.",
+      "directory": ".models/cosyvoice3-0.5b-gguf",
+      "files": {
+        "cosyvoice3-q8_0.gguf": {
+          "bytes": 2257658336,
+          "sha256": "d13bd731ead92d6d514d5749d9b59ea1b3ae735569fa46978250caaf5c983133"
+        }
+      },
+      "url": "https://huggingface.co/audio-cpp/audio.cpp-gguf/resolve/874fcb41ececda20bcbc0782d6b4ea7f7d069ea8/CosyVoice3-GGUF/cosyvoice3-q8_0.gguf?download=true",
+      "nativeLockPath": "ml/omnivoice-tts/native-lock.json",
+      "nativeLockSha256": "dde0a2db193020fa9751798fec739504fba50435413538a5790eaaa6c766eef2",
+      "reference": {
+        "path": "audio-examples/qwen3-tts-benchmark-20261102/python-short.wav",
+        "sha256": "40a11f1c71e5e961fdb62af8a1a10f98050d3141df7b64e8f964fbe983f543be",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "provenance": "Previously generated SYNTHETIC Qwen Aiden Russian reference; not a human recording."
+      }
+    }
+  },
+  "nativeLockSha256": "acbab66cd0b811b3e0e9ded65501e46ff09713994cc909fd6cb97cb2c73c138e",
+  "config": {
+    "version": 1,
+    "threads": 8,
+    "steps": 10,
+    "seed": 42,
+    "template": "zero_shot",
+    "textPreparation": "none",
+    "cases": [
+      {
+        "id": "short",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "source": "ml/tts/benchmark-cases.json"
+      },
+      {
+        "id": "hardware",
+        "text": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+        "source": "ml/tts/number-probes.json"
+      },
+      {
+        "id": "numbers",
+        "text": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+        "source": "ml/tts/number-probes.json"
+      },
+      {
+        "id": "iphone",
+        "text": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+        "source": "ml/tts/benchmark-cases.json"
+      },
+      {
+        "id": "docker",
+        "text": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Docker (контейнеризация).",
+        "source": "ml/tts/benchmark-cases.json"
+      },
+      {
+        "id": "gaming",
+        "text": "Ага, теперь пазл сложился: Half-Life — это же Valve! А портативная консоль, которая сейчас очень популярна, — это Steam Deck, ну и VR-шлем Index у них тоже есть. Так что мой ответ — Valve.",
+        "source": "ml/tts/benchmark-cases.json"
+      },
+      {
+        "id": "short-repeat",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "source": "ml/tts/benchmark-cases.json"
+      }
+    ]
+  },
+  "results": [
+    {
+      "id": "q8_0-cpu-main-n10-s42-short",
+      "engine": "cosyvoice3-audio.cpp-cpu",
+      "case": {
+        "id": "short",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "source": "ml/tts/benchmark-cases.json"
+      },
+      "text": "Это компас? Он помогает определить стороны света.",
+      "effectiveText": "Это компас? Он помогает определить стороны света.",
+      "valid": true,
+      "parameters": {
+        "backend": "cpu",
+        "device": null,
+        "threads": 8,
+        "steps": 10,
+        "seed": 42,
+        "precision": "q8_0",
+        "template": "zero_shot",
+        "topK": 25,
+        "maxTokens": -1,
+        "minTokens": -1,
+        "textPreparation": "none",
+        "streaming": false
+      },
+      "reference": {
+        "path": "audio-examples/qwen3-tts-benchmark-20261102/python-short.wav",
+        "sha256": "40a11f1c71e5e961fdb62af8a1a10f98050d3141df7b64e8f964fbe983f543be",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "provenance": "Previously generated SYNTHETIC Qwen Aiden Russian reference; not a human recording."
+      },
+      "configSha256": "ff0e88826bea3e2a7b26bd78e714ededc88f4659fc948138a08d5f77385bf260",
+      "modelLockSha256": "e5c6475ce1d1bdd3ea43de85d1d5e235fe821574fc7947c72c26dae5dfdd7ccd",
+      "nativeLockSha256": "acbab66cd0b811b3e0e9ded65501e46ff09713994cc909fd6cb97cb2c73c138e",
+      "nativeLockPath": "ml/cosyvoice-tts/native-cpu-lock.json",
+      "scriptSha256": "1022e7d5d1013a8cd16665737aab438d11ffeb6c9654198e45a2087976771fec",
+      "synthesisSeconds": 284.242,
+      "realTimeFactor": 79.8432584269663,
+      "nativeMetrics": {
+        "framework.s3_tokenizer.weights.ctx_reserved_mb": 768.0,
+        "framework.s3_tokenizer.weights.ctx_used_mb": 0.056854248046875,
+        "framework.s3_tokenizer.weights.buffer_mb": 427.5293273925781,
+        "framework.campplus.weights.ctx_reserved_mb": 512.0,
+        "framework.campplus.weights.ctx_used_mb": 0.1786346435546875,
+        "framework.campplus.weights.buffer_mb": 26.8480224609375,
+        "cosyvoice3.ar.weights.ctx_reserved_mb": 2048.0,
+        "cosyvoice3.ar.weights.ctx_used_mb": 0.1021270751953125,
+        "cosyvoice3.ar.weights.buffer_mb": 628.6456298828125,
+        "cosyvoice3.flow.weights.ctx_reserved_mb": 2048.0,
+        "cosyvoice3.flow.weights.ctx_used_mb": 0.115814208984375,
+        "cosyvoice3.flow.weights.buffer_mb": 349.2779235839844,
+        "framework.hift.weights.ctx_reserved_mb": 768.0,
+        "framework.hift.weights.ctx_used_mb": 0.111602783203125,
+        "framework.hift.weights.buffer_mb": 79.25558471679688,
+        "cosyvoice3.frontend.reference_ms": 3273.478,
+        "cosyvoice3.ar.prefill.graph.build_ms": 1.7709,
+        "cosyvoice3.ar.prefill.graph.ctx_reserved_mb": 1024.0,
+        "cosyvoice3.ar.prefill.graph.ctx_used_mb": 2.9189910888671875,
+        "cosyvoice3.ar.prefill.total_ms": 4733.0884,
+        "cosyvoice3.ar.decode.graph.build_ms": 3.6666,
+        "cosyvoice3.ar.decode.graph.ctx_reserved_mb": 1024.0,
+        "cosyvoice3.ar.decode.graph.ctx_used_mb": 2.96917724609375,
+        "cosyvoice3.ar.decode.total_ms": 4338.3338,
+        "cosyvoice3.flow.condition_ms": 20.4664,
+        "cosyvoice3.flow.dit_ms": 256333.1482,
+        "cosyvoice3.flow.total_ms": 256354.5547,
+        "session.wall_ms": 284242.3634
+      },
+      "coldReference": true,
+      "batch": {
+        "command": [
+          "D:\\Projects\\aliasai\\.runtime\\audio-cpp-v0.9.3-cpu-portable\\audiocpp_cli.exe",
+          "--task",
+          "clon",
+          "--family",
+          "cosyvoice3",
+          "--model",
+          "D:\\Projects\\aliasai\\.models\\cosyvoice3-0.5b-gguf\\cosyvoice3-q8_0.gguf",
+          "--backend",
+          "cpu",
+          "--threads",
+          "8",
+          "--request-sequence",
+          "D:\\Projects\\aliasai\\audio-examples\\cosyvoice3-local\\q8_0-cpu-main-n10-s42-1793724124300549600.requests.json",
+          "--out-dir",
+          "D:\\Projects\\aliasai\\audio-examples\\cosyvoice3-local",
+          "--batch-manifest-out",
+          "D:\\Projects\\aliasai\\audio-examples\\cosyvoice3-local\\q8_0-cpu-main-n10-s42-1793724124300549600.requests.batch.json",
+          "--metrics",
+          "--log"
+        ],
+        "returnCode": 4294967295,
+        "timedOut": false,
+        "wallSecondsIncludingLoad": 349.3625198000809,
+        "requestFile": "audio-examples/cosyvoice3-local/q8_0-cpu-main-n10-s42-1793724124300549600.requests.json",
+        "requestSha256": "4807023a55f624cd2aa04b0eae9a53e2cc0a8af418162c9ff5e0dbd918415777",
+        "log": "audio-examples/cosyvoice3-local/q8_0-cpu-main-n10-s42-1793724124300549600.requests.log",
+        "logSha256": "b7943e07a19460ab14fb9f518c91a8e86d52c2fd251100cc45cf06d9a9affe8d"
+      },
+      "firstDecodedAudioSeconds": null,
+      "eosVerified": false,
+      "completionNote": "CLI completed request and wrote WAV. This unmodified release does not expose AR EOS/length finish reason or generated token count; do not claim EOS validation. Word completeness checked separately with ASR.",
+      "timingNote": "Resident request time excludes load and CLI WAV write, includes reference prep/AR/flow/HiFT. First request includes cold reference; subsequent reference reuse. No streaming TTFA measurement.",
+      "wav": {
+        "path": "audio-examples/cosyvoice3-local/q8_0-cpu-main-n10-s42-short.wav",
+        "sha256": "eb6f8cda7e7617d2be4e090cfda34ac3691ab05ecd701e31887ff13be4eb3b9b",
+        "sampleRate": 24000,
+        "samples": 85440,
+        "durationSeconds": 3.56,
+        "rms": 0.1765015205123287,
+        "peak": 0.83746337890625
+      }
+    },
+    {
+      "id": "q8_0-vulkan-main-n10-s42-docker",
+      "engine": "cosyvoice3-audio.cpp-vulkan",
+      "case": {
+        "id": "docker",
+        "text": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Docker (контейнеризация).",
+        "source": "ml/tts/benchmark-cases.json"
+      },
+      "text": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Docker (контейнеризация).",
+      "effectiveText": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Docker (контейнеризация).",
+      "valid": true,
+      "parameters": {
+        "backend": "vulkan",
+        "device": 0,
+        "threads": 8,
+        "steps": 10,
+        "seed": 42,
+        "precision": "q8_0",
+        "template": "zero_shot",
+        "topK": 25,
+        "maxTokens": -1,
+        "minTokens": -1,
+        "textPreparation": "none",
+        "streaming": false
+      },
+      "reference": {
+        "path": "audio-examples/qwen3-tts-benchmark-20261102/python-short.wav",
+        "sha256": "40a11f1c71e5e961fdb62af8a1a10f98050d3141df7b64e8f964fbe983f543be",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "provenance": "Previously generated SYNTHETIC Qwen Aiden Russian reference; not a human recording."
+      },
+      "configSha256": "ff0e88826bea3e2a7b26bd78e714ededc88f4659fc948138a08d5f77385bf260",
+      "modelLockSha256": "e5c6475ce1d1bdd3ea43de85d1d5e235fe821574fc7947c72c26dae5dfdd7ccd",
+      "nativeLockSha256": "dde0a2db193020fa9751798fec739504fba50435413538a5790eaaa6c766eef2",
+      "scriptSha256": "1afb36fe9be37711d08e671aa5e7b1e94efb8c8e1857330d45037d284d3da28a",
+      "synthesisSeconds": 18.1608,
+      "realTimeFactor": 2.304670050761421,
+      "nativeMetrics": {
+        "cosyvoice3.ar.prefill.graph.build_ms": 12.0375,
+        "cosyvoice3.ar.prefill.graph.ctx_reserved_mb": 1024.0,
+        "cosyvoice3.ar.prefill.graph.ctx_used_mb": 2.9189910888671875,
+        "cosyvoice3.ar.prefill.total_ms": 309.8476,
+        "cosyvoice3.ar.decode.graph.build_ms": 15.1002,
+        "cosyvoice3.ar.decode.graph.ctx_reserved_mb": 1024.0,
+        "cosyvoice3.ar.decode.graph.ctx_used_mb": 2.9695281982421875,
+        "cosyvoice3.ar.decode.total_ms": 4263.0476,
+        "cosyvoice3.flow.condition_ms": 4.0934,
+        "cosyvoice3.flow.dit_ms": 12193.5838,
+        "cosyvoice3.flow.total_ms": 12199.7874,
+        "session.wall_ms": 18160.6065
+      },
+      "coldReference": false,
+      "batch": {
+        "command": [
+          "D:\\Projects\\aliasai\\.runtime\\audio-cpp-v0.9.3-vulkan\\audiocpp_cli.exe",
+          "--task",
+          "clon",
+          "--family",
+          "cosyvoice3",
+          "--model",
+          "D:\\Projects\\aliasai\\.models\\cosyvoice3-0.5b-gguf\\cosyvoice3-q8_0.gguf",
+          "--backend",
+          "vulkan",
+          "--threads",
+          "8",
+          "--request-sequence",
+          "D:\\Projects\\aliasai\\audio-examples\\cosyvoice3-local\\q8_0-vulkan-main-n10-s42-1793723821834794400.requests.json",
+          "--out-dir",
+          "D:\\Projects\\aliasai\\audio-examples\\cosyvoice3-local",
+          "--batch-manifest-out",
+          "D:\\Projects\\aliasai\\audio-examples\\cosyvoice3-local\\q8_0-vulkan-main-n10-s42-1793723821834794400.requests.batch.json",
+          "--metrics",
+          "--log",
+          "--device",
+          "0"
+        ],
+        "returnCode": 0,
+        "timedOut": false,
+        "wallSecondsIncludingLoad": 114.40013279998675,
+        "requestFile": "audio-examples/cosyvoice3-local/q8_0-vulkan-main-n10-s42-1793723821834794400.requests.json",
+        "requestSha256": "f7d5e50573a96a906ffa9c733127673896f7ec963859f97962c7b042954f92e2",
+        "log": "audio-examples/cosyvoice3-local/q8_0-vulkan-main-n10-s42-1793723821834794400.requests.log",
+        "logSha256": "fe2dd40ab08c4e5a1eb261363097906d434aa8c17ed01dcded2fdcaa95d69e2d"
+      },
+      "firstDecodedAudioSeconds": null,
+      "eosVerified": false,
+      "completionNote": "CLI completed request and wrote WAV. This unmodified release does not expose AR EOS/length finish reason or generated token count; do not claim EOS validation. Word completeness checked separately with ASR.",
+      "timingNote": "Resident request time excludes load and CLI WAV write, includes reference prep/AR/flow/HiFT. First request includes cold reference; subsequent reference reuse. No streaming TTFA measurement.",
+      "wav": {
+        "path": "audio-examples/cosyvoice3-local/q8_0-vulkan-main-n10-s42-docker.wav",
+        "sha256": "b48888c944a0c4565deddd30cf001a05c674e1775fdf4d7ffb69fd4b6af0f3a8",
+        "sampleRate": 24000,
+        "samples": 189120,
+        "durationSeconds": 7.88,
+        "rms": 0.19586847672151075,
+        "peak": 0.890045166015625
+      }
+    },
+    {
+      "id": "q8_0-vulkan-main-n10-s42-gaming",
+      "engine": "cosyvoice3-audio.cpp-vulkan",
+      "case": {
+        "id": "gaming",
+        "text": "Ага, теперь пазл сложился: Half-Life — это же Valve! А портативная консоль, которая сейчас очень популярна, — это Steam Deck, ну и VR-шлем Index у них тоже есть. Так что мой ответ — Valve.",
+        "source": "ml/tts/benchmark-cases.json"
+      },
+      "text": "Ага, теперь пазл сложился: Half-Life — это же Valve! А портативная консоль, которая сейчас очень популярна, — это Steam Deck, ну и VR-шлем Index у них тоже есть. Так что мой ответ — Valve.",
+      "effectiveText": "Ага, теперь пазл сложился: Half-Life — это же Valve! А портативная консоль, которая сейчас очень популярна, — это Steam Deck, ну и VR-шлем Index у них тоже есть. Так что мой ответ — Valve.",
+      "valid": true,
+      "parameters": {
+        "backend": "vulkan",
+        "device": 0,
+        "threads": 8,
+        "steps": 10,
+        "seed": 42,
+        "precision": "q8_0",
+        "template": "zero_shot",
+        "topK": 25,
+        "maxTokens": -1,
+        "minTokens": -1,
+        "textPreparation": "none",
+        "streaming": false
+      },
+      "reference": {
+        "path": "audio-examples/qwen3-tts-benchmark-20261102/python-short.wav",
+        "sha256": "40a11f1c71e5e961fdb62af8a1a10f98050d3141df7b64e8f964fbe983f543be",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "provenance": "Previously generated SYNTHETIC Qwen Aiden Russian reference; not a human recording."
+      },
+      "configSha256": "ff0e88826bea3e2a7b26bd78e714ededc88f4659fc948138a08d5f77385bf260",
+      "modelLockSha256": "e5c6475ce1d1bdd3ea43de85d1d5e235fe821574fc7947c72c26dae5dfdd7ccd",
+      "nativeLockSha256": "dde0a2db193020fa9751798fec739504fba50435413538a5790eaaa6c766eef2",
+      "scriptSha256": "1afb36fe9be37711d08e671aa5e7b1e94efb8c8e1857330d45037d284d3da28a",
+      "synthesisSeconds": 30.1688,
+      "realTimeFactor": 2.3278395061728396,
+      "nativeMetrics": {
+        "cosyvoice3.ar.prefill.graph.build_ms": 5.9853,
+        "cosyvoice3.ar.prefill.graph.ctx_reserved_mb": 1024.0,
+        "cosyvoice3.ar.prefill.graph.ctx_used_mb": 2.9189910888671875,
+        "cosyvoice3.ar.prefill.total_ms": 320.5071,
+        "cosyvoice3.ar.decode.graph.build_ms": 16.6843,
+        "cosyvoice3.ar.decode.graph.ctx_reserved_mb": 1024.0,
+        "cosyvoice3.ar.decode.graph.ctx_used_mb": 2.9695281982421875,
+        "cosyvoice3.ar.decode.total_ms": 7183.5974,
+        "cosyvoice3.flow.condition_ms": 6.8521,
+        "cosyvoice3.flow.dit_ms": 20334.924,
+        "cosyvoice3.flow.total_ms": 20345.6961,
+        "session.wall_ms": 30168.6407
+      },
+      "coldReference": false,
+      "batch": {
+        "command": [
+          "D:\\Projects\\aliasai\\.runtime\\audio-cpp-v0.9.3-vulkan\\audiocpp_cli.exe",
+          "--task",
+          "clon",
+          "--family",
+          "cosyvoice3",
+          "--model",
+          "D:\\Projects\\aliasai\\.models\\cosyvoice3-0.5b-gguf\\cosyvoice3-q8_0.gguf",
+          "--backend",
+          "vulkan",
+          "--threads",
+          "8",
+          "--request-sequence",
+          "D:\\Projects\\aliasai\\audio-examples\\cosyvoice3-local\\q8_0-vulkan-main-n10-s42-1793723821834794400.requests.json",
+          "--out-dir",
+          "D:\\Projects\\aliasai\\audio-examples\\cosyvoice3-local",
+          "--batch-manifest-out",
+          "D:\\Projects\\aliasai\\audio-examples\\cosyvoice3-local\\q8_0-vulkan-main-n10-s42-1793723821834794400.requests.batch.json",
+          "--metrics",
+          "--log",
+          "--device",
+          "0"
+        ],
+        "returnCode": 0,
+        "timedOut": false,
+        "wallSecondsIncludingLoad": 114.40013279998675,
+        "requestFile": "audio-examples/cosyvoice3-local/q8_0-vulkan-main-n10-s42-1793723821834794400.requests.json",
+        "requestSha256": "f7d5e50573a96a906ffa9c733127673896f7ec963859f97962c7b042954f92e2",
+        "log": "audio-examples/cosyvoice3-local/q8_0-vulkan-main-n10-s42-1793723821834794400.requests.log",
+        "logSha256": "fe2dd40ab08c4e5a1eb261363097906d434aa8c17ed01dcded2fdcaa95d69e2d"
+      },
+      "firstDecodedAudioSeconds": null,
+      "eosVerified": false,
+      "completionNote": "CLI completed request and wrote WAV. This unmodified release does not expose AR EOS/length finish reason or generated token count; do not claim EOS validation. Word completeness checked separately with ASR.",
+      "timingNote": "Resident request time excludes load and CLI WAV write, includes reference prep/AR/flow/HiFT. First request includes cold reference; subsequent reference reuse. No streaming TTFA measurement.",
+      "wav": {
+        "path": "audio-examples/cosyvoice3-local/q8_0-vulkan-main-n10-s42-gaming.wav",
+        "sha256": "966d61d154869e1c7a2b10cd4d1e0b576233a6ccb1891393d273a22559a72eb5",
+        "sampleRate": 24000,
+        "samples": 311040,
+        "durationSeconds": 12.96,
+        "rms": 0.18112610208461918,
+        "peak": 0.989959716796875
+      }
+    },
+    {
+      "id": "q8_0-vulkan-main-n10-s42-hardware",
+      "engine": "cosyvoice3-audio.cpp-vulkan",
+      "case": {
+        "id": "hardware",
+        "text": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+        "source": "ml/tts/number-probes.json"
+      },
+      "text": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+      "effectiveText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+      "valid": true,
+      "parameters": {
+        "backend": "vulkan",
+        "device": 0,
+        "threads": 8,
+        "steps": 10,
+        "seed": 42,
+        "precision": "q8_0",
+        "template": "zero_shot",
+        "topK": 25,
+        "maxTokens": -1,
+        "minTokens": -1,
+        "textPreparation": "none",
+        "streaming": false
+      },
+      "reference": {
+        "path": "audio-examples/qwen3-tts-benchmark-20261102/python-short.wav",
+        "sha256": "40a11f1c71e5e961fdb62af8a1a10f98050d3141df7b64e8f964fbe983f543be",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "provenance": "Previously generated SYNTHETIC Qwen Aiden Russian reference; not a human recording."
+      },
+      "configSha256": "ff0e88826bea3e2a7b26bd78e714ededc88f4659fc948138a08d5f77385bf260",
+      "modelLockSha256": "e5c6475ce1d1bdd3ea43de85d1d5e235fe821574fc7947c72c26dae5dfdd7ccd",
+      "nativeLockSha256": "dde0a2db193020fa9751798fec739504fba50435413538a5790eaaa6c766eef2",
+      "scriptSha256": "1afb36fe9be37711d08e671aa5e7b1e94efb8c8e1857330d45037d284d3da28a",
+      "synthesisSeconds": 13.5323,
+      "realTimeFactor": 2.1277201257861633,
+      "nativeMetrics": {
+        "framework.s3_tokenizer.weights.ctx_reserved_mb": 768.0,
+        "framework.s3_tokenizer.weights.ctx_used_mb": 0.056854248046875,
+        "framework.s3_tokenizer.weights.buffer_mb": 427.52935791015625,
+        "framework.campplus.weights.ctx_reserved_mb": 512.0,
+        "framework.campplus.weights.ctx_used_mb": 0.1786346435546875,
+        "framework.campplus.weights.buffer_mb": 26.8480224609375,
+        "cosyvoice3.ar.weights.ctx_reserved_mb": 2048.0,
+        "cosyvoice3.ar.weights.ctx_used_mb": 0.1021270751953125,
+        "cosyvoice3.ar.weights.buffer_mb": 628.6456298828125,
+        "cosyvoice3.flow.weights.ctx_reserved_mb": 2048.0,
+        "cosyvoice3.flow.weights.ctx_used_mb": 0.115814208984375,
+        "cosyvoice3.flow.weights.buffer_mb": 349.2779541015625,
+        "framework.hift.weights.ctx_reserved_mb": 768.0,
+        "framework.hift.weights.ctx_used_mb": 0.111602783203125,
+        "framework.hift.weights.buffer_mb": 79.25567626953125,
+        "cosyvoice3.frontend.reference_ms": 313.4224,
+        "cosyvoice3.ar.prefill.graph.build_ms": 4.7378,
+        "cosyvoice3.ar.prefill.graph.ctx_reserved_mb": 1024.0,
+        "cosyvoice3.ar.prefill.graph.ctx_used_mb": 2.9189910888671875,
+        "cosyvoice3.ar.prefill.total_ms": 237.2666,
+        "cosyvoice3.ar.decode.graph.build_ms": 19.7832,
+        "cosyvoice3.ar.decode.graph.ctx_reserved_mb": 1024.0,
+        "cosyvoice3.ar.decode.graph.ctx_used_mb": 2.9695281982421875,
+        "cosyvoice3.ar.decode.total_ms": 3159.2906,
+        "cosyvoice3.flow.condition_ms": 8.1289,
+        "cosyvoice3.flow.dit_ms": 8720.2247,
+        "cosyvoice3.flow.total_ms": 8730.7835,
+        "session.wall_ms": 13532.0731
+      },
+      "coldReference": true,
+      "batch": {
+        "command": [
+          "D:\\Projects\\aliasai\\.runtime\\audio-cpp-v0.9.3-vulkan\\audiocpp_cli.exe",
+          "--task",
+          "clon",
+          "--family",
+          "cosyvoice3",
+          "--model",
+          "D:\\Projects\\aliasai\\.models\\cosyvoice3-0.5b-gguf\\cosyvoice3-q8_0.gguf",
+          "--backend",
+          "vulkan",
+          "--threads",
+          "8",
+          "--request-sequence",
+          "D:\\Projects\\aliasai\\audio-examples\\cosyvoice3-local\\q8_0-vulkan-main-n10-s42-1793723821834794400.requests.json",
+          "--out-dir",
+          "D:\\Projects\\aliasai\\audio-examples\\cosyvoice3-local",
+          "--batch-manifest-out",
+          "D:\\Projects\\aliasai\\audio-examples\\cosyvoice3-local\\q8_0-vulkan-main-n10-s42-1793723821834794400.requests.batch.json",
+          "--metrics",
+          "--log",
+          "--device",
+          "0"
+        ],
+        "returnCode": 0,
+        "timedOut": false,
+        "wallSecondsIncludingLoad": 114.40013279998675,
+        "requestFile": "audio-examples/cosyvoice3-local/q8_0-vulkan-main-n10-s42-1793723821834794400.requests.json",
+        "requestSha256": "f7d5e50573a96a906ffa9c733127673896f7ec963859f97962c7b042954f92e2",
+        "log": "audio-examples/cosyvoice3-local/q8_0-vulkan-main-n10-s42-1793723821834794400.requests.log",
+        "logSha256": "fe2dd40ab08c4e5a1eb261363097906d434aa8c17ed01dcded2fdcaa95d69e2d"
+      },
+      "firstDecodedAudioSeconds": null,
+      "eosVerified": false,
+      "completionNote": "CLI completed request and wrote WAV. This unmodified release does not expose AR EOS/length finish reason or generated token count; do not claim EOS validation. Word completeness checked separately with ASR.",
+      "timingNote": "Resident request time excludes load and CLI WAV write, includes reference prep/AR/flow/HiFT. First request includes cold reference; subsequent reference reuse. No streaming TTFA measurement.",
+      "wav": {
+        "path": "audio-examples/cosyvoice3-local/q8_0-vulkan-main-n10-s42-hardware.wav",
+        "sha256": "aa44a6645b02e94e62b1b37d90709ecd860d4449dfe9726030bbe548b5c43b83",
+        "sampleRate": 24000,
+        "samples": 152640,
+        "durationSeconds": 6.36,
+        "rms": 0.18205382840388673,
+        "peak": 0.89398193359375
+      }
+    },
+    {
+      "id": "q8_0-vulkan-main-n10-s42-iphone",
+      "engine": "cosyvoice3-audio.cpp-vulkan",
+      "case": {
+        "id": "iphone",
+        "text": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+        "source": "ml/tts/benchmark-cases.json"
+      },
+      "text": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+      "effectiveText": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+      "valid": true,
+      "parameters": {
+        "backend": "vulkan",
+        "device": 0,
+        "threads": 8,
+        "steps": 10,
+        "seed": 42,
+        "precision": "q8_0",
+        "template": "zero_shot",
+        "topK": 25,
+        "maxTokens": -1,
+        "minTokens": -1,
+        "textPreparation": "none",
+        "streaming": false
+      },
+      "reference": {
+        "path": "audio-examples/qwen3-tts-benchmark-20261102/python-short.wav",
+        "sha256": "40a11f1c71e5e961fdb62af8a1a10f98050d3141df7b64e8f964fbe983f543be",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "provenance": "Previously generated SYNTHETIC Qwen Aiden Russian reference; not a human recording."
+      },
+      "configSha256": "ff0e88826bea3e2a7b26bd78e714ededc88f4659fc948138a08d5f77385bf260",
+      "modelLockSha256": "e5c6475ce1d1bdd3ea43de85d1d5e235fe821574fc7947c72c26dae5dfdd7ccd",
+      "nativeLockSha256": "dde0a2db193020fa9751798fec739504fba50435413538a5790eaaa6c766eef2",
+      "scriptSha256": "1afb36fe9be37711d08e671aa5e7b1e94efb8c8e1857330d45037d284d3da28a",
+      "synthesisSeconds": 11.355799999999999,
+      "realTimeFactor": 2.628657407407407,
+      "nativeMetrics": {
+        "cosyvoice3.ar.prefill.graph.build_ms": 6.4417,
+        "cosyvoice3.ar.prefill.graph.ctx_reserved_mb": 1024.0,
+        "cosyvoice3.ar.prefill.graph.ctx_used_mb": 2.9189910888671875,
+        "cosyvoice3.ar.prefill.total_ms": 297.0029,
+        "cosyvoice3.ar.decode.graph.build_ms": 6.442,
+        "cosyvoice3.ar.decode.graph.ctx_reserved_mb": 1024.0,
+        "cosyvoice3.ar.decode.graph.ctx_used_mb": 2.9695281982421875,
+        "cosyvoice3.ar.decode.total_ms": 2299.1678,
+        "cosyvoice3.flow.condition_ms": 4.6218,
+        "cosyvoice3.flow.dit_ms": 7950.9039,
+        "cosyvoice3.flow.total_ms": 7958.3107,
+        "session.wall_ms": 11355.6139
+      },
+      "coldReference": false,
+      "batch": {
+        "command": [
+          "D:\\Projects\\aliasai\\.runtime\\audio-cpp-v0.9.3-vulkan\\audiocpp_cli.exe",
+          "--task",
+          "clon",
+          "--family",
+          "cosyvoice3",
+          "--model",
+          "D:\\Projects\\aliasai\\.models\\cosyvoice3-0.5b-gguf\\cosyvoice3-q8_0.gguf",
+          "--backend",
+          "vulkan",
+          "--threads",
+          "8",
+          "--request-sequence",
+          "D:\\Projects\\aliasai\\audio-examples\\cosyvoice3-local\\q8_0-vulkan-main-n10-s42-1793723821834794400.requests.json",
+          "--out-dir",
+          "D:\\Projects\\aliasai\\audio-examples\\cosyvoice3-local",
+          "--batch-manifest-out",
+          "D:\\Projects\\aliasai\\audio-examples\\cosyvoice3-local\\q8_0-vulkan-main-n10-s42-1793723821834794400.requests.batch.json",
+          "--metrics",
+          "--log",
+          "--device",
+          "0"
+        ],
+        "returnCode": 0,
+        "timedOut": false,
+        "wallSecondsIncludingLoad": 114.40013279998675,
+        "requestFile": "audio-examples/cosyvoice3-local/q8_0-vulkan-main-n10-s42-1793723821834794400.requests.json",
+        "requestSha256": "f7d5e50573a96a906ffa9c733127673896f7ec963859f97962c7b042954f92e2",
+        "log": "audio-examples/cosyvoice3-local/q8_0-vulkan-main-n10-s42-1793723821834794400.requests.log",
+        "logSha256": "fe2dd40ab08c4e5a1eb261363097906d434aa8c17ed01dcded2fdcaa95d69e2d"
+      },
+      "firstDecodedAudioSeconds": null,
+      "eosVerified": false,
+      "completionNote": "CLI completed request and wrote WAV. This unmodified release does not expose AR EOS/length finish reason or generated token count; do not claim EOS validation. Word completeness checked separately with ASR.",
+      "timingNote": "Resident request time excludes load and CLI WAV write, includes reference prep/AR/flow/HiFT. First request includes cold reference; subsequent reference reuse. No streaming TTFA measurement.",
+      "wav": {
+        "path": "audio-examples/cosyvoice3-local/q8_0-vulkan-main-n10-s42-iphone.wav",
+        "sha256": "8713f8dec7ca3a23a1147c47bbd42e46a06b20a7c23a10b10595ff8e80391456",
+        "sampleRate": 24000,
+        "samples": 103680,
+        "durationSeconds": 4.32,
+        "rms": 0.18378992788997603,
+        "peak": 0.955902099609375
+      }
+    },
+    {
+      "id": "q8_0-vulkan-main-n10-s42-numbers",
+      "engine": "cosyvoice3-audio.cpp-vulkan",
+      "case": {
+        "id": "numbers",
+        "text": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+        "source": "ml/tts/number-probes.json"
+      },
+      "text": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+      "effectiveText": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+      "valid": true,
+      "parameters": {
+        "backend": "vulkan",
+        "device": 0,
+        "threads": 8,
+        "steps": 10,
+        "seed": 42,
+        "precision": "q8_0",
+        "template": "zero_shot",
+        "topK": 25,
+        "maxTokens": -1,
+        "minTokens": -1,
+        "textPreparation": "none",
+        "streaming": false
+      },
+      "reference": {
+        "path": "audio-examples/qwen3-tts-benchmark-20261102/python-short.wav",
+        "sha256": "40a11f1c71e5e961fdb62af8a1a10f98050d3141df7b64e8f964fbe983f543be",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "provenance": "Previously generated SYNTHETIC Qwen Aiden Russian reference; not a human recording."
+      },
+      "configSha256": "ff0e88826bea3e2a7b26bd78e714ededc88f4659fc948138a08d5f77385bf260",
+      "modelLockSha256": "e5c6475ce1d1bdd3ea43de85d1d5e235fe821574fc7947c72c26dae5dfdd7ccd",
+      "nativeLockSha256": "dde0a2db193020fa9751798fec739504fba50435413538a5790eaaa6c766eef2",
+      "scriptSha256": "1afb36fe9be37711d08e671aa5e7b1e94efb8c8e1857330d45037d284d3da28a",
+      "synthesisSeconds": 24.9445,
+      "realTimeFactor": 2.150387931034483,
+      "nativeMetrics": {
+        "cosyvoice3.ar.prefill.graph.build_ms": 20.507,
+        "cosyvoice3.ar.prefill.graph.ctx_reserved_mb": 1024.0,
+        "cosyvoice3.ar.prefill.graph.ctx_used_mb": 2.9189910888671875,
+        "cosyvoice3.ar.prefill.total_ms": 268.2943,
+        "cosyvoice3.ar.decode.graph.build_ms": 29.5201,
+        "cosyvoice3.ar.decode.graph.ctx_reserved_mb": 1024.0,
+        "cosyvoice3.ar.decode.graph.ctx_used_mb": 2.9695281982421875,
+        "cosyvoice3.ar.decode.total_ms": 5645.318,
+        "cosyvoice3.flow.condition_ms": 4.6679,
+        "cosyvoice3.flow.dit_ms": 16682.2955,
+        "cosyvoice3.flow.total_ms": 16689.5086,
+        "session.wall_ms": 24944.3833
+      },
+      "coldReference": false,
+      "batch": {
+        "command": [
+          "D:\\Projects\\aliasai\\.runtime\\audio-cpp-v0.9.3-vulkan\\audiocpp_cli.exe",
+          "--task",
+          "clon",
+          "--family",
+          "cosyvoice3",
+          "--model",
+          "D:\\Projects\\aliasai\\.models\\cosyvoice3-0.5b-gguf\\cosyvoice3-q8_0.gguf",
+          "--backend",
+          "vulkan",
+          "--threads",
+          "8",
+          "--request-sequence",
+          "D:\\Projects\\aliasai\\audio-examples\\cosyvoice3-local\\q8_0-vulkan-main-n10-s42-1793723821834794400.requests.json",
+          "--out-dir",
+          "D:\\Projects\\aliasai\\audio-examples\\cosyvoice3-local",
+          "--batch-manifest-out",
+          "D:\\Projects\\aliasai\\audio-examples\\cosyvoice3-local\\q8_0-vulkan-main-n10-s42-1793723821834794400.requests.batch.json",
+          "--metrics",
+          "--log",
+          "--device",
+          "0"
+        ],
+        "returnCode": 0,
+        "timedOut": false,
+        "wallSecondsIncludingLoad": 114.40013279998675,
+        "requestFile": "audio-examples/cosyvoice3-local/q8_0-vulkan-main-n10-s42-1793723821834794400.requests.json",
+        "requestSha256": "f7d5e50573a96a906ffa9c733127673896f7ec963859f97962c7b042954f92e2",
+        "log": "audio-examples/cosyvoice3-local/q8_0-vulkan-main-n10-s42-1793723821834794400.requests.log",
+        "logSha256": "fe2dd40ab08c4e5a1eb261363097906d434aa8c17ed01dcded2fdcaa95d69e2d"
+      },
+      "firstDecodedAudioSeconds": null,
+      "eosVerified": false,
+      "completionNote": "CLI completed request and wrote WAV. This unmodified release does not expose AR EOS/length finish reason or generated token count; do not claim EOS validation. Word completeness checked separately with ASR.",
+      "timingNote": "Resident request time excludes load and CLI WAV write, includes reference prep/AR/flow/HiFT. First request includes cold reference; subsequent reference reuse. No streaming TTFA measurement.",
+      "wav": {
+        "path": "audio-examples/cosyvoice3-local/q8_0-vulkan-main-n10-s42-numbers.wav",
+        "sha256": "4a88a7a286b4ac110827af466e435174e7995880ad7cb8fc6071d4f8b4029aed",
+        "sampleRate": 24000,
+        "samples": 278400,
+        "durationSeconds": 11.6,
+        "rms": 0.17394574121596704,
+        "peak": 0.96636962890625
+      }
+    },
+    {
+      "id": "q8_0-vulkan-main-n10-s42-short-repeat",
+      "engine": "cosyvoice3-audio.cpp-vulkan",
+      "case": {
+        "id": "short-repeat",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "source": "ml/tts/benchmark-cases.json"
+      },
+      "text": "Это компас? Он помогает определить стороны света.",
+      "effectiveText": "Это компас? Он помогает определить стороны света.",
+      "valid": true,
+      "parameters": {
+        "backend": "vulkan",
+        "device": 0,
+        "threads": 8,
+        "steps": 10,
+        "seed": 42,
+        "precision": "q8_0",
+        "template": "zero_shot",
+        "topK": 25,
+        "maxTokens": -1,
+        "minTokens": -1,
+        "textPreparation": "none",
+        "streaming": false
+      },
+      "reference": {
+        "path": "audio-examples/qwen3-tts-benchmark-20261102/python-short.wav",
+        "sha256": "40a11f1c71e5e961fdb62af8a1a10f98050d3141df7b64e8f964fbe983f543be",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "provenance": "Previously generated SYNTHETIC Qwen Aiden Russian reference; not a human recording."
+      },
+      "configSha256": "ff0e88826bea3e2a7b26bd78e714ededc88f4659fc948138a08d5f77385bf260",
+      "modelLockSha256": "e5c6475ce1d1bdd3ea43de85d1d5e235fe821574fc7947c72c26dae5dfdd7ccd",
+      "nativeLockSha256": "dde0a2db193020fa9751798fec739504fba50435413538a5790eaaa6c766eef2",
+      "scriptSha256": "1afb36fe9be37711d08e671aa5e7b1e94efb8c8e1857330d45037d284d3da28a",
+      "synthesisSeconds": 10.8316,
+      "realTimeFactor": 2.911720430107527,
+      "nativeMetrics": {
+        "cosyvoice3.ar.prefill.graph.build_ms": 4.7181,
+        "cosyvoice3.ar.prefill.graph.ctx_reserved_mb": 1024.0,
+        "cosyvoice3.ar.prefill.graph.ctx_used_mb": 2.9189910888671875,
+        "cosyvoice3.ar.prefill.total_ms": 316.1569,
+        "cosyvoice3.ar.decode.graph.build_ms": 6.1835,
+        "cosyvoice3.ar.decode.graph.ctx_reserved_mb": 1024.0,
+        "cosyvoice3.ar.decode.graph.ctx_used_mb": 2.9695281982421875,
+        "cosyvoice3.ar.decode.total_ms": 2538.3042,
+        "cosyvoice3.flow.condition_ms": 4.6514,
+        "cosyvoice3.flow.dit_ms": 7285.843,
+        "cosyvoice3.flow.total_ms": 7292.3888,
+        "session.wall_ms": 10831.3948
+      },
+      "coldReference": false,
+      "batch": {
+        "command": [
+          "D:\\Projects\\aliasai\\.runtime\\audio-cpp-v0.9.3-vulkan\\audiocpp_cli.exe",
+          "--task",
+          "clon",
+          "--family",
+          "cosyvoice3",
+          "--model",
+          "D:\\Projects\\aliasai\\.models\\cosyvoice3-0.5b-gguf\\cosyvoice3-q8_0.gguf",
+          "--backend",
+          "vulkan",
+          "--threads",
+          "8",
+          "--request-sequence",
+          "D:\\Projects\\aliasai\\audio-examples\\cosyvoice3-local\\q8_0-vulkan-main-n10-s42-1793723821834794400.requests.json",
+          "--out-dir",
+          "D:\\Projects\\aliasai\\audio-examples\\cosyvoice3-local",
+          "--batch-manifest-out",
+          "D:\\Projects\\aliasai\\audio-examples\\cosyvoice3-local\\q8_0-vulkan-main-n10-s42-1793723821834794400.requests.batch.json",
+          "--metrics",
+          "--log",
+          "--device",
+          "0"
+        ],
+        "returnCode": 0,
+        "timedOut": false,
+        "wallSecondsIncludingLoad": 114.40013279998675,
+        "requestFile": "audio-examples/cosyvoice3-local/q8_0-vulkan-main-n10-s42-1793723821834794400.requests.json",
+        "requestSha256": "f7d5e50573a96a906ffa9c733127673896f7ec963859f97962c7b042954f92e2",
+        "log": "audio-examples/cosyvoice3-local/q8_0-vulkan-main-n10-s42-1793723821834794400.requests.log",
+        "logSha256": "fe2dd40ab08c4e5a1eb261363097906d434aa8c17ed01dcded2fdcaa95d69e2d"
+      },
+      "firstDecodedAudioSeconds": null,
+      "eosVerified": false,
+      "completionNote": "CLI completed request and wrote WAV. This unmodified release does not expose AR EOS/length finish reason or generated token count; do not claim EOS validation. Word completeness checked separately with ASR.",
+      "timingNote": "Resident request time excludes load and CLI WAV write, includes reference prep/AR/flow/HiFT. First request includes cold reference; subsequent reference reuse. No streaming TTFA measurement.",
+      "wav": {
+        "path": "audio-examples/cosyvoice3-local/q8_0-vulkan-main-n10-s42-short-repeat.wav",
+        "sha256": "5627f42f84f91847731fa546de97871ef55a54422c55955b14e736e259bbcf4f",
+        "sampleRate": 24000,
+        "samples": 89280,
+        "durationSeconds": 3.72,
+        "rms": 0.18219660071460697,
+        "peak": 0.928009033203125
+      }
+    },
+    {
+      "id": "q8_0-vulkan-main-n10-s42-short",
+      "engine": "cosyvoice3-audio.cpp-vulkan",
+      "case": {
+        "id": "short",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "source": "ml/tts/benchmark-cases.json"
+      },
+      "text": "Это компас? Он помогает определить стороны света.",
+      "effectiveText": "Это компас? Он помогает определить стороны света.",
+      "valid": true,
+      "parameters": {
+        "backend": "vulkan",
+        "device": 0,
+        "threads": 8,
+        "steps": 10,
+        "seed": 42,
+        "precision": "q8_0",
+        "template": "zero_shot",
+        "topK": 25,
+        "maxTokens": -1,
+        "minTokens": -1,
+        "textPreparation": "none",
+        "streaming": false
+      },
+      "reference": {
+        "path": "audio-examples/qwen3-tts-benchmark-20261102/python-short.wav",
+        "sha256": "40a11f1c71e5e961fdb62af8a1a10f98050d3141df7b64e8f964fbe983f543be",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "provenance": "Previously generated SYNTHETIC Qwen Aiden Russian reference; not a human recording."
+      },
+      "configSha256": "ff0e88826bea3e2a7b26bd78e714ededc88f4659fc948138a08d5f77385bf260",
+      "modelLockSha256": "e5c6475ce1d1bdd3ea43de85d1d5e235fe821574fc7947c72c26dae5dfdd7ccd",
+      "nativeLockSha256": "dde0a2db193020fa9751798fec739504fba50435413538a5790eaaa6c766eef2",
+      "scriptSha256": "1afb36fe9be37711d08e671aa5e7b1e94efb8c8e1857330d45037d284d3da28a",
+      "synthesisSeconds": 13.8034,
+      "realTimeFactor": 3.7105913978494622,
+      "nativeMetrics": {
+        "framework.s3_tokenizer.weights.ctx_reserved_mb": 768.0,
+        "framework.s3_tokenizer.weights.ctx_used_mb": 0.056854248046875,
+        "framework.s3_tokenizer.weights.buffer_mb": 427.52935791015625,
+        "framework.campplus.weights.ctx_reserved_mb": 512.0,
+        "framework.campplus.weights.ctx_used_mb": 0.1786346435546875,
+        "framework.campplus.weights.buffer_mb": 26.8480224609375,
+        "cosyvoice3.ar.weights.ctx_reserved_mb": 2048.0,
+        "cosyvoice3.ar.weights.ctx_used_mb": 0.1021270751953125,
+        "cosyvoice3.ar.weights.buffer_mb": 628.6456298828125,
+        "cosyvoice3.flow.weights.ctx_reserved_mb": 2048.0,
+        "cosyvoice3.flow.weights.ctx_used_mb": 0.115814208984375,
+        "cosyvoice3.flow.weights.buffer_mb": 349.2779541015625,
+        "framework.hift.weights.ctx_reserved_mb": 768.0,
+        "framework.hift.weights.ctx_used_mb": 0.111602783203125,
+        "framework.hift.weights.buffer_mb": 79.25567626953125,
+        "cosyvoice3.frontend.reference_ms": 1698.6954,
+        "cosyvoice3.ar.prefill.graph.build_ms": 6.5413,
+        "cosyvoice3.ar.prefill.graph.ctx_reserved_mb": 1024.0,
+        "cosyvoice3.ar.prefill.graph.ctx_used_mb": 2.9189910888671875,
+        "cosyvoice3.ar.prefill.total_ms": 712.1346,
+        "cosyvoice3.ar.decode.graph.build_ms": 19.3346,
+        "cosyvoice3.ar.decode.graph.ctx_reserved_mb": 1024.0,
+        "cosyvoice3.ar.decode.graph.ctx_used_mb": 2.9695281982421875,
+        "cosyvoice3.ar.decode.total_ms": 2932.8929,
+        "cosyvoice3.flow.condition_ms": 48.1135,
+        "cosyvoice3.flow.dit_ms": 7537.1932,
+        "cosyvoice3.flow.total_ms": 7738.4752,
+        "session.wall_ms": 13803.2289
+      },
+      "coldReference": true,
+      "batch": {
+        "command": [
+          "D:\\Projects\\aliasai\\.runtime\\audio-cpp-v0.9.3-vulkan\\audiocpp_cli.exe",
+          "--task",
+          "clon",
+          "--family",
+          "cosyvoice3",
+          "--model",
+          "D:\\Projects\\aliasai\\.models\\cosyvoice3-0.5b-gguf\\cosyvoice3-q8_0.gguf",
+          "--backend",
+          "vulkan",
+          "--threads",
+          "8",
+          "--request-sequence",
+          "D:\\Projects\\aliasai\\audio-examples\\cosyvoice3-local\\q8_0-vulkan-main-n10-s42-1793723747141752700.requests.json",
+          "--out-dir",
+          "D:\\Projects\\aliasai\\audio-examples\\cosyvoice3-local",
+          "--batch-manifest-out",
+          "D:\\Projects\\aliasai\\audio-examples\\cosyvoice3-local\\q8_0-vulkan-main-n10-s42-1793723747141752700.requests.batch.json",
+          "--metrics",
+          "--log",
+          "--device",
+          "0"
+        ],
+        "returnCode": 0,
+        "timedOut": false,
+        "wallSecondsIncludingLoad": 20.382325500017032,
+        "requestFile": "audio-examples/cosyvoice3-local/q8_0-vulkan-main-n10-s42-1793723747141752700.requests.json",
+        "requestSha256": "c648bb6bbc68dce469c09a3324078d731a9fd034145430c290e01824b02ec65f",
+        "log": "audio-examples/cosyvoice3-local/q8_0-vulkan-main-n10-s42-1793723747141752700.requests.log",
+        "logSha256": "10505feb5060d4a39bec9fdd7e77d1d6c0b8c1f3071b5c9a4c33803f9a886c2d"
+      },
+      "firstDecodedAudioSeconds": null,
+      "eosVerified": false,
+      "completionNote": "CLI completed request and wrote WAV. This unmodified release does not expose AR EOS/length finish reason or generated token count; do not claim EOS validation. Word completeness checked separately with ASR.",
+      "timingNote": "Resident request time excludes load and CLI WAV write, includes reference prep/AR/flow/HiFT. First request includes cold reference; subsequent reference reuse. No streaming TTFA measurement.",
+      "wav": {
+        "path": "audio-examples/cosyvoice3-local/q8_0-vulkan-main-n10-s42-short.wav",
+        "sha256": "5627f42f84f91847731fa546de97871ef55a54422c55955b14e736e259bbcf4f",
+        "sampleRate": 24000,
+        "samples": 89280,
+        "durationSeconds": 3.72,
+        "rms": 0.18219660071460697,
+        "peak": 0.928009033203125
+      }
+    },
+    {
+      "id": "q8_0-vulkan-main-n10-s43-hardware",
+      "engine": "cosyvoice3-audio.cpp-vulkan",
+      "case": {
+        "id": "hardware",
+        "text": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+        "source": "ml/tts/number-probes.json"
+      },
+      "text": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+      "effectiveText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+      "valid": true,
+      "parameters": {
+        "backend": "vulkan",
+        "device": 0,
+        "threads": 8,
+        "steps": 10,
+        "seed": 43,
+        "precision": "q8_0",
+        "template": "zero_shot",
+        "topK": 25,
+        "maxTokens": -1,
+        "minTokens": -1,
+        "textPreparation": "none",
+        "streaming": false
+      },
+      "reference": {
+        "path": "audio-examples/qwen3-tts-benchmark-20261102/python-short.wav",
+        "sha256": "40a11f1c71e5e961fdb62af8a1a10f98050d3141df7b64e8f964fbe983f543be",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "provenance": "Previously generated SYNTHETIC Qwen Aiden Russian reference; not a human recording."
+      },
+      "configSha256": "ff0e88826bea3e2a7b26bd78e714ededc88f4659fc948138a08d5f77385bf260",
+      "modelLockSha256": "e5c6475ce1d1bdd3ea43de85d1d5e235fe821574fc7947c72c26dae5dfdd7ccd",
+      "nativeLockSha256": "dde0a2db193020fa9751798fec739504fba50435413538a5790eaaa6c766eef2",
+      "nativeLockPath": "ml/omnivoice-tts/native-lock.json",
+      "scriptSha256": "1022e7d5d1013a8cd16665737aab438d11ffeb6c9654198e45a2087976771fec",
+      "synthesisSeconds": 18.9434,
+      "realTimeFactor": 2.785794117647059,
+      "nativeMetrics": {
+        "framework.s3_tokenizer.weights.ctx_reserved_mb": 768.0,
+        "framework.s3_tokenizer.weights.ctx_used_mb": 0.056854248046875,
+        "framework.s3_tokenizer.weights.buffer_mb": 427.52935791015625,
+        "framework.campplus.weights.ctx_reserved_mb": 512.0,
+        "framework.campplus.weights.ctx_used_mb": 0.1786346435546875,
+        "framework.campplus.weights.buffer_mb": 26.8480224609375,
+        "cosyvoice3.ar.weights.ctx_reserved_mb": 2048.0,
+        "cosyvoice3.ar.weights.ctx_used_mb": 0.1021270751953125,
+        "cosyvoice3.ar.weights.buffer_mb": 628.6456298828125,
+        "cosyvoice3.flow.weights.ctx_reserved_mb": 2048.0,
+        "cosyvoice3.flow.weights.ctx_used_mb": 0.115814208984375,
+        "cosyvoice3.flow.weights.buffer_mb": 349.2779541015625,
+        "framework.hift.weights.ctx_reserved_mb": 768.0,
+        "framework.hift.weights.ctx_used_mb": 0.111602783203125,
+        "framework.hift.weights.buffer_mb": 79.25567626953125,
+        "cosyvoice3.frontend.reference_ms": 349.7933,
+        "cosyvoice3.ar.prefill.graph.build_ms": 6.9319,
+        "cosyvoice3.ar.prefill.graph.ctx_reserved_mb": 1024.0,
+        "cosyvoice3.ar.prefill.graph.ctx_used_mb": 2.9189910888671875,
+        "cosyvoice3.ar.prefill.total_ms": 281.722,
+        "cosyvoice3.ar.decode.graph.build_ms": 51.8973,
+        "cosyvoice3.ar.decode.graph.ctx_reserved_mb": 1024.0,
+        "cosyvoice3.ar.decode.graph.ctx_used_mb": 2.9695281982421875,
+        "cosyvoice3.ar.decode.total_ms": 4296.244,
+        "cosyvoice3.flow.condition_ms": 10.6824,
+        "cosyvoice3.flow.dit_ms": 12482.4155,
+        "cosyvoice3.flow.total_ms": 12497.6914,
+        "session.wall_ms": 18943.2281
+      },
+      "coldReference": true,
+      "batch": {
+        "command": [
+          "D:\\Projects\\aliasai\\.runtime\\audio-cpp-v0.9.3-vulkan\\audiocpp_cli.exe",
+          "--task",
+          "clon",
+          "--family",
+          "cosyvoice3",
+          "--model",
+          "D:\\Projects\\aliasai\\.models\\cosyvoice3-0.5b-gguf\\cosyvoice3-q8_0.gguf",
+          "--backend",
+          "vulkan",
+          "--threads",
+          "8",
+          "--request-sequence",
+          "D:\\Projects\\aliasai\\audio-examples\\cosyvoice3-local\\q8_0-vulkan-main-n10-s43-1793724478850956400.requests.json",
+          "--out-dir",
+          "D:\\Projects\\aliasai\\audio-examples\\cosyvoice3-local",
+          "--batch-manifest-out",
+          "D:\\Projects\\aliasai\\audio-examples\\cosyvoice3-local\\q8_0-vulkan-main-n10-s43-1793724478850956400.requests.batch.json",
+          "--metrics",
+          "--log",
+          "--device",
+          "0"
+        ],
+        "returnCode": 0,
+        "timedOut": false,
+        "wallSecondsIncludingLoad": 53.86710199993104,
+        "requestFile": "audio-examples/cosyvoice3-local/q8_0-vulkan-main-n10-s43-1793724478850956400.requests.json",
+        "requestSha256": "ff135cd3e5658326449ca8e9324ad2fe8638dd9b57dc49b5314c3c7b36c6dfa3",
+        "log": "audio-examples/cosyvoice3-local/q8_0-vulkan-main-n10-s43-1793724478850956400.requests.log",
+        "logSha256": "17241de39e036827b7df8290e525bb9ce28dc488746e790aaac83a22522c0730"
+      },
+      "firstDecodedAudioSeconds": null,
+      "eosVerified": false,
+      "completionNote": "CLI completed request and wrote WAV. This unmodified release does not expose AR EOS/length finish reason or generated token count; do not claim EOS validation. Word completeness checked separately with ASR.",
+      "timingNote": "Resident request time excludes load and CLI WAV write, includes reference prep/AR/flow/HiFT. First request includes cold reference; subsequent reference reuse. No streaming TTFA measurement.",
+      "wav": {
+        "path": "audio-examples/cosyvoice3-local/q8_0-vulkan-main-n10-s43-hardware.wav",
+        "sha256": "82a72e5634e687e8504ebe4dc85b3a80ecb48812e86d58aa61313a665ac6c4a0",
+        "sampleRate": 24000,
+        "samples": 163200,
+        "durationSeconds": 6.8,
+        "rms": 0.1778882798243626,
+        "peak": 0.912994384765625
+      }
+    },
+    {
+      "id": "q8_0-vulkan-main-n10-s43-numbers",
+      "engine": "cosyvoice3-audio.cpp-vulkan",
+      "case": {
+        "id": "numbers",
+        "text": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+        "source": "ml/tts/number-probes.json"
+      },
+      "text": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+      "effectiveText": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+      "valid": true,
+      "parameters": {
+        "backend": "vulkan",
+        "device": 0,
+        "threads": 8,
+        "steps": 10,
+        "seed": 43,
+        "precision": "q8_0",
+        "template": "zero_shot",
+        "topK": 25,
+        "maxTokens": -1,
+        "minTokens": -1,
+        "textPreparation": "none",
+        "streaming": false
+      },
+      "reference": {
+        "path": "audio-examples/qwen3-tts-benchmark-20261102/python-short.wav",
+        "sha256": "40a11f1c71e5e961fdb62af8a1a10f98050d3141df7b64e8f964fbe983f543be",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "provenance": "Previously generated SYNTHETIC Qwen Aiden Russian reference; not a human recording."
+      },
+      "configSha256": "ff0e88826bea3e2a7b26bd78e714ededc88f4659fc948138a08d5f77385bf260",
+      "modelLockSha256": "e5c6475ce1d1bdd3ea43de85d1d5e235fe821574fc7947c72c26dae5dfdd7ccd",
+      "nativeLockSha256": "dde0a2db193020fa9751798fec739504fba50435413538a5790eaaa6c766eef2",
+      "nativeLockPath": "ml/omnivoice-tts/native-lock.json",
+      "scriptSha256": "1022e7d5d1013a8cd16665737aab438d11ffeb6c9654198e45a2087976771fec",
+      "synthesisSeconds": 27.1876,
+      "realTimeFactor": 2.5942366412213738,
+      "nativeMetrics": {
+        "cosyvoice3.ar.prefill.graph.build_ms": 19.388,
+        "cosyvoice3.ar.prefill.graph.ctx_reserved_mb": 1024.0,
+        "cosyvoice3.ar.prefill.graph.ctx_used_mb": 2.9189910888671875,
+        "cosyvoice3.ar.prefill.total_ms": 343.338,
+        "cosyvoice3.ar.decode.graph.build_ms": 103.2312,
+        "cosyvoice3.ar.decode.graph.ctx_reserved_mb": 1024.0,
+        "cosyvoice3.ar.decode.graph.ctx_used_mb": 2.9695281982421875,
+        "cosyvoice3.ar.decode.total_ms": 6347.3203,
+        "cosyvoice3.flow.condition_ms": 6.6662,
+        "cosyvoice3.flow.dit_ms": 18197.7022,
+        "cosyvoice3.flow.total_ms": 18207.7844,
+        "session.wall_ms": 27187.3469
+      },
+      "coldReference": false,
+      "batch": {
+        "command": [
+          "D:\\Projects\\aliasai\\.runtime\\audio-cpp-v0.9.3-vulkan\\audiocpp_cli.exe",
+          "--task",
+          "clon",
+          "--family",
+          "cosyvoice3",
+          "--model",
+          "D:\\Projects\\aliasai\\.models\\cosyvoice3-0.5b-gguf\\cosyvoice3-q8_0.gguf",
+          "--backend",
+          "vulkan",
+          "--threads",
+          "8",
+          "--request-sequence",
+          "D:\\Projects\\aliasai\\audio-examples\\cosyvoice3-local\\q8_0-vulkan-main-n10-s43-1793724478850956400.requests.json",
+          "--out-dir",
+          "D:\\Projects\\aliasai\\audio-examples\\cosyvoice3-local",
+          "--batch-manifest-out",
+          "D:\\Projects\\aliasai\\audio-examples\\cosyvoice3-local\\q8_0-vulkan-main-n10-s43-1793724478850956400.requests.batch.json",
+          "--metrics",
+          "--log",
+          "--device",
+          "0"
+        ],
+        "returnCode": 0,
+        "timedOut": false,
+        "wallSecondsIncludingLoad": 53.86710199993104,
+        "requestFile": "audio-examples/cosyvoice3-local/q8_0-vulkan-main-n10-s43-1793724478850956400.requests.json",
+        "requestSha256": "ff135cd3e5658326449ca8e9324ad2fe8638dd9b57dc49b5314c3c7b36c6dfa3",
+        "log": "audio-examples/cosyvoice3-local/q8_0-vulkan-main-n10-s43-1793724478850956400.requests.log",
+        "logSha256": "17241de39e036827b7df8290e525bb9ce28dc488746e790aaac83a22522c0730"
+      },
+      "firstDecodedAudioSeconds": null,
+      "eosVerified": false,
+      "completionNote": "CLI completed request and wrote WAV. This unmodified release does not expose AR EOS/length finish reason or generated token count; do not claim EOS validation. Word completeness checked separately with ASR.",
+      "timingNote": "Resident request time excludes load and CLI WAV write, includes reference prep/AR/flow/HiFT. First request includes cold reference; subsequent reference reuse. No streaming TTFA measurement.",
+      "wav": {
+        "path": "audio-examples/cosyvoice3-local/q8_0-vulkan-main-n10-s43-numbers.wav",
+        "sha256": "fbd9d817683331054b28efaedab5c269c70e6cdc73d74264fcdfdf3c96fc0449",
+        "sampleRate": 24000,
+        "samples": 251520,
+        "durationSeconds": 10.48,
+        "rms": 0.1727691502520687,
+        "peak": 0.989959716796875
+      }
+    }
+  ],
+  "asr": {
+    "note": "Full WAV, no source-text hints. GigaAM CTC INT8 and Whisper small INT8 beam5. ASR does not judge accent, stress, timbre or naturalness.",
+    "gigaam": [
+      {
+        "id": "q8_0-vulkan-main-n10-s42-docker",
+        "sha256": "b48888c944a0c4565deddd30cf001a05c674e1775fdf4d7ffb69fd4b6af0f3a8",
+        "sourceText": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Docker (контейнеризация).",
+        "recognizedText": "о это классика упаковка приложения со всеми зависимостями в единый образ это же докер контейнеризация",
+        "elapsedSeconds": 0.5155565999448299
+      },
+      {
+        "id": "q8_0-vulkan-main-n10-s42-gaming",
+        "sha256": "966d61d154869e1c7a2b10cd4d1e0b576233a6ccb1891393d273a22559a72eb5",
+        "sourceText": "Ага, теперь пазл сложился: Half-Life — это же Valve! А портативная консоль, которая сейчас очень популярна, — это Steam Deck, ну и VR-шлем Index у них тоже есть. Так что мой ответ — Valve.",
+        "recognizedText": "ага теперь пазл сложился хафлайф это же валф а портативная консоль которая сейчас очень популярна это стим дек ну и виаршлем индекс у них тоже есть так что мой ответ валф",
+        "elapsedSeconds": 0.8020321000367403
+      },
+      {
+        "id": "q8_0-vulkan-main-n10-s42-hardware",
+        "sha256": "aa44a6645b02e94e62b1b37d90709ecd860d4449dfe9726030bbe548b5c43b83",
+        "sourceText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+        "recognizedText": "это арти икс тридцать семьдесят а не арти икс сорок семьдесят на ней восемь гигабайт памяти",
+        "elapsedSeconds": 0.4152961999643594
+      },
+      {
+        "id": "q8_0-vulkan-main-n10-s42-iphone",
+        "sha256": "8713f8dec7ca3a23a1147c47bbd42e46a06b20a7c23a10b10595ff8e80391456",
+        "sourceText": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+        "recognizedText": "на айфон можно открыть гэтхаб и посмотреть проект на тайпскрипт",
+        "elapsedSeconds": 0.305214999942109
+      },
+      {
+        "id": "q8_0-vulkan-main-n10-s42-numbers",
+        "sha256": "4a88a7a286b4ac110827af466e435174e7995880ad7cb8fc6071d4f8b4029aed",
+        "sourceText": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+        "recognizedText": "в двадцать шестом году мы записали двенадцать реплик точность выросла на двадцать пять процентов а среднее время ответа составило три целых четырнадцатые секунды омбаздруа",
+        "elapsedSeconds": 0.6913938999641687
+      },
+      {
+        "id": "q8_0-vulkan-main-n10-s42-short-repeat",
+        "sha256": "5627f42f84f91847731fa546de97871ef55a54422c55955b14e736e259bbcf4f",
+        "sourceText": "Это компас? Он помогает определить стороны света.",
+        "recognizedText": "это компас он помогает определить стороны света",
+        "elapsedSeconds": 0.26409750001039356
+      },
+      {
+        "id": "q8_0-vulkan-main-n10-s42-short",
+        "sha256": "5627f42f84f91847731fa546de97871ef55a54422c55955b14e736e259bbcf4f",
+        "sourceText": "Это компас? Он помогает определить стороны света.",
+        "recognizedText": "это компас он помогает определить стороны света",
+        "elapsedSeconds": 0.2524612999986857
+      },
+      {
+        "id": "q8_0-cpu-main-n10-s42-short",
+        "sha256": "eb6f8cda7e7617d2be4e090cfda34ac3691ab05ecd701e31887ff13be4eb3b9b",
+        "sourceText": "Это компас? Он помогает определить стороны света.",
+        "recognizedText": "это компас он помогает определить стороны света",
+        "elapsedSeconds": 0.323146800044924
+      },
+      {
+        "id": "q8_0-vulkan-main-n10-s43-hardware",
+        "sha256": "82a72e5634e687e8504ebe4dc85b3a80ecb48812e86d58aa61313a665ac6c4a0",
+        "sourceText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+        "recognizedText": "это эртиикс тридцать семьдесят а не эртиикс четыресемьдесят на ней восемь гигабайт памяти",
+        "elapsedSeconds": 0.5380102000199258
+      },
+      {
+        "id": "q8_0-vulkan-main-n10-s43-numbers",
+        "sha256": "fbd9d817683331054b28efaedab5c269c70e6cdc73d74264fcdfdf3c96fc0449",
+        "sourceText": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+        "recognizedText": "в двадцать шестом году мы записали двенадцать реплик точность выросла на двадцать пять процентов а среднее время ответа составило три целых четырнадцатый секунды",
+        "elapsedSeconds": 0.8460570999886841
+      }
+    ],
+    "whisper": [
+      {
+        "id": "q8_0-vulkan-main-n10-s42-docker",
+        "sha256": "b48888c944a0c4565deddd30cf001a05c674e1775fdf4d7ffb69fd4b6af0f3a8",
+        "sourceText": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Docker (контейнеризация).",
+        "recognizedText": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ. Это же докер контейнеризация.",
+        "elapsedSeconds": 3.508739000069909
+      },
+      {
+        "id": "q8_0-vulkan-main-n10-s42-gaming",
+        "sha256": "966d61d154869e1c7a2b10cd4d1e0b576233a6ccb1891393d273a22559a72eb5",
+        "sourceText": "Ага, теперь пазл сложился: Half-Life — это же Valve! А портативная консоль, которая сейчас очень популярна, — это Steam Deck, ну и VR-шлем Index у них тоже есть. Так что мой ответ — Valve.",
+        "recognizedText": "Ага, теперь паззл сложился. Хоффлайф – это же Валф, аппартативная консор, которая сейчас очень популярна – это Steam Deck, ну и VR-шлем индекс у них тоже есть, так что мой ответ – Валф.",
+        "elapsedSeconds": 4.440449699992314
+      },
+      {
+        "id": "q8_0-vulkan-main-n10-s42-hardware",
+        "sha256": "aa44a6645b02e94e62b1b37d90709ecd860d4449dfe9726030bbe548b5c43b83",
+        "sourceText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+        "recognizedText": "Это RTX 3070, а не RTX 4070, на ней 8 гигабайт памяти.",
+        "elapsedSeconds": 2.8842208000132814
+      },
+      {
+        "id": "q8_0-vulkan-main-n10-s42-iphone",
+        "sha256": "8713f8dec7ca3a23a1147c47bbd42e46a06b20a7c23a10b10595ff8e80391456",
+        "sourceText": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+        "recognizedText": "На iPhone можно открыть Github и посмотреть проект на TypeScript.",
+        "elapsedSeconds": 2.8014777000062168
+      },
+      {
+        "id": "q8_0-vulkan-main-n10-s42-numbers",
+        "sha256": "4a88a7a286b4ac110827af466e435174e7995880ad7cb8fc6071d4f8b4029aed",
+        "sourceText": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+        "recognizedText": "В 26-м году мы записали 12 реплиг, точность выросла на 25%, а среднее время ответа составила 3,14 секунды. Ом-ба-з-друа!",
+        "elapsedSeconds": 3.5978293999796733
+      },
+      {
+        "id": "q8_0-vulkan-main-n10-s42-short-repeat",
+        "sha256": "5627f42f84f91847731fa546de97871ef55a54422c55955b14e736e259bbcf4f",
+        "sourceText": "Это компас? Он помогает определить стороны света.",
+        "recognizedText": "Это компас, он помогает определить стороны света.",
+        "elapsedSeconds": 2.7664048000006005
+      },
+      {
+        "id": "q8_0-vulkan-main-n10-s42-short",
+        "sha256": "5627f42f84f91847731fa546de97871ef55a54422c55955b14e736e259bbcf4f",
+        "sourceText": "Это компас? Он помогает определить стороны света.",
+        "recognizedText": "Это компас, он помогает определить стороны света.",
+        "elapsedSeconds": 3.441663699923083
+      },
+      {
+        "id": "q8_0-cpu-main-n10-s42-short",
+        "sha256": "eb6f8cda7e7617d2be4e090cfda34ac3691ab05ecd701e31887ff13be4eb3b9b",
+        "sourceText": "Это компас? Он помогает определить стороны света.",
+        "recognizedText": "Это компас? Он помогает определить стороны света.",
+        "elapsedSeconds": 3.9213441000320017
+      },
+      {
+        "id": "q8_0-vulkan-main-n10-s43-hardware",
+        "sha256": "82a72e5634e687e8504ebe4dc85b3a80ecb48812e86d58aa61313a665ac6c4a0",
+        "sourceText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+        "recognizedText": "Это RTX 3070, а не RTX 470, на ней 8 гигабайт памяти.",
+        "elapsedSeconds": 3.8496293000644073
+      },
+      {
+        "id": "q8_0-vulkan-main-n10-s43-numbers",
+        "sha256": "fbd9d817683331054b28efaedab5c269c70e6cdc73d74264fcdfdf3c96fc0449",
+        "sourceText": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+        "recognizedText": "В 26-м году мы записали 12 реплиг, точность выросла на 25%, а среднее время ответа составила 3,14 секунды.",
+        "elapsedSeconds": 5.756051199976355
+      }
+    ],
+    "modelLockSha256": {
+      "gigaam": "1141ecf0263929227bc180c08f1ab9b15c8fd6f5326469317695d7e176a58be1",
+      "whisper": "8589cf2fa17b8aedbd66f971fb3137c70e4c176aa46d3c644c38ba492032fac7"
+    },
+    "options": {
+      "gigaam": {
+        "threads": 8,
+        "vad": false,
+        "hotwords": null
+      },
+      "whisper": {
+        "language": "ru",
+        "beam_size": 5,
+        "best_of": 5,
+        "temperature": 0.0,
+        "condition_on_previous_text": false,
+        "vad_filter": false,
+        "initial_prompt": null,
+        "prefix": null,
+        "hotwords": null
+      }
+    }
+  },
+  "methodology": [
+    "CosyVoice3 0.5B-family GGUF provided by the audio.cpp uploader; Q8_0 is its default package, F32 if present is a separately labelled control. This is native audio.cpp inference, not official upstream Python parity. No silent substitution of a different model/backend.",
+    "Pinned audio.cpp v0.9.3/41c1f8ffa0d13a1b7e366e30ea5fe5ab8d169d48. Existing Windows x64 Vulkan build and separately installed publisher CPU-portable build, labelled separately. The original Vulkan binary CPU path failed before synthesis with0xc000001d (illegal instruction), so it is not represented as a successful CPU measurement. No local CPU architecture tuning/rebuild. Existing native runtime unchanged.",
+    "Same previous SYNTHETIC Russian Qwen Aiden reference and exact transcript as OmniVoice; no human recordings. zero_shot adds the native standard You are a helpful assistant.<|endofprompt|> boundary to the reference transcript. Russian is inferred from Cyrillic text; no separate Russian phoneme frontend or LLM preparation.",
+    "The short compass control has the same text as the reference clip; it checks cloning/repeat behaviour, not an independent unseen utterance. Hardware/numbers/iPhone/Docker/gaming are different from the reference transcript.",
+    "Primary text is unmodified. Default flow10 Euler steps/top_k25/automatic max and min speech tokens/seed42/eight threads. Alternative settings, if any, are explicitly labelled. Prefix/punctuation formatting is the native implementation; it does not expand target digits.",
+    "Resident request wall time includes reference preparation/AR/flow/HiFT and excludes model loading and CLI WAV write. Batch wall including loading retained separately; first request has a cold reference, subsequent requests can reuse its cache. Ordinary desktop background/temperature/power not controlled.",
+    "Unmodified release exposes no AR EOS/length finish reason or generated token count. CLI completion and WAV integrity are verified; EOS is NOT claimed. Native first decoded audio and device playback latency not measured. Offline implementation only; upstream streaming capability is not a measured result here.",
+    "GigaAM CTC INT8 and independent Whisper small INT8 beam5 inspect complete WAVs only after TTS, with no source-text hints. ASR cannot judge accent, voice identity, stress, prosody or correct decimal grammar. User listening remains decisive.",
+    "Historical Qwen/Omni references use their actual model/precision/voice settings and different recording times, so these are practical listening comparisons, not a controlled universal speed/quality ranking.",
+    "CPU-portable short control completed in284.242s for3.56s audio (RTF79.84). The remaining six planned CPU requests were intentionally cancelled after this control; no complete CPU matrix is claimed. Its nonzero batch exit is recorded as this deliberate stop, separately from the original illegal-instruction failure."
+  ],
+  "previousFilesVerified": 1013,
+  "batchExecutions": [
+    {
+      "command": [
+        "D:\\Projects\\aliasai\\.runtime\\audio-cpp-v0.9.3-cpu-portable\\audiocpp_cli.exe",
+        "--task",
+        "clon",
+        "--family",
+        "cosyvoice3",
+        "--model",
+        "D:\\Projects\\aliasai\\.models\\cosyvoice3-0.5b-gguf\\cosyvoice3-q8_0.gguf",
+        "--backend",
+        "cpu",
+        "--threads",
+        "8",
+        "--request-sequence",
+        "D:\\Projects\\aliasai\\audio-examples\\cosyvoice3-local\\q8_0-cpu-main-n10-s42-1793724124300549600.requests.json",
+        "--out-dir",
+        "D:\\Projects\\aliasai\\audio-examples\\cosyvoice3-local",
+        "--batch-manifest-out",
+        "D:\\Projects\\aliasai\\audio-examples\\cosyvoice3-local\\q8_0-cpu-main-n10-s42-1793724124300549600.requests.batch.json",
+        "--metrics",
+        "--log"
+      ],
+      "returnCode": 4294967295,
+      "timedOut": false,
+      "wallSecondsIncludingLoad": 349.3625198000809,
+      "requestFile": "audio-examples/cosyvoice3-local/q8_0-cpu-main-n10-s42-1793724124300549600.requests.json",
+      "requestSha256": "4807023a55f624cd2aa04b0eae9a53e2cc0a8af418162c9ff5e0dbd918415777",
+      "log": "audio-examples/cosyvoice3-local/q8_0-cpu-main-n10-s42-1793724124300549600.requests.log",
+      "logSha256": "b7943e07a19460ab14fb9f518c91a8e86d52c2fd251100cc45cf06d9a9affe8d"
+    },
+    {
+      "command": [
+        "D:\\Projects\\aliasai\\.runtime\\audio-cpp-v0.9.3-vulkan\\audiocpp_cli.exe",
+        "--task",
+        "clon",
+        "--family",
+        "cosyvoice3",
+        "--model",
+        "D:\\Projects\\aliasai\\.models\\cosyvoice3-0.5b-gguf\\cosyvoice3-q8_0.gguf",
+        "--backend",
+        "vulkan",
+        "--threads",
+        "8",
+        "--request-sequence",
+        "D:\\Projects\\aliasai\\audio-examples\\cosyvoice3-local\\q8_0-vulkan-main-n10-s42-1793723821834794400.requests.json",
+        "--out-dir",
+        "D:\\Projects\\aliasai\\audio-examples\\cosyvoice3-local",
+        "--batch-manifest-out",
+        "D:\\Projects\\aliasai\\audio-examples\\cosyvoice3-local\\q8_0-vulkan-main-n10-s42-1793723821834794400.requests.batch.json",
+        "--metrics",
+        "--log",
+        "--device",
+        "0"
+      ],
+      "returnCode": 0,
+      "timedOut": false,
+      "wallSecondsIncludingLoad": 114.40013279998675,
+      "requestFile": "audio-examples/cosyvoice3-local/q8_0-vulkan-main-n10-s42-1793723821834794400.requests.json",
+      "requestSha256": "f7d5e50573a96a906ffa9c733127673896f7ec963859f97962c7b042954f92e2",
+      "log": "audio-examples/cosyvoice3-local/q8_0-vulkan-main-n10-s42-1793723821834794400.requests.log",
+      "logSha256": "fe2dd40ab08c4e5a1eb261363097906d434aa8c17ed01dcded2fdcaa95d69e2d"
+    },
+    {
+      "command": [
+        "D:\\Projects\\aliasai\\.runtime\\audio-cpp-v0.9.3-vulkan\\audiocpp_cli.exe",
+        "--task",
+        "clon",
+        "--family",
+        "cosyvoice3",
+        "--model",
+        "D:\\Projects\\aliasai\\.models\\cosyvoice3-0.5b-gguf\\cosyvoice3-q8_0.gguf",
+        "--backend",
+        "vulkan",
+        "--threads",
+        "8",
+        "--request-sequence",
+        "D:\\Projects\\aliasai\\audio-examples\\cosyvoice3-local\\q8_0-vulkan-main-n10-s42-1793723747141752700.requests.json",
+        "--out-dir",
+        "D:\\Projects\\aliasai\\audio-examples\\cosyvoice3-local",
+        "--batch-manifest-out",
+        "D:\\Projects\\aliasai\\audio-examples\\cosyvoice3-local\\q8_0-vulkan-main-n10-s42-1793723747141752700.requests.batch.json",
+        "--metrics",
+        "--log",
+        "--device",
+        "0"
+      ],
+      "returnCode": 0,
+      "timedOut": false,
+      "wallSecondsIncludingLoad": 20.382325500017032,
+      "requestFile": "audio-examples/cosyvoice3-local/q8_0-vulkan-main-n10-s42-1793723747141752700.requests.json",
+      "requestSha256": "c648bb6bbc68dce469c09a3324078d731a9fd034145430c290e01824b02ec65f",
+      "log": "audio-examples/cosyvoice3-local/q8_0-vulkan-main-n10-s42-1793723747141752700.requests.log",
+      "logSha256": "10505feb5060d4a39bec9fdd7e77d1d6c0b8c1f3071b5c9a4c33803f9a886c2d"
+    },
+    {
+      "command": [
+        "D:\\Projects\\aliasai\\.runtime\\audio-cpp-v0.9.3-vulkan\\audiocpp_cli.exe",
+        "--task",
+        "clon",
+        "--family",
+        "cosyvoice3",
+        "--model",
+        "D:\\Projects\\aliasai\\.models\\cosyvoice3-0.5b-gguf\\cosyvoice3-q8_0.gguf",
+        "--backend",
+        "vulkan",
+        "--threads",
+        "8",
+        "--request-sequence",
+        "D:\\Projects\\aliasai\\audio-examples\\cosyvoice3-local\\q8_0-vulkan-main-n10-s43-1793724478850956400.requests.json",
+        "--out-dir",
+        "D:\\Projects\\aliasai\\audio-examples\\cosyvoice3-local",
+        "--batch-manifest-out",
+        "D:\\Projects\\aliasai\\audio-examples\\cosyvoice3-local\\q8_0-vulkan-main-n10-s43-1793724478850956400.requests.batch.json",
+        "--metrics",
+        "--log",
+        "--device",
+        "0"
+      ],
+      "returnCode": 0,
+      "timedOut": false,
+      "wallSecondsIncludingLoad": 53.86710199993104,
+      "requestFile": "audio-examples/cosyvoice3-local/q8_0-vulkan-main-n10-s43-1793724478850956400.requests.json",
+      "requestSha256": "ff135cd3e5658326449ca8e9324ad2fe8638dd9b57dc49b5314c3c7b36c6dfa3",
+      "log": "audio-examples/cosyvoice3-local/q8_0-vulkan-main-n10-s43-1793724478850956400.requests.log",
+      "logSha256": "17241de39e036827b7df8290e525bb9ce28dc488746e790aaac83a22522c0730"
+    }
+  ],
+  "references": {
+    "qwen06": [
+      {
+        "id": "python-short",
+        "wav": {
+          "path": "audio-examples\\qwen3-tts-benchmark-20261102\\python-short.wav",
+          "sha256": "40a11f1c71e5e961fdb62af8a1a10f98050d3141df7b64e8f964fbe983f543be",
+          "durationSeconds": 4.08
+        }
+      },
+      {
+        "id": "python-docker",
+        "wav": {
+          "path": "audio-examples\\qwen3-tts-benchmark-20261102\\python-docker.wav",
+          "sha256": "8688bc5e3f467f1931f3b68da91ac419388038ac828ee6cc146042975b5139b9",
+          "durationSeconds": 8.72
+        }
+      },
+      {
+        "id": "python-gaming",
+        "wav": {
+          "path": "audio-examples\\qwen3-tts-benchmark-20261102\\python-gaming.wav",
+          "sha256": "2a72be7176a4848847df1b4375d65fa1a25ed507c168c273c79779feac82167d",
+          "durationSeconds": 17.52
+        }
+      },
+      {
+        "id": "python-iphone",
+        "wav": {
+          "path": "audio-examples\\qwen3-tts-benchmark-20261102\\python-iphone.wav",
+          "sha256": "3a0a433e49adee5fcf5f8abe3bdf979a7186d1b97c234ecfd04e942bc60809a5",
+          "durationSeconds": 4.72
+        }
+      },
+      {
+        "id": "python-hardware",
+        "wav": {
+          "path": "audio-examples/qwen3-tts-number-probes-20261103/python-hardware.wav",
+          "sha256": "7aa1d39a87d6cef6233139c92b1e2956020e6d9ab82861974f25171cc72f8c0d",
+          "durationSeconds": 7.36
+        }
+      },
+      {
+        "id": "python-numbers",
+        "wav": {
+          "path": "audio-examples/qwen3-tts-number-probes-20261103/python-numbers.wav",
+          "sha256": "326cddeadc04a13d65e881932f77862eec2c907480a83bc15681c81f96ee9d0b",
+          "durationSeconds": 11.92
+        }
+      }
+    ],
+    "qwen17": [
+      {
+        "id": "python-1.7b-hardware-s42",
+        "wav": {
+          "path": "audio-examples/qwen3-tts-1.7b-20261103/python-1.7b-hardware-s42.wav",
+          "sha256": "e422f64a53c525d9ba9b9b9f9cffe610ae5a67c9d9746b9df0f5aedf7a2dd2de",
+          "durationSeconds": 9.52
+        }
+      },
+      {
+        "id": "python-1.7b-hardware-s43",
+        "wav": {
+          "path": "audio-examples/qwen3-tts-1.7b-20261103/python-1.7b-hardware-s43.wav",
+          "sha256": "ce0cee000a6ea666fe21541aadff70d9a9b2892da6d6be3c5cf3820af8787690",
+          "durationSeconds": 6.72
+        }
+      },
+      {
+        "id": "python-1.7b-numbers-s42",
+        "wav": {
+          "path": "audio-examples/qwen3-tts-1.7b-20261103/python-1.7b-numbers-s42.wav",
+          "sha256": "d463d55f936666bb04742f2612962c1ab0d38e9bae2bb5dad18ff2dda70423f9",
+          "durationSeconds": 10.64
+        }
+      },
+      {
+        "id": "python-1.7b-numbers-s43",
+        "wav": {
+          "path": "audio-examples/qwen3-tts-1.7b-20261103/python-1.7b-numbers-s43.wav",
+          "sha256": "05caf9a93e23ab0ba11585ba722857e1354f157c5794e4f4d87b3812c72da6b6",
+          "durationSeconds": 11.52
+        }
+      },
+      {
+        "id": "python-1.7b-short-s42",
+        "wav": {
+          "path": "audio-examples/qwen3-tts-1.7b-20261103/python-1.7b-short-s42.wav",
+          "sha256": "f9f296dbae57254eeff8b3792bc8f5557bfbc78772208fecc5079bfd113c0537",
+          "durationSeconds": 3.52
+        }
+      },
+      {
+        "id": "python-1.7b-iphone-s42",
+        "wav": {
+          "path": "audio-examples/qwen3-tts-1.7b-20261103/python-1.7b-iphone-s42.wav",
+          "sha256": "fef8008ce937e79ea066a602b23d0fd52dc5bafa13a601dce4b2f90adb104627",
+          "durationSeconds": 4.88
+        }
+      }
+    ],
+    "omni": [
+      {
+        "id": "native-f16-fa-bench-n32-short",
+        "wav": {
+          "path": "audio-examples/omnivoice-cpu/native-f16-fa-bench-n32-short.wav",
+          "sha256": "18960c4a7efe8e21a1000fc34f90255b70efab7521b53b87c80c8538c3c47633",
+          "sampleRate": 24000,
+          "samples": 84960,
+          "durationSeconds": 3.54,
+          "rms": 0.17280240495892576,
+          "peak": 0.758758544921875
+        }
+      },
+      {
+        "id": "native-f16-fa-bench-n32-iphone",
+        "wav": {
+          "path": "audio-examples/omnivoice-cpu/native-f16-fa-bench-n32-iphone.wav",
+          "sha256": "20da7a92a67777aec113b8031f7b206b79f1b6a87c7b74e86aa02d2d430ec2ec",
+          "sampleRate": 24000,
+          "samples": 102720,
+          "durationSeconds": 4.28,
+          "rms": 0.164538670596516,
+          "peak": 0.752197265625
+        }
+      },
+      {
+        "id": "native-f16-fa-listening-n8-numbers",
+        "wav": {
+          "path": "audio-examples/omnivoice-cpu/native-f16-fa-listening-n8-numbers.wav",
+          "sha256": "3a580e87f1aae69cd21fa7db86f183a2ae9c0100dd1e34ba36f4a698c3e56a19",
+          "sampleRate": 24000,
+          "samples": 263760,
+          "durationSeconds": 10.99,
+          "rms": 0.1467408122265797,
+          "peak": 0.928863525390625
+        }
+      },
+      {
+        "id": "native-f16-fa-listening-n8-hardware",
+        "wav": {
+          "path": "audio-examples/omnivoice-cpu/native-f16-fa-listening-n8-hardware.wav",
+          "sha256": "4f454bc1c1d2e03a8a407db779d66ee2fb19a9bbbbff3f8f666deffb0757afa7",
+          "sampleRate": 24000,
+          "samples": 127680,
+          "durationSeconds": 5.32,
+          "rms": 0.14792747419500693,
+          "peak": 0.723663330078125
+        }
+      },
+      {
+        "id": "native-f16-fa-listening-n32-hardware",
+        "wav": {
+          "path": "audio-examples/omnivoice-cpu/native-f16-fa-listening-n32-hardware.wav",
+          "sha256": "d7ed2ace47d33eac32d43a2ec723b0ded3f7f25e9ce30433a3a649b91a506f4b",
+          "sampleRate": 24000,
+          "samples": 128640,
+          "durationSeconds": 5.36,
+          "rms": 0.15809907386354477,
+          "peak": 0.781158447265625
+        }
+      }
+    ]
+  },
+  "assessment": {
+    "source": "Recorded timings and ASR only; user has not reviewed these CosyVoice samples",
+    "humanListeningByAgent": false,
+    "findings": [
+      "Vulkan Q8_0: nine retained WAVs, six distinct texts, one short repeat and two additional seed43 stress controls. Requests10.83-30.17s, RTF2.13-3.71. Offline generation remains slower than playback; upstream streaming/real-time claims are not reproduced here.",
+      "RTX seed42 is recovered correctly by Whisper; seed43 becomes3070/470 rather than3070/4070. Do not infer reliable number handling from the first successful example.",
+      "Numbers: both seeds give26th-year rather than a full2026 reading in both transcripts; Whisper writes3.14, but GigaAM has три целых четырнадцатые/четырнадцатый секунды rather than a clear hundredths construction. Fraction grammar still requires listening. Both ASR see an extra foreign-sounding tail only at seed42; it was not present in the input.",
+      "Short compass and Docker text are recovered well. Whisper normalizes iPhone/GitHub/TypeScript, while Half-Life/Valve and portions of the longer gaming phrase have phonetic changes in the transcripts. No human accent/naturalness verdict by the agent.",
+      "Vulkan short/repeat WAV hashes are identical despite13.80/10.83s request timings, illustrating cold/reference/background effects. CPU portable short differs acoustically and takes284.24s; it is a compatibility profile, not a tuned CPU performance ceiling.",
+      "No TTS integration or final model selection. This is an evaluation of this pinned native Q8_0 path; official Python/F32 parity is not established."
+    ]
+  },
+  "nativeLocks": {
+    "ml/cosyvoice-tts/native-cpu-lock.json": {
+      "sha256": "acbab66cd0b811b3e0e9ded65501e46ff09713994cc909fd6cb97cb2c73c138e",
+      "directory": ".runtime/audio-cpp-v0.9.3-cpu-portable",
+      "flavor": "cpu-portable",
+      "files": 250
+    },
+    "ml/omnivoice-tts/native-lock.json": {
+      "sha256": "dde0a2db193020fa9751798fec739504fba50435413538a5790eaaa6c766eef2",
+      "directory": ".runtime/audio-cpp-v0.9.3-vulkan",
+      "flavor": "vulkan",
+      "files": 250
+    }
+  },
+  "failedExecutions": [
+    {
+      "command": [
+        "D:\\Projects\\aliasai\\.runtime\\audio-cpp-v0.9.3-vulkan\\audiocpp_cli.exe",
+        "--task",
+        "clon",
+        "--family",
+        "cosyvoice3",
+        "--model",
+        "D:\\Projects\\aliasai\\.models\\cosyvoice3-0.5b-gguf\\cosyvoice3-q8_0.gguf",
+        "--backend",
+        "cpu",
+        "--threads",
+        "8",
+        "--request-sequence",
+        "D:\\Projects\\aliasai\\audio-examples\\cosyvoice3-local\\q8_0-cpu-main-n10-s42-1793723938780446600.requests.json",
+        "--out-dir",
+        "D:\\Projects\\aliasai\\audio-examples\\cosyvoice3-local",
+        "--batch-manifest-out",
+        "D:\\Projects\\aliasai\\audio-examples\\cosyvoice3-local\\q8_0-cpu-main-n10-s42-1793723938780446600.requests.batch.json",
+        "--metrics",
+        "--log"
+      ],
+      "returnCode": 3221225501,
+      "timedOut": false,
+      "wallSecondsIncludingLoad": 1.6182832000777125,
+      "requestFile": "audio-examples/cosyvoice3-local/q8_0-cpu-main-n10-s42-1793723938780446600.requests.json",
+      "requestSha256": "4807023a55f624cd2aa04b0eae9a53e2cc0a8af418162c9ff5e0dbd918415777",
+      "log": "audio-examples/cosyvoice3-local/q8_0-cpu-main-n10-s42-1793723938780446600.requests.log",
+      "logSha256": "8337f1628dd34c98eb5f985e017d9f85a0875406815add37128cf2cec9d4cb86"
+    },
+    {
+      "command": [
+        "D:\\Projects\\aliasai\\.runtime\\audio-cpp-v0.9.3-cpu-portable\\audiocpp_cli.exe",
+        "--task",
+        "clon",
+        "--family",
+        "cosyvoice3",
+        "--model",
+        "D:\\Projects\\aliasai\\.models\\cosyvoice3-0.5b-gguf\\cosyvoice3-q8_0.gguf",
+        "--backend",
+        "cpu",
+        "--threads",
+        "8",
+        "--request-sequence",
+        "D:\\Projects\\aliasai\\audio-examples\\cosyvoice3-local\\q8_0-cpu-main-n10-s42-1793724124300549600.requests.json",
+        "--out-dir",
+        "D:\\Projects\\aliasai\\audio-examples\\cosyvoice3-local",
+        "--batch-manifest-out",
+        "D:\\Projects\\aliasai\\audio-examples\\cosyvoice3-local\\q8_0-cpu-main-n10-s42-1793724124300549600.requests.batch.json",
+        "--metrics",
+        "--log"
+      ],
+      "returnCode": 4294967295,
+      "timedOut": false,
+      "wallSecondsIncludingLoad": 349.3625198000809,
+      "requestFile": "audio-examples/cosyvoice3-local/q8_0-cpu-main-n10-s42-1793724124300549600.requests.json",
+      "requestSha256": "4807023a55f624cd2aa04b0eae9a53e2cc0a8af418162c9ff5e0dbd918415777",
+      "log": "audio-examples/cosyvoice3-local/q8_0-cpu-main-n10-s42-1793724124300549600.requests.log",
+      "logSha256": "b7943e07a19460ab14fb9f518c91a8e86d52c2fd251100cc45cf06d9a9affe8d"
+    }
+  ],
+  "cpuBoundedProbe": {
+    "reason": "Bounded CPU comparison after the short control completed; remaining CPU cases intentionally cancelled because the first request took over four minutes.",
+    "processStart": "2026-11-03T20:42:04.3030470+04:00",
+    "processId": 49948,
+    "remainingPlannedCpuCases": "hardware,numbers,iphone,docker,gaming,short-repeat",
+    "completedCase": "short",
+    "stoppedAt": "2026-11-03T20:47:53.2984217+04:00",
+    "file": "audio-examples/cosyvoice3-local/q8_0-cpu-main-n10-s42-short.wav"
+  },
+  "backendEvidence": {
+    "audio-examples/cosyvoice3-local/q8_0-cpu-main-n10-s42-1793724124300549600.requests.log": [
+      "[TIMING ts=20261103-204206] framework.s3_tokenizer.weights.buffer_name CPU",
+      "[TIMING ts=20261103-204206] framework.campplus.weights.buffer_name CPU",
+      "[TIMING ts=20261103-204207] cosyvoice3.ar.weights.buffer_name CPU",
+      "[TIMING ts=20261103-204207] cosyvoice3.flow.weights.buffer_name CPU",
+      "[TIMING ts=20261103-204208] framework.hift.weights.buffer_name CPU"
+    ],
+    "audio-examples/cosyvoice3-local/q8_0-vulkan-main-n10-s42-1793723821834794400.requests.log": [
+      "[TIMING ts=20261103-203703] framework.s3_tokenizer.weights.buffer_name Vulkan0",
+      "[TIMING ts=20261103-203704] framework.campplus.weights.buffer_name Vulkan0",
+      "[TIMING ts=20261103-203705] cosyvoice3.ar.weights.buffer_name Vulkan0",
+      "[TIMING ts=20261103-203705] cosyvoice3.flow.weights.buffer_name Vulkan0",
+      "[TIMING ts=20261103-203706] framework.hift.weights.buffer_name Vulkan0"
+    ],
+    "audio-examples/cosyvoice3-local/q8_0-vulkan-main-n10-s42-1793723747141752700.requests.log": [
+      "[TIMING ts=20261103-203550] framework.s3_tokenizer.weights.buffer_name Vulkan0",
+      "[TIMING ts=20261103-203550] framework.campplus.weights.buffer_name Vulkan0",
+      "[TIMING ts=20261103-203551] cosyvoice3.ar.weights.buffer_name Vulkan0",
+      "[TIMING ts=20261103-203552] cosyvoice3.flow.weights.buffer_name Vulkan0",
+      "[TIMING ts=20261103-203552] framework.hift.weights.buffer_name Vulkan0"
+    ],
+    "audio-examples/cosyvoice3-local/q8_0-vulkan-main-n10-s43-1793724478850956400.requests.log": [
+      "[TIMING ts=20261103-204801] framework.s3_tokenizer.weights.buffer_name Vulkan0",
+      "[TIMING ts=20261103-204802] framework.campplus.weights.buffer_name Vulkan0",
+      "[TIMING ts=20261103-204803] cosyvoice3.ar.weights.buffer_name Vulkan0",
+      "[TIMING ts=20261103-204804] cosyvoice3.flow.weights.buffer_name Vulkan0",
+      "[TIMING ts=20261103-204805] framework.hift.weights.buffer_name Vulkan0"
+    ]
+  }
+}

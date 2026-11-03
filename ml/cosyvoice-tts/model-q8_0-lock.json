@@ -1,0 +1,23 @@
+{
+  "repository": "audio-cpp/audio.cpp-gguf",
+  "revision": "874fcb41ececda20bcbc0782d6b4ea7f7d069ea8",
+  "precision": "q8_0",
+  "upstreamModel": "FunAudioLLM/Fun-CosyVoice3-0.5B-2512",
+  "provenanceNote": "Third-party converted audio.cpp GGUF; original upstream Python inference not implied. Embedded model configuration is inspected separately.",
+  "directory": ".models/cosyvoice3-0.5b-gguf",
+  "files": {
+    "cosyvoice3-q8_0.gguf": {
+      "bytes": 2257658336,
+      "sha256": "d13bd731ead92d6d514d5749d9b59ea1b3ae735569fa46978250caaf5c983133"
+    }
+  },
+  "url": "https://huggingface.co/audio-cpp/audio.cpp-gguf/resolve/874fcb41ececda20bcbc0782d6b4ea7f7d069ea8/CosyVoice3-GGUF/cosyvoice3-q8_0.gguf?download=true",
+  "nativeLockPath": "ml/omnivoice-tts/native-lock.json",
+  "nativeLockSha256": "dde0a2db193020fa9751798fec739504fba50435413538a5790eaaa6c766eef2",
+  "reference": {
+    "path": "audio-examples/qwen3-tts-benchmark-20261102/python-short.wav",
+    "sha256": "40a11f1c71e5e961fdb62af8a1a10f98050d3141df7b64e8f964fbe983f543be",
+    "text": "Это компас? Он помогает определить стороны света.",
+    "provenance": "Previously generated SYNTHETIC Qwen Aiden Russian reference; not a human recording."
+  }
+}
