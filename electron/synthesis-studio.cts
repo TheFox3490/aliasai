@@ -12,9 +12,9 @@ import { httpSpeech } from './speech-http.cjs';
 import { profileRole } from '../shared/model-profiles.js';
 
 const hash = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex');
-export function createChatEngine(root: string, profiles: ModelProfiles, profile: ModelProfile) {
+export function createChatEngine(root: string, profiles: ModelProfiles, profile: ModelProfile, updateTuning?: (profile: ModelProfile) => ModelProfile) {
   if (profileRole(profile) !== 'chat' || profile.kind !== 'http') throw new Error('Укажите HTTP-профиль собеседника во вкладке «Модели».');
-  return new RouterChatEngine(root, fetch, () => profiles.credentials(profile), profile);
+  return new RouterChatEngine(root, fetch, () => profiles.credentials(profile), profile, updateTuning);
 }
 export class SynthesisStudio {
   private db: DatabaseSync;
@@ -77,7 +77,7 @@ export class SynthesisStudio {
       } else {
         const profile = this.profiles.get(config.profileId!); model = profile;
         const prompt = await readFile(path.join(this.root, 'prompts', config.latin === 'cyrillic' ? 'tts-normalization-gemma-full-v1.txt' : 'tts-normalization-gemma-v1.txt'), 'utf8');
-        const result = await this.complete(profile, prompt.trim(), text, signal, profile.normalizationMaxTokens ?? 6144);
+        const result = await this.complete(profile, prompt.trim(), text, signal);
         output = result.text;
         reasoning = result.reasoning_content;
       }
@@ -103,7 +103,7 @@ export class SynthesisStudio {
     });
     return this.run(undefined, 240_000, async signal => (await this.complete(profile, 'Ответь одним словом: готов.', 'Проверка подключения.', signal, 512)).text);
   }
-  private async complete(profile: ModelProfile, prompt: string, text: string, signal: AbortSignal, maxTokens: number) {
+  private async complete(profile: ModelProfile, prompt: string, text: string, signal: AbortSignal, maxTokens?: number) {
     signal.throwIfAborted();
     const engine = createChatEngine(this.root, this.profiles, profile);
     const stop = () => engine.dispose();

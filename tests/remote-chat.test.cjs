@@ -2,6 +2,7 @@ const test=require('node:test'),assert=require('node:assert/strict');
 const {mkdir,writeFile}=require('node:fs/promises'),path=require('node:path'),{randomUUID}=require('node:crypto');
 const {RouterChatEngine,RemoteChatError,readRemoteCredentials,remoteChatRequest,parseRemoteChatResponse}=require('../dist-electron/electron/remote-chat.cjs');
 const {deepseekModelId,validateDialogueConfig,defaultDialogueConfig}=require('../dist-electron/shared/dialogue.js');
+const {deepseekProfile,gemmaProfile}=require('../dist-electron/shared/model-profiles.js');
 const key='sk-fixture-secret-12345',credentials=async()=>({key,endpoint:'https://fixture.invalid/api/v1/chat/completions'});
 const response=(message={content:'Ответ',reasoning:'  Мысли\nкак есть  '},extra={})=>({model:deepseekModelId,provider:'Fixture',choices:[{finish_reason:'stop',message:{role:'assistant',...message}}],usage:{prompt_tokens:10,completion_tokens:20,completion_tokens_details:{reasoning_tokens:15}},...extra});
 const messages=[{role:'system',content:'Игра'},{role:'user',content:'Подсказка'}];
@@ -20,7 +21,7 @@ test('reasoning is preserved exactly in reasoning_content; only final content be
  const canonical=parseRemoteChatResponse(response({content:' Ответ ',reasoning_content:'\ncanonical\n',reasoning:'other'}));assert.equal(canonical.reasoning_content,'\ncanonical\n');
  const request=remoteChatRequest([...messages,{role:'assistant',content:parsed.text,reasoning_content:parsed.reasoning_content},{role:'user',content:'Следующая'}]);
  assert.equal(request.messages[2].reasoning_content,'  Мысли\nкак есть  ');assert.equal(request.messages[2].content,'Ответ');
- assert.equal(request.max_tokens,8192);assert.equal(request.include_reasoning,true);assert.equal(request.reasoning.effort,'high');
+ assert.equal(request.max_tokens,16384);assert.equal(request.include_reasoning,true);assert.equal(request.reasoning.effort,'high');
  for(const bad of [response({content:'Без мыслей'}),response({content:'',reasoning:'мысли'}),response({content:'Ответ',reasoning:'мысли',tool_calls:[{}]}),response(undefined,{model:'different'}),response(undefined,{choices:[{finish_reason:'length',message:{content:'частично',reasoning:'мысли'}}]})])assert.throws(()=>parseRemoteChatResponse(bad),RemoteChatError);
 });
 
@@ -31,12 +32,27 @@ test('independent normalization gets its own budget and accepts a final answer w
   return new Response(JSON.stringify(response({content:'Подготовленный текст'})));
  },credentials);
  try {
-  const result=await engine.chat({requestId:'normalization',messages,maxTokens:6144,independent:true},()=>{});
-  assert.equal(body.max_tokens,6144);
+  const result=await engine.chat({requestId:'normalization',messages,independent:true},()=>{});
+  assert.equal(body.max_tokens,16384);
   assert.equal(body.reasoning.effort,'low');
   assert.equal(body.include_reasoning,true);
   assert.equal(result.text,'Подготовленный текст');
  } finally {engine.dispose();}
+});
+
+test('profile limits and effort are independent, and omit sends no effort field',()=>{
+ const settings={...deepseekProfile,maxTokens:9000,normalizationMaxTokens:12000,reasoningEffort:'omit',normalizationReasoningEffort:'high'};
+ const reply=remoteChatRequest(messages,settings);
+ const normalization=remoteChatRequest(messages,settings,undefined,true);
+ assert.equal(reply.max_tokens,9000);
+ assert.equal(normalization.max_tokens,12000);
+ assert.ok(!Object.hasOwn(reply,'reasoning') && !Object.hasOwn(reply,'reasoning_effort'));
+ assert.equal(reply.include_reasoning,true);
+ assert.equal(normalization.reasoning.effort,'high');
+ const local=remoteChatRequest(messages,gemmaProfile);
+ assert.equal(local.max_tokens,512);
+ assert.ok(!Object.hasOwn(local,'reasoning') && !Object.hasOwn(local,'reasoning_effort') && !Object.hasOwn(local,'include_reasoning'));
+ assert.equal(remoteChatRequest(messages,{...gemmaProfile,reasoningEffort:'none'}).reasoning_effort,'none');
 });
 
 test('remote mode refuses audio before HTTP; legacy configs still mean Gemma',async()=>{

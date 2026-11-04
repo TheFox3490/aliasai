@@ -1,13 +1,15 @@
 import { useState } from 'react';
-import type { ModelProfile, ModelProfileInput } from '../../shared/model-profiles';
-import { deepseekProfileId, profileRole } from '../../shared/model-profiles';
+import type { ModelProfile, ModelProfileInput, ReasoningEffort } from '../../shared/model-profiles';
+import { deepseekProfileId, generationSettings, profileRole, reasoningEfforts } from '../../shared/model-profiles';
 import { errorText } from '../catalog/useCatalog';
 
 const blank: ModelProfileInput = { kind: 'http', name: '', model: '', endpoint: '', contextSize: 8192, audio: false, reasoning: 'none' };
+const effortLabels: Record<ReasoningEffort, string> = { omit: 'Не передавать параметр', none: 'Выключить', low: 'Низкое', medium: 'Среднее', high: 'Высокое', max: 'Максимальное' };
 
 export function ModelsView({ profiles, onSaved }: { profiles: ModelProfile[]; onSaved: () => void }) {
   const [form, setForm] = useState<ModelProfileInput>(blank);
   const role = profileRole(form as ModelProfile);
+  const defaults = { model: form.model, contextSize: form.contextSize };
   const [busy, setBusy] = useState(false), [checking, setChecking] = useState(false);
   const [message, setMessage] = useState(''), [error, setError] = useState('');
   function edit(profile: ModelProfile) {
@@ -47,8 +49,14 @@ export function ModelsView({ profiles, onSaved }: { profiles: ModelProfile[]; on
           <label className="annotation-label">Ключ API<input autoComplete="off" type="password" className="desktop-select" placeholder={form.id ? 'Пустое поле сохраняет ключ для того же адреса' : 'Необязательно для локального сервера'} value={form.key ?? ''} onChange={e => setForm({ ...form, key: e.target.value })} /></label>
         {role === 'chat' && <>
           <label className="annotation-label">Контекст, токены<input required type="number" min={512} max={4194304} className="desktop-select" value={form.contextSize} onChange={e => setForm({ ...form, contextSize: Number(e.target.value) })} /></label>
-          <label className="annotation-label">Лимит ответа<input type="number" min={1} max={131072} className="desktop-select" value={form.maxTokens ?? ''} onChange={e => setForm({ ...form, maxTokens: e.target.value ? Number(e.target.value) : undefined })} /></label>
-          <label className="annotation-label">Лимит нормализации<input type="number" min={1} max={131072} className="desktop-select" value={form.normalizationMaxTokens ?? ''} onChange={e => setForm({ ...form, normalizationMaxTokens: e.target.value ? Number(e.target.value) : undefined })} /></label>
+          <label className="annotation-label">Лимит ответа<input type="number" min={1} max={131072} className="desktop-select" placeholder={String(generationSettings(defaults).maxTokens)} value={form.maxTokens ?? ''} onChange={e => setForm({ ...form, maxTokens: e.target.value ? Number(e.target.value) : undefined })} /></label>
+          <label className="annotation-label">Лимит нормализации<input type="number" min={1} max={131072} className="desktop-select" placeholder={String(generationSettings(defaults, true).maxTokens)} value={form.normalizationMaxTokens ?? ''} onChange={e => setForm({ ...form, normalizationMaxTokens: e.target.value ? Number(e.target.value) : undefined })} /></label>
+          {([['reasoningEffort', 'Усилие ответа'], ['normalizationReasoningEffort', 'Усилие нормализации']] as const).map(([field, label]) =>
+            <label key={field} className="annotation-label">{label}<select className="desktop-select" value={form[field] ?? ''} onChange={e => setForm({ ...form, [field]: (e.target.value || undefined) as ReasoningEffort | undefined })}>
+              <option value="">По умолчанию · {effortLabels[generationSettings(defaults, field === 'normalizationReasoningEffort').effort]}</option>
+              {reasoningEfforts.map(effort => <option key={effort} value={effort}
+                disabled={effort === 'none' && field === 'reasoningEffort' && form.reasoning === 'preserve'}>{effortLabels[effort]}</option>)}
+            </select></label>)}
           <label className="annotation-label">История мышления<select className="desktop-select" value={form.reasoning} onChange={e => setForm({ ...form, reasoning: e.target.value as ModelProfileInput['reasoning'] })}>
             <option value="none">Обычные текстовые ответы</option><option value="preserve">Сохранять reasoning_content</option>
           </select></label>

@@ -14,6 +14,7 @@ const userData = mkdtempSync(path.join(root, 'artifacts/studio-ui-'));
 app.setPath('userData', userData);
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 const received = [];
+const settings = [];
 let failNormalization = false, failAnswer = false, failTts = false;
 let answerGate, normalizationGate;
 function gate() {
@@ -57,6 +58,7 @@ const server = createServer(async (req, res) => {
     const system = body.messages[0].content;
     const check = system.includes('Проверка подключения') || system.includes('одним словом');
     const normalization = system.includes('подготавливаешь русский текст');
+    if (!check) settings.push({ normalization, maxTokens: body.max_tokens, effort: body.reasoning_effort });
     if (!check) await (normalization ? normalizationGate : answerGate)?.waiting;
     if (failAnswer && !normalization && !check) {
       res.writeHead(503, { 'Content-Type': 'application/json' });
@@ -159,6 +161,12 @@ async function run(win) {
   const oldReply = `document.querySelector('.dialogue-assistant')`;
   const newReply = `Array.from(document.querySelectorAll('.dialogue-assistant')).at(-1)`;
   for (const mode of ['none','rules','llm']) {
+    if (mode === 'rules') {
+      const updated = await saveProfile({ id: profile.id, name:'Тестовая модель', model:'fixture-text',
+        maxTokens: 1234, normalizationMaxTokens: 5678, reasoningEffort:'medium', normalizationReasoningEffort:'omit' });
+      assert.equal(updated.reasoningEffort, 'medium');
+      assert.equal(updated.normalizationReasoningEffort, 'omit');
+    }
     if (mode === 'llm') {
       await choose('Нормализация', 'llm'); await wait(`document.querySelector('[aria-label="Модель нормализации"]') && !document.querySelector('[aria-label="Модель нормализации"]').disabled`);
       await choose('Модель нормализации', profile.id);
@@ -190,6 +198,8 @@ async function run(win) {
     assert.equal(turn.normalization.text, turn.synthesis.text);
     assert.equal(turn.normalization.reasoning_content, mode === 'llm' ? 'Читаю код по цифрам.' : undefined);
     assert.equal(turn.reasoning_content, undefined);
+    if (mode === 'rules') assert.deepEqual(settings.at(-1), { normalization:false, maxTokens:1234, effort:'medium' });
+    if (mode === 'llm') assert.deepEqual(settings.at(-1), { normalization:true, maxTokens:5678, effort:undefined });
   }
   await wait(`${newReply}.querySelector('[data-normalization-reasoning]')`);
   assert.equal(await js(`${newReply}.querySelector('[data-normalization]').open`), false);

@@ -3,7 +3,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { deepseekModelId, dialoguePrompt, dialoguePromptVersion } from '../shared/dialogue.js';
 import type { ChatMessage, DialogueGenerationResult } from '../shared/dialogue.js';
-import { deepseekProfile } from '../shared/model-profiles.js';
+import { deepseekProfile, generationSettings } from '../shared/model-profiles.js';
 import type { ModelProfile } from '../shared/model-profiles.js';
 
 type Credentials = { key: string; endpoint: string };
@@ -36,8 +36,10 @@ export function remoteChatRequest(messages: ChatMessage[], profile = deepseekPro
   const wire = messages.map(m => ({ role: m.role, content: m.content,
     ...(profile.reasoning === 'preserve' && m.role === 'assistant' && typeof m.reasoning_content === 'string' ? { reasoning_content: m.reasoning_content } : {}) }));
   const legacy = profile.model === deepseekModelId;
-  return { model: profile.model, messages: wire, ...(legacy ? { reasoning: { effort: independent ? 'low' : 'high' }, include_reasoning: true } : {}),
-    max_tokens: maxTokens ?? profile.maxTokens ?? (legacy ? 8192 : Math.min(2048, Math.floor(profile.contextSize / 2))),
+  const settings = generationSettings(profile, independent);
+  const effort = settings.effort === 'omit' ? {} : legacy ? { reasoning: { effort: settings.effort } } : { reasoning_effort: settings.effort };
+  return { model: profile.model, messages: wire, ...effort, ...(legacy ? { include_reasoning: settings.effort !== 'none' } : {}),
+    max_tokens: maxTokens ?? settings.maxTokens,
     temperature: 1, ...(legacy ? { top_p: 1, seed: 42 } : {}), stream: false };
 }
 export function parseRemoteChatResponse(response: any, profile = deepseekProfile, maxTokens?: number) {
@@ -57,7 +59,8 @@ export class RouterChatEngine {
   private controller: AbortController | null = null;
   private disposed = false;
   private busy = false;
-  constructor(private root: string, private transport: typeof fetch = fetch, private credentials = readRemoteCredentials, private profile = deepseekProfile) {}
+  constructor(private root: string, private transport: typeof fetch = fetch, private credentials = readRemoteCredentials,
+    private profile = deepseekProfile, private updateTuning?: (profile: ModelProfile) => ModelProfile) {}
   async chat(input: { requestId: string; messages: ChatMessage[]; maxTokens?: number; independent?: boolean }, phase: (phase: string) => void): Promise<DialogueGenerationResult> {
     if (this.disposed) throw new RemoteChatError('generation', 'Remote engine остановлен.');
     if (this.busy) throw new RemoteChatError('generation', 'Уже выполняется запрос DeepSeek.');
@@ -65,7 +68,8 @@ export class RouterChatEngine {
     let key = '';
     const redact = (text: string) => (key ? text.split(key).join('[REDACTED]') : text).replace(/Bearer[ \t]+[A-Za-z0-9._~+\/=-]+/gi, 'Bearer [REDACTED]');
     try {
-      const body = remoteChatRequest(input.messages, this.profile, input.maxTokens, input.independent), config = await this.credentials(this.root); key = config.key;
+      const profile = this.updateTuning?.(this.profile) ?? this.profile;
+      const body = remoteChatRequest(input.messages, profile, input.maxTokens, input.independent), config = await this.credentials(this.root); key = config.key;
       controller.signal.throwIfAborted(); phase('generating'); const started = performance.now();
       const response = await this.transport(config.endpoint, { method: 'POST', headers: { ...(key ? { Authorization: `Bearer ${key}` } : {}), 'Content-Type': 'application/json' },
         body: JSON.stringify(body), redirect: 'error', signal: AbortSignal.any([controller.signal, AbortSignal.timeout(180000)]) });
@@ -85,7 +89,8 @@ export class RouterChatEngine {
           reasoningSourceField: parsed.reasoningSourceField, reasoningCharacters: parsed.reasoning_content?.length ?? 0,
           reasoningSha256: parsed.reasoning_content === undefined ? null : digest(parsed.reasoning_content), reasoningInputMessages: history.length,
           reasoningInputHashes: history.map(m => digest(m.reasoning_content!)),
-          effectiveRequestSettings: { model: body.model, reasoning: body.reasoning, includeReasoning: body.include_reasoning, maxTokens: body.max_tokens,
+          effectiveRequestSettings: { model: body.model, reasoning: body.reasoning, reasoningEffort: body.reasoning_effort,
+            includeReasoning: body.include_reasoning, maxTokens: body.max_tokens,
             temperature: 1, topP: body.top_p, seed: body.seed, stream: false, reasoningHistoryField: 'reasoning_content', historyPolicy: 'all-completed-turns' } } };
     } catch (error) {
       const label = this.profile.model === deepseekModelId ? 'DeepSeek' : this.profile.name;

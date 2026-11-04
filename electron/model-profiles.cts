@@ -2,7 +2,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { randomUUID } from 'node:crypto';
 import path from 'node:path';
 import type { ModelProfile, ModelProfileInput, ProfileRole } from '../shared/model-profiles.js';
-import { deepseekProfile, defaultProfiles, profileRole } from '../shared/model-profiles.js';
+import { deepseekProfile, defaultProfiles, profileRole, reasoningEfforts } from '../shared/model-profiles.js';
 import { readRemoteCredentials } from './remote-chat.cjs';
 
 export function modelEndpoint(value: string, role: ProfileRole = 'chat') {
@@ -49,6 +49,17 @@ export class ModelProfiles {
       if (input[field] === undefined) continue;
       if (!Number.isSafeInteger(input[field]) || input[field]! < 1 || input[field]! > 131072) throw new Error('Некорректный бюджет генерации.');
       model[field] = input[field];
+    }
+    if (role === 'chat') {
+      for (const field of ['reasoningEffort', 'normalizationReasoningEffort'] as const) {
+        const effort = input[field];
+        if (effort === undefined) continue;
+        if (!reasoningEfforts.includes(effort)) throw new Error('Некорректное усилие рассуждений.');
+        model[field] = effort;
+      }
+      if (model.reasoning === 'preserve' && model.reasoningEffort === 'none') {
+        throw new Error('Отключение рассуждений в диалоге несовместимо с сохранением истории мышления.');
+      }
     }
     if (role === 'tts') {
       if (!input.voice?.trim() || input.voice.length > 120 || !['wav', 'mp3', 'pcm'].includes(input.format ?? 'wav')) throw new Error('Укажите голос и формат ответа.');

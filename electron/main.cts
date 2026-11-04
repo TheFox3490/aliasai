@@ -107,7 +107,15 @@ void app.whenReady().then(async () => {
   studio = new SynthesisStudio(root, userData, profiles);
   conversation = new ConversationController(dialogues, root, {
     asr: model => httpAsr(profiles, asrProfile(model)),
-    chat: config => createChatEngine(root, profiles, config.profile?.kind === 'http' ? config.profile : profiles.get(config.profile?.id ?? config.model ?? 'gemma4-e4b')),
+    chat: config => {
+      const snapshot = config.profile?.kind === 'http' ? config.profile : profiles.get(config.profile?.id ?? config.model ?? 'gemma4-e4b');
+      return createChatEngine(root, profiles, snapshot, profile => {
+        const current = profiles.get(profile.id);
+        // Keep the saved connection and history policy. Only apply current generation controls.
+        return current.model === profile.model && current.reasoning === profile.reasoning
+          ? { ...profile, maxTokens: current.maxTokens, reasoningEffort: current.reasoningEffort } : profile;
+      });
+    },
   }, new NullJudge(), {
     async speak(text, signal, config, onNormalized) {
       const speech = config.speech;
