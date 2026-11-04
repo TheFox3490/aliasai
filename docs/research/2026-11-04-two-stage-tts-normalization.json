@@ -1,0 +1,991 @@
+{
+  "date": "2026-11-04",
+  "promptFile": "prompts/tts-normalization-gemma-v1.txt",
+  "promptSha256": "a2071fcec2b8084f3b1a6026819e53373d2a916424fc84a8db1dbc2c4e05f243",
+  "stageTwoPromptFile": "prompts/tts-normalization-cyrillic-v1.txt",
+  "stageTwoPromptSha256": "c11fdb4af57e5a501c1e630546ba00f442d3d7259d705eb2f1e9d82dfe99dc62",
+  "cases": [
+    {
+      "id": "short",
+      "input": "Это компас? Он помогает определить стороны света.",
+      "gemma": [
+        {
+          "stage": 1,
+          "input": "Это компас? Он помогает определить стороны света.",
+          "output": "Это компас? Он помогает определить стороны света.",
+          "inferenceMs": 5014.104299999999,
+          "automaticChecks": {
+            "digitsRemain": false,
+            "latinRemains": false,
+            "unchanged": true,
+            "nonempty": true,
+            "latinTokensPreserved": true
+          },
+          "usage": {
+            "completion_tokens": 11,
+            "prompt_tokens": 457,
+            "total_tokens": 468,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finishReason": "stop"
+        },
+        {
+          "stage": 2,
+          "input": "Это компас? Он помогает определить стороны света.",
+          "output": "Это компас? Он помогает определить стороны света.",
+          "inferenceMs": 3898.141200000002,
+          "automaticChecks": {
+            "digitsRemain": false,
+            "latinRemains": false,
+            "unchanged": true,
+            "nonempty": true,
+            "latinTokensPreserved": true
+          },
+          "usage": {
+            "completion_tokens": 11,
+            "prompt_tokens": 230,
+            "total_tokens": 241,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finishReason": "stop"
+        }
+      ],
+      "deepseek": [
+        {
+          "id": "short",
+          "text": "Это компас? Он помогает определить стороны света.",
+          "rawText": "Это компас? Он помогает определить стороны света.",
+          "inferenceMs": 1434.7106999999999,
+          "environment": {
+            "service": "RouterAI",
+            "modelId": "deepseek/deepseek-v4.1-flash-1017",
+            "returnedModel": "deepseek/deepseek-v4.1-flash-1017",
+            "upstreamProvider": "BytePlus",
+            "endpoint": "https://routerai.ru/api/v1/chat/completions",
+            "responseId": "rai-1793795157-npKxZRrAxyDPZxRGieoX",
+            "contextSize": 1048576,
+            "promptVersion": "custom-dialogue",
+            "systemPromptSha256": "1bec01887aa547bdca85d1a1558729ee81a30964d6c040ef58afaa5d27716cb4",
+            "sourceTransport": "HTTPS JSON; ASR text only; no WAV",
+            "finishReason": "stop",
+            "usage": {
+              "total_tokens": 542,
+              "prompt_tokens": 521,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "completion_tokens": 21,
+              "completion_tokens_details": {
+                "reasoning_tokens": 10
+              },
+              "cost": 0.01059850709775
+            },
+            "reasoningSourceField": "reasoning",
+            "reasoningCharacters": 41,
+            "reasoningSha256": "6aedd34dc42905cbd41d8d82a7dca789db11ddb2fa879d81f450ba2898499ad1",
+            "reasoningInputMessages": 0,
+            "reasoningInputHashes": [],
+            "effectiveRequestSettings": {
+              "model": "deepseek/deepseek-v4.1-flash-1017",
+              "reasoning": {
+                "effort": "high"
+              },
+              "includeReasoning": true,
+              "maxTokens": 4096,
+              "temperature": 1,
+              "topP": 1,
+              "seed": 42,
+              "stream": false,
+              "reasoningHistoryField": "reasoning_content",
+              "historyPolicy": "all-completed-turns"
+            }
+          },
+          "stage": 1,
+          "latinRemains": false,
+          "digitsRemain": false
+        },
+        {
+          "id": "short",
+          "text": "Это компас? Он помогает определить стороны света.",
+          "rawText": "Это компас? Он помогает определить стороны света.",
+          "inferenceMs": 1473.2384000000002,
+          "environment": {
+            "service": "RouterAI",
+            "modelId": "deepseek/deepseek-v4.1-flash-1017",
+            "returnedModel": "deepseek/deepseek-v4.1-flash-1017",
+            "upstreamProvider": "BytePlus",
+            "endpoint": "https://routerai.ru/api/v1/chat/completions",
+            "responseId": "rai-1793795158-VlMtyGZevohxVLSR65Nf",
+            "contextSize": 1048576,
+            "promptVersion": "custom-dialogue",
+            "systemPromptSha256": "1dfd149d4c75ee35d5aa356803c728de8eb23335ecfb8c9895062f5110e655dd",
+            "sourceTransport": "HTTPS JSON; ASR text only; no WAV",
+            "finishReason": "stop",
+            "usage": {
+              "total_tokens": 325,
+              "prompt_tokens": 279,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "completion_tokens": 46,
+              "completion_tokens_details": {
+                "reasoning_tokens": 35
+              },
+              "cost": 0.008110923613650001
+            },
+            "reasoningSourceField": "reasoning",
+            "reasoningCharacters": 157,
+            "reasoningSha256": "73d9af7828c3a619abe338637e876a4b6d3b55c2a057b65cb4d2d9c6e3ae72fe",
+            "reasoningInputMessages": 0,
+            "reasoningInputHashes": [],
+            "effectiveRequestSettings": {
+              "model": "deepseek/deepseek-v4.1-flash-1017",
+              "reasoning": {
+                "effort": "high"
+              },
+              "includeReasoning": true,
+              "maxTokens": 4096,
+              "temperature": 1,
+              "topP": 1,
+              "seed": 42,
+              "stream": false,
+              "reasoningHistoryField": "reasoning_content",
+              "historyPolicy": "all-completed-turns"
+            }
+          },
+          "stage": 2,
+          "latinRemains": false,
+          "digitsRemain": false
+        }
+      ],
+      "gemmaSinglePass": "Это компас? Он помогает определить стороны света.",
+      "deepseekSinglePass": "Это компас? Он помогает определить стороны света."
+    },
+    {
+      "id": "docker",
+      "input": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Docker (контейнеризация).",
+      "gemma": [
+        {
+          "stage": 1,
+          "input": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Docker (контейнеризация).",
+          "output": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Docker (контейнеризация).",
+          "inferenceMs": 7792.429500000002,
+          "automaticChecks": {
+            "digitsRemain": false,
+            "latinRemains": true,
+            "unchanged": true,
+            "nonempty": true,
+            "latinTokensPreserved": true
+          },
+          "usage": {
+            "completion_tokens": 31,
+            "prompt_tokens": 477,
+            "total_tokens": 508,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finishReason": "stop"
+        },
+        {
+          "stage": 2,
+          "input": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Docker (контейнеризация).",
+          "output": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Докер (контейнеризация).",
+          "inferenceMs": 7125.491099999999,
+          "automaticChecks": {
+            "digitsRemain": false,
+            "latinRemains": false,
+            "unchanged": false,
+            "nonempty": true,
+            "latinTokensPreserved": false
+          },
+          "usage": {
+            "completion_tokens": 32,
+            "prompt_tokens": 250,
+            "total_tokens": 282,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finishReason": "stop"
+        }
+      ],
+      "deepseek": [
+        {
+          "id": "docker",
+          "text": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Docker (контейнеризация).",
+          "rawText": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Docker (контейнеризация).",
+          "inferenceMs": 1554.8458000000005,
+          "environment": {
+            "service": "RouterAI",
+            "modelId": "deepseek/deepseek-v4.1-flash-1017",
+            "returnedModel": "deepseek/deepseek-v4.1-flash-1017",
+            "upstreamProvider": "BytePlus",
+            "endpoint": "https://routerai.ru/api/v1/chat/completions",
+            "responseId": "rai-1793795159-dSdnQCcV92yv61JfzafF",
+            "contextSize": 1048576,
+            "promptVersion": "custom-dialogue",
+            "systemPromptSha256": "1bec01887aa547bdca85d1a1558729ee81a30964d6c040ef58afaa5d27716cb4",
+            "sourceTransport": "HTTPS JSON; ASR text only; no WAV",
+            "finishReason": "stop",
+            "usage": {
+              "total_tokens": 641,
+              "prompt_tokens": 545,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "completion_tokens": 96,
+              "completion_tokens_details": {
+                "reasoning_tokens": 61
+              },
+              "cost": 0.01627440180795
+            },
+            "reasoningSourceField": "reasoning",
+            "reasoningCharacters": 229,
+            "reasoningSha256": "fc164de92e819214de2d6c6f4cf8ab5ef84df9623e3ce7bb493e85a017752c7c",
+            "reasoningInputMessages": 0,
+            "reasoningInputHashes": [],
+            "effectiveRequestSettings": {
+              "model": "deepseek/deepseek-v4.1-flash-1017",
+              "reasoning": {
+                "effort": "high"
+              },
+              "includeReasoning": true,
+              "maxTokens": 4096,
+              "temperature": 1,
+              "topP": 1,
+              "seed": 42,
+              "stream": false,
+              "reasoningHistoryField": "reasoning_content",
+              "historyPolicy": "all-completed-turns"
+            }
+          },
+          "stage": 1,
+          "latinRemains": true,
+          "digitsRemain": false
+        },
+        {
+          "id": "docker",
+          "text": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Докер (контейнеризация).",
+          "rawText": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Docker (контейнеризация).",
+          "inferenceMs": 1504.4042,
+          "environment": {
+            "service": "RouterAI",
+            "modelId": "deepseek/deepseek-v4.1-flash-1017",
+            "returnedModel": "deepseek/deepseek-v4.1-flash-1017",
+            "upstreamProvider": "BytePlus",
+            "endpoint": "https://routerai.ru/api/v1/chat/completions",
+            "responseId": "rai-1793795161-zLEloFJZn2p6FJUsqQi2",
+            "contextSize": 1048576,
+            "promptVersion": "custom-dialogue",
+            "systemPromptSha256": "1dfd149d4c75ee35d5aa356803c728de8eb23335ecfb8c9895062f5110e655dd",
+            "sourceTransport": "HTTPS JSON; ASR text only; no WAV",
+            "finishReason": "stop",
+            "usage": {
+              "total_tokens": 420,
+              "prompt_tokens": 303,
+              "prompt_tokens_details": {
+                "cached_tokens": 256
+              },
+              "completion_tokens": 117,
+              "completion_tokens_details": {
+                "reasoning_tokens": 80
+              },
+              "cost": 0.009111562829226
+            },
+            "reasoningSourceField": "reasoning",
+            "reasoningCharacters": 316,
+            "reasoningSha256": "1dc159debd12192e323d6ab1154b2dedd767ac3e69229992c1318c67f4c812f7",
+            "reasoningInputMessages": 0,
+            "reasoningInputHashes": [],
+            "effectiveRequestSettings": {
+              "model": "deepseek/deepseek-v4.1-flash-1017",
+              "reasoning": {
+                "effort": "high"
+              },
+              "includeReasoning": true,
+              "maxTokens": 4096,
+              "temperature": 1,
+              "topP": 1,
+              "seed": 42,
+              "stream": false,
+              "reasoningHistoryField": "reasoning_content",
+              "historyPolicy": "all-completed-turns"
+            }
+          },
+          "stage": 2,
+          "latinRemains": false,
+          "digitsRemain": false
+        }
+      ],
+      "gemmaSinglePass": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Докер, контейнеризация.",
+      "deepseekSinglePass": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Докер (контейнеризация)."
+    },
+    {
+      "id": "gaming",
+      "input": "Ага, теперь пазл сложился: Half-Life — это же Valve! А портативная консоль, которая сейчас очень популярна, — это Steam Deck, ну и VR-шлем Index у них тоже есть. Так что мой ответ — Valve.",
+      "gemma": [
+        {
+          "stage": 1,
+          "input": "Ага, теперь пазл сложился: Half-Life — это же Valve! А портативная консоль, которая сейчас очень популярна, — это Steam Deck, ну и VR-шлем Index у них тоже есть. Так что мой ответ — Valve.",
+          "output": "Ага, теперь пазл сложился: Half-Life — это же Valve! А портативная консоль, которая сейчас очень популярна, — это Steam Deck, ну и VR-шлем Index у них тоже есть. Так что мой ответ — Valve.",
+          "inferenceMs": 12621.095400000006,
+          "automaticChecks": {
+            "digitsRemain": false,
+            "latinRemains": true,
+            "unchanged": true,
+            "nonempty": true,
+            "latinTokensPreserved": true
+          },
+          "usage": {
+            "completion_tokens": 54,
+            "prompt_tokens": 500,
+            "total_tokens": 554,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finishReason": "stop"
+        },
+        {
+          "stage": 2,
+          "input": "Ага, теперь пазл сложился: Half-Life — это же Valve! А портативная консоль, которая сейчас очень популярна, — это Steam Deck, ну и VR-шлем Index у них тоже есть. Так что мой ответ — Valve.",
+          "output": "Ага, теперь пазл сложился: Хаф-Лайф — это же Вальв! А портативная консоль, которая сейчас очень популярна, — это Стим Дек, ну и ВР-шлем Индекс у них тоже есть. Так что мой ответ — Вальв.",
+          "inferenceMs": 11230.608399999997,
+          "automaticChecks": {
+            "digitsRemain": false,
+            "latinRemains": false,
+            "unchanged": false,
+            "nonempty": true,
+            "latinTokensPreserved": false
+          },
+          "usage": {
+            "completion_tokens": 65,
+            "prompt_tokens": 273,
+            "total_tokens": 338,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finishReason": "stop"
+        }
+      ],
+      "deepseek": [
+        {
+          "id": "gaming",
+          "text": "Ага, теперь пазл сложился: Half-Life — это же Valve! А портативная консоль, которая сейчас очень популярна, — это Steam Deck, ну и VR-шлем Index у них тоже есть. Так что мой ответ — Valve.",
+          "rawText": "Ага, теперь пазл сложился: Half-Life — это же Valve! А портативная консоль, которая сейчас очень популярна, — это Steam Deck, ну и VR-шлем Index у них тоже есть. Так что мой ответ — Valve.",
+          "inferenceMs": 1703.7347999999993,
+          "environment": {
+            "service": "RouterAI",
+            "modelId": "deepseek/deepseek-v4.1-flash-1017",
+            "returnedModel": "deepseek/deepseek-v4.1-flash-1017",
+            "upstreamProvider": "BytePlus",
+            "endpoint": "https://routerai.ru/api/v1/chat/completions",
+            "responseId": "rai-1793795162-0yFzbQ75t9OcnItMc8n3",
+            "contextSize": 1048576,
+            "promptVersion": "custom-dialogue",
+            "systemPromptSha256": "1bec01887aa547bdca85d1a1558729ee81a30964d6c040ef58afaa5d27716cb4",
+            "sourceTransport": "HTTPS JSON; ASR text only; no WAV",
+            "finishReason": "stop",
+            "usage": {
+              "total_tokens": 694,
+              "prompt_tokens": 568,
+              "prompt_tokens_details": {
+                "cached_tokens": 384
+              },
+              "completion_tokens": 126,
+              "completion_tokens_details": {
+                "reasoning_tokens": 68
+              },
+              "cost": 0.012187056888864
+            },
+            "reasoningSourceField": "reasoning",
+            "reasoningCharacters": 272,
+            "reasoningSha256": "51e77cb350dba25151a3753b29c7f0246c0bae74d53c8a9de10b1b618a00a451",
+            "reasoningInputMessages": 0,
+            "reasoningInputHashes": [],
+            "effectiveRequestSettings": {
+              "model": "deepseek/deepseek-v4.1-flash-1017",
+              "reasoning": {
+                "effort": "high"
+              },
+              "includeReasoning": true,
+              "maxTokens": 4096,
+              "temperature": 1,
+              "topP": 1,
+              "seed": 42,
+              "stream": false,
+              "reasoningHistoryField": "reasoning_content",
+              "historyPolicy": "all-completed-turns"
+            }
+          },
+          "stage": 1,
+          "latinRemains": true,
+          "digitsRemain": false
+        },
+        {
+          "id": "gaming",
+          "text": "Ага, теперь пазл сложился: Халф-Лайф — это же Вэлв! А портативная консоль, которая сейчас очень популярна, — это Стим Дек, ну и ви-ар-шлем Индекс у них тоже есть. Так что мой ответ — Вэлв.",
+          "rawText": "Ага, теперь пазл сложился: Half-Life — это же Valve! А портативная консоль, которая сейчас очень популярна, — это Steam Deck, ну и VR-шлем Index у них тоже есть. Так что мой ответ — Valve.",
+          "inferenceMs": 5152.6237,
+          "environment": {
+            "service": "RouterAI",
+            "modelId": "deepseek/deepseek-v4.1-flash-1017",
+            "returnedModel": "deepseek/deepseek-v4.1-flash-1017",
+            "upstreamProvider": "BytePlus",
+            "endpoint": "https://routerai.ru/api/v1/chat/completions",
+            "responseId": "rai-1793795164-NXzwIqW4T2sIDuWHh0os",
+            "contextSize": 1048576,
+            "promptVersion": "custom-dialogue",
+            "systemPromptSha256": "1dfd149d4c75ee35d5aa356803c728de8eb23335ecfb8c9895062f5110e655dd",
+            "sourceTransport": "HTTPS JSON; ASR text only; no WAV",
+            "finishReason": "stop",
+            "usage": {
+              "total_tokens": 860,
+              "prompt_tokens": 326,
+              "prompt_tokens_details": {
+                "cached_tokens": 256
+              },
+              "completion_tokens": 534,
+              "completion_tokens_details": {
+                "reasoning_tokens": 460
+              },
+              "cost": 0.038734828122276
+            },
+            "reasoningSourceField": "reasoning",
+            "reasoningCharacters": 1506,
+            "reasoningSha256": "60a211a8941ccace316f4586f616baa536030db09b5650e105087d526f38e71e",
+            "reasoningInputMessages": 0,
+            "reasoningInputHashes": [],
+            "effectiveRequestSettings": {
+              "model": "deepseek/deepseek-v4.1-flash-1017",
+              "reasoning": {
+                "effort": "high"
+              },
+              "includeReasoning": true,
+              "maxTokens": 4096,
+              "temperature": 1,
+              "topP": 1,
+              "seed": 42,
+              "stream": false,
+              "reasoningHistoryField": "reasoning_content",
+              "historyPolicy": "all-completed-turns"
+            }
+          },
+          "stage": 2,
+          "latinRemains": false,
+          "digitsRemain": false
+        }
+      ],
+      "gemmaSinglePass": "Ага, теперь пазл сложился: Хаф Лайф — это же Валв! А портативная консоль, которая сейчас очень популярна, — это Стиэм Дек, ну и ВИ Ар шлем Индекс у них тоже есть. Так что мой ответ — Валв.",
+      "deepseekSinglePass": "Ага, теперь пазл сложился: Халф-Лайф — это же Валв! А портативная консоль, которая сейчас очень популярна, — это Стим Дек, ну и ви-ар шлем Индекс у них тоже есть. Так что мой ответ — Валв."
+    },
+    {
+      "id": "iphone",
+      "input": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+      "gemma": [
+        {
+          "stage": 1,
+          "input": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+          "output": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+          "inferenceMs": 7304.207199999997,
+          "automaticChecks": {
+            "digitsRemain": false,
+            "latinRemains": true,
+            "unchanged": true,
+            "nonempty": true,
+            "latinTokensPreserved": true
+          },
+          "usage": {
+            "completion_tokens": 12,
+            "prompt_tokens": 458,
+            "total_tokens": 470,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finishReason": "stop"
+        },
+        {
+          "stage": 2,
+          "input": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+          "output": "На Айфон можно открыть Гитуб и посмотреть проект на Тайпскрипт.",
+          "inferenceMs": 5501.115099999995,
+          "automaticChecks": {
+            "digitsRemain": false,
+            "latinRemains": false,
+            "unchanged": false,
+            "nonempty": true,
+            "latinTokensPreserved": false
+          },
+          "usage": {
+            "completion_tokens": 20,
+            "prompt_tokens": 231,
+            "total_tokens": 251,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finishReason": "stop"
+        }
+      ],
+      "deepseek": [
+        {
+          "id": "iphone",
+          "text": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+          "rawText": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+          "inferenceMs": 1340.904199999999,
+          "environment": {
+            "service": "RouterAI",
+            "modelId": "deepseek/deepseek-v4.1-flash-1017",
+            "returnedModel": "deepseek/deepseek-v4.1-flash-1017",
+            "upstreamProvider": "BytePlus",
+            "endpoint": "https://routerai.ru/api/v1/chat/completions",
+            "responseId": "rai-1793795169-5HkCbRJL0s3n2RVN9LNX",
+            "contextSize": 1048576,
+            "promptVersion": "custom-dialogue",
+            "systemPromptSha256": "1bec01887aa547bdca85d1a1558729ee81a30964d6c040ef58afaa5d27716cb4",
+            "sourceTransport": "HTTPS JSON; ASR text only; no WAV",
+            "finishReason": "stop",
+            "usage": {
+              "total_tokens": 585,
+              "prompt_tokens": 525,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "completion_tokens": 60,
+              "completion_tokens_details": {
+                "reasoning_tokens": 45
+              },
+              "cost": 0.01340141806575
+            },
+            "reasoningSourceField": "reasoning",
+            "reasoningCharacters": 202,
+            "reasoningSha256": "474d464fb573251fe3100de421162c2fe26d8fb7d812a3c64628fc6ed2f9011d",
+            "reasoningInputMessages": 0,
+            "reasoningInputHashes": [],
+            "effectiveRequestSettings": {
+              "model": "deepseek/deepseek-v4.1-flash-1017",
+              "reasoning": {
+                "effort": "high"
+              },
+              "includeReasoning": true,
+              "maxTokens": 4096,
+              "temperature": 1,
+              "topP": 1,
+              "seed": 42,
+              "stream": false,
+              "reasoningHistoryField": "reasoning_content",
+              "historyPolicy": "all-completed-turns"
+            }
+          },
+          "stage": 1,
+          "latinRemains": true,
+          "digitsRemain": false
+        },
+        {
+          "id": "iphone",
+          "text": "На айфоне можно открыть Гитхаб и посмотреть проект на тайпскрипте.",
+          "rawText": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+          "inferenceMs": 4776.1676000000025,
+          "environment": {
+            "service": "RouterAI",
+            "modelId": "deepseek/deepseek-v4.1-flash-1017",
+            "returnedModel": "deepseek/deepseek-v4.1-flash-1017",
+            "upstreamProvider": "BytePlus",
+            "endpoint": "https://routerai.ru/api/v1/chat/completions",
+            "responseId": "rai-1793795171-CH8CJjP29JLJF8d4kINh",
+            "contextSize": 1048576,
+            "promptVersion": "custom-dialogue",
+            "systemPromptSha256": "1dfd149d4c75ee35d5aa356803c728de8eb23335ecfb8c9895062f5110e655dd",
+            "sourceTransport": "HTTPS JSON; ASR text only; no WAV",
+            "finishReason": "stop",
+            "usage": {
+              "total_tokens": 681,
+              "prompt_tokens": 283,
+              "prompt_tokens_details": {
+                "cached_tokens": 256
+              },
+              "completion_tokens": 398,
+              "completion_tokens_details": {
+                "reasoning_tokens": 372
+              },
+              "cost": 0.028451648508426
+            },
+            "reasoningSourceField": "reasoning",
+            "reasoningCharacters": 1430,
+            "reasoningSha256": "af903d733021c3fc71f49a8f57a85ae4f6e57824e25a0fd0f0df63d572f9d989",
+            "reasoningInputMessages": 0,
+            "reasoningInputHashes": [],
+            "effectiveRequestSettings": {
+              "model": "deepseek/deepseek-v4.1-flash-1017",
+              "reasoning": {
+                "effort": "high"
+              },
+              "includeReasoning": true,
+              "maxTokens": 4096,
+              "temperature": 1,
+              "topP": 1,
+              "seed": 42,
+              "stream": false,
+              "reasoningHistoryField": "reasoning_content",
+              "historyPolicy": "all-completed-turns"
+            }
+          },
+          "stage": 2,
+          "latinRemains": false,
+          "digitsRemain": false
+        }
+      ],
+      "gemmaSinglePass": "На Айфоне можно открыть ГитыХуб и посмотреть проект на Тайпскрипт.",
+      "deepseekSinglePass": "На айфоне можно открыть гитхаб и посмотреть проект на тайпскрипте."
+    },
+    {
+      "id": "hardware",
+      "input": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+      "gemma": [
+        {
+          "stage": 1,
+          "input": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+          "output": "Это RTX тридцать семьдесят, а не RTX сорок семьдесят. На ней восемь гигабайт памяти.",
+          "inferenceMs": 8358.242400000003,
+          "automaticChecks": {
+            "digitsRemain": false,
+            "latinRemains": true,
+            "unchanged": false,
+            "nonempty": true,
+            "latinTokensPreserved": true
+          },
+          "usage": {
+            "completion_tokens": 26,
+            "prompt_tokens": 472,
+            "total_tokens": 498,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finishReason": "stop"
+        },
+        {
+          "stage": 2,
+          "input": "Это RTX тридцать семьдесят, а не RTX сорок семьдесят. На ней восемь гигабайт памяти.",
+          "output": "Это РТС тридцать семьдесят, а не РТС сорок семьдесят. На ней восемь гигабайт памяти.",
+          "inferenceMs": 6749.2503,
+          "automaticChecks": {
+            "digitsRemain": false,
+            "latinRemains": false,
+            "unchanged": false,
+            "nonempty": true,
+            "latinTokensPreserved": false
+          },
+          "usage": {
+            "completion_tokens": 28,
+            "prompt_tokens": 245,
+            "total_tokens": 273,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finishReason": "stop"
+        }
+      ],
+      "deepseek": [
+        {
+          "id": "hardware",
+          "text": "Это RTX три тысячи семьдесят, а не RTX четыре тысячи семьдесят. На ней восемь гигабайт памяти.",
+          "rawText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+          "inferenceMs": 2412.7114,
+          "environment": {
+            "service": "RouterAI",
+            "modelId": "deepseek/deepseek-v4.1-flash-1017",
+            "returnedModel": "deepseek/deepseek-v4.1-flash-1017",
+            "upstreamProvider": "BytePlus",
+            "endpoint": "https://routerai.ru/api/v1/chat/completions",
+            "responseId": "rai-1793795175-tarsJFZNPZjkqjymCEvW",
+            "contextSize": 1048576,
+            "promptVersion": "custom-dialogue",
+            "systemPromptSha256": "1bec01887aa547bdca85d1a1558729ee81a30964d6c040ef58afaa5d27716cb4",
+            "sourceTransport": "HTTPS JSON; ASR text only; no WAV",
+            "finishReason": "stop",
+            "usage": {
+              "total_tokens": 755,
+              "prompt_tokens": 534,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "completion_tokens": 221,
+              "completion_tokens_details": {
+                "reasoning_tokens": 193
+              },
+              "cost": 0.0248407984539
+            },
+            "reasoningSourceField": "reasoning",
+            "reasoningCharacters": 649,
+            "reasoningSha256": "2c5535b3a7c256657d5a5306ad7955f923b2a12be20d4142cf639742d11fad07",
+            "reasoningInputMessages": 0,
+            "reasoningInputHashes": [],
+            "effectiveRequestSettings": {
+              "model": "deepseek/deepseek-v4.1-flash-1017",
+              "reasoning": {
+                "effort": "high"
+              },
+              "includeReasoning": true,
+              "maxTokens": 4096,
+              "temperature": 1,
+              "topP": 1,
+              "seed": 42,
+              "stream": false,
+              "reasoningHistoryField": "reasoning_content",
+              "historyPolicy": "all-completed-turns"
+            }
+          },
+          "stage": 1,
+          "latinRemains": true,
+          "digitsRemain": false
+        },
+        {
+          "id": "hardware",
+          "text": "Это эр-ти-экс три тысячи семьдесят, а не эр-ти-экс четыре тысячи семьдесят. На ней восемь гигабайт памяти.",
+          "rawText": "Это RTX три тысячи семьдесят, а не RTX четыре тысячи семьдесят. На ней восемь гигабайт памяти.",
+          "inferenceMs": 7523.7261,
+          "environment": {
+            "service": "RouterAI",
+            "modelId": "deepseek/deepseek-v4.1-flash-1017",
+            "returnedModel": "deepseek/deepseek-v4.1-flash-1017",
+            "upstreamProvider": "BytePlus",
+            "endpoint": "https://routerai.ru/api/v1/chat/completions",
+            "responseId": "rai-1793795178-yLPLkIqsjuBJmiEzEBXO",
+            "contextSize": 1048576,
+            "promptVersion": "custom-dialogue",
+            "systemPromptSha256": "1dfd149d4c75ee35d5aa356803c728de8eb23335ecfb8c9895062f5110e655dd",
+            "sourceTransport": "HTTPS JSON; ASR text only; no WAV",
+            "finishReason": "stop",
+            "usage": {
+              "total_tokens": 1106,
+              "prompt_tokens": 296,
+              "prompt_tokens_details": {
+                "cached_tokens": 256
+              },
+              "completion_tokens": 810,
+              "completion_tokens_details": {
+                "reasoning_tokens": 772
+              },
+              "cost": 0.05754936799497601
+            },
+            "reasoningSourceField": "reasoning",
+            "reasoningCharacters": 2429,
+            "reasoningSha256": "f706e619f4d29cba0aa9d345f7cc9e72b484714823ef95bfabd5f99af7cb065a",
+            "reasoningInputMessages": 0,
+            "reasoningInputHashes": [],
+            "effectiveRequestSettings": {
+              "model": "deepseek/deepseek-v4.1-flash-1017",
+              "reasoning": {
+                "effort": "high"
+              },
+              "includeReasoning": true,
+              "maxTokens": 4096,
+              "temperature": 1,
+              "topP": 1,
+              "seed": 42,
+              "stream": false,
+              "reasoningHistoryField": "reasoning_content",
+              "historyPolicy": "all-completed-turns"
+            }
+          },
+          "stage": 2,
+          "latinRemains": false,
+          "digitsRemain": false
+        }
+      ],
+      "gemmaSinglePass": "Это Арти Ти Ситридцать семьдесят, а не Арти Ти Ситридцать семьдесят. На ней восемь гигабайт памяти.",
+      "deepseekSinglePass": "Это эр-ти-экс три тысячи семьдесят, а не эр-ти-экс четыре тысячи семьдесят. На ней восемь гигабайт памяти."
+    },
+    {
+      "id": "numbers",
+      "input": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+      "gemma": [
+        {
+          "stage": 1,
+          "input": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+          "output": "В две тысячи двадцать шестом году мы записали двенадцать реплик. Точность выросла на двадцать пять процентов, а среднее время ответа составило три целых четырнадцать сотых секунды.",
+          "inferenceMs": 10595.467600000004,
+          "automaticChecks": {
+            "digitsRemain": false,
+            "latinRemains": false,
+            "unchanged": false,
+            "nonempty": true,
+            "latinTokensPreserved": true
+          },
+          "usage": {
+            "completion_tokens": 46,
+            "prompt_tokens": 491,
+            "total_tokens": 537,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finishReason": "stop"
+        },
+        {
+          "stage": 2,
+          "input": "В две тысячи двадцать шестом году мы записали двенадцать реплик. Точность выросла на двадцать пять процентов, а среднее время ответа составило три целых четырнадцать сотых секунды.",
+          "output": "В две тысячи двадцать шестом году мы записали двенадцать реплик. Точность выросла на двадцать пять процентов, а среднее время ответа составило три целых четырнадцать сотых секунды.",
+          "inferenceMs": 9292.773100000006,
+          "automaticChecks": {
+            "digitsRemain": false,
+            "latinRemains": false,
+            "unchanged": true,
+            "nonempty": true,
+            "latinTokensPreserved": true
+          },
+          "usage": {
+            "completion_tokens": 46,
+            "prompt_tokens": 265,
+            "total_tokens": 311,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "finishReason": "stop"
+        }
+      ],
+      "deepseek": [
+        {
+          "id": "numbers",
+          "text": "В две тысячи двадцать шестом году мы записали двенадцать реплик. Точность выросла на двадцать пять процентов, а среднее время ответа составило три целых четырнадцать сотых секунды.",
+          "rawText": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+          "inferenceMs": 3044.8637000000017,
+          "environment": {
+            "service": "RouterAI",
+            "modelId": "deepseek/deepseek-v4.1-flash-1017",
+            "returnedModel": "deepseek/deepseek-v4.1-flash-1017",
+            "upstreamProvider": "BytePlus",
+            "endpoint": "https://routerai.ru/api/v1/chat/completions",
+            "responseId": "rai-1793795185-nqNEUKruo0JliNCEL3gV",
+            "contextSize": 1048576,
+            "promptVersion": "custom-dialogue",
+            "systemPromptSha256": "1bec01887aa547bdca85d1a1558729ee81a30964d6c040ef58afaa5d27716cb4",
+            "sourceTransport": "HTTPS JSON; ASR text only; no WAV",
+            "finishReason": "stop",
+            "usage": {
+              "total_tokens": 888,
+              "prompt_tokens": 553,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              },
+              "completion_tokens": 335,
+              "completion_tokens_details": {
+                "reasoning_tokens": 282
+              },
+              "cost": 0.03316194039015
+            },
+            "reasoningSourceField": "reasoning",
+            "reasoningCharacters": 985,
+            "reasoningSha256": "565b02191d85b384c02d3873a4994d857a36e925b522e332131917e662a4fc73",
+            "reasoningInputMessages": 0,
+            "reasoningInputHashes": [],
+            "effectiveRequestSettings": {
+              "model": "deepseek/deepseek-v4.1-flash-1017",
+              "reasoning": {
+                "effort": "high"
+              },
+              "includeReasoning": true,
+              "maxTokens": 4096,
+              "temperature": 1,
+              "topP": 1,
+              "seed": 42,
+              "stream": false,
+              "reasoningHistoryField": "reasoning_content",
+              "historyPolicy": "all-completed-turns"
+            }
+          },
+          "stage": 1,
+          "latinRemains": false,
+          "digitsRemain": false
+        },
+        {
+          "id": "numbers",
+          "text": "В две тысячи двадцать шестом году мы записали двенадцать реплик. Точность выросла на двадцать пять процентов, а среднее время ответа составило три целых четырнадцать сотых секунды.",
+          "rawText": "В две тысячи двадцать шестом году мы записали двенадцать реплик. Точность выросла на двадцать пять процентов, а среднее время ответа составило три целых четырнадцать сотых секунды.",
+          "inferenceMs": 1846.0310000000027,
+          "environment": {
+            "service": "RouterAI",
+            "modelId": "deepseek/deepseek-v4.1-flash-1017",
+            "returnedModel": "deepseek/deepseek-v4.1-flash-1017",
+            "upstreamProvider": "BytePlus",
+            "endpoint": "https://routerai.ru/api/v1/chat/completions",
+            "responseId": "rai-1793795188-RQ35FNAkHGyurQ4K4KSK",
+            "contextSize": 1048576,
+            "promptVersion": "custom-dialogue",
+            "systemPromptSha256": "1dfd149d4c75ee35d5aa356803c728de8eb23335ecfb8c9895062f5110e655dd",
+            "sourceTransport": "HTTPS JSON; ASR text only; no WAV",
+            "finishReason": "stop",
+            "usage": {
+              "total_tokens": 460,
+              "prompt_tokens": 322,
+              "prompt_tokens_details": {
+                "cached_tokens": 256
+              },
+              "completion_tokens": 138,
+              "completion_tokens_details": {
+                "reasoning_tokens": 84
+              },
+              "cost": 0.010915936764876
+            },
+            "reasoningSourceField": "reasoning",
+            "reasoningCharacters": 321,
+            "reasoningSha256": "ed6d806f75d04f59b8341c74bb6c63c03a1f87ad49780092c517aa4eefdec9da",
+            "reasoningInputMessages": 0,
+            "reasoningInputHashes": [],
+            "effectiveRequestSettings": {
+              "model": "deepseek/deepseek-v4.1-flash-1017",
+              "reasoning": {
+                "effort": "high"
+              },
+              "includeReasoning": true,
+              "maxTokens": 4096,
+              "temperature": 1,
+              "topP": 1,
+              "seed": 42,
+              "stream": false,
+              "reasoningHistoryField": "reasoning_content",
+              "historyPolicy": "all-completed-turns"
+            }
+          },
+          "stage": 2,
+          "latinRemains": false,
+          "digitsRemain": false
+        }
+      ],
+      "gemmaSinglePass": "В две тысячи двадцать шестом году мы записали двенадцать реплик. Точность выросла на двадцать пять процентов, а среднее время ответа составило три целых четырнадцать сотых секунды.",
+      "deepseekSinglePass": "В две тысячи двадцать шестом году мы записали двенадцать реплик. Точность выросла на двадцать пять процентов, а среднее время ответа составило три целых четырнадцать сотых секунды."
+    }
+  ],
+  "gemmaSettings": {
+    "contextSize": 65536,
+    "threads": 8,
+    "backend": "Vulkan0",
+    "enableThinking": false,
+    "topP": 0.95,
+    "topK": 64,
+    "minP": 0.05,
+    "seed": 42,
+    "maxTokens": 1024,
+    "cachePrompt": false,
+    "reasoningFormat": "deepseek"
+  },
+  "medianChainSeconds": {
+    "gemma": 15.012706650000002,
+    "deepseek": 5.503983250000003
+  },
+  "maxGemmaPromptTokens": 500,
+  "rawResults": {
+    "gemma": "artifacts/gemma-normalization-1793795144361/results.json",
+    "deepseek": "artifacts/deepseek-normalization-1793795146278/results.json"
+  }
+}

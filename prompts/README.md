@@ -32,3 +32,7 @@
 [tts-normalization-gemma-full-v1.txt](tts-normalization-gemma-full-v1.txt) —
 вариант для Silero, который дополнительно передаёт названия и аббревиатуры
 кириллицей. [Сравнение ответов и озвучки](../docs/research/2026-11-04-gemma-silero-full-normalization.md).
+
+[tts-normalization-cyrillic-v1.txt](tts-normalization-cyrillic-v1.txt) — второй
+этап двухступенчатого опыта. Получает текст после раскрытия чисел и меняет
+фрагменты с латиницей. [Сравнение Gemma и DeepSeek](../docs/research/2026-11-04-two-stage-tts-normalization.md).
