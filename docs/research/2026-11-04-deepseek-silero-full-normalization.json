@@ -1,0 +1,808 @@
+{
+  "promptFile": "prompts/tts-normalization-gemma-full-v1.txt",
+  "promptSha256": "30ac75693e433ef83fb2f3c4f2ee6134caa040664d9a227e4384fd558349724e",
+  "inputs": [
+    {
+      "id": "short",
+      "text": "Это компас? Он помогает определить стороны света.",
+      "textUtf8Sha256": "a89ea920024ff02d392d47dc82d5dd1cdfce8cea8736ff3408acff96fe90370d"
+    },
+    {
+      "id": "docker",
+      "text": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Docker (контейнеризация).",
+      "textUtf8Sha256": "347a56521b44ae7b5036467e5d8e3eb69c43cca02e64a29e6e4cfbf9e43fae34"
+    },
+    {
+      "id": "gaming",
+      "text": "Ага, теперь пазл сложился: Half-Life — это же Valve! А портативная консоль, которая сейчас очень популярна, — это Steam Deck, ну и VR-шлем Index у них тоже есть. Так что мой ответ — Valve.",
+      "textUtf8Sha256": "1d6cf1a20e7b3f590088f9897e9419ccfae30f0d6ff85568fa02f11e0f81514f"
+    },
+    {
+      "id": "iphone",
+      "text": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+      "textUtf8Sha256": "76736412e0f6888d02832d8063b2703eb6ce11e3e9e3e6f8e5780e7779becb8f"
+    },
+    {
+      "id": "hardware",
+      "text": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+      "textUtf8Sha256": "519d2db3399d538de025e4540ec97a0c0eb977848f34ebcf268a2d1b662b3671"
+    },
+    {
+      "id": "numbers",
+      "text": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+      "textUtf8Sha256": "a1742af725f3ca50d87630b83192e0b9f8e1f9a21659a636566802a6f89cf703"
+    }
+  ],
+  "results": [
+    {
+      "id": "short",
+      "text": "Это компас? Он помогает определить стороны света.",
+      "rawText": "Это компас? Он помогает определить стороны света.",
+      "inferenceMs": 1828.9859000000001,
+      "environment": {
+        "service": "RouterAI",
+        "modelId": "deepseek/deepseek-v4.1-flash-1017",
+        "returnedModel": "deepseek/deepseek-v4.1-flash-1017",
+        "upstreamProvider": "BytePlus",
+        "endpoint": "https://routerai.ru/api/v1/chat/completions",
+        "responseId": "rai-1793794626-kYJAB9wB0HGqz2pvRlWP",
+        "contextSize": 1048576,
+        "promptVersion": "custom-dialogue",
+        "systemPromptSha256": "706f182a012483fd8f61c9d72bfef5b7c5ddfea02b60f66e4c576f899e079adb",
+        "sourceTransport": "HTTPS JSON; ASR text only; no WAV",
+        "finishReason": "stop",
+        "usage": {
+          "total_tokens": 692,
+          "prompt_tokens": 615,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens": 77,
+          "completion_tokens_details": {
+            "reasoning_tokens": 66
+          },
+          "cost": 0.01616929264665
+        },
+        "reasoningSourceField": "reasoning",
+        "reasoningCharacters": 310,
+        "reasoningSha256": "6b5624d7fa0decf6d3fdc7a8afb0f41280594f36c3d539a2d9437f44a9f57e69",
+        "reasoningInputMessages": 0,
+        "reasoningInputHashes": [],
+        "effectiveRequestSettings": {
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "reasoning": {
+            "effort": "high"
+          },
+          "includeReasoning": true,
+          "maxTokens": 4096,
+          "temperature": 1,
+          "topP": 1,
+          "seed": 42,
+          "stream": false,
+          "reasoningHistoryField": "reasoning_content",
+          "historyPolicy": "all-completed-turns"
+        }
+      },
+      "latinRemains": false,
+      "digitsRemain": false
+    },
+    {
+      "id": "docker",
+      "text": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Докер (контейнеризация).",
+      "rawText": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Docker (контейнеризация).",
+      "inferenceMs": 2218.313,
+      "environment": {
+        "service": "RouterAI",
+        "modelId": "deepseek/deepseek-v4.1-flash-1017",
+        "returnedModel": "deepseek/deepseek-v4.1-flash-1017",
+        "upstreamProvider": "BytePlus",
+        "endpoint": "https://routerai.ru/api/v1/chat/completions",
+        "responseId": "rai-1793794628-JeSPP4i4Zpsyfi5vBkdA",
+        "contextSize": 1048576,
+        "promptVersion": "custom-dialogue",
+        "systemPromptSha256": "706f182a012483fd8f61c9d72bfef5b7c5ddfea02b60f66e4c576f899e079adb",
+        "sourceTransport": "HTTPS JSON; ASR text only; no WAV",
+        "finishReason": "stop",
+        "usage": {
+          "total_tokens": 787,
+          "prompt_tokens": 639,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "completion_tokens": 148,
+          "completion_tokens_details": {
+            "reasoning_tokens": 111
+          },
+          "cost": 0.012774967464402
+        },
+        "reasoningSourceField": "reasoning",
+        "reasoningCharacters": 466,
+        "reasoningSha256": "08a9e8073cf79205bbb7261b48294da9c774ff4c7e057e999e4bc2e774771c77",
+        "reasoningInputMessages": 0,
+        "reasoningInputHashes": [],
+        "effectiveRequestSettings": {
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "reasoning": {
+            "effort": "high"
+          },
+          "includeReasoning": true,
+          "maxTokens": 4096,
+          "temperature": 1,
+          "topP": 1,
+          "seed": 42,
+          "stream": false,
+          "reasoningHistoryField": "reasoning_content",
+          "historyPolicy": "all-completed-turns"
+        }
+      },
+      "latinRemains": false,
+      "digitsRemain": false
+    },
+    {
+      "id": "gaming",
+      "text": "Ага, теперь пазл сложился: Халф-Лайф — это же Валв! А портативная консоль, которая сейчас очень популярна, — это Стим Дек, ну и ви-ар шлем Индекс у них тоже есть. Так что мой ответ — Валв.",
+      "rawText": "Ага, теперь пазл сложился: Half-Life — это же Valve! А портативная консоль, которая сейчас очень популярна, — это Steam Deck, ну и VR-шлем Index у них тоже есть. Так что мой ответ — Valve.",
+      "inferenceMs": 4788.6679,
+      "environment": {
+        "service": "RouterAI",
+        "modelId": "deepseek/deepseek-v4.1-flash-1017",
+        "returnedModel": "deepseek/deepseek-v4.1-flash-1017",
+        "upstreamProvider": "BytePlus",
+        "endpoint": "https://routerai.ru/api/v1/chat/completions",
+        "responseId": "rai-1793794630-nL1LmLnAzJxhwTVkRT1t",
+        "contextSize": 1048576,
+        "promptVersion": "custom-dialogue",
+        "systemPromptSha256": "706f182a012483fd8f61c9d72bfef5b7c5ddfea02b60f66e4c576f899e079adb",
+        "sourceTransport": "HTTPS JSON; ASR text only; no WAV",
+        "finishReason": "stop",
+        "usage": {
+          "total_tokens": 1191,
+          "prompt_tokens": 662,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "completion_tokens": 529,
+          "completion_tokens_details": {
+            "reasoning_tokens": 458
+          },
+          "cost": 0.03987561288625201
+        },
+        "reasoningSourceField": "reasoning",
+        "reasoningCharacters": 1531,
+        "reasoningSha256": "621f5d46cd07a5682d20f7035bfa04d37e49780d983dd72782d047608c9af1e4",
+        "reasoningInputMessages": 0,
+        "reasoningInputHashes": [],
+        "effectiveRequestSettings": {
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "reasoning": {
+            "effort": "high"
+          },
+          "includeReasoning": true,
+          "maxTokens": 4096,
+          "temperature": 1,
+          "topP": 1,
+          "seed": 42,
+          "stream": false,
+          "reasoningHistoryField": "reasoning_content",
+          "historyPolicy": "all-completed-turns"
+        }
+      },
+      "latinRemains": false,
+      "digitsRemain": false
+    },
+    {
+      "id": "iphone",
+      "text": "На айфоне можно открыть гитхаб и посмотреть проект на тайпскрипте.",
+      "rawText": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+      "inferenceMs": 8295.6179,
+      "environment": {
+        "service": "RouterAI",
+        "modelId": "deepseek/deepseek-v4.1-flash-1017",
+        "returnedModel": "deepseek/deepseek-v4.1-flash-1017",
+        "upstreamProvider": "BytePlus",
+        "endpoint": "https://routerai.ru/api/v1/chat/completions",
+        "responseId": "rai-1793794635-JLo6vdc2vVwd6R6uSx64",
+        "contextSize": 1048576,
+        "promptVersion": "custom-dialogue",
+        "systemPromptSha256": "706f182a012483fd8f61c9d72bfef5b7c5ddfea02b60f66e4c576f899e079adb",
+        "sourceTransport": "HTTPS JSON; ASR text only; no WAV",
+        "finishReason": "stop",
+        "usage": {
+          "total_tokens": 1848,
+          "prompt_tokens": 619,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "completion_tokens": 1229,
+          "completion_tokens_details": {
+            "reasoning_tokens": 1204
+          },
+          "cost": 0.088173272503602
+        },
+        "reasoningSourceField": "reasoning",
+        "reasoningCharacters": 4172,
+        "reasoningSha256": "c3ea706b657945410068057d2001a7989a826d42854c68704a95ecbafca9955d",
+        "reasoningInputMessages": 0,
+        "reasoningInputHashes": [],
+        "effectiveRequestSettings": {
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "reasoning": {
+            "effort": "high"
+          },
+          "includeReasoning": true,
+          "maxTokens": 4096,
+          "temperature": 1,
+          "topP": 1,
+          "seed": 42,
+          "stream": false,
+          "reasoningHistoryField": "reasoning_content",
+          "historyPolicy": "all-completed-turns"
+        }
+      },
+      "latinRemains": false,
+      "digitsRemain": false
+    },
+    {
+      "id": "hardware",
+      "text": "Это эр-ти-экс три тысячи семьдесят, а не эр-ти-экс четыре тысячи семьдесят. На ней восемь гигабайт памяти.",
+      "rawText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+      "inferenceMs": 3793.3050999999978,
+      "environment": {
+        "service": "RouterAI",
+        "modelId": "deepseek/deepseek-v4.1-flash-1017",
+        "returnedModel": "deepseek/deepseek-v4.1-flash-1017",
+        "upstreamProvider": "BytePlus",
+        "endpoint": "https://routerai.ru/api/v1/chat/completions",
+        "responseId": "rai-1793794643-Q4hL0qPbLi8GHyUZArbw",
+        "contextSize": 1048576,
+        "promptVersion": "custom-dialogue",
+        "systemPromptSha256": "706f182a012483fd8f61c9d72bfef5b7c5ddfea02b60f66e4c576f899e079adb",
+        "sourceTransport": "HTTPS JSON; ASR text only; no WAV",
+        "finishReason": "stop",
+        "usage": {
+          "total_tokens": 969,
+          "prompt_tokens": 628,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "completion_tokens": 341,
+          "completion_tokens_details": {
+            "reasoning_tokens": 303
+          },
+          "cost": 0.026106312755952
+        },
+        "reasoningSourceField": "reasoning",
+        "reasoningCharacters": 1041,
+        "reasoningSha256": "a9bf2d6de66ac15feb1f4c5e9da0d14a27a2bd6c047bf82cc8522481455c488d",
+        "reasoningInputMessages": 0,
+        "reasoningInputHashes": [],
+        "effectiveRequestSettings": {
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "reasoning": {
+            "effort": "high"
+          },
+          "includeReasoning": true,
+          "maxTokens": 4096,
+          "temperature": 1,
+          "topP": 1,
+          "seed": 42,
+          "stream": false,
+          "reasoningHistoryField": "reasoning_content",
+          "historyPolicy": "all-completed-turns"
+        }
+      },
+      "latinRemains": false,
+      "digitsRemain": false
+    },
+    {
+      "id": "numbers",
+      "text": "В две тысячи двадцать шестом году мы записали двенадцать реплик. Точность выросла на двадцать пять процентов, а среднее время ответа составило три целых четырнадцать сотых секунды.",
+      "rawText": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+      "inferenceMs": 2708.7325999999994,
+      "environment": {
+        "service": "RouterAI",
+        "modelId": "deepseek/deepseek-v4.1-flash-1017",
+        "returnedModel": "deepseek/deepseek-v4.1-flash-1017",
+        "upstreamProvider": "BytePlus",
+        "endpoint": "https://routerai.ru/api/v1/chat/completions",
+        "responseId": "rai-1793794647-YtVK4wWhLD5z1eJC07pU",
+        "contextSize": 1048576,
+        "promptVersion": "custom-dialogue",
+        "systemPromptSha256": "706f182a012483fd8f61c9d72bfef5b7c5ddfea02b60f66e4c576f899e079adb",
+        "sourceTransport": "HTTPS JSON; ASR text only; no WAV",
+        "finishReason": "stop",
+        "usage": {
+          "total_tokens": 937,
+          "prompt_tokens": 647,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "completion_tokens": 290,
+          "completion_tokens_details": {
+            "reasoning_tokens": 236
+          },
+          "cost": 0.022865446949202
+        },
+        "reasoningSourceField": "reasoning",
+        "reasoningCharacters": 850,
+        "reasoningSha256": "faa53ad3e579553d1b8df5c04f85e37cb306622ab462f570f071250c23fec6fc",
+        "reasoningInputMessages": 0,
+        "reasoningInputHashes": [],
+        "effectiveRequestSettings": {
+          "model": "deepseek/deepseek-v4.1-flash-1017",
+          "reasoning": {
+            "effort": "high"
+          },
+          "includeReasoning": true,
+          "maxTokens": 4096,
+          "temperature": 1,
+          "topP": 1,
+          "seed": 42,
+          "stream": false,
+          "reasoningHistoryField": "reasoning_content",
+          "historyPolicy": "all-completed-turns"
+        }
+      },
+      "latinRemains": false,
+      "digitsRemain": false
+    }
+  ],
+  "finished": true,
+  "cases": [
+    {
+      "id": "short",
+      "text": "Это компас? Он помогает определить стороны света.",
+      "rawText": "Это компас? Он помогает определить стороны света."
+    },
+    {
+      "id": "docker",
+      "text": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Докер (контейнеризация).",
+      "rawText": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Docker (контейнеризация)."
+    },
+    {
+      "id": "gaming",
+      "text": "Ага, теперь пазл сложился: Халф-Лайф — это же Валв! А портативная консоль, которая сейчас очень популярна, — это Стим Дек, ну и ви-ар шлем Индекс у них тоже есть. Так что мой ответ — Валв.",
+      "rawText": "Ага, теперь пазл сложился: Half-Life — это же Valve! А портативная консоль, которая сейчас очень популярна, — это Steam Deck, ну и VR-шлем Index у них тоже есть. Так что мой ответ — Valve."
+    },
+    {
+      "id": "iphone",
+      "text": "На айфоне можно открыть гитхаб и посмотреть проект на тайпскрипте.",
+      "rawText": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript."
+    },
+    {
+      "id": "hardware",
+      "text": "Это эр-ти-экс три тысячи семьдесят, а не эр-ти-экс четыре тысячи семьдесят. На ней восемь гигабайт памяти.",
+      "rawText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти."
+    },
+    {
+      "id": "numbers",
+      "text": "В две тысячи двадцать шестом году мы записали двенадцать реплик. Точность выросла на двадцать пять процентов, а среднее время ответа составило три целых четырнадцать сотых секунды.",
+      "rawText": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды."
+    }
+  ],
+  "silero": {
+    "short": {
+      "id": "deepseek-full-eugene-48k-t4-short",
+      "group": "deepseek-full",
+      "modelId": "v5_6_ru",
+      "speaker": "eugene",
+      "sampleRate": 48000,
+      "text": "Это компас? Он помогает определить стороны света.",
+      "case": {
+        "id": "short",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "rawText": "Это компас? Он помогает определить стороны света."
+      },
+      "textUtf8Sha256": "a89ea920024ff02d392d47dc82d5dd1cdfce8cea8736ff3408acff96fe90370d",
+      "seed": 42,
+      "threads": 4,
+      "environment": {
+        "python": "3.12.12",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "torch": "2.10.0+cpu",
+        "numpy": "2.5.4",
+        "device": "cpu",
+        "threads": 4,
+        "interopThreads": 1,
+        "speakers": [
+          "aidar",
+          "baya",
+          "kseniya",
+          "eugene",
+          "xenia"
+        ],
+        "applyTtsSignature": "(text=None, ssml_text=None, speaker: str = 'ru_zhadyra', sample_rate: int = 48000, put_accent=True, put_stress_homo=True, put_yo=True, put_yo_homo=True, stress_single_vowel=True, voice_path=None, symbol_durs=None, return_ts=False, lang=None, type_str=None, intensity=3)",
+        "runtimeLockSha256": "c9325356b609d11aace984b76dde5fef04a15f8ec59ca29219878dfdfb5095b2",
+        "precision": "Official package as distributed, no manual dtype conversion or additional quantization"
+      },
+      "coldModel": true,
+      "importAndVerifySeconds": 6.538055800017901,
+      "modelLoadSeconds": 2.8188524999422953,
+      "modelLockSha256": "b2ffcfde99a1440114377cde5ac1afb0b61b035ed5657034d909a45de7f4fdf2",
+      "casesSha256": "2a3baf9245e97b013dfa723f362215559bb687335138ecf7c1f2c0d70a0977f0",
+      "scriptSha256": "8b867387d1ff2946ee5feef408cca7d9afbb3046f3ff53cca7c757117473724d",
+      "inputPolicy": "Exact DeepSeek full-normalization output from the case file. Official model-internal defaults apply.",
+      "completenessPolicy": "Synchronous apply_tts returned a complete waveform; no imposed token/time truncation. Silero does not expose Qwen codec EOS, so it is not claimed here.",
+      "status": "ok",
+      "synthesisSeconds": 1.0998839000239968,
+      "saveSeconds": 0.004045399953611195,
+      "readyToWavSeconds": 10.460837599937804,
+      "realTimeFactor": 0.3533763534213645,
+      "memory": {
+        "workingSetBytes": 703381504,
+        "peakWorkingSetBytes": 704655360
+      },
+      "wav": {
+        "path": "audio-examples\\silero-tts-v5_6-ru\\deepseek-full-eugene-48k-t4-short.wav",
+        "sha256": "84b3e723d5af5b6514e1eafbc56b33045496626dcdc3ea601a6a89f16d2ad1c3",
+        "samples": 149400,
+        "durationSeconds": 3.1125,
+        "rms": 0.08662601633713875,
+        "peak": 0.9129646420478821,
+        "clippedSampleFraction": 0.0
+      },
+      "recognition": {
+        "gigaam": "это компас он помогает определить стороны света",
+        "whisper": "Это компас, он помогает определить стороны света."
+      }
+    },
+    "docker": {
+      "id": "deepseek-full-eugene-48k-t4-docker",
+      "group": "deepseek-full",
+      "modelId": "v5_6_ru",
+      "speaker": "eugene",
+      "sampleRate": 48000,
+      "text": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Докер (контейнеризация).",
+      "case": {
+        "id": "docker",
+        "text": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Докер (контейнеризация).",
+        "rawText": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Docker (контейнеризация)."
+      },
+      "textUtf8Sha256": "f25e26544e7b559454f73697a7c7f137bdbcbe2e0b57d1c41362df7d4f11cd0e",
+      "seed": 42,
+      "threads": 4,
+      "environment": {
+        "python": "3.12.12",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "torch": "2.10.0+cpu",
+        "numpy": "2.5.4",
+        "device": "cpu",
+        "threads": 4,
+        "interopThreads": 1,
+        "speakers": [
+          "aidar",
+          "baya",
+          "kseniya",
+          "eugene",
+          "xenia"
+        ],
+        "applyTtsSignature": "(text=None, ssml_text=None, speaker: str = 'ru_zhadyra', sample_rate: int = 48000, put_accent=True, put_stress_homo=True, put_yo=True, put_yo_homo=True, stress_single_vowel=True, voice_path=None, symbol_durs=None, return_ts=False, lang=None, type_str=None, intensity=3)",
+        "runtimeLockSha256": "c9325356b609d11aace984b76dde5fef04a15f8ec59ca29219878dfdfb5095b2",
+        "precision": "Official package as distributed, no manual dtype conversion or additional quantization"
+      },
+      "coldModel": false,
+      "importAndVerifySeconds": 0,
+      "modelLoadSeconds": 0,
+      "modelLockSha256": "b2ffcfde99a1440114377cde5ac1afb0b61b035ed5657034d909a45de7f4fdf2",
+      "casesSha256": "2a3baf9245e97b013dfa723f362215559bb687335138ecf7c1f2c0d70a0977f0",
+      "scriptSha256": "8b867387d1ff2946ee5feef408cca7d9afbb3046f3ff53cca7c757117473724d",
+      "inputPolicy": "Exact DeepSeek full-normalization output from the case file. Official model-internal defaults apply.",
+      "completenessPolicy": "Synchronous apply_tts returned a complete waveform; no imposed token/time truncation. Silero does not expose Qwen codec EOS, so it is not claimed here.",
+      "status": "ok",
+      "synthesisSeconds": 0.23582649999298155,
+      "saveSeconds": 0.004484100034460425,
+      "readyToWavSeconds": 0.24031060002744198,
+      "realTimeFactor": 0.04031222222102249,
+      "memory": {
+        "workingSetBytes": 705658880,
+        "peakWorkingSetBytes": 709312512
+      },
+      "wav": {
+        "path": "audio-examples\\silero-tts-v5_6-ru\\deepseek-full-eugene-48k-t4-docker.wav",
+        "sha256": "bb34853bf678986ae5b5d52f811d26f1cbfd0cca47c2bd680098df8d619ce4cf",
+        "samples": 280800,
+        "durationSeconds": 5.85,
+        "rms": 0.07123118962410982,
+        "peak": 0.8813454508781433,
+        "clippedSampleFraction": 0.0
+      },
+      "recognition": {
+        "gigaam": "о это классика упаковка приложения со всеми зависимостями в единый образ это же докер контейнеризация",
+        "whisper": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ. Это же докер континеризация. Подписывайтесь на наш канал и подписывайтесь на наш канал."
+      }
+    },
+    "gaming": {
+      "id": "deepseek-full-eugene-48k-t4-gaming",
+      "group": "deepseek-full",
+      "modelId": "v5_6_ru",
+      "speaker": "eugene",
+      "sampleRate": 48000,
+      "text": "Ага, теперь пазл сложился: Халф-Лайф — это же Валв! А портативная консоль, которая сейчас очень популярна, — это Стим Дек, ну и ви-ар шлем Индекс у них тоже есть. Так что мой ответ — Валв.",
+      "case": {
+        "id": "gaming",
+        "text": "Ага, теперь пазл сложился: Халф-Лайф — это же Валв! А портативная консоль, которая сейчас очень популярна, — это Стим Дек, ну и ви-ар шлем Индекс у них тоже есть. Так что мой ответ — Валв.",
+        "rawText": "Ага, теперь пазл сложился: Half-Life — это же Valve! А портативная консоль, которая сейчас очень популярна, — это Steam Deck, ну и VR-шлем Index у них тоже есть. Так что мой ответ — Valve."
+      },
+      "textUtf8Sha256": "a46a2839801bb36bb7f91213f891c83d5b6f00f65eb8abc535dbd8818bec251f",
+      "seed": 42,
+      "threads": 4,
+      "environment": {
+        "python": "3.12.12",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "torch": "2.10.0+cpu",
+        "numpy": "2.5.4",
+        "device": "cpu",
+        "threads": 4,
+        "interopThreads": 1,
+        "speakers": [
+          "aidar",
+          "baya",
+          "kseniya",
+          "eugene",
+          "xenia"
+        ],
+        "applyTtsSignature": "(text=None, ssml_text=None, speaker: str = 'ru_zhadyra', sample_rate: int = 48000, put_accent=True, put_stress_homo=True, put_yo=True, put_yo_homo=True, stress_single_vowel=True, voice_path=None, symbol_durs=None, return_ts=False, lang=None, type_str=None, intensity=3)",
+        "runtimeLockSha256": "c9325356b609d11aace984b76dde5fef04a15f8ec59ca29219878dfdfb5095b2",
+        "precision": "Official package as distributed, no manual dtype conversion or additional quantization"
+      },
+      "coldModel": false,
+      "importAndVerifySeconds": 0,
+      "modelLoadSeconds": 0,
+      "modelLockSha256": "b2ffcfde99a1440114377cde5ac1afb0b61b035ed5657034d909a45de7f4fdf2",
+      "casesSha256": "2a3baf9245e97b013dfa723f362215559bb687335138ecf7c1f2c0d70a0977f0",
+      "scriptSha256": "8b867387d1ff2946ee5feef408cca7d9afbb3046f3ff53cca7c757117473724d",
+      "inputPolicy": "Exact DeepSeek full-normalization output from the case file. Official model-internal defaults apply.",
+      "completenessPolicy": "Synchronous apply_tts returned a complete waveform; no imposed token/time truncation. Silero does not expose Qwen codec EOS, so it is not claimed here.",
+      "status": "ok",
+      "synthesisSeconds": 0.449646900058724,
+      "saveSeconds": 0.0015762000111863017,
+      "readyToWavSeconds": 0.4512231000699103,
+      "realTimeFactor": 0.04139442117916906,
+      "memory": {
+        "workingSetBytes": 716378112,
+        "peakWorkingSetBytes": 723152896
+      },
+      "wav": {
+        "path": "audio-examples\\silero-tts-v5_6-ru\\deepseek-full-eugene-48k-t4-gaming.wav",
+        "sha256": "cc17986061ee57df38aa65dfc2b234f9fcafb52da1254c6e9677d2660c9190aa",
+        "samples": 521400,
+        "durationSeconds": 10.8625,
+        "rms": 0.0689040891959095,
+        "peak": 0.9445839524269104,
+        "clippedSampleFraction": 0.0
+      },
+      "recognition": {
+        "gigaam": "ага теперь пазл сложился халф лайф это же валф а портативная консоль которая сейчас очень популярна это стим дек но и виершлем индекс у них тоже есть так что мой ответ валф",
+        "whisper": "Ага, теперь пазл сложился. Half-Life — это же Valve. А портативная консоли, которая сейчас очень популярна, это Steam Deck, но и VRShlome индекс у них тоже есть. Так что мой ответ — Valve."
+      }
+    },
+    "iphone": {
+      "id": "deepseek-full-eugene-48k-t4-iphone",
+      "group": "deepseek-full",
+      "modelId": "v5_6_ru",
+      "speaker": "eugene",
+      "sampleRate": 48000,
+      "text": "На айфоне можно открыть гитхаб и посмотреть проект на тайпскрипте.",
+      "case": {
+        "id": "iphone",
+        "text": "На айфоне можно открыть гитхаб и посмотреть проект на тайпскрипте.",
+        "rawText": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript."
+      },
+      "textUtf8Sha256": "3cf2b37962d6864f874873676efa6853ddd102984766cb86089bfbf75bc8671f",
+      "seed": 42,
+      "threads": 4,
+      "environment": {
+        "python": "3.12.12",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "torch": "2.10.0+cpu",
+        "numpy": "2.5.4",
+        "device": "cpu",
+        "threads": 4,
+        "interopThreads": 1,
+        "speakers": [
+          "aidar",
+          "baya",
+          "kseniya",
+          "eugene",
+          "xenia"
+        ],
+        "applyTtsSignature": "(text=None, ssml_text=None, speaker: str = 'ru_zhadyra', sample_rate: int = 48000, put_accent=True, put_stress_homo=True, put_yo=True, put_yo_homo=True, stress_single_vowel=True, voice_path=None, symbol_durs=None, return_ts=False, lang=None, type_str=None, intensity=3)",
+        "runtimeLockSha256": "c9325356b609d11aace984b76dde5fef04a15f8ec59ca29219878dfdfb5095b2",
+        "precision": "Official package as distributed, no manual dtype conversion or additional quantization"
+      },
+      "coldModel": false,
+      "importAndVerifySeconds": 0,
+      "modelLoadSeconds": 0,
+      "modelLockSha256": "b2ffcfde99a1440114377cde5ac1afb0b61b035ed5657034d909a45de7f4fdf2",
+      "casesSha256": "2a3baf9245e97b013dfa723f362215559bb687335138ecf7c1f2c0d70a0977f0",
+      "scriptSha256": "8b867387d1ff2946ee5feef408cca7d9afbb3046f3ff53cca7c757117473724d",
+      "inputPolicy": "Exact DeepSeek full-normalization output from the case file. Official model-internal defaults apply.",
+      "completenessPolicy": "Synchronous apply_tts returned a complete waveform; no imposed token/time truncation. Silero does not expose Qwen codec EOS, so it is not claimed here.",
+      "status": "ok",
+      "synthesisSeconds": 0.13888470001984388,
+      "saveSeconds": 0.0013852999545633793,
+      "readyToWavSeconds": 0.14026999997440726,
+      "realTimeFactor": 0.04099917343759229,
+      "memory": {
+        "workingSetBytes": 718577664,
+        "peakWorkingSetBytes": 723152896
+      },
+      "wav": {
+        "path": "audio-examples\\silero-tts-v5_6-ru\\deepseek-full-eugene-48k-t4-iphone.wav",
+        "sha256": "5787ba0aa3da12f8962674dad2930ea097136e6535d228f56b9b51109168e860",
+        "samples": 162600,
+        "durationSeconds": 3.3875,
+        "rms": 0.08745914047967485,
+        "peak": 0.793260931968689,
+        "clippedSampleFraction": 0.0
+      },
+      "recognition": {
+        "gigaam": "на айфоне можно открыть гидхэб и посмотреть проект на тепскрипте",
+        "whisper": "На айфоне можно открыть гитхэп и посмотреть проект на тэпскрипти."
+      }
+    },
+    "hardware": {
+      "id": "deepseek-full-eugene-48k-t4-hardware",
+      "group": "deepseek-full",
+      "modelId": "v5_6_ru",
+      "speaker": "eugene",
+      "sampleRate": 48000,
+      "text": "Это эр-ти-экс три тысячи семьдесят, а не эр-ти-экс четыре тысячи семьдесят. На ней восемь гигабайт памяти.",
+      "case": {
+        "id": "hardware",
+        "text": "Это эр-ти-экс три тысячи семьдесят, а не эр-ти-экс четыре тысячи семьдесят. На ней восемь гигабайт памяти.",
+        "rawText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти."
+      },
+      "textUtf8Sha256": "c38b39aaf15088a2e12c6a3e3f9cbc1bf9bd576866b3e96e1d4e07255f68ce33",
+      "seed": 42,
+      "threads": 4,
+      "environment": {
+        "python": "3.12.12",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "torch": "2.10.0+cpu",
+        "numpy": "2.5.4",
+        "device": "cpu",
+        "threads": 4,
+        "interopThreads": 1,
+        "speakers": [
+          "aidar",
+          "baya",
+          "kseniya",
+          "eugene",
+          "xenia"
+        ],
+        "applyTtsSignature": "(text=None, ssml_text=None, speaker: str = 'ru_zhadyra', sample_rate: int = 48000, put_accent=True, put_stress_homo=True, put_yo=True, put_yo_homo=True, stress_single_vowel=True, voice_path=None, symbol_durs=None, return_ts=False, lang=None, type_str=None, intensity=3)",
+        "runtimeLockSha256": "c9325356b609d11aace984b76dde5fef04a15f8ec59ca29219878dfdfb5095b2",
+        "precision": "Official package as distributed, no manual dtype conversion or additional quantization"
+      },
+      "coldModel": false,
+      "importAndVerifySeconds": 0,
+      "modelLoadSeconds": 0,
+      "modelLockSha256": "b2ffcfde99a1440114377cde5ac1afb0b61b035ed5657034d909a45de7f4fdf2",
+      "casesSha256": "2a3baf9245e97b013dfa723f362215559bb687335138ecf7c1f2c0d70a0977f0",
+      "scriptSha256": "8b867387d1ff2946ee5feef408cca7d9afbb3046f3ff53cca7c757117473724d",
+      "inputPolicy": "Exact DeepSeek full-normalization output from the case file. Official model-internal defaults apply.",
+      "completenessPolicy": "Synchronous apply_tts returned a complete waveform; no imposed token/time truncation. Silero does not expose Qwen codec EOS, so it is not claimed here.",
+      "status": "ok",
+      "synthesisSeconds": 0.22668920003343374,
+      "saveSeconds": 0.004247499979101121,
+      "readyToWavSeconds": 0.23093670001253486,
+      "realTimeFactor": 0.03916876026495616,
+      "memory": {
+        "workingSetBytes": 710873088,
+        "peakWorkingSetBytes": 723152896
+      },
+      "wav": {
+        "path": "audio-examples\\silero-tts-v5_6-ru\\deepseek-full-eugene-48k-t4-hardware.wav",
+        "sha256": "dbc81d977711dbffe241cae8ff490dde3f7069ce48559a6adfa14f72f250b2e5",
+        "samples": 277800,
+        "durationSeconds": 5.7875,
+        "rms": 0.08502189314762962,
+        "peak": 1.0518256425857544,
+        "clippedSampleFraction": 7.199424046076314e-06
+      },
+      "recognition": {
+        "gigaam": "это эртиикс три тысячи семьдесят а не эртиикс четыре тысячи семьдесят на ней восемь гигабайт памяти",
+        "whisper": "Это RTX 3070, а не RTX 4070, на ней 8 гигабайт памяти."
+      }
+    },
+    "numbers": {
+      "id": "deepseek-full-eugene-48k-t4-numbers",
+      "group": "deepseek-full",
+      "modelId": "v5_6_ru",
+      "speaker": "eugene",
+      "sampleRate": 48000,
+      "text": "В две тысячи двадцать шестом году мы записали двенадцать реплик. Точность выросла на двадцать пять процентов, а среднее время ответа составило три целых четырнадцать сотых секунды.",
+      "case": {
+        "id": "numbers",
+        "text": "В две тысячи двадцать шестом году мы записали двенадцать реплик. Точность выросла на двадцать пять процентов, а среднее время ответа составило три целых четырнадцать сотых секунды.",
+        "rawText": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды."
+      },
+      "textUtf8Sha256": "6027c3377bf2af138ffbcd77d7822165d78ed95d6c75d5531b25824b91d83ca8",
+      "seed": 42,
+      "threads": 4,
+      "environment": {
+        "python": "3.12.12",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "torch": "2.10.0+cpu",
+        "numpy": "2.5.4",
+        "device": "cpu",
+        "threads": 4,
+        "interopThreads": 1,
+        "speakers": [
+          "aidar",
+          "baya",
+          "kseniya",
+          "eugene",
+          "xenia"
+        ],
+        "applyTtsSignature": "(text=None, ssml_text=None, speaker: str = 'ru_zhadyra', sample_rate: int = 48000, put_accent=True, put_stress_homo=True, put_yo=True, put_yo_homo=True, stress_single_vowel=True, voice_path=None, symbol_durs=None, return_ts=False, lang=None, type_str=None, intensity=3)",
+        "runtimeLockSha256": "c9325356b609d11aace984b76dde5fef04a15f8ec59ca29219878dfdfb5095b2",
+        "precision": "Official package as distributed, no manual dtype conversion or additional quantization"
+      },
+      "coldModel": false,
+      "importAndVerifySeconds": 0,
+      "modelLoadSeconds": 0,
+      "modelLockSha256": "b2ffcfde99a1440114377cde5ac1afb0b61b035ed5657034d909a45de7f4fdf2",
+      "casesSha256": "2a3baf9245e97b013dfa723f362215559bb687335138ecf7c1f2c0d70a0977f0",
+      "scriptSha256": "8b867387d1ff2946ee5feef408cca7d9afbb3046f3ff53cca7c757117473724d",
+      "inputPolicy": "Exact DeepSeek full-normalization output from the case file. Official model-internal defaults apply.",
+      "completenessPolicy": "Synchronous apply_tts returned a complete waveform; no imposed token/time truncation. Silero does not expose Qwen codec EOS, so it is not claimed here.",
+      "status": "ok",
+      "synthesisSeconds": 0.3780164000345394,
+      "saveSeconds": 0.0015286999987438321,
+      "readyToWavSeconds": 0.37954510003328323,
+      "realTimeFactor": 0.040161104917348145,
+      "memory": {
+        "workingSetBytes": 717307904,
+        "peakWorkingSetBytes": 723185664
+      },
+      "wav": {
+        "path": "audio-examples\\silero-tts-v5_6-ru\\deepseek-full-eugene-48k-t4-numbers.wav",
+        "sha256": "a0562668bfe0ad35fbde803d1492a1b74cc2191a7bb72442c019ab2fb38b73f8",
+        "samples": 451800,
+        "durationSeconds": 9.4125,
+        "rms": 0.07713968111022011,
+        "peak": 0.8809621930122375,
+        "clippedSampleFraction": 0.0
+      },
+      "recognition": {
+        "gigaam": "в две тысячи двадцать шестом году мы записали двенадцать реплик точность выросла на двадцать пять процентов а среднее время ответа составило три целых четырнадцать сотых секунды",
+        "whisper": "В 2026 году мы записали 12 реплиг, точность выросла на 25%, а среднее время ответа составила 3,14 секунды."
+      }
+    }
+  },
+  "asrOptions": {
+    "gigaam": {
+      "threads": 8,
+      "vad": false,
+      "hotwords": null
+    },
+    "whisper": {
+      "language": "ru",
+      "beam_size": 5,
+      "best_of": 5,
+      "temperature": 0.0,
+      "condition_on_previous_text": false,
+      "vad_filter": false,
+      "initial_prompt": null,
+      "prefix": null,
+      "hotwords": null
+    }
+  },
+  "asrModelLockSha256": {
+    "gigaam": "1141ecf0263929227bc180c08f1ab9b15c8fd6f5326469317695d7e176a58be1",
+    "whisper": "8589cf2fa17b8aedbd66f971fb3137c70e4c176aa46d3c644c38ba492032fac7"
+  },
+  "timingSummary": {
+    "remoteMedianSeconds": 3.2510188499999986,
+    "remoteRangeSeconds": [
+      1.8289859000000002,
+      8.2956179
+    ],
+    "sileroWarmRangeSeconds": [
+      0.13888470001984388,
+      0.449646900058724
+    ]
+  }
+}
