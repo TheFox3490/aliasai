@@ -36,3 +36,8 @@
 [tts-normalization-cyrillic-v1.txt](tts-normalization-cyrillic-v1.txt) — второй
 этап двухступенчатого опыта. Получает текст после раскрытия чисел и меняет
 фрагменты с латиницей. [Сравнение Gemma и DeepSeek](../docs/research/2026-11-04-two-stage-tts-normalization.md).
+
+[alias-spoken-reply-v1.txt](alias-spoken-reply-v1.txt) — добавка к user-v1-1
+для генерации реплики под озвучку в основном вызове Gemma.
+[alias-spoken-reply-v1.gbnf](alias-spoken-reply-v1.gbnf) задаёт допустимые
+символы ответа. [Эксперимент с тремя режимами](../docs/research/2026-11-04-gemma-spoken-reply-grammar.md).
