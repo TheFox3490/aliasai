@@ -32,6 +32,10 @@ export class SynthesisStudio {
     if (!Number.isSafeInteger(offset) || offset < 0) throw new Error('Некорректная страница истории.');
     return this.db.prepare('SELECT data FROM clips ORDER BY rowid DESC LIMIT 50 OFFSET ?').all(offset).map(row => JSON.parse(String(row.data)) as SynthesisRecord);
   }
+  savedNormalization(id: string): NormalizedText | undefined {
+    const row = this.db.prepare('SELECT data FROM clips WHERE id=?').get(id);
+    return row ? (JSON.parse(String(row.data)) as SynthesisRecord).normalization : undefined;
+  }
   async audio(id: string) {
     if (typeof id !== 'string' || !/^[a-f0-9-]{36}$/.test(id)) throw new Error('Некорректный ID записи.');
     const row = this.db.prepare('SELECT data FROM clips WHERE id=?').get(id);
@@ -60,7 +64,7 @@ export class SynthesisStudio {
     if (config.method === 'none') return { text, config, elapsedMs: 0 };
     return this.run(parent, config.method === 'rules' ? 30_000 : 240_000, async signal => {
       const start = performance.now();
-      let output: string, model: ModelProfile | undefined;
+      let output: string, model: ModelProfile | undefined, reasoning: string | undefined;
       if (config.method === 'rules') {
         const rulesUrl = process.env.ALIASAI_RULES_URL ?? 'http://127.0.0.1:8082/aliasai/normalize';
         const request = await fetch(rulesUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -73,10 +77,13 @@ export class SynthesisStudio {
       } else {
         const profile = this.profiles.get(config.profileId!); model = profile;
         const prompt = await readFile(path.join(this.root, 'prompts', config.latin === 'cyrillic' ? 'tts-normalization-gemma-full-v1.txt' : 'tts-normalization-gemma-v1.txt'), 'utf8');
-        output = await this.complete(profile, prompt.trim(), text, signal, profile.normalizationMaxTokens ?? 6144);
+        const result = await this.complete(profile, prompt.trim(), text, signal, profile.normalizationMaxTokens ?? 6144);
+        output = result.text;
+        reasoning = result.reasoning_content;
       }
       validateStudioText(output); signal.throwIfAborted();
-      return { text: output, elapsedMs: performance.now() - start, config, ...(model ? { model: model.name, modelId: model.model } : {}) };
+      return { text: output, elapsedMs: performance.now() - start, config, ...(model ? { model: model.name, modelId: model.model } : {}),
+        ...(reasoning?.trim() ? { reasoning_content: reasoning } : {}) };
     });
   }
   async testProfile(id: string) {
@@ -94,7 +101,7 @@ export class SynthesisStudio {
       if (!Array.isArray(data) || !data.some(entry => entry?.id === profile.model)) throw new Error('Модель отсутствует в списке сервера.');
       return 'модель найдена на сервере';
     });
-    return this.run(undefined, 240_000, signal => this.complete(profile, 'Ответь одним словом: готов.', 'Проверка подключения.', signal, 512));
+    return this.run(undefined, 240_000, async signal => (await this.complete(profile, 'Ответь одним словом: готов.', 'Проверка подключения.', signal, 512)).text);
   }
   private async complete(profile: ModelProfile, prompt: string, text: string, signal: AbortSignal, maxTokens: number) {
     signal.throwIfAborted();
@@ -104,7 +111,7 @@ export class SynthesisStudio {
     try {
       const messages: ChatMessage[] = [{ role: 'system', content: prompt }, { role: 'user', content: text }];
       const result = await engine.chat({ requestId: randomUUID(), messages, maxTokens, independent: true }, () => {});
-      signal.throwIfAborted(); return result.text;
+      signal.throwIfAborted(); return result;
     } catch (error) {
       signal.throwIfAborted();
       if (error instanceof RemoteChatError) throw new Error(error.details);

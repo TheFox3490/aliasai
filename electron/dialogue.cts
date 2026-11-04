@@ -1,13 +1,17 @@
 import type { AsrEngine } from './asr-manager.cjs';
 import { RemoteChatError } from './remote-chat.cjs';
 import type { AsrResult } from '../shared/asr.js';
+import type { NormalizedText } from '../shared/tts.js';
 import type { ChatMessage, DialogueAsr, DialogueConfig, DialogueGenerationResult, DialogueSend, DialogueStatus, DialogueTurn, JudgeDecision } from '../shared/dialogue.js';
 import { dialoguePrompt, dialoguePromptVersion, dialogueTokenLimit, isRemoteDialogue, preservesDialogueReasoning } from '../shared/dialogue.js';
 import { DialogueStore } from './dialogue-store.cjs';
 import { captureAudioIssue } from '../shared/wav.js';
 
 export interface Judge { evaluate(input: { transcript: string; signal: AbortSignal }): Promise<JudgeDecision> }
-export interface SpeechSynthesizer { speak(text: string, signal: AbortSignal, config: DialogueConfig): Promise<'disabled' | NonNullable<DialogueTurn['synthesis']>>; stop(): void }
+export interface SpeechSynthesizer {
+  speak(text: string, signal: AbortSignal, config: DialogueConfig, onNormalized: (result: NormalizedText) => void): Promise<'disabled' | NonNullable<DialogueTurn['synthesis']>>;
+  stop(): void;
+}
 export class NullJudge implements Judge {
   async evaluate({ signal }: { transcript: string; signal: AbortSignal }): Promise<JudgeDecision> { signal.throwIfAborted(); return { allow: true, status: 'skipped', reason: 'Судья отключён — пропущено без проверки.' }; }
 }
@@ -124,7 +128,11 @@ export class ConversationController {
       turn.status = 'completed'; this.store.update(turn);
       if (config.speech?.model && config.speech.model !== 'off') job.phase = 'speaking';
       try {
-        const spoken = await this.tts.speak(result.text, signal, config);
+        const spoken = await this.tts.speak(result.text, signal, config, normalized => {
+          signal.throwIfAborted();
+          turn.normalization = normalized;
+          this.store.update(turn);
+        });
         if (spoken === 'disabled') turn.tts = 'disabled';
         else { turn.synthesis = spoken; turn.tts = 'ready'; }
       } catch (error) {

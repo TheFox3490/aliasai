@@ -109,10 +109,11 @@ void app.whenReady().then(async () => {
     asr: model => httpAsr(profiles, asrProfile(model)),
     chat: config => createChatEngine(root, profiles, config.profile?.kind === 'http' ? config.profile : profiles.get(config.profile?.id ?? config.model ?? 'gemma4-e4b')),
   }, new NullJudge(), {
-    async speak(text, signal, config) {
+    async speak(text, signal, config, onNormalized) {
       const speech = config.speech;
       if (!speech || speech.model === 'off') return 'disabled';
       const normalized = await studio.normalize(text, speech.normalization, signal);
+      onNormalized(normalized);
       const record = await studio.synthesize({ text: normalized.text, original: text, model: speech.model, voice: speech.voice, normalization: normalized, source: 'dialogue' }, signal);
       return { id: record.id, durationSeconds: record.durationSeconds, text: record.text, mime: record.mime };
     }, stop() {},
@@ -123,7 +124,14 @@ void app.whenReady().then(async () => {
     conversation.release();
   };
   ipcMain.handle('dialogue:list', event => { assertSender(event); return dialogues.list(); });
-  ipcMain.handle('dialogue:get', (event, id: string) => { assertSender(event); return dialogues.get(id); });
+  ipcMain.handle('dialogue:get', (event, id: string) => {
+    assertSender(event);
+    const dialogue = dialogues.get(id);
+    for (const turn of dialogue.turns) {
+      if (!turn.normalization && turn.synthesis) turn.normalization = studio.savedNormalization(turn.synthesis.id);
+    }
+    return dialogue;
+  });
   ipcMain.handle('dialogue:create', async (event, config: DialogueConfig) => {
     assertSender(event); await conversation.cancel(); conversation.release();
     const profile = profiles.get(config.profileId ?? config.model ?? 'gemma4-e4b');

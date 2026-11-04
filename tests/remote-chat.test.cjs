@@ -34,7 +34,7 @@ test('independent normalization gets its own budget and accepts a final answer w
   const result=await engine.chat({requestId:'normalization',messages,maxTokens:6144,independent:true},()=>{});
   assert.equal(body.max_tokens,6144);
   assert.equal(body.reasoning.effort,'low');
-  assert.equal(body.include_reasoning,false);
+  assert.equal(body.include_reasoning,true);
   assert.equal(result.text,'Подготовленный текст');
  } finally {engine.dispose();}
 });

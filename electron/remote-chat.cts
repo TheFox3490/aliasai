@@ -36,7 +36,7 @@ export function remoteChatRequest(messages: ChatMessage[], profile = deepseekPro
   const wire = messages.map(m => ({ role: m.role, content: m.content,
     ...(profile.reasoning === 'preserve' && m.role === 'assistant' && typeof m.reasoning_content === 'string' ? { reasoning_content: m.reasoning_content } : {}) }));
   const legacy = profile.model === deepseekModelId;
-  return { model: profile.model, messages: wire, ...(legacy ? { reasoning: { effort: independent ? 'low' : 'high' }, include_reasoning: !independent } : {}),
+  return { model: profile.model, messages: wire, ...(legacy ? { reasoning: { effort: independent ? 'low' : 'high' }, include_reasoning: true } : {}),
     max_tokens: maxTokens ?? profile.maxTokens ?? (legacy ? 8192 : Math.min(2048, Math.floor(profile.contextSize / 2))),
     temperature: 1, ...(legacy ? { top_p: 1, seed: 42 } : {}), stream: false };
 }

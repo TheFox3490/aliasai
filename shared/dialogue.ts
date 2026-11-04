@@ -2,7 +2,7 @@ import type { AsrModel, AsrResult } from './asr.js';
 import type { RecordingMetadata } from './recording.js';
 import type { ModelProfile } from './model-profiles.js';
 import { isAudioProfileId } from './model-profiles.js';
-import type { NormalizationConfig, SynthesisModel } from './tts.js';
+import type { NormalizationConfig, NormalizedText, SynthesisModel } from './tts.js';
 import { synthesisModels, validateNormalization } from './tts.js';
 
 export type DialogueAsr = Exclude<AsrModel, 'gemma4-e4b-no-thinking' | 'gemma4-e4b-thinking'>;
@@ -24,6 +24,7 @@ export interface DialogueTurn {
   audioId: string; durationSeconds: number; transcript: string; reply: string; error: string;
   judge: JudgeDecision | null; tts: 'disabled' | 'ready' | 'failed' | null;
   synthesis?: { id: string; durationSeconds: number; text: string; mime?: 'audio/wav' | 'audio/mpeg' };
+  normalization?: NormalizedText;
   speechError?: string;
   timing: { totalMs?: number; asrMs?: number; modelLoadMs?: number; generationMs?: number };
   environment: Record<string, unknown>;

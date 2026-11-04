@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { Dialogue, DialogueConfig, DialogueSpeech, DialogueStatus, DialogueSummary } from '../../shared/dialogue';
+import type { Dialogue, DialogueConfig, DialogueSpeech, DialogueStatus, DialogueSummary, DialogueTurn } from '../../shared/dialogue';
 import { defaultDialogueConfig, defaultDialogueSpeech, dialogueModelName, dialoguePromptVersion, dialogueTokenLimit } from '../../shared/dialogue';
 import type { ModelProfile } from '../../shared/model-profiles';
 import { gemmaProfile, profileRole } from '../../shared/model-profiles';
@@ -14,6 +14,27 @@ import { VoiceMessage } from './VoiceMessage';
 
 const phases = { idle: 'Готов к разговору', saving: 'Сохранение аудио…', preparing: 'Подготовка и распознавание…', generating: 'Модель готовит ответ…', judging: 'Ожидание судьи…', speaking: 'Подготовка озвучки…' };
 const labels = { failed: 'Ошибка', cancelled: 'Остановлено', interrupted: 'Прервано при закрытии', blocked: 'Ход остановлен судьёй', pending: 'Обработка', completed: 'Готово' };
+const normalizationModes = { none: 'Без нормализации', rules: 'Локальные правила', llm: 'Нейросеть' };
+
+function ReplyNormalization({ turn }: { turn: DialogueTurn }) {
+  const result = turn.normalization;
+  const snapshot = turn.environment.config as DialogueConfig | undefined;
+  const config = result?.config ?? snapshot?.speech?.normalization;
+  const text = result?.text ?? turn.synthesis?.text;
+  if (text === undefined && !(config && turn.tts === 'failed')) return null;
+  const model = config?.method === 'llm' ? result?.model ?? config.profileId : undefined;
+  return <details className="dialogue-transcript" data-normalization>
+    <summary>Нормализация</summary>
+    <p className="text-xs text-stone-600" data-normalization-mode>
+      {config ? normalizationModes[config.method] : 'Режим не сохранён'}{model && ` · ${model}`}
+    </p>
+    <p className="dialogue-text" data-normalization-text>{text ?? 'Подготовленный текст недоступен.'}</p>
+    {result?.reasoning_content?.trim() && <details data-normalization-reasoning>
+      <summary>Рассуждения нормализатора</summary><p className="dialogue-text">{result.reasoning_content}</p>
+    </details>}
+  </details>;
+}
+
 export function DialogueView({ profiles }: { profiles: ModelProfile[] }) {
   const [dialogue, setDialogue] = useState<Dialogue | null>(null), [items, setItems] = useState<DialogueSummary[]>([]);
   const [config, setConfig] = useState<DialogueConfig>(defaultDialogueConfig);
@@ -189,6 +210,7 @@ export function DialogueView({ profiles }: { profiles: ModelProfile[] }) {
               unavailableText={turn.tts === 'failed' ? 'Озвучка не удалась' : turn.tts === null && status.phase === 'speaking' && status.turnId === turn.id ? 'Генерация голоса…' : 'Озвучка отключена'} />
             {turn.speechError && <details className="text-xs"><summary>Ошибка озвучки</summary>{turn.speechError}</details>}
             <details className="dialogue-transcript" data-reply-text><summary>Текст ответа</summary><p className="dialogue-text">{turn.reply}</p></details>
+            <ReplyNormalization turn={turn} />
             {turn.reasoning_content?.trim() && <details className="dialogue-transcript" data-reasoning-text><summary>Рассуждения модели</summary><p className="dialogue-text">{turn.reasoning_content}</p></details>}
             {turn.timing.totalMs !== undefined && <p className="dialogue-turn-meta">{(turn.timing.totalMs / 1000).toFixed(1)} с целиком{turn.timing.generationMs !== undefined && ` · генерация ${(turn.timing.generationMs / 1000).toFixed(1)} с`}</p>}</div>}
           {turn.tokens && <p className="text-[10px] text-stone-500">Контекст запроса: {turn.tokens.input.toLocaleString('ru-RU')} вход + {turn.tokens.output.toLocaleString('ru-RU')} ответ / {turn.tokens.limit.toLocaleString('ru-RU')} токенов.</p>}

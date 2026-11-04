@@ -3,6 +3,7 @@ const { app, BrowserWindow } = require('electron');
 const assert = require('node:assert/strict');
 const { createServer } = require('node:http');
 const { mkdtempSync } = require('node:fs');
+const { DatabaseSync } = require('node:sqlite');
 const path = require('node:path');
 const compiled = path.resolve(process.env.ALIASAI_TEST_COMPILED ?? path.join(__dirname, '../dist-electron'));
 const { encodeWav } = require(path.join(compiled, 'shared/wav.js'));
@@ -13,7 +14,7 @@ const userData = mkdtempSync(path.join(root, 'artifacts/studio-ui-'));
 app.setPath('userData', userData);
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 const received = [];
-let failNormalization = false, failAnswer = false;
+let failNormalization = false, failAnswer = false, failTts = false;
 let answerGate, normalizationGate;
 function gate() {
   let release;
@@ -35,6 +36,7 @@ const server = createServer(async (req, res) => {
       return res.end(JSON.stringify({ text: 'Код ноль ноль четыре два.', model: 'fixture-asr' }));
     }
     if (req.url === '/v1/audio/speech') {
+      if (failTts) { res.writeHead(503); return res.end(); }
       const body = JSON.parse(raw);
       assert.ok(body.input);
       assert.ok(['eugene', 'reference'].includes(body.voice));
@@ -62,7 +64,9 @@ const server = createServer(async (req, res) => {
     }
     const content = check ? 'Готов.' : normalization ? (failNormalization ? '' : 'Код ноль ноль четыре два.') : 'Код 0042.';
     res.setHeader('Content-Type', 'application/json');
-    res.end(JSON.stringify({ model: 'fixture-text', choices: [{ finish_reason: 'stop', message: { content } }] }));
+    res.end(JSON.stringify({ model: 'fixture-text', choices: [{ finish_reason: 'stop', message: {
+      content, ...(normalization ? { reasoning_content: 'Читаю код по цифрам.' } : {}),
+    } }] }));
   } catch (error) { res.writeHead(400); res.end(String(error)); }
 });
 
@@ -182,7 +186,17 @@ async function run(win) {
     assert.equal(turn.reply, 'Код 0042.');
     assert.equal(turn.tts, 'ready', turn.speechError);
     assert.equal(turn.synthesis.text, mode === 'none' ? 'Код 0042.' : 'Код ноль ноль четыре два.');
+    assert.equal(turn.normalization.config.method, mode);
+    assert.equal(turn.normalization.text, turn.synthesis.text);
+    assert.equal(turn.normalization.reasoning_content, mode === 'llm' ? 'Читаю код по цифрам.' : undefined);
+    assert.equal(turn.reasoning_content, undefined);
   }
+  await wait(`${newReply}.querySelector('[data-normalization-reasoning]')`);
+  assert.equal(await js(`${newReply}.querySelector('[data-normalization]').open`), false);
+  await js(`${newReply}.querySelector('[data-normalization] > summary').click()`);
+  assert.equal(await js(`${newReply}.querySelector('[data-normalization-mode]').textContent.trim()`), 'Нейросеть · Тестовая модель');
+  assert.equal(await js(`${newReply}.querySelector('[data-normalization-text]').textContent`), 'Код ноль ноль четыре два.');
+  assert.equal(await js(`${newReply}.querySelector('[data-normalization-reasoning] p').textContent`), 'Читаю код по цифрам.');
   failNormalization = true;
   await js(send);
   const failedSpeech = (await js(`window.aliasAI.getDialogue(${JSON.stringify(dialogueId)})`)).turns.at(-1);
@@ -201,6 +215,26 @@ async function run(win) {
   assert.equal(retried.environment.sourceSha256, failed.environment.sourceSha256);
   assert.equal(retried.status, 'completed');
   await wait(`!document.querySelector('[aria-label="Модель озвучки"]').disabled`);
+  failNormalization = false;
+  failTts = true;
+  await js(send);
+  const failedTts = (await js(`window.aliasAI.getDialogue(${JSON.stringify(dialogueId)})`)).turns.at(-1);
+  assert.equal(failedTts.tts, 'failed');
+  assert.equal(failedTts.synthesis, undefined);
+  assert.equal(failedTts.normalization.text, 'Код ноль ноль четыре два.');
+  assert.equal(failedTts.normalization.reasoning_content, 'Читаю код по цифрам.');
+  // Older dialogue rows only have a synthesis ID. The saved clip carries the normalization.
+  const dialogueDb = new DatabaseSync(path.join(userData, 'dialogues.sqlite'));
+  try {
+    const row = dialogueDb.prepare('SELECT data FROM turns WHERE dialogue_id=? ORDER BY rowid LIMIT 1').get(dialogueId);
+    const legacy = JSON.parse(row.data);
+    delete legacy.normalization;
+    dialogueDb.prepare('UPDATE turns SET data=? WHERE id=?').run(JSON.stringify(legacy), legacy.id);
+  } finally { dialogueDb.close(); }
+  const restored = (await js(`window.aliasAI.getDialogue(${JSON.stringify(dialogueId)})`)).turns;
+  assert.equal(restored[0].normalization.config.method, 'none');
+  assert.equal(restored[0].normalization.text, restored[0].synthesis.text);
+  assert.equal(restored.at(-1).normalization.reasoning_content, 'Читаю код по цифрам.');
   const recording = await js(`window.aliasAI.saveRecording({wav:Uint8Array.from(atob(${JSON.stringify(wavBase64)}),c=>c.charCodeAt(0)),metadata:${JSON.stringify(meta)}})`);
   const run = await js(`window.aliasAI.transcribeRecording(${JSON.stringify(recording.id)}, 8, ${JSON.stringify(asrProfile.id)})`);
   assert.equal(run.status, 'succeeded');
