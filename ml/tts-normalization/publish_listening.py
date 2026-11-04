@@ -84,10 +84,12 @@ def card(row, same_as):
     source = escape(wav_url(row, DEST), quote=True)
     spoken = escape(row['text'])
     transcripts = ''.join(f'<p><strong>{label}</strong> — {escape(row["recognition"][engine])}</p>' for engine, label in ASR.items())
+    note = ('<p>В записи слышно протяжное начальное «о» с интонацией удивления. '
+            'На нём зациклилась расшифровка Whisper.</p>' if row['variant'] == 'docker-control' else '')
     return (f'<article class="clip"><h3>{name}</h3><div class="meta">Аудио {duration:.2f} с · '
             f'готовый WAV {row["readySeconds"]:.2f} с{escape(suffix)}</div><audio controls preload="none" '
             f'aria-label="{name}" src="{source}"></audio><details><summary>Текст и расшифровки</summary>'
-            f'<p><strong>Вход синтеза</strong> — {spoken}</p>{transcripts}</details></article>')
+            f'<p><strong>Вход синтеза</strong> — {spoken}</p>{transcripts}{note}</details></article>')
 
 
 def publish(data):
