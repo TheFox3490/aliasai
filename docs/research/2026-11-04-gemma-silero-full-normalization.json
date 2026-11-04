@@ -1,0 +1,1598 @@
+{
+  "date": "2026-11-04",
+  "startedAt": "2026-11-04T12:09:01.417Z",
+  "finishedAt": "2026-11-04T12:11:14.867Z",
+  "promptFile": "prompts/tts-normalization-gemma-full-v1.txt",
+  "promptSha256": "30ac75693e433ef83fb2f3c4f2ee6134caa040664d9a227e4384fd558349724e",
+  "inputs": [
+    {
+      "id": "short",
+      "text": "Это компас? Он помогает определить стороны света.",
+      "textUtf8Sha256": "a89ea920024ff02d392d47dc82d5dd1cdfce8cea8736ff3408acff96fe90370d"
+    },
+    {
+      "id": "docker",
+      "text": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Docker (контейнеризация).",
+      "textUtf8Sha256": "347a56521b44ae7b5036467e5d8e3eb69c43cca02e64a29e6e4cfbf9e43fae34"
+    },
+    {
+      "id": "gaming",
+      "text": "Ага, теперь пазл сложился: Half-Life — это же Valve! А портативная консоль, которая сейчас очень популярна, — это Steam Deck, ну и VR-шлем Index у них тоже есть. Так что мой ответ — Valve.",
+      "textUtf8Sha256": "1d6cf1a20e7b3f590088f9897e9419ccfae30f0d6ff85568fa02f11e0f81514f"
+    },
+    {
+      "id": "iphone",
+      "text": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+      "textUtf8Sha256": "76736412e0f6888d02832d8063b2703eb6ce11e3e9e3e6f8e5780e7779becb8f"
+    },
+    {
+      "id": "hardware",
+      "text": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+      "textUtf8Sha256": "519d2db3399d538de025e4540ec97a0c0eb977848f34ebcf268a2d1b662b3671"
+    },
+    {
+      "id": "numbers",
+      "text": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+      "textUtf8Sha256": "a1742af725f3ca50d87630b83192e0b9f8e1f9a21659a636566802a6f89cf703"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "production-temperature-1",
+      "temperature": 1
+    },
+    {
+      "id": "deterministic-temperature-0",
+      "temperature": 0
+    }
+  ],
+  "settings": {
+    "contextSize": 65536,
+    "threads": 8,
+    "backend": "Vulkan0",
+    "enableThinking": false,
+    "topP": 0.95,
+    "topK": 64,
+    "minP": 0.05,
+    "seed": 42,
+    "maxTokens": 1024,
+    "cachePrompt": false,
+    "reasoningFormat": "deepseek"
+  },
+  "model": {
+    "repository": "unsloth/gemma-4-E4B-it-qat-GGUF",
+    "revision": "8c5a9e4fd5482e2be20fe0bf013b4c262a8f4265",
+    "files": {
+      "gemma-4-E4B-it-qat-UD-Q4_K_XL.gguf": {
+        "bytes": 4215695776,
+        "sha256": "df0fd4ee07072c607c29a0a1cb4f98918426cca12f45a2776bdd6ee6d09a4de3"
+      },
+      "mmproj-BF16.gguf": {
+        "bytes": 991552320,
+        "sha256": "7c9bafa27f82d658eda805c1d82ef62bb0368e1ff75f64f77de58ad318beaaf9"
+      }
+    },
+    "quantization": "UD-Q4_K_XL",
+    "modelLockSha256": "f9c15e93de3ee9d15ee3a858d62478d8af97b933a0a40abe493921129bf78d2f"
+  },
+  "runtime": {
+    "version": "b12032",
+    "lockSha256": "fe1d3c3033946c64aee300b8568492718ce5c9202b9c05188b39a1a4babe13c0",
+    "executable": ".runtime\\llama-b12032-vulkan\\llama-server.exe",
+    "arguments": [
+      "-m",
+      "D:\\Projects\\aliasai\\.models\\gemma-4-e4b-qat\\gemma-4-E4B-it-qat-UD-Q4_K_XL.gguf",
+      "--mmproj",
+      "D:\\Projects\\aliasai\\.models\\gemma-4-e4b-qat\\mmproj-BF16.gguf",
+      "-c",
+      "65536",
+      "--jinja",
+      "--temp",
+      "1.0",
+      "--top-p",
+      "0.95",
+      "--top-k",
+      "64",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "51323",
+      "--api-key",
+      "<temporary-local-key>",
+      "--threads",
+      "8",
+      "--parallel",
+      "1",
+      "-ngl",
+      "all",
+      "--no-ui",
+      "--no-cache-prompt",
+      "--no-context-shift",
+      "--chat-template-kwargs",
+      "{\"enable_thinking\":false}",
+      "--device",
+      "Vulkan0",
+      "--mmproj-device",
+      "Vulkan0"
+    ]
+  },
+  "serverLoadMs": 9667.9401,
+  "cases": [
+    {
+      "id": "short",
+      "text": "Это компас? Он помогает определить стороны света.",
+      "rawText": "Это компас? Он помогает определить стороны света.",
+      "profile": "production-temperature-1"
+    },
+    {
+      "id": "docker",
+      "text": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Докер, контейнеризация.",
+      "rawText": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Docker (контейнеризация).",
+      "profile": "production-temperature-1"
+    },
+    {
+      "id": "gaming",
+      "text": "Ага, теперь пазл сложился: Хаф Лайф — это же Валв! А портативная консоль, которая сейчас очень популярна, — это Стиэм Дек, ну и ВИ Ар шлем Индекс у них тоже есть. Так что мой ответ — Валв.",
+      "rawText": "Ага, теперь пазл сложился: Half-Life — это же Valve! А портативная консоль, которая сейчас очень популярна, — это Steam Deck, ну и VR-шлем Index у них тоже есть. Так что мой ответ — Valve.",
+      "profile": "production-temperature-1"
+    },
+    {
+      "id": "gaming-t0",
+      "text": "Ага, теперь пазл сложился: Хаф-Лайф — это же Валв! А портативная консоль, которая сейчас очень популярна, — это Стим Дек, ну и ВР-шлем Индекс у них тоже есть. Так что мой ответ — Валв.",
+      "rawText": "Ага, теперь пазл сложился: Half-Life — это же Valve! А портативная консоль, которая сейчас очень популярна, — это Steam Deck, ну и VR-шлем Index у них тоже есть. Так что мой ответ — Valve.",
+      "profile": "deterministic-temperature-0"
+    },
+    {
+      "id": "iphone",
+      "text": "На Айфоне можно открыть ГитыХуб и посмотреть проект на Тайпскрипт.",
+      "rawText": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+      "profile": "production-temperature-1"
+    },
+    {
+      "id": "iphone-t0",
+      "text": "На Айфон можно открыть ГитыХеб и посмотреть проект на Тайпскрипт.",
+      "rawText": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+      "profile": "deterministic-temperature-0"
+    },
+    {
+      "id": "hardware",
+      "text": "Это Арти Ти Ситридцать семьдесят, а не Арти Ти Ситридцать семьдесят. На ней восемь гигабайт памяти.",
+      "rawText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+      "profile": "production-temperature-1"
+    },
+    {
+      "id": "hardware-t0",
+      "text": "Это АрТиЕс тридцать седьмая, а не АрТиЕс сорок седьмая. На ней восемь гигабайт памяти.",
+      "rawText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+      "profile": "deterministic-temperature-0"
+    },
+    {
+      "id": "numbers",
+      "text": "В две тысячи двадцать шестом году мы записали двенадцать реплик. Точность выросла на двадцать пять процентов, а среднее время ответа составило три целых четырнадцать сотых секунды.",
+      "rawText": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+      "profile": "production-temperature-1"
+    }
+  ],
+  "gemmaResults": [
+    {
+      "caseId": "short",
+      "profile": "production-temperature-1",
+      "output": "Это компас? Он помогает определить стороны света.",
+      "inferenceMs": 5990.143599999999,
+      "automaticChecks": {
+        "digitsRemain": false,
+        "latinRemains": false,
+        "unchanged": true,
+        "nonempty": true,
+        "latinTokensPreserved": true
+      },
+      "finishReason": "stop",
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 541,
+        "total_tokens": 552,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 541,
+        "prompt_ms": 4838.69,
+        "prompt_per_token_ms": 8.943974121996302,
+        "prompt_per_second": 111.80712134896015,
+        "predicted_n": 11,
+        "predicted_ms": 1138.828,
+        "predicted_per_token_ms": 113.8828,
+        "predicted_per_second": 8.780957264837184
+      }
+    },
+    {
+      "caseId": "short",
+      "profile": "deterministic-temperature-0",
+      "output": "Это компас? Он помогает определить стороны света.",
+      "inferenceMs": 5919.338400000001,
+      "automaticChecks": {
+        "digitsRemain": false,
+        "latinRemains": false,
+        "unchanged": true,
+        "nonempty": true,
+        "latinTokensPreserved": true
+      },
+      "finishReason": "stop",
+      "usage": {
+        "completion_tokens": 11,
+        "prompt_tokens": 541,
+        "total_tokens": 552,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 541,
+        "prompt_ms": 4760.014,
+        "prompt_per_token_ms": 8.798547134935305,
+        "prompt_per_second": 113.65512790508599,
+        "predicted_n": 11,
+        "predicted_ms": 1144.299,
+        "predicted_per_token_ms": 114.4299,
+        "predicted_per_second": 8.738974691055398
+      }
+    },
+    {
+      "caseId": "docker",
+      "profile": "production-temperature-1",
+      "output": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Докер, контейнеризация.",
+      "inferenceMs": 8461.3436,
+      "automaticChecks": {
+        "digitsRemain": false,
+        "latinRemains": false,
+        "unchanged": false,
+        "nonempty": true,
+        "latinTokensPreserved": false
+      },
+      "finishReason": "stop",
+      "usage": {
+        "completion_tokens": 31,
+        "prompt_tokens": 561,
+        "total_tokens": 592,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 561,
+        "prompt_ms": 4833.444,
+        "prompt_per_token_ms": 8.615764705882354,
+        "prompt_per_second": 116.06630799901684,
+        "predicted_n": 31,
+        "predicted_ms": 3601.736,
+        "predicted_per_token_ms": 120.05786666666667,
+        "predicted_per_second": 8.329316751699736
+      }
+    },
+    {
+      "caseId": "docker",
+      "profile": "deterministic-temperature-0",
+      "output": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Докер, контейнеризация.",
+      "inferenceMs": 9980.277199999997,
+      "automaticChecks": {
+        "digitsRemain": false,
+        "latinRemains": false,
+        "unchanged": false,
+        "nonempty": true,
+        "latinTokensPreserved": false
+      },
+      "finishReason": "stop",
+      "usage": {
+        "completion_tokens": 31,
+        "prompt_tokens": 561,
+        "total_tokens": 592,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 561,
+        "prompt_ms": 6389.549,
+        "prompt_per_token_ms": 11.389570409982175,
+        "prompt_per_second": 87.79962404232286,
+        "predicted_n": 31,
+        "predicted_ms": 3579.211,
+        "predicted_per_token_ms": 119.30703333333332,
+        "predicted_per_second": 8.3817355277462
+      }
+    },
+    {
+      "caseId": "gaming",
+      "profile": "production-temperature-1",
+      "output": "Ага, теперь пазл сложился: Хаф Лайф — это же Валв! А портативная консоль, которая сейчас очень популярна, — это Стиэм Дек, ну и ВИ Ар шлем Индекс у них тоже есть. Так что мой ответ — Валв.",
+      "inferenceMs": 14525.234399999994,
+      "automaticChecks": {
+        "digitsRemain": false,
+        "latinRemains": false,
+        "unchanged": false,
+        "nonempty": true,
+        "latinTokensPreserved": false
+      },
+      "finishReason": "stop",
+      "usage": {
+        "completion_tokens": 64,
+        "prompt_tokens": 584,
+        "total_tokens": 648,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 584,
+        "prompt_ms": 6123.165,
+        "prompt_per_token_ms": 10.484871575342465,
+        "prompt_per_second": 95.37551250047974,
+        "predicted_n": 64,
+        "predicted_ms": 8384.637,
+        "predicted_per_token_ms": 133.0894761904762,
+        "predicted_per_second": 7.513742097600646
+      }
+    },
+    {
+      "caseId": "gaming",
+      "profile": "deterministic-temperature-0",
+      "output": "Ага, теперь пазл сложился: Хаф-Лайф — это же Валв! А портативная консоль, которая сейчас очень популярна, — это Стим Дек, ну и ВР-шлем Индекс у них тоже есть. Так что мой ответ — Валв.",
+      "inferenceMs": 14132.32759999999,
+      "automaticChecks": {
+        "digitsRemain": false,
+        "latinRemains": false,
+        "unchanged": false,
+        "nonempty": true,
+        "latinTokensPreserved": false
+      },
+      "finishReason": "stop",
+      "usage": {
+        "completion_tokens": 65,
+        "prompt_tokens": 584,
+        "total_tokens": 649,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 584,
+        "prompt_ms": 6508.94,
+        "prompt_per_token_ms": 11.14544520547945,
+        "prompt_per_second": 89.72275055538998,
+        "predicted_n": 65,
+        "predicted_ms": 7607.289,
+        "predicted_per_token_ms": 118.863890625,
+        "predicted_per_second": 8.412983915820735
+      }
+    },
+    {
+      "caseId": "iphone",
+      "profile": "production-temperature-1",
+      "output": "На Айфоне можно открыть ГитыХуб и посмотреть проект на Тайпскрипт.",
+      "inferenceMs": 7989.897100000002,
+      "automaticChecks": {
+        "digitsRemain": false,
+        "latinRemains": false,
+        "unchanged": false,
+        "nonempty": true,
+        "latinTokensPreserved": false
+      },
+      "finishReason": "stop",
+      "usage": {
+        "completion_tokens": 23,
+        "prompt_tokens": 542,
+        "total_tokens": 565,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 542,
+        "prompt_ms": 5316.138,
+        "prompt_per_token_ms": 9.808372693726938,
+        "prompt_per_second": 101.95371151012257,
+        "predicted_n": 23,
+        "predicted_ms": 2659.798,
+        "predicted_per_token_ms": 120.89990909090908,
+        "predicted_per_second": 8.271304813373046
+      }
+    },
+    {
+      "caseId": "iphone",
+      "profile": "deterministic-temperature-0",
+      "output": "На Айфон можно открыть ГитыХеб и посмотреть проект на Тайпскрипт.",
+      "inferenceMs": 8376.691099999996,
+      "automaticChecks": {
+        "digitsRemain": false,
+        "latinRemains": false,
+        "unchanged": false,
+        "nonempty": true,
+        "latinTokensPreserved": false
+      },
+      "finishReason": "stop",
+      "usage": {
+        "completion_tokens": 22,
+        "prompt_tokens": 542,
+        "total_tokens": 564,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 542,
+        "prompt_ms": 5869.046,
+        "prompt_per_token_ms": 10.82849815498155,
+        "prompt_per_second": 92.34890985690008,
+        "predicted_n": 22,
+        "predicted_ms": 2491.77,
+        "predicted_per_token_ms": 118.65571428571428,
+        "predicted_per_second": 8.427744133688101
+      }
+    },
+    {
+      "caseId": "hardware",
+      "profile": "production-temperature-1",
+      "output": "Это Арти Ти Ситридцать семьдесят, а не Арти Ти Ситридцать семьдесят. На ней восемь гигабайт памяти.",
+      "inferenceMs": 9272.118600000002,
+      "automaticChecks": {
+        "digitsRemain": false,
+        "latinRemains": false,
+        "unchanged": false,
+        "nonempty": true,
+        "latinTokensPreserved": false
+      },
+      "finishReason": "stop",
+      "usage": {
+        "completion_tokens": 32,
+        "prompt_tokens": 556,
+        "total_tokens": 588,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 556,
+        "prompt_ms": 5632.15,
+        "prompt_per_token_ms": 10.12976618705036,
+        "prompt_per_second": 98.71896167538152,
+        "predicted_n": 32,
+        "predicted_ms": 3624.513,
+        "predicted_per_token_ms": 116.91977419354838,
+        "predicted_per_second": 8.552873172202721
+      }
+    },
+    {
+      "caseId": "hardware",
+      "profile": "deterministic-temperature-0",
+      "output": "Это АрТиЕс тридцать седьмая, а не АрТиЕс сорок седьмая. На ней восемь гигабайт памяти.",
+      "inferenceMs": 10404.762400000007,
+      "automaticChecks": {
+        "digitsRemain": false,
+        "latinRemains": false,
+        "unchanged": false,
+        "nonempty": true,
+        "latinTokensPreserved": false
+      },
+      "finishReason": "stop",
+      "usage": {
+        "completion_tokens": 34,
+        "prompt_tokens": 556,
+        "total_tokens": 590,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 556,
+        "prompt_ms": 6169.581,
+        "prompt_per_token_ms": 11.096368705035971,
+        "prompt_per_second": 90.11957213950186,
+        "predicted_n": 34,
+        "predicted_ms": 4219.757,
+        "predicted_per_token_ms": 127.87142424242423,
+        "predicted_per_second": 7.820355532320938
+      }
+    },
+    {
+      "caseId": "numbers",
+      "profile": "production-temperature-1",
+      "output": "В две тысячи двадцать шестом году мы записали двенадцать реплик. Точность выросла на двадцать пять процентов, а среднее время ответа составило три целых четырнадцать сотых секунды.",
+      "inferenceMs": 11196.7638,
+      "automaticChecks": {
+        "digitsRemain": false,
+        "latinRemains": false,
+        "unchanged": false,
+        "nonempty": true,
+        "latinTokensPreserved": true
+      },
+      "finishReason": "stop",
+      "usage": {
+        "completion_tokens": 46,
+        "prompt_tokens": 575,
+        "total_tokens": 621,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 575,
+        "prompt_ms": 5593.651,
+        "prompt_per_token_ms": 9.728088695652174,
+        "prompt_per_second": 102.79511539064558,
+        "predicted_n": 46,
+        "predicted_ms": 5584.639,
+        "predicted_per_token_ms": 124.10308888888889,
+        "predicted_per_second": 8.057817165979753
+      }
+    },
+    {
+      "caseId": "numbers",
+      "profile": "deterministic-temperature-0",
+      "output": "В две тысячи двадцать шестом году мы записали двенадцать реплик. Точность выросла на двадцать пять процентов, а среднее время ответа составило три целых четырнадцать сотых секунды.",
+      "inferenceMs": 11189.138499999986,
+      "automaticChecks": {
+        "digitsRemain": false,
+        "latinRemains": false,
+        "unchanged": false,
+        "nonempty": true,
+        "latinTokensPreserved": true
+      },
+      "finishReason": "stop",
+      "usage": {
+        "completion_tokens": 46,
+        "prompt_tokens": 575,
+        "total_tokens": 621,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 575,
+        "prompt_ms": 5808.139,
+        "prompt_per_token_ms": 10.101111304347826,
+        "prompt_per_second": 98.99900811602477,
+        "predicted_n": 46,
+        "predicted_ms": 5364.873,
+        "predicted_per_token_ms": 119.2194,
+        "predicted_per_second": 8.387896600721024
+      }
+    }
+  ],
+  "rawSilero": {
+    "short": {
+      "id": "bench-eugene-48k-t4-short",
+      "group": "bench",
+      "modelId": "v5_6_ru",
+      "speaker": "eugene",
+      "sampleRate": 48000,
+      "text": "Это компас? Он помогает определить стороны света.",
+      "case": {
+        "id": "short",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "source": "Previously verified parity control"
+      },
+      "textUtf8Sha256": "a89ea920024ff02d392d47dc82d5dd1cdfce8cea8736ff3408acff96fe90370d",
+      "seed": 42,
+      "threads": 4,
+      "environment": {
+        "python": "3.12.12",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "torch": "2.10.0+cpu",
+        "numpy": "2.5.4",
+        "device": "cpu",
+        "threads": 4,
+        "interopThreads": 1,
+        "speakers": [
+          "aidar",
+          "baya",
+          "kseniya",
+          "eugene",
+          "xenia"
+        ],
+        "applyTtsSignature": "(text=None, ssml_text=None, speaker: str = 'ru_zhadyra', sample_rate: int = 48000, put_accent=True, put_stress_homo=True, put_yo=True, put_yo_homo=True, stress_single_vowel=True, voice_path=None, symbol_durs=None, return_ts=False, lang=None, type_str=None, intensity=3)",
+        "runtimeLockSha256": "c9325356b609d11aace984b76dde5fef04a15f8ec59ca29219878dfdfb5095b2",
+        "precision": "Official package as distributed, no manual dtype conversion or additional quantization"
+      },
+      "coldModel": true,
+      "importAndVerifySeconds": 1.4896044998895377,
+      "modelLoadSeconds": 2.252485200064257,
+      "modelLockSha256": "b2ffcfde99a1440114377cde5ac1afb0b61b035ed5657034d909a45de7f4fdf2",
+      "casesSha256": "bb8264f2feb1493312b8866c100d81eb6d873aaf2e4f3eda529819667749a937",
+      "scriptSha256": "6c339724e036f78cd022eabf892eef4ea3d25718fa6c148d1545a434f76d3608",
+      "inputPolicy": "Exact raw frozen text, no transliteration/SSML/pitch changes. Official model-internal normalization defaults apply.",
+      "completenessPolicy": "Synchronous apply_tts returned a complete waveform; no imposed token/time truncation. Silero does not expose Qwen codec EOS, so it is not claimed here.",
+      "status": "ok",
+      "synthesisSeconds": 0.9461103999055922,
+      "saveSeconds": 0.0014014000771567225,
+      "readyToWavSeconds": 4.689601499936543,
+      "realTimeFactor": 0.3039712128210738,
+      "memory": {
+        "workingSetBytes": 701313024,
+        "peakWorkingSetBytes": 702582784
+      },
+      "wav": {
+        "path": "audio-examples\\silero-tts-v5_6-ru\\bench-eugene-48k-t4-short.wav",
+        "sha256": "84b3e723d5af5b6514e1eafbc56b33045496626dcdc3ea601a6a89f16d2ad1c3",
+        "samples": 149400,
+        "durationSeconds": 3.1125,
+        "rms": 0.08662601633713875,
+        "peak": 0.9129646420478821,
+        "clippedSampleFraction": 0.0
+      },
+      "recognition": {
+        "gigaam": "это компас он помогает определить стороны света",
+        "whisper": "Это компас, он помогает определить стороны света."
+      }
+    },
+    "docker": {
+      "id": "bench-eugene-48k-t4-docker",
+      "group": "bench",
+      "modelId": "v5_6_ru",
+      "speaker": "eugene",
+      "sampleRate": 48000,
+      "text": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Docker (контейнеризация).",
+      "case": {
+        "id": "docker",
+        "text": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Docker (контейнеризация).",
+        "source": "docs/research/2026-11-02-deepseek-comparison.json",
+        "scenario": "regression-docker-correction",
+        "index": 0
+      },
+      "textUtf8Sha256": "347a56521b44ae7b5036467e5d8e3eb69c43cca02e64a29e6e4cfbf9e43fae34",
+      "seed": 42,
+      "threads": 4,
+      "environment": {
+        "python": "3.12.12",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "torch": "2.10.0+cpu",
+        "numpy": "2.5.4",
+        "device": "cpu",
+        "threads": 4,
+        "interopThreads": 1,
+        "speakers": [
+          "aidar",
+          "baya",
+          "kseniya",
+          "eugene",
+          "xenia"
+        ],
+        "applyTtsSignature": "(text=None, ssml_text=None, speaker: str = 'ru_zhadyra', sample_rate: int = 48000, put_accent=True, put_stress_homo=True, put_yo=True, put_yo_homo=True, stress_single_vowel=True, voice_path=None, symbol_durs=None, return_ts=False, lang=None, type_str=None, intensity=3)",
+        "runtimeLockSha256": "c9325356b609d11aace984b76dde5fef04a15f8ec59ca29219878dfdfb5095b2",
+        "precision": "Official package as distributed, no manual dtype conversion or additional quantization"
+      },
+      "coldModel": false,
+      "importAndVerifySeconds": 0,
+      "modelLoadSeconds": 0,
+      "modelLockSha256": "b2ffcfde99a1440114377cde5ac1afb0b61b035ed5657034d909a45de7f4fdf2",
+      "casesSha256": "bb8264f2feb1493312b8866c100d81eb6d873aaf2e4f3eda529819667749a937",
+      "scriptSha256": "6c339724e036f78cd022eabf892eef4ea3d25718fa6c148d1545a434f76d3608",
+      "inputPolicy": "Exact raw frozen text, no transliteration/SSML/pitch changes. Official model-internal normalization defaults apply.",
+      "completenessPolicy": "Synchronous apply_tts returned a complete waveform; no imposed token/time truncation. Silero does not expose Qwen codec EOS, so it is not claimed here.",
+      "status": "ok",
+      "synthesisSeconds": 0.22638379991985857,
+      "saveSeconds": 0.0010604000417515635,
+      "readyToWavSeconds": 0.22744419996161014,
+      "realTimeFactor": 0.04078987385943398,
+      "memory": {
+        "workingSetBytes": 702963712,
+        "peakWorkingSetBytes": 706433024
+      },
+      "wav": {
+        "path": "audio-examples\\silero-tts-v5_6-ru\\bench-eugene-48k-t4-docker.wav",
+        "sha256": "42dd25208d556bc795580431cccf85521e7657e8c514bfc219dbd7dabbab3258",
+        "samples": 266400,
+        "durationSeconds": 5.55,
+        "rms": 0.0728756636098982,
+        "peak": 0.8678594827651978,
+        "clippedSampleFraction": 0.0
+      },
+      "recognition": {
+        "gigaam": "о это классика упаковка приложения со всеми зависимостями в единый образ это же контейнеризация",
+        "whisper": "О, это классика, упаковка приложения со всеми зависимостями в единый образ, это же континеризация."
+      }
+    },
+    "gaming": {
+      "id": "bench-eugene-48k-t4-gaming",
+      "group": "bench",
+      "modelId": "v5_6_ru",
+      "speaker": "eugene",
+      "sampleRate": 48000,
+      "text": "Ага, теперь пазл сложился: Half-Life — это же Valve! А портативная консоль, которая сейчас очень популярна, — это Steam Deck, ну и VR-шлем Index у них тоже есть. Так что мой ответ — Valve.",
+      "case": {
+        "id": "gaming",
+        "text": "Ага, теперь пазл сложился: Half-Life — это же Valve! А портативная консоль, которая сейчас очень популярна, — это Steam Deck, ну и VR-шлем Index у них тоже есть. Так что мой ответ — Valve.",
+        "source": "docs/research/2026-11-02-deepseek-comparison.json",
+        "scenario": "live-2",
+        "index": 4
+      },
+      "textUtf8Sha256": "1d6cf1a20e7b3f590088f9897e9419ccfae30f0d6ff85568fa02f11e0f81514f",
+      "seed": 42,
+      "threads": 4,
+      "environment": {
+        "python": "3.12.12",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "torch": "2.10.0+cpu",
+        "numpy": "2.5.4",
+        "device": "cpu",
+        "threads": 4,
+        "interopThreads": 1,
+        "speakers": [
+          "aidar",
+          "baya",
+          "kseniya",
+          "eugene",
+          "xenia"
+        ],
+        "applyTtsSignature": "(text=None, ssml_text=None, speaker: str = 'ru_zhadyra', sample_rate: int = 48000, put_accent=True, put_stress_homo=True, put_yo=True, put_yo_homo=True, stress_single_vowel=True, voice_path=None, symbol_durs=None, return_ts=False, lang=None, type_str=None, intensity=3)",
+        "runtimeLockSha256": "c9325356b609d11aace984b76dde5fef04a15f8ec59ca29219878dfdfb5095b2",
+        "precision": "Official package as distributed, no manual dtype conversion or additional quantization"
+      },
+      "coldModel": false,
+      "importAndVerifySeconds": 0,
+      "modelLoadSeconds": 0,
+      "modelLockSha256": "b2ffcfde99a1440114377cde5ac1afb0b61b035ed5657034d909a45de7f4fdf2",
+      "casesSha256": "bb8264f2feb1493312b8866c100d81eb6d873aaf2e4f3eda529819667749a937",
+      "scriptSha256": "6c339724e036f78cd022eabf892eef4ea3d25718fa6c148d1545a434f76d3608",
+      "inputPolicy": "Exact raw frozen text, no transliteration/SSML/pitch changes. Official model-internal normalization defaults apply.",
+      "completenessPolicy": "Synchronous apply_tts returned a complete waveform; no imposed token/time truncation. Silero does not expose Qwen codec EOS, so it is not claimed here.",
+      "status": "ok",
+      "synthesisSeconds": 0.35141909995581955,
+      "saveSeconds": 0.0016908999532461166,
+      "readyToWavSeconds": 0.35310999990906566,
+      "realTimeFactor": 0.04549114562534881,
+      "memory": {
+        "workingSetBytes": 712359936,
+        "peakWorkingSetBytes": 717185024
+      },
+      "wav": {
+        "path": "audio-examples\\silero-tts-v5_6-ru\\bench-eugene-48k-t4-gaming.wav",
+        "sha256": "5273b0d25a72b3f49b7b8f273574d1656a2de64269b389d3c7f607450bfa793e",
+        "samples": 370800,
+        "durationSeconds": 7.725,
+        "rms": 0.061097219964955145,
+        "peak": 0.9805015921592712,
+        "clippedSampleFraction": 0.0
+      },
+      "recognition": {
+        "gigaam": "ага теперь пазл сложился это же апортативная консоль которая сейчас очень популярна это ну и шлем у них тоже есть так что мой ответ",
+        "whisper": "Ага, теперь пазл сложился. Это же аппартативная консоль, которая сейчас очень популярна. Это, ну, и шлем у них тоже есть. Так что мой ответ."
+      }
+    },
+    "iphone": {
+      "id": "bench-eugene-48k-t4-iphone",
+      "group": "bench",
+      "modelId": "v5_6_ru",
+      "speaker": "eugene",
+      "sampleRate": 48000,
+      "text": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+      "case": {
+        "id": "iphone",
+        "text": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+        "source": "Prepared pronunciation probe, not a DeepSeek response"
+      },
+      "textUtf8Sha256": "76736412e0f6888d02832d8063b2703eb6ce11e3e9e3e6f8e5780e7779becb8f",
+      "seed": 42,
+      "threads": 4,
+      "environment": {
+        "python": "3.12.12",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "torch": "2.10.0+cpu",
+        "numpy": "2.5.4",
+        "device": "cpu",
+        "threads": 4,
+        "interopThreads": 1,
+        "speakers": [
+          "aidar",
+          "baya",
+          "kseniya",
+          "eugene",
+          "xenia"
+        ],
+        "applyTtsSignature": "(text=None, ssml_text=None, speaker: str = 'ru_zhadyra', sample_rate: int = 48000, put_accent=True, put_stress_homo=True, put_yo=True, put_yo_homo=True, stress_single_vowel=True, voice_path=None, symbol_durs=None, return_ts=False, lang=None, type_str=None, intensity=3)",
+        "runtimeLockSha256": "c9325356b609d11aace984b76dde5fef04a15f8ec59ca29219878dfdfb5095b2",
+        "precision": "Official package as distributed, no manual dtype conversion or additional quantization"
+      },
+      "coldModel": false,
+      "importAndVerifySeconds": 0,
+      "modelLoadSeconds": 0,
+      "modelLockSha256": "b2ffcfde99a1440114377cde5ac1afb0b61b035ed5657034d909a45de7f4fdf2",
+      "casesSha256": "bb8264f2feb1493312b8866c100d81eb6d873aaf2e4f3eda529819667749a937",
+      "scriptSha256": "6c339724e036f78cd022eabf892eef4ea3d25718fa6c148d1545a434f76d3608",
+      "inputPolicy": "Exact raw frozen text, no transliteration/SSML/pitch changes. Official model-internal normalization defaults apply.",
+      "completenessPolicy": "Synchronous apply_tts returned a complete waveform; no imposed token/time truncation. Silero does not expose Qwen codec EOS, so it is not claimed here.",
+      "status": "ok",
+      "synthesisSeconds": 0.09309590002521873,
+      "saveSeconds": 0.001220199977979064,
+      "readyToWavSeconds": 0.09431610000319779,
+      "realTimeFactor": 0.04569123927618097,
+      "memory": {
+        "workingSetBytes": 694415360,
+        "peakWorkingSetBytes": 717185024
+      },
+      "wav": {
+        "path": "audio-examples\\silero-tts-v5_6-ru\\bench-eugene-48k-t4-iphone.wav",
+        "sha256": "28efd06be2aed6bdf23a753ab9d7021d56795bdcfb8baea0e4f9388a9579aa75",
+        "samples": 97800,
+        "durationSeconds": 2.0375,
+        "rms": 0.10810544320713979,
+        "peak": 1.0859102010726929,
+        "clippedSampleFraction": 0.0001226993865030675
+      },
+      "recognition": {
+        "gigaam": "нам можно открыть и посмотреть проектно",
+        "whisper": "но можно открыть и посмотреть проектно."
+      }
+    },
+    "hardware": {
+      "id": "bench-eugene-48k-t4-hardware",
+      "group": "bench",
+      "modelId": "v5_6_ru",
+      "speaker": "eugene",
+      "sampleRate": 48000,
+      "text": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+      "case": {
+        "id": "hardware",
+        "text": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+        "source": "Exact unmodified OmniVoice hardware probe"
+      },
+      "textUtf8Sha256": "519d2db3399d538de025e4540ec97a0c0eb977848f34ebcf268a2d1b662b3671",
+      "seed": 42,
+      "threads": 4,
+      "environment": {
+        "python": "3.12.12",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "torch": "2.10.0+cpu",
+        "numpy": "2.5.4",
+        "device": "cpu",
+        "threads": 4,
+        "interopThreads": 1,
+        "speakers": [
+          "aidar",
+          "baya",
+          "kseniya",
+          "eugene",
+          "xenia"
+        ],
+        "applyTtsSignature": "(text=None, ssml_text=None, speaker: str = 'ru_zhadyra', sample_rate: int = 48000, put_accent=True, put_stress_homo=True, put_yo=True, put_yo_homo=True, stress_single_vowel=True, voice_path=None, symbol_durs=None, return_ts=False, lang=None, type_str=None, intensity=3)",
+        "runtimeLockSha256": "c9325356b609d11aace984b76dde5fef04a15f8ec59ca29219878dfdfb5095b2",
+        "precision": "Official package as distributed, no manual dtype conversion or additional quantization"
+      },
+      "coldModel": true,
+      "importAndVerifySeconds": 1.5425281000789255,
+      "modelLoadSeconds": 4.3877512000035495,
+      "modelLockSha256": "b2ffcfde99a1440114377cde5ac1afb0b61b035ed5657034d909a45de7f4fdf2",
+      "casesSha256": "a3abd54557c709387355c69ad73307d56212724ec1d82d2d7df9872865f8fb74",
+      "scriptSha256": "1306567d322263e406224f0d9841cbcbde1e84468305672ec06a87f0c6bb9d4a",
+      "inputPolicy": "Exact frozen text, no transliteration/SSML/pitch changes. Official model-internal normalization defaults apply.",
+      "completenessPolicy": "Synchronous apply_tts returned a complete waveform; no imposed token/time truncation. Silero does not expose Qwen codec EOS, so it is not claimed here.",
+      "status": "ok",
+      "synthesisSeconds": 3.1523977000033483,
+      "saveSeconds": 0.0019480000482872128,
+      "readyToWavSeconds": 9.08462500013411,
+      "realTimeFactor": 1.58611205031615,
+      "memory": {
+        "workingSetBytes": 679247872,
+        "peakWorkingSetBytes": 693153792
+      },
+      "wav": {
+        "path": "audio-examples\\silero-tts-v5_6-ru\\bench-eugene-48k-t4-hardware.wav",
+        "sha256": "703f6ba5a07ce02ab0722c81bcfa3c60843f32253beb12c86faef608668f399d",
+        "samples": 95400,
+        "durationSeconds": 1.9875,
+        "rms": 0.08835397638238836,
+        "peak": 1.027265191078186,
+        "clippedSampleFraction": 4.192872117400419e-05
+      },
+      "recognition": {
+        "gigaam": "это они на ниг памяти",
+        "whisper": "Это они на них в памяти."
+      }
+    },
+    "numbers": {
+      "id": "bench-eugene-48k-t4-numbers",
+      "group": "bench",
+      "modelId": "v5_6_ru",
+      "speaker": "eugene",
+      "sampleRate": 48000,
+      "text": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+      "case": {
+        "id": "numbers",
+        "text": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+        "source": "Exact unmodified OmniVoice numbers probe"
+      },
+      "textUtf8Sha256": "a1742af725f3ca50d87630b83192e0b9f8e1f9a21659a636566802a6f89cf703",
+      "seed": 42,
+      "threads": 4,
+      "environment": {
+        "python": "3.12.12",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "torch": "2.10.0+cpu",
+        "numpy": "2.5.4",
+        "device": "cpu",
+        "threads": 4,
+        "interopThreads": 1,
+        "speakers": [
+          "aidar",
+          "baya",
+          "kseniya",
+          "eugene",
+          "xenia"
+        ],
+        "applyTtsSignature": "(text=None, ssml_text=None, speaker: str = 'ru_zhadyra', sample_rate: int = 48000, put_accent=True, put_stress_homo=True, put_yo=True, put_yo_homo=True, stress_single_vowel=True, voice_path=None, symbol_durs=None, return_ts=False, lang=None, type_str=None, intensity=3)",
+        "runtimeLockSha256": "c9325356b609d11aace984b76dde5fef04a15f8ec59ca29219878dfdfb5095b2",
+        "precision": "Official package as distributed, no manual dtype conversion or additional quantization"
+      },
+      "coldModel": false,
+      "importAndVerifySeconds": 0,
+      "modelLoadSeconds": 0,
+      "modelLockSha256": "b2ffcfde99a1440114377cde5ac1afb0b61b035ed5657034d909a45de7f4fdf2",
+      "casesSha256": "a3abd54557c709387355c69ad73307d56212724ec1d82d2d7df9872865f8fb74",
+      "scriptSha256": "1306567d322263e406224f0d9841cbcbde1e84468305672ec06a87f0c6bb9d4a",
+      "inputPolicy": "Exact frozen text, no transliteration/SSML/pitch changes. Official model-internal normalization defaults apply.",
+      "completenessPolicy": "Synchronous apply_tts returned a complete waveform; no imposed token/time truncation. Silero does not expose Qwen codec EOS, so it is not claimed here.",
+      "status": "ok",
+      "synthesisSeconds": 0.8592682000016794,
+      "saveSeconds": 0.005531099974177778,
+      "readyToWavSeconds": 0.8647992999758571,
+      "realTimeFactor": 0.1414433251031571,
+      "memory": {
+        "workingSetBytes": 704212992,
+        "peakWorkingSetBytes": 708009984
+      },
+      "wav": {
+        "path": "audio-examples\\silero-tts-v5_6-ru\\bench-eugene-48k-t4-numbers.wav",
+        "sha256": "9dfb8e39e5cf3f69dd988dd53cd34f9359ed2b6bd7a9f2508773aed247c7b67f",
+        "samples": 291600,
+        "durationSeconds": 6.075,
+        "rms": 0.08100362360990532,
+        "peak": 0.9339063167572021,
+        "clippedSampleFraction": 0.0
+      },
+      "recognition": {
+        "gigaam": "в году мы записали реплик точность выросла на процентов а среднее время ответа составило секунды",
+        "whisper": "К году мы записали реплик, точность выросла на процентов, а среднее время ответа составила секунды."
+      }
+    }
+  },
+  "preparedSilero": {
+    "short": {
+      "id": "gemma-full-eugene-48k-t4-short",
+      "group": "gemma-full",
+      "modelId": "v5_6_ru",
+      "speaker": "eugene",
+      "sampleRate": 48000,
+      "text": "Это компас? Он помогает определить стороны света.",
+      "case": {
+        "id": "short",
+        "text": "Это компас? Он помогает определить стороны света.",
+        "rawText": "Это компас? Он помогает определить стороны света.",
+        "profile": "production-temperature-1"
+      },
+      "textUtf8Sha256": "a89ea920024ff02d392d47dc82d5dd1cdfce8cea8736ff3408acff96fe90370d",
+      "seed": 42,
+      "threads": 4,
+      "environment": {
+        "python": "3.12.12",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "torch": "2.10.0+cpu",
+        "numpy": "2.5.4",
+        "device": "cpu",
+        "threads": 4,
+        "interopThreads": 1,
+        "speakers": [
+          "aidar",
+          "baya",
+          "kseniya",
+          "eugene",
+          "xenia"
+        ],
+        "applyTtsSignature": "(text=None, ssml_text=None, speaker: str = 'ru_zhadyra', sample_rate: int = 48000, put_accent=True, put_stress_homo=True, put_yo=True, put_yo_homo=True, stress_single_vowel=True, voice_path=None, symbol_durs=None, return_ts=False, lang=None, type_str=None, intensity=3)",
+        "runtimeLockSha256": "c9325356b609d11aace984b76dde5fef04a15f8ec59ca29219878dfdfb5095b2",
+        "precision": "Official package as distributed, no manual dtype conversion or additional quantization"
+      },
+      "coldModel": true,
+      "importAndVerifySeconds": 2.6114608999341726,
+      "modelLoadSeconds": 2.4552544000325724,
+      "modelLockSha256": "b2ffcfde99a1440114377cde5ac1afb0b61b035ed5657034d909a45de7f4fdf2",
+      "casesSha256": "f12fd1bf9353021a5df1df904e26503f44758f50b8d9c68e41365327bdebb9ea",
+      "scriptSha256": "a8339a5ebcac28137cbf0a5a574d296f6ba89f72094dee194ade49299db1cace",
+      "inputPolicy": "Exact Gemma full-normalization output from the case file. Official model-internal defaults apply.",
+      "completenessPolicy": "Synchronous apply_tts returned a complete waveform; no imposed token/time truncation. Silero does not expose Qwen codec EOS, so it is not claimed here.",
+      "status": "ok",
+      "synthesisSeconds": 1.1106659999350086,
+      "saveSeconds": 0.0006989999674260616,
+      "readyToWavSeconds": 6.17808029986918,
+      "realTimeFactor": 0.3568404819068301,
+      "memory": {
+        "workingSetBytes": 703062016,
+        "peakWorkingSetBytes": 704335872
+      },
+      "wav": {
+        "path": "audio-examples\\silero-tts-v5_6-ru\\gemma-full-eugene-48k-t4-short.wav",
+        "sha256": "84b3e723d5af5b6514e1eafbc56b33045496626dcdc3ea601a6a89f16d2ad1c3",
+        "samples": 149400,
+        "durationSeconds": 3.1125,
+        "rms": 0.08662601633713875,
+        "peak": 0.9129646420478821,
+        "clippedSampleFraction": 0.0
+      },
+      "recognition": {
+        "gigaam": "это компас он помогает определить стороны света",
+        "whisper": "Это компас, он помогает определить стороны света."
+      }
+    },
+    "docker": {
+      "id": "gemma-full-eugene-48k-t4-docker",
+      "group": "gemma-full",
+      "modelId": "v5_6_ru",
+      "speaker": "eugene",
+      "sampleRate": 48000,
+      "text": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Докер, контейнеризация.",
+      "case": {
+        "id": "docker",
+        "text": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Докер, контейнеризация.",
+        "rawText": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Docker (контейнеризация).",
+        "profile": "production-temperature-1"
+      },
+      "textUtf8Sha256": "165addba79b5212cf9e19fc237375a59314cfb77da81b55a95b1ff23a7e9e73c",
+      "seed": 42,
+      "threads": 4,
+      "environment": {
+        "python": "3.12.12",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "torch": "2.10.0+cpu",
+        "numpy": "2.5.4",
+        "device": "cpu",
+        "threads": 4,
+        "interopThreads": 1,
+        "speakers": [
+          "aidar",
+          "baya",
+          "kseniya",
+          "eugene",
+          "xenia"
+        ],
+        "applyTtsSignature": "(text=None, ssml_text=None, speaker: str = 'ru_zhadyra', sample_rate: int = 48000, put_accent=True, put_stress_homo=True, put_yo=True, put_yo_homo=True, stress_single_vowel=True, voice_path=None, symbol_durs=None, return_ts=False, lang=None, type_str=None, intensity=3)",
+        "runtimeLockSha256": "c9325356b609d11aace984b76dde5fef04a15f8ec59ca29219878dfdfb5095b2",
+        "precision": "Official package as distributed, no manual dtype conversion or additional quantization"
+      },
+      "coldModel": false,
+      "importAndVerifySeconds": 0,
+      "modelLoadSeconds": 0,
+      "modelLockSha256": "b2ffcfde99a1440114377cde5ac1afb0b61b035ed5657034d909a45de7f4fdf2",
+      "casesSha256": "f12fd1bf9353021a5df1df904e26503f44758f50b8d9c68e41365327bdebb9ea",
+      "scriptSha256": "a8339a5ebcac28137cbf0a5a574d296f6ba89f72094dee194ade49299db1cace",
+      "inputPolicy": "Exact Gemma full-normalization output from the case file. Official model-internal defaults apply.",
+      "completenessPolicy": "Synchronous apply_tts returned a complete waveform; no imposed token/time truncation. Silero does not expose Qwen codec EOS, so it is not claimed here.",
+      "status": "ok",
+      "synthesisSeconds": 0.24007799988612533,
+      "saveSeconds": 0.0011343000223860145,
+      "readyToWavSeconds": 0.24121229990851134,
+      "realTimeFactor": 0.04095147119592756,
+      "memory": {
+        "workingSetBytes": 705249280,
+        "peakWorkingSetBytes": 708911104
+      },
+      "wav": {
+        "path": "audio-examples\\silero-tts-v5_6-ru\\gemma-full-eugene-48k-t4-docker.wav",
+        "sha256": "484e262c651c373711794cf0ef75671ccc5d3e3ee81b9a5d0b86f38091f0cfe5",
+        "samples": 281400,
+        "durationSeconds": 5.8625,
+        "rms": 0.07298788445986969,
+        "peak": 0.9118292331695557,
+        "clippedSampleFraction": 0.0
+      },
+      "recognition": {
+        "gigaam": "о это классика упаковка приложения со всеми зависимостями в единый образ это же докер контейнеризация",
+        "whisper": "О, это классика, упаковка приложения со всеми зависимостями в единый образ, это же докер, континеризация."
+      }
+    },
+    "gaming": {
+      "id": "gemma-full-eugene-48k-t4-gaming",
+      "group": "gemma-full",
+      "modelId": "v5_6_ru",
+      "speaker": "eugene",
+      "sampleRate": 48000,
+      "text": "Ага, теперь пазл сложился: Хаф Лайф — это же Валв! А портативная консоль, которая сейчас очень популярна, — это Стиэм Дек, ну и ВИ Ар шлем Индекс у них тоже есть. Так что мой ответ — Валв.",
+      "case": {
+        "id": "gaming",
+        "text": "Ага, теперь пазл сложился: Хаф Лайф — это же Валв! А портативная консоль, которая сейчас очень популярна, — это Стиэм Дек, ну и ВИ Ар шлем Индекс у них тоже есть. Так что мой ответ — Валв.",
+        "rawText": "Ага, теперь пазл сложился: Half-Life — это же Valve! А портативная консоль, которая сейчас очень популярна, — это Steam Deck, ну и VR-шлем Index у них тоже есть. Так что мой ответ — Valve.",
+        "profile": "production-temperature-1"
+      },
+      "textUtf8Sha256": "c823489dd6d307748f8f8efe3b2795491eada359a66f0c4cf77d9a8dd11ab4d1",
+      "seed": 42,
+      "threads": 4,
+      "environment": {
+        "python": "3.12.12",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "torch": "2.10.0+cpu",
+        "numpy": "2.5.4",
+        "device": "cpu",
+        "threads": 4,
+        "interopThreads": 1,
+        "speakers": [
+          "aidar",
+          "baya",
+          "kseniya",
+          "eugene",
+          "xenia"
+        ],
+        "applyTtsSignature": "(text=None, ssml_text=None, speaker: str = 'ru_zhadyra', sample_rate: int = 48000, put_accent=True, put_stress_homo=True, put_yo=True, put_yo_homo=True, stress_single_vowel=True, voice_path=None, symbol_durs=None, return_ts=False, lang=None, type_str=None, intensity=3)",
+        "runtimeLockSha256": "c9325356b609d11aace984b76dde5fef04a15f8ec59ca29219878dfdfb5095b2",
+        "precision": "Official package as distributed, no manual dtype conversion or additional quantization"
+      },
+      "coldModel": false,
+      "importAndVerifySeconds": 0,
+      "modelLoadSeconds": 0,
+      "modelLockSha256": "b2ffcfde99a1440114377cde5ac1afb0b61b035ed5657034d909a45de7f4fdf2",
+      "casesSha256": "f12fd1bf9353021a5df1df904e26503f44758f50b8d9c68e41365327bdebb9ea",
+      "scriptSha256": "a8339a5ebcac28137cbf0a5a574d296f6ba89f72094dee194ade49299db1cace",
+      "inputPolicy": "Exact Gemma full-normalization output from the case file. Official model-internal defaults apply.",
+      "completenessPolicy": "Synchronous apply_tts returned a complete waveform; no imposed token/time truncation. Silero does not expose Qwen codec EOS, so it is not claimed here.",
+      "status": "ok",
+      "synthesisSeconds": 0.47918630007188767,
+      "saveSeconds": 0.004712400026619434,
+      "readyToWavSeconds": 0.4838987000985071,
+      "realTimeFactor": 0.044472046410384006,
+      "memory": {
+        "workingSetBytes": 715808768,
+        "peakWorkingSetBytes": 722534400
+      },
+      "wav": {
+        "path": "audio-examples\\silero-tts-v5_6-ru\\gemma-full-eugene-48k-t4-gaming.wav",
+        "sha256": "4da739cac2c6aa9a0df4e38ec5cdbfead13a0e9ec5b48d88b6a9b42db056a74d",
+        "samples": 517200,
+        "durationSeconds": 10.775,
+        "rms": 0.0674175184391766,
+        "peak": 0.9253454804420471,
+        "clippedSampleFraction": 0.0
+      },
+      "recognition": {
+        "gigaam": "ага теперь пазл сложился хафлайф это же валф а портативная консоль которая сейчас очень популярна это стиим дег ну и виар шлем индекс у них тоже есть так что мой ответ валф",
+        "whisper": "Ага, теперь пазо сложился. Хофлаев – это же Valve, а портативная консоли, которая сейчас очень популярна, это Steam Deck, ну и VR, шлем индекс у них тоже есть, так что мой ответ – Valve."
+      }
+    },
+    "gaming-t0": {
+      "id": "gemma-full-eugene-48k-t4-gaming-t0",
+      "group": "gemma-full",
+      "modelId": "v5_6_ru",
+      "speaker": "eugene",
+      "sampleRate": 48000,
+      "text": "Ага, теперь пазл сложился: Хаф-Лайф — это же Валв! А портативная консоль, которая сейчас очень популярна, — это Стим Дек, ну и ВР-шлем Индекс у них тоже есть. Так что мой ответ — Валв.",
+      "case": {
+        "id": "gaming-t0",
+        "text": "Ага, теперь пазл сложился: Хаф-Лайф — это же Валв! А портативная консоль, которая сейчас очень популярна, — это Стим Дек, ну и ВР-шлем Индекс у них тоже есть. Так что мой ответ — Валв.",
+        "rawText": "Ага, теперь пазл сложился: Half-Life — это же Valve! А портативная консоль, которая сейчас очень популярна, — это Steam Deck, ну и VR-шлем Index у них тоже есть. Так что мой ответ — Valve.",
+        "profile": "deterministic-temperature-0"
+      },
+      "textUtf8Sha256": "92f91bce326268d9326fc157ded826f60744a22afb856482389849d55c3e5e48",
+      "seed": 42,
+      "threads": 4,
+      "environment": {
+        "python": "3.12.12",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "torch": "2.10.0+cpu",
+        "numpy": "2.5.4",
+        "device": "cpu",
+        "threads": 4,
+        "interopThreads": 1,
+        "speakers": [
+          "aidar",
+          "baya",
+          "kseniya",
+          "eugene",
+          "xenia"
+        ],
+        "applyTtsSignature": "(text=None, ssml_text=None, speaker: str = 'ru_zhadyra', sample_rate: int = 48000, put_accent=True, put_stress_homo=True, put_yo=True, put_yo_homo=True, stress_single_vowel=True, voice_path=None, symbol_durs=None, return_ts=False, lang=None, type_str=None, intensity=3)",
+        "runtimeLockSha256": "c9325356b609d11aace984b76dde5fef04a15f8ec59ca29219878dfdfb5095b2",
+        "precision": "Official package as distributed, no manual dtype conversion or additional quantization"
+      },
+      "coldModel": false,
+      "importAndVerifySeconds": 0,
+      "modelLoadSeconds": 0,
+      "modelLockSha256": "b2ffcfde99a1440114377cde5ac1afb0b61b035ed5657034d909a45de7f4fdf2",
+      "casesSha256": "f12fd1bf9353021a5df1df904e26503f44758f50b8d9c68e41365327bdebb9ea",
+      "scriptSha256": "a8339a5ebcac28137cbf0a5a574d296f6ba89f72094dee194ade49299db1cace",
+      "inputPolicy": "Exact Gemma full-normalization output from the case file. Official model-internal defaults apply.",
+      "completenessPolicy": "Synchronous apply_tts returned a complete waveform; no imposed token/time truncation. Silero does not expose Qwen codec EOS, so it is not claimed here.",
+      "status": "ok",
+      "synthesisSeconds": 0.44193149998318404,
+      "saveSeconds": 0.0018081000307574868,
+      "readyToWavSeconds": 0.4437396000139415,
+      "realTimeFactor": 0.041790212764367285,
+      "memory": {
+        "workingSetBytes": 715399168,
+        "peakWorkingSetBytes": 723013632
+      },
+      "wav": {
+        "path": "audio-examples\\silero-tts-v5_6-ru\\gemma-full-eugene-48k-t4-gaming-t0.wav",
+        "sha256": "2fcaa6e49301fcb2cb4562f8c88a887335d9b0233f9bc426fb12614330df672d",
+        "samples": 507600,
+        "durationSeconds": 10.575,
+        "rms": 0.06706046725461276,
+        "peak": 0.9047741889953613,
+        "clippedSampleFraction": 0.0
+      },
+      "recognition": {
+        "gigaam": "ага теперь пазл сложился хаф лайф это же валф а портативная консоль которая сейчас очень популярна это стим дек но ироше индекс у них тоже есть так что мой ответ валф",
+        "whisper": "Ага, теперь пазл сложился. Half-Life — это же Valve. А портативная консоли, которая сейчас очень популярна, это Steam Deck, но и в прошлем индекс у них тоже есть. Так что мой ответ — Valve."
+      }
+    },
+    "iphone": {
+      "id": "gemma-full-eugene-48k-t4-iphone",
+      "group": "gemma-full",
+      "modelId": "v5_6_ru",
+      "speaker": "eugene",
+      "sampleRate": 48000,
+      "text": "На Айфоне можно открыть ГитыХуб и посмотреть проект на Тайпскрипт.",
+      "case": {
+        "id": "iphone",
+        "text": "На Айфоне можно открыть ГитыХуб и посмотреть проект на Тайпскрипт.",
+        "rawText": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+        "profile": "production-temperature-1"
+      },
+      "textUtf8Sha256": "97515fbae9fb923af9044659e0263dfcf212aa069782e1b6a1ad9e37a2adf06b",
+      "seed": 42,
+      "threads": 4,
+      "environment": {
+        "python": "3.12.12",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "torch": "2.10.0+cpu",
+        "numpy": "2.5.4",
+        "device": "cpu",
+        "threads": 4,
+        "interopThreads": 1,
+        "speakers": [
+          "aidar",
+          "baya",
+          "kseniya",
+          "eugene",
+          "xenia"
+        ],
+        "applyTtsSignature": "(text=None, ssml_text=None, speaker: str = 'ru_zhadyra', sample_rate: int = 48000, put_accent=True, put_stress_homo=True, put_yo=True, put_yo_homo=True, stress_single_vowel=True, voice_path=None, symbol_durs=None, return_ts=False, lang=None, type_str=None, intensity=3)",
+        "runtimeLockSha256": "c9325356b609d11aace984b76dde5fef04a15f8ec59ca29219878dfdfb5095b2",
+        "precision": "Official package as distributed, no manual dtype conversion or additional quantization"
+      },
+      "coldModel": false,
+      "importAndVerifySeconds": 0,
+      "modelLoadSeconds": 0,
+      "modelLockSha256": "b2ffcfde99a1440114377cde5ac1afb0b61b035ed5657034d909a45de7f4fdf2",
+      "casesSha256": "f12fd1bf9353021a5df1df904e26503f44758f50b8d9c68e41365327bdebb9ea",
+      "scriptSha256": "a8339a5ebcac28137cbf0a5a574d296f6ba89f72094dee194ade49299db1cace",
+      "inputPolicy": "Exact Gemma full-normalization output from the case file. Official model-internal defaults apply.",
+      "completenessPolicy": "Synchronous apply_tts returned a complete waveform; no imposed token/time truncation. Silero does not expose Qwen codec EOS, so it is not claimed here.",
+      "status": "ok",
+      "synthesisSeconds": 0.12116849992889911,
+      "saveSeconds": 0.0013907999964430928,
+      "readyToWavSeconds": 0.1225592999253422,
+      "realTimeFactor": 0.035249018161134286,
+      "memory": {
+        "workingSetBytes": 717414400,
+        "peakWorkingSetBytes": 723013632
+      },
+      "wav": {
+        "path": "audio-examples\\silero-tts-v5_6-ru\\gemma-full-eugene-48k-t4-iphone.wav",
+        "sha256": "1c17084205adf359724e8bc82186619f4a912c0d124a189a72d78ce958435610",
+        "samples": 165000,
+        "durationSeconds": 3.4375,
+        "rms": 0.08779688982404879,
+        "peak": 0.8325872421264648,
+        "clippedSampleFraction": 0.0
+      },
+      "recognition": {
+        "gigaam": "на айфоне можно открыть гитыху и посмотреть проект на текскрипт",
+        "whisper": "На айфоне можно открыть дитыху и посмотреть проект на TypeScript."
+      }
+    },
+    "iphone-t0": {
+      "id": "gemma-full-eugene-48k-t4-iphone-t0",
+      "group": "gemma-full",
+      "modelId": "v5_6_ru",
+      "speaker": "eugene",
+      "sampleRate": 48000,
+      "text": "На Айфон можно открыть ГитыХеб и посмотреть проект на Тайпскрипт.",
+      "case": {
+        "id": "iphone-t0",
+        "text": "На Айфон можно открыть ГитыХеб и посмотреть проект на Тайпскрипт.",
+        "rawText": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+        "profile": "deterministic-temperature-0"
+      },
+      "textUtf8Sha256": "9dc0504a7fd1672460e95f7a6bff699515ddca5d59558a4a509560a166a33c1d",
+      "seed": 42,
+      "threads": 4,
+      "environment": {
+        "python": "3.12.12",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "torch": "2.10.0+cpu",
+        "numpy": "2.5.4",
+        "device": "cpu",
+        "threads": 4,
+        "interopThreads": 1,
+        "speakers": [
+          "aidar",
+          "baya",
+          "kseniya",
+          "eugene",
+          "xenia"
+        ],
+        "applyTtsSignature": "(text=None, ssml_text=None, speaker: str = 'ru_zhadyra', sample_rate: int = 48000, put_accent=True, put_stress_homo=True, put_yo=True, put_yo_homo=True, stress_single_vowel=True, voice_path=None, symbol_durs=None, return_ts=False, lang=None, type_str=None, intensity=3)",
+        "runtimeLockSha256": "c9325356b609d11aace984b76dde5fef04a15f8ec59ca29219878dfdfb5095b2",
+        "precision": "Official package as distributed, no manual dtype conversion or additional quantization"
+      },
+      "coldModel": false,
+      "importAndVerifySeconds": 0,
+      "modelLoadSeconds": 0,
+      "modelLockSha256": "b2ffcfde99a1440114377cde5ac1afb0b61b035ed5657034d909a45de7f4fdf2",
+      "casesSha256": "f12fd1bf9353021a5df1df904e26503f44758f50b8d9c68e41365327bdebb9ea",
+      "scriptSha256": "a8339a5ebcac28137cbf0a5a574d296f6ba89f72094dee194ade49299db1cace",
+      "inputPolicy": "Exact Gemma full-normalization output from the case file. Official model-internal defaults apply.",
+      "completenessPolicy": "Synchronous apply_tts returned a complete waveform; no imposed token/time truncation. Silero does not expose Qwen codec EOS, so it is not claimed here.",
+      "status": "ok",
+      "synthesisSeconds": 0.11913450004067272,
+      "saveSeconds": 0.0010106000117957592,
+      "readyToWavSeconds": 0.12014510005246848,
+      "realTimeFactor": 0.03569573034926524,
+      "memory": {
+        "workingSetBytes": 718786560,
+        "peakWorkingSetBytes": 723013632
+      },
+      "wav": {
+        "path": "audio-examples\\silero-tts-v5_6-ru\\gemma-full-eugene-48k-t4-iphone-t0.wav",
+        "sha256": "8792a687ce5fb8d6232278e2ce8a8afaa8c150058732799e1bfb5970a2e3b766",
+        "samples": 160200,
+        "durationSeconds": 3.3375,
+        "rms": 0.08655308318379425,
+        "peak": 0.8478149771690369,
+        "clippedSampleFraction": 0.0
+      },
+      "recognition": {
+        "gigaam": "на айфон можно открыть гитыхи и посмотреть проект на тепскрипт",
+        "whisper": "На iPhone можно открыть дитихи и посмотреть проект на TypeScript."
+      }
+    },
+    "hardware": {
+      "id": "gemma-full-eugene-48k-t4-hardware",
+      "group": "gemma-full",
+      "modelId": "v5_6_ru",
+      "speaker": "eugene",
+      "sampleRate": 48000,
+      "text": "Это Арти Ти Ситридцать семьдесят, а не Арти Ти Ситридцать семьдесят. На ней восемь гигабайт памяти.",
+      "case": {
+        "id": "hardware",
+        "text": "Это Арти Ти Ситридцать семьдесят, а не Арти Ти Ситридцать семьдесят. На ней восемь гигабайт памяти.",
+        "rawText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+        "profile": "production-temperature-1"
+      },
+      "textUtf8Sha256": "e6f6253f0b84549e50affd609c04c9ba94c8a7ca71d8f04bd7ddfea72dede429",
+      "seed": 42,
+      "threads": 4,
+      "environment": {
+        "python": "3.12.12",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "torch": "2.10.0+cpu",
+        "numpy": "2.5.4",
+        "device": "cpu",
+        "threads": 4,
+        "interopThreads": 1,
+        "speakers": [
+          "aidar",
+          "baya",
+          "kseniya",
+          "eugene",
+          "xenia"
+        ],
+        "applyTtsSignature": "(text=None, ssml_text=None, speaker: str = 'ru_zhadyra', sample_rate: int = 48000, put_accent=True, put_stress_homo=True, put_yo=True, put_yo_homo=True, stress_single_vowel=True, voice_path=None, symbol_durs=None, return_ts=False, lang=None, type_str=None, intensity=3)",
+        "runtimeLockSha256": "c9325356b609d11aace984b76dde5fef04a15f8ec59ca29219878dfdfb5095b2",
+        "precision": "Official package as distributed, no manual dtype conversion or additional quantization"
+      },
+      "coldModel": false,
+      "importAndVerifySeconds": 0,
+      "modelLoadSeconds": 0,
+      "modelLockSha256": "b2ffcfde99a1440114377cde5ac1afb0b61b035ed5657034d909a45de7f4fdf2",
+      "casesSha256": "f12fd1bf9353021a5df1df904e26503f44758f50b8d9c68e41365327bdebb9ea",
+      "scriptSha256": "a8339a5ebcac28137cbf0a5a574d296f6ba89f72094dee194ade49299db1cace",
+      "inputPolicy": "Exact Gemma full-normalization output from the case file. Official model-internal defaults apply.",
+      "completenessPolicy": "Synchronous apply_tts returned a complete waveform; no imposed token/time truncation. Silero does not expose Qwen codec EOS, so it is not claimed here.",
+      "status": "ok",
+      "synthesisSeconds": 0.19902679999358952,
+      "saveSeconds": 0.0014676999999210238,
+      "readyToWavSeconds": 0.20049449999351054,
+      "realTimeFactor": 0.03702824185927247,
+      "memory": {
+        "workingSetBytes": 711847936,
+        "peakWorkingSetBytes": 723013632
+      },
+      "wav": {
+        "path": "audio-examples\\silero-tts-v5_6-ru\\gemma-full-eugene-48k-t4-hardware.wav",
+        "sha256": "0e12d9e366503f60c7a49424c6b66086863a74613bec048e208ddf9c372e0877",
+        "samples": 258000,
+        "durationSeconds": 5.375,
+        "rms": 0.06438185607413234,
+        "peak": 0.8003729581832886,
+        "clippedSampleFraction": 0.0
+      },
+      "recognition": {
+        "gigaam": "это арти тиси тридцать семьдесят а не арти тиси тридцать семьдесят на ней восемь гигабайт памяти",
+        "whisper": "Это арте T103070, а не арте T103070. На ней 8 гигабайт памяти."
+      }
+    },
+    "hardware-t0": {
+      "id": "gemma-full-eugene-48k-t4-hardware-t0",
+      "group": "gemma-full",
+      "modelId": "v5_6_ru",
+      "speaker": "eugene",
+      "sampleRate": 48000,
+      "text": "Это АрТиЕс тридцать седьмая, а не АрТиЕс сорок седьмая. На ней восемь гигабайт памяти.",
+      "case": {
+        "id": "hardware-t0",
+        "text": "Это АрТиЕс тридцать седьмая, а не АрТиЕс сорок седьмая. На ней восемь гигабайт памяти.",
+        "rawText": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+        "profile": "deterministic-temperature-0"
+      },
+      "textUtf8Sha256": "918d609327e6590e4c8492958ce7d7a89d68324d17809623162245befaf3d71d",
+      "seed": 42,
+      "threads": 4,
+      "environment": {
+        "python": "3.12.12",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "torch": "2.10.0+cpu",
+        "numpy": "2.5.4",
+        "device": "cpu",
+        "threads": 4,
+        "interopThreads": 1,
+        "speakers": [
+          "aidar",
+          "baya",
+          "kseniya",
+          "eugene",
+          "xenia"
+        ],
+        "applyTtsSignature": "(text=None, ssml_text=None, speaker: str = 'ru_zhadyra', sample_rate: int = 48000, put_accent=True, put_stress_homo=True, put_yo=True, put_yo_homo=True, stress_single_vowel=True, voice_path=None, symbol_durs=None, return_ts=False, lang=None, type_str=None, intensity=3)",
+        "runtimeLockSha256": "c9325356b609d11aace984b76dde5fef04a15f8ec59ca29219878dfdfb5095b2",
+        "precision": "Official package as distributed, no manual dtype conversion or additional quantization"
+      },
+      "coldModel": false,
+      "importAndVerifySeconds": 0,
+      "modelLoadSeconds": 0,
+      "modelLockSha256": "b2ffcfde99a1440114377cde5ac1afb0b61b035ed5657034d909a45de7f4fdf2",
+      "casesSha256": "f12fd1bf9353021a5df1df904e26503f44758f50b8d9c68e41365327bdebb9ea",
+      "scriptSha256": "a8339a5ebcac28137cbf0a5a574d296f6ba89f72094dee194ade49299db1cace",
+      "inputPolicy": "Exact Gemma full-normalization output from the case file. Official model-internal defaults apply.",
+      "completenessPolicy": "Synchronous apply_tts returned a complete waveform; no imposed token/time truncation. Silero does not expose Qwen codec EOS, so it is not claimed here.",
+      "status": "ok",
+      "synthesisSeconds": 0.1900185999693349,
+      "saveSeconds": 0.0010514999739825726,
+      "readyToWavSeconds": 0.19107009994331747,
+      "realTimeFactor": 0.038582456846565465,
+      "memory": {
+        "workingSetBytes": 717058048,
+        "peakWorkingSetBytes": 723013632
+      },
+      "wav": {
+        "path": "audio-examples\\silero-tts-v5_6-ru\\gemma-full-eugene-48k-t4-hardware-t0.wav",
+        "sha256": "7ccf3dca1fa10f7a029b34498c26382bf29c716483c3c5c25d1d5479093bd5ef",
+        "samples": 236400,
+        "durationSeconds": 4.925,
+        "rms": 0.07851871180479929,
+        "peak": 0.8989669680595398,
+        "clippedSampleFraction": 0.0
+      },
+      "recognition": {
+        "gigaam": "это артис тридцать седьмая а не артис сорок седьмая на ней восемь гигабайт памяти",
+        "whisper": "Это артист 37, а не артист 47. На ней 8 гигабайт памяти."
+      }
+    },
+    "numbers": {
+      "id": "gemma-full-eugene-48k-t4-numbers",
+      "group": "gemma-full",
+      "modelId": "v5_6_ru",
+      "speaker": "eugene",
+      "sampleRate": 48000,
+      "text": "В две тысячи двадцать шестом году мы записали двенадцать реплик. Точность выросла на двадцать пять процентов, а среднее время ответа составило три целых четырнадцать сотых секунды.",
+      "case": {
+        "id": "numbers",
+        "text": "В две тысячи двадцать шестом году мы записали двенадцать реплик. Точность выросла на двадцать пять процентов, а среднее время ответа составило три целых четырнадцать сотых секунды.",
+        "rawText": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+        "profile": "production-temperature-1"
+      },
+      "textUtf8Sha256": "6027c3377bf2af138ffbcd77d7822165d78ed95d6c75d5531b25824b91d83ca8",
+      "seed": 42,
+      "threads": 4,
+      "environment": {
+        "python": "3.12.12",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "torch": "2.10.0+cpu",
+        "numpy": "2.5.4",
+        "device": "cpu",
+        "threads": 4,
+        "interopThreads": 1,
+        "speakers": [
+          "aidar",
+          "baya",
+          "kseniya",
+          "eugene",
+          "xenia"
+        ],
+        "applyTtsSignature": "(text=None, ssml_text=None, speaker: str = 'ru_zhadyra', sample_rate: int = 48000, put_accent=True, put_stress_homo=True, put_yo=True, put_yo_homo=True, stress_single_vowel=True, voice_path=None, symbol_durs=None, return_ts=False, lang=None, type_str=None, intensity=3)",
+        "runtimeLockSha256": "c9325356b609d11aace984b76dde5fef04a15f8ec59ca29219878dfdfb5095b2",
+        "precision": "Official package as distributed, no manual dtype conversion or additional quantization"
+      },
+      "coldModel": false,
+      "importAndVerifySeconds": 0,
+      "modelLoadSeconds": 0,
+      "modelLockSha256": "b2ffcfde99a1440114377cde5ac1afb0b61b035ed5657034d909a45de7f4fdf2",
+      "casesSha256": "f12fd1bf9353021a5df1df904e26503f44758f50b8d9c68e41365327bdebb9ea",
+      "scriptSha256": "a8339a5ebcac28137cbf0a5a574d296f6ba89f72094dee194ade49299db1cace",
+      "inputPolicy": "Exact Gemma full-normalization output from the case file. Official model-internal defaults apply.",
+      "completenessPolicy": "Synchronous apply_tts returned a complete waveform; no imposed token/time truncation. Silero does not expose Qwen codec EOS, so it is not claimed here.",
+      "status": "ok",
+      "synthesisSeconds": 0.38501019997056574,
+      "saveSeconds": 0.001929700025357306,
+      "readyToWavSeconds": 0.38693989999592304,
+      "realTimeFactor": 0.040904138111082684,
+      "memory": {
+        "workingSetBytes": 724963328,
+        "peakWorkingSetBytes": 730836992
+      },
+      "wav": {
+        "path": "audio-examples\\silero-tts-v5_6-ru\\gemma-full-eugene-48k-t4-numbers.wav",
+        "sha256": "a0562668bfe0ad35fbde803d1492a1b74cc2191a7bb72442c019ab2fb38b73f8",
+        "samples": 451800,
+        "durationSeconds": 9.4125,
+        "rms": 0.07713968111022011,
+        "peak": 0.8809621930122375,
+        "clippedSampleFraction": 0.0
+      },
+      "recognition": {
+        "gigaam": "в две тысячи двадцать шестом году мы записали двенадцать реплик точность выросла на двадцать пять процентов а среднее время ответа составило три целых четырнадцать сотых секунды",
+        "whisper": "В 2026 году мы записали 12 реплиг, точность выросла на 25%, а среднее время ответа составила 3,14 секунды."
+      }
+    }
+  },
+  "asrOptions": {
+    "gigaam": {
+      "threads": 8,
+      "vad": false,
+      "hotwords": null
+    },
+    "whisper": {
+      "language": "ru",
+      "beam_size": 5,
+      "best_of": 5,
+      "temperature": 0.0,
+      "condition_on_previous_text": false,
+      "vad_filter": false,
+      "initial_prompt": null,
+      "prefix": null,
+      "hotwords": null
+    }
+  },
+  "asrModelLockSha256": {
+    "gigaam": "1141ecf0263929227bc180c08f1ab9b15c8fd6f5326469317695d7e176a58be1",
+    "whisper": "8589cf2fa17b8aedbd66f971fb3137c70e4c176aa46d3c644c38ba492032fac7"
+  },
+  "rawGemmaResults": "artifacts/gemma-normalization-1793794141416/results.json",
+  "gemmaMedianSeconds": {
+    "production-temperature-1": 8.8667311,
+    "deterministic-temperature-0": 10.192519800000001
+  },
+  "sileroWarmSeconds": {
+    "min": 0.11913450004067272,
+    "max": 0.47918630007188767
+  },
+  "medianGemmaT1PlusSileroSeconds": 9.086283499939858
+}

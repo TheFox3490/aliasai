@@ -42,8 +42,10 @@ def main():
     parser.add_argument('--speaker',choices=('aidar','baya','kseniya','xenia','eugene'),default='eugene')
     parser.add_argument('--case', nargs='+', help='Run selected frozen cases')
     parser.add_argument('--cases-file', help='Explicit immutable comparison case file')
-    parser.add_argument('--group',choices=('bench','voices','listening','adapted'),default='bench')
+    parser.add_argument('--group',choices=('bench','voices','listening','adapted','gemma-full'),default='bench')
     args = parser.parse_args()
+    if args.group == 'gemma-full' and not args.cases_file:
+        parser.error('--group gemma-full requires --cases-file')
     FOLDER.mkdir(parents=True,exist_ok=True)
     lock_file = ROOT / 'ml/silero-tts/model-lock.json'
     lock = json.loads(lock_file.read_text(encoding='utf-8'))
@@ -94,6 +96,10 @@ def main():
     load_seconds = time.perf_counter()-started
     if args.speaker not in model.speakers:
         raise ValueError('Pinned package does not have the requested voice')
+    input_policy = {
+        'adapted': 'Explicit manual Cyrillic name substitutions, see rawText and mapping; not the original benchmark.',
+        'gemma-full': 'Exact Gemma full-normalization output from the case file. Official model-internal defaults apply.',
+    }.get(args.group, 'Exact frozen text, no transliteration/SSML/pitch changes. Official model-internal normalization defaults apply.')
     environment = {'python':platform.python_version(),'platform':platform.platform(),'torch':torch.__version__,
         'numpy':version('numpy'),'device':'cpu','threads':args.threads,'interopThreads':1,
         'speakers':list(model.speakers),'applyTtsSignature':str(inspect.signature(model.apply_tts)),
@@ -108,7 +114,7 @@ def main():
             'threads':args.threads,'environment':environment,'coldModel':index==0,
             'importAndVerifySeconds':import_seconds if index==0 else 0,'modelLoadSeconds':load_seconds if index==0 else 0,
             'modelLockSha256':sha(lock_file),'casesSha256':sha(cases_file),'scriptSha256':sha(Path(__file__)),
-            'inputPolicy':'Explicit manual Cyrillic name substitutions, see rawText and mapping; not the original benchmark.' if args.group=='adapted' else 'Exact frozen text, no transliteration/SSML/pitch changes. Official model-internal normalization defaults apply.',
+            'inputPolicy':input_policy,
             'completenessPolicy':'Synchronous apply_tts returned a complete waveform; no imposed token/time truncation. Silero does not expose Qwen codec EOS, so it is not claimed here.'}
         print('START '+identifier,flush=True)
         torch.manual_seed(42)

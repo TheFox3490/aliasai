@@ -6,7 +6,10 @@ const root=path.resolve(__dirname,'..');
 const {verifyLlamaAssets,gemmaConfiguration,llamaArguments,parseGemmaResponse}=require('../dist-electron/electron/llama.cjs');
 const hash=b=>crypto.createHash('sha256').update(b).digest('hex');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
-const promptFile='prompts/tts-normalization-gemma-v1.txt';
+const fullNormalization = process.argv[2] === '--full';
+const promptFile = fullNormalization
+  ? 'prompts/tts-normalization-gemma-full-v1.txt'
+  : 'prompts/tts-normalization-gemma-v1.txt';
 const prompt=fs.readFileSync(path.join(root,promptFile),'utf8').replace(/\r\n/g,'\n').trim();
 const cases=[...read('ml/tts/benchmark-cases.json').cases.filter(c=>c.id!=='short-repeat'),...read('ml/tts/number-probes.json').cases];
 assert.equal(cases.length,6);
@@ -17,7 +20,8 @@ const report={date:'2026-11-04',startedAt:new Date().toISOString(),promptFile,pr
   inputs:cases.map(c=>({id:c.id,text:c.text,textUtf8Sha256:hash(c.text)})),profiles,results:[],
   protocol:'Six frozen raw TTS texts, independent system+user messages, no history, no examples/expected answers, no audio input/output. Two explicit temperatures, seed42, no thinking. One request per case/profile; not an estimate of population reliability.'};
 const save=()=>fs.writeFileSync(path.join(directory,'results.json'),JSON.stringify(report,null,2)+'\n');
-fs.writeFileSync(path.join(root,'artifacts/gemma-normalization-latest.txt'),directory);
+const latestFile = fullNormalization ? 'gemma-normalization-full-latest.txt' : 'gemma-normalization-latest.txt';
+fs.writeFileSync(path.join(root,'artifacts',latestFile),directory);
 save();
 let child,log,key,base,processError='';
 async function request(endpoint,body,timeout=240000){
@@ -74,7 +78,7 @@ async function main(){
     assert(!response.timings?.cache_n && !response.usage?.prompt_tokens_details?.cached_tokens,'Prompt cache unexpectedly reused');
     const output=parsed.text;
     report.results.push({caseId:c.id,profile:p.id,input:c.text,output,inferenceMs:elapsed,request:body,response,
-      automaticChecks:{digitsRemain:/\d/.test(output),unchanged:output===c.text,nonempty:!!output,
+      automaticChecks:{digitsRemain:/\d/.test(output),latinRemains:/\p{Script=Latin}/u.test(output),unchanged:output===c.text,nonempty:!!output,
         latinTokensPreserved:JSON.stringify(output.match(/[A-Za-z]+(?:-[A-Za-z]+)*/g)||[])===JSON.stringify(c.text.match(/[A-Za-z]+(?:-[A-Za-z]+)*/g)||[])}});
     save();console.log(JSON.stringify({caseId:c.id,profile:p.id,output,inferenceMs:Math.round(elapsed)}));
   }
