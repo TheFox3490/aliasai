@@ -1,5 +1,6 @@
 """Observe vendor text normalization, leaving its waveform computation intact."""
 from pathlib import Path
+import argparse
 import contextlib
 import hashlib
 import io
@@ -16,7 +17,15 @@ sys.stdout.reconfigure(encoding='utf-8')
 
 
 def main():
-    output=FOLDER/'text-normalization.json'
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--cases-file',default='ml/tts/benchmark-cases.json')
+    parser.add_argument('--case',nargs='+')
+    parser.add_argument('--output',default='text-normalization.json')
+    args=parser.parse_args()
+    assert Path(args.output).name==args.output and args.output.startswith('text-normalization') and args.output.endswith('.json')
+    source=(ROOT/args.cases_file).resolve()
+    assert source.is_relative_to(ROOT)
+    output=FOLDER/args.output
     if output.exists():raise FileExistsError(output)
     lock=json.loads((ROOT/'ml/silero-tts/model-lock.json').read_text(encoding='utf-8'))
     model_file=ROOT/lock['directory']/'v5_6_ru.pt'
@@ -32,7 +41,9 @@ def main():
         captured.append({'input':text,'sentence':value[0],'cleanSentence':value[1],'hasText':value[2]})
         return value
     part.prepare_text_input=observe
-    cases=json.loads((ROOT/'ml/tts/benchmark-cases.json').read_text(encoding='utf-8'))['cases']
+    cases=json.loads(source.read_text(encoding='utf-8'))['cases']
+    if args.case: cases=[c for c in cases if c['id'] in args.case]
+    assert cases
     report={'modelId':lock['modelId'],'speaker':'eugene','threads':8,'sampleRate':24000,
         'phoneticMode':part.phons,'latinSymbols':''.join(c for c in string.ascii_lowercase if c in part.symbols),
         'method':'Read-only observer around prepare_text_input; original return value passed through unchanged. PCM WAV compared with uninstrumented benchmark.','cases':[]}

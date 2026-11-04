@@ -1,0 +1,348 @@
+{
+  "cases": [
+    "short",
+    "iphone",
+    "docker",
+    "gaming",
+    "hardware",
+    "numbers"
+  ],
+  "profiles": [
+    {
+      "id": "silero-bench-eugene-24k-t4",
+      "model": "silero",
+      "records": {
+        "short": "silero-tts-v5_6-ru/bench-eugene-24k-t4-short.wav",
+        "iphone": "silero-tts-v5_6-ru/bench-eugene-24k-t4-iphone.wav",
+        "docker": "silero-tts-v5_6-ru/bench-eugene-24k-t4-docker.wav",
+        "gaming": "silero-tts-v5_6-ru/bench-eugene-24k-t4-gaming.wav",
+        "hardware": "silero-tts-v5_6-ru/bench-eugene-24k-t4-hardware.wav",
+        "numbers": "silero-tts-v5_6-ru/bench-eugene-24k-t4-numbers.wav"
+      }
+    },
+    {
+      "id": "silero-bench-eugene-24k-t8",
+      "model": "silero",
+      "records": {
+        "short": "silero-tts-v5_6-ru/bench-eugene-24k-t8-short.wav",
+        "iphone": "silero-tts-v5_6-ru/bench-eugene-24k-t8-iphone.wav",
+        "docker": "silero-tts-v5_6-ru/bench-eugene-24k-t8-docker.wav",
+        "gaming": "silero-tts-v5_6-ru/bench-eugene-24k-t8-gaming.wav",
+        "hardware": "silero-tts-v5_6-ru/bench-eugene-24k-t8-hardware.wav",
+        "numbers": "silero-tts-v5_6-ru/bench-eugene-24k-t8-numbers.wav"
+      }
+    },
+    {
+      "id": "silero-bench-eugene-48k-t4",
+      "model": "silero",
+      "records": {
+        "short": "silero-tts-v5_6-ru/bench-eugene-48k-t4-short.wav",
+        "iphone": "silero-tts-v5_6-ru/bench-eugene-48k-t4-iphone.wav",
+        "docker": "silero-tts-v5_6-ru/bench-eugene-48k-t4-docker.wav",
+        "gaming": "silero-tts-v5_6-ru/bench-eugene-48k-t4-gaming.wav",
+        "hardware": "silero-tts-v5_6-ru/bench-eugene-48k-t4-hardware.wav",
+        "numbers": "silero-tts-v5_6-ru/bench-eugene-48k-t4-numbers.wav"
+      }
+    },
+    {
+      "id": "silero-bench-eugene-48k-t8",
+      "model": "silero",
+      "records": {
+        "short": "silero-tts-v5_6-ru/bench-eugene-48k-t8-short.wav",
+        "iphone": "silero-tts-v5_6-ru/bench-eugene-48k-t8-iphone.wav",
+        "docker": "silero-tts-v5_6-ru/bench-eugene-48k-t8-docker.wav",
+        "gaming": "silero-tts-v5_6-ru/bench-eugene-48k-t8-gaming.wav",
+        "hardware": "silero-tts-v5_6-ru/bench-eugene-48k-t8-hardware.wav",
+        "numbers": "silero-tts-v5_6-ru/bench-eugene-48k-t8-numbers.wav"
+      }
+    },
+    {
+      "id": "silero-voices-aidar-48k-t4",
+      "model": "silero",
+      "records": {
+        "short": "silero-tts-v5_6-ru/voices-aidar-48k-t4-short.wav",
+        "iphone": "silero-tts-v5_6-ru/voices-aidar-48k-t4-iphone.wav",
+        "docker": "silero-tts-v5_6-ru/voices-aidar-48k-t4-docker.wav",
+        "gaming": "silero-tts-v5_6-ru/voices-aidar-48k-t4-gaming.wav",
+        "hardware": "silero-tts-v5_6-ru/voices-aidar-48k-t4-hardware.wav",
+        "numbers": "silero-tts-v5_6-ru/voices-aidar-48k-t4-numbers.wav"
+      }
+    },
+    {
+      "id": "silero-voices-baya-48k-t4",
+      "model": "silero",
+      "records": {
+        "short": "silero-tts-v5_6-ru/voices-baya-48k-t4-short.wav",
+        "iphone": "silero-tts-v5_6-ru/voices-baya-48k-t4-iphone.wav",
+        "docker": "silero-tts-v5_6-ru/voices-baya-48k-t4-docker.wav",
+        "gaming": "silero-tts-v5_6-ru/voices-baya-48k-t4-gaming.wav",
+        "hardware": "silero-tts-v5_6-ru/voices-baya-48k-t4-hardware.wav",
+        "numbers": "silero-tts-v5_6-ru/voices-baya-48k-t4-numbers.wav"
+      }
+    },
+    {
+      "id": "silero-voices-kseniya-48k-t4",
+      "model": "silero",
+      "records": {
+        "short": "silero-tts-v5_6-ru/voices-kseniya-48k-t4-short.wav",
+        "iphone": "silero-tts-v5_6-ru/voices-kseniya-48k-t4-iphone.wav",
+        "docker": "silero-tts-v5_6-ru/voices-kseniya-48k-t4-docker.wav",
+        "gaming": "silero-tts-v5_6-ru/voices-kseniya-48k-t4-gaming.wav",
+        "hardware": "silero-tts-v5_6-ru/voices-kseniya-48k-t4-hardware.wav",
+        "numbers": "silero-tts-v5_6-ru/voices-kseniya-48k-t4-numbers.wav"
+      }
+    },
+    {
+      "id": "silero-voices-xenia-48k-t4",
+      "model": "silero",
+      "records": {
+        "short": "silero-tts-v5_6-ru/voices-xenia-48k-t4-short.wav",
+        "iphone": "silero-tts-v5_6-ru/voices-xenia-48k-t4-iphone.wav",
+        "docker": "silero-tts-v5_6-ru/voices-xenia-48k-t4-docker.wav",
+        "gaming": "silero-tts-v5_6-ru/voices-xenia-48k-t4-gaming.wav",
+        "hardware": "silero-tts-v5_6-ru/voices-xenia-48k-t4-hardware.wav",
+        "numbers": "silero-tts-v5_6-ru/voices-xenia-48k-t4-numbers.wav"
+      }
+    },
+    {
+      "id": "moss-ava-t1-s1",
+      "model": "moss",
+      "records": {
+        "short": "moss-tts-nano-onnx/bench-ava-t1-s1-short.wav",
+        "iphone": "moss-tts-nano-onnx/bench-ava-t1-s1-iphone.wav",
+        "docker": "moss-tts-nano-onnx/bench-ava-t1-s1-docker.wav",
+        "gaming": "moss-tts-nano-onnx/bench-ava-t1-s1-gaming.wav",
+        "hardware": "moss-tts-nano-onnx/bench-ava-t1-s1-hardware.wav",
+        "numbers": "moss-tts-nano-onnx/bench-ava-t1-s1-numbers.wav"
+      }
+    },
+    {
+      "id": "moss-ava-t2-s1",
+      "model": "moss",
+      "records": {
+        "short": "moss-tts-nano-onnx/bench-ava-t2-s1-short.wav",
+        "iphone": "moss-tts-nano-onnx/bench-ava-t2-s1-iphone.wav",
+        "docker": "moss-tts-nano-onnx/bench-ava-t2-s1-docker.wav",
+        "gaming": "moss-tts-nano-onnx/bench-ava-t2-s1-gaming.wav",
+        "hardware": "moss-tts-nano-onnx/bench-ava-t2-s1-hardware.wav",
+        "numbers": "moss-tts-nano-onnx/bench-ava-t2-s1-numbers.wav"
+      }
+    },
+    {
+      "id": "moss-ava-t4-s1",
+      "model": "moss",
+      "records": {
+        "short": "moss-tts-nano-onnx/bench-ava-t4-s1-short.wav",
+        "iphone": "moss-tts-nano-onnx/bench-ava-t4-s1-iphone.wav",
+        "docker": "moss-tts-nano-onnx/bench-ava-t4-s1-docker.wav",
+        "gaming": "moss-tts-nano-onnx/bench-ava-t4-s1-gaming.wav",
+        "hardware": "moss-tts-nano-onnx/listening-ava-t4-s1-hardware.wav",
+        "numbers": "moss-tts-nano-onnx/listening-ava-t4-s1-numbers.wav"
+      }
+    },
+    {
+      "id": "moss-ava-t8-s1",
+      "model": "moss",
+      "records": {
+        "short": "moss-tts-nano-onnx/bench-ava-t8-s1-short.wav",
+        "iphone": "moss-tts-nano-onnx/bench-ava-t8-s1-iphone.wav",
+        "docker": "moss-tts-nano-onnx/bench-ava-t8-s1-docker.wav",
+        "gaming": "moss-tts-nano-onnx/bench-ava-t8-s1-gaming.wav",
+        "hardware": "moss-tts-nano-onnx/bench-ava-t8-s1-hardware.wav",
+        "numbers": "moss-tts-nano-onnx/bench-ava-t8-s1-numbers.wav"
+      }
+    },
+    {
+      "id": "moss-adam-t4-s1",
+      "model": "moss",
+      "records": {
+        "short": "moss-tts-nano-onnx/bench-adam-t4-s1-short.wav",
+        "iphone": "moss-tts-nano-onnx/bench-adam-t4-s1-iphone.wav",
+        "docker": "moss-tts-nano-onnx/bench-adam-t4-s1-docker.wav",
+        "gaming": "moss-tts-nano-onnx/bench-adam-t4-s1-gaming.wav",
+        "hardware": "moss-tts-nano-onnx/bench-adam-t4-s1-hardware.wav",
+        "numbers": "moss-tts-nano-onnx/bench-adam-t4-s1-numbers.wav"
+      }
+    },
+    {
+      "id": "moss-qwen-reference-t4-s1",
+      "model": "moss",
+      "records": {
+        "short": "moss-tts-nano-onnx/bench-qwen-reference-t4-s1-short.wav",
+        "iphone": "moss-tts-nano-onnx/bench-qwen-reference-t4-s1-iphone.wav",
+        "docker": "moss-tts-nano-onnx/bench-qwen-reference-t4-s1-docker.wav",
+        "gaming": "moss-tts-nano-onnx/bench-qwen-reference-t4-s1-gaming.wav",
+        "hardware": "moss-tts-nano-onnx/listening-qwen-reference-t4-s1-hardware.wav",
+        "numbers": "moss-tts-nano-onnx/listening-qwen-reference-t4-s1-numbers.wav"
+      }
+    },
+    {
+      "id": "qwen06-native-cpu",
+      "model": "qwen06",
+      "records": {
+        "short": "qwen3-tts-benchmark-20261102/run-native-cpu-short.wav",
+        "iphone": "qwen3-tts-benchmark-20261102/run-native-cpu-iphone.wav",
+        "docker": "qwen3-tts-benchmark-20261102/run-native-cpu-docker.wav",
+        "gaming": "qwen3-tts-benchmark-20261102/run-native-cpu-gaming.wav",
+        "hardware": "qwen3-tts-benchmark-20261102/run-native-cpu-hardware.wav",
+        "numbers": "qwen3-tts-benchmark-20261102/run-native-cpu-numbers.wav"
+      }
+    },
+    {
+      "id": "qwen06-vulkan-talker",
+      "model": "qwen06",
+      "records": {
+        "short": "qwen3-tts-benchmark-20261102/run-vulkan-talker-short.wav",
+        "iphone": "qwen3-tts-benchmark-20261102/run-vulkan-talker-iphone.wav",
+        "docker": "qwen3-tts-benchmark-20261102/run-vulkan-talker-docker.wav",
+        "gaming": "qwen3-tts-benchmark-20261102/run-vulkan-talker-gaming.wav",
+        "hardware": "qwen3-tts-benchmark-20261102/run-vulkan-talker-hardware.wav",
+        "numbers": "qwen3-tts-benchmark-20261102/run-vulkan-talker-numbers.wav"
+      }
+    },
+    {
+      "id": "qwen06-vulkan-all",
+      "model": "qwen06",
+      "records": {
+        "short": "qwen3-tts-benchmark-20261102/run-vulkan-all-short.wav",
+        "iphone": "qwen3-tts-benchmark-20261102/run-vulkan-all-iphone.wav",
+        "docker": "qwen3-tts-benchmark-20261102/run-vulkan-all-docker.wav",
+        "gaming": "qwen3-tts-benchmark-20261102/run-vulkan-all-gaming.wav",
+        "hardware": "qwen3-tts-number-probes-20261103/vulkan-all-hardware.wav",
+        "numbers": "qwen3-tts-number-probes-20261103/vulkan-all-numbers.wav"
+      }
+    },
+    {
+      "id": "qwen06-python",
+      "model": "qwen06",
+      "records": {
+        "short": "qwen3-tts-benchmark-20261102/python-short.wav",
+        "iphone": "qwen3-tts-benchmark-20261102/python-iphone.wav",
+        "docker": "qwen3-tts-benchmark-20261102/python-docker.wav",
+        "gaming": "qwen3-tts-benchmark-20261102/python-gaming.wav",
+        "hardware": "qwen3-tts-number-probes-20261103/python-hardware.wav",
+        "numbers": "qwen3-tts-number-probes-20261103/python-numbers.wav"
+      }
+    },
+    {
+      "id": "qwen17-python",
+      "model": "qwen17",
+      "records": {
+        "short": "qwen3-tts-1.7b-20261103/python-1.7b-short-s42.wav",
+        "iphone": "qwen3-tts-1.7b-20261103/python-1.7b-iphone-s42.wav",
+        "docker": "qwen3-tts-1.7b-20261103/python-1.7b-docker-s42.wav",
+        "gaming": "qwen3-tts-1.7b-20261103/python-1.7b-gaming-s42.wav",
+        "hardware": "qwen3-tts-1.7b-20261103/python-1.7b-hardware-s42.wav",
+        "numbers": "qwen3-tts-1.7b-20261103/python-1.7b-numbers-s42.wav"
+      }
+    },
+    {
+      "id": "omni-vulkan-n16",
+      "model": "omni",
+      "records": {
+        "short": "omnivoice-cpu/native-f16-fa-fast-n16-short.wav",
+        "iphone": "omnivoice-cpu/native-f16-fa-fast-n16-iphone.wav",
+        "docker": "omnivoice-cpu/native-f16-fa-fast-n16-docker.wav",
+        "gaming": "omnivoice-cpu/native-f16-fa-fast-n16-gaming.wav",
+        "hardware": "omnivoice-cpu/native-f16-fa-fast-n16-hardware.wav",
+        "numbers": "omnivoice-cpu/native-f16-fa-fast-n16-numbers.wav"
+      }
+    },
+    {
+      "id": "omni-vulkan-n8",
+      "model": "omni",
+      "records": {
+        "short": "omnivoice-cpu/native-f16-fa-listening-n8-short.wav",
+        "iphone": "omnivoice-cpu/native-f16-fa-listening-n8-iphone.wav",
+        "docker": "omnivoice-cpu/native-f16-fa-listening-n8-docker.wav",
+        "gaming": "omnivoice-cpu/native-f16-fa-listening-n8-gaming.wav",
+        "hardware": "omnivoice-cpu/native-f16-fa-listening-n8-hardware.wav",
+        "numbers": "omnivoice-cpu/native-f16-fa-listening-n8-numbers.wav"
+      }
+    },
+    {
+      "id": "omni-vulkan-n32",
+      "model": "omni",
+      "records": {
+        "short": "omnivoice-cpu/native-f16-fa-bench-n32-short.wav",
+        "iphone": "omnivoice-cpu/native-f16-fa-bench-n32-iphone.wav",
+        "docker": "omnivoice-cpu/native-f16-fa-bench-n32-docker.wav",
+        "gaming": "omnivoice-cpu/native-f16-fa-bench-n32-gaming.wav",
+        "hardware": "omnivoice-cpu/native-f16-fa-listening-n32-hardware.wav",
+        "numbers": "omnivoice-cpu/native-f16-fa-bench-n32-numbers.wav"
+      }
+    },
+    {
+      "id": "omni-cpu-n32",
+      "model": "omni",
+      "records": {
+        "short": "omnivoice-cpu/bench-t4-n32-short.wav",
+        "iphone": "omnivoice-cpu/bench-t4-n32-iphone.wav",
+        "docker": "omnivoice-cpu/bench-t4-n32-docker.wav",
+        "gaming": "omnivoice-cpu/bench-t4-n32-gaming.wav",
+        "hardware": "omnivoice-cpu/bench-t4-n32-hardware.wav",
+        "numbers": "omnivoice-cpu/bench-t4-n32-numbers.wav"
+      }
+    },
+    {
+      "id": "vox-vulkan",
+      "model": "vox",
+      "records": {
+        "short": "voxcpm2-local/f16-vulkan-main-n10-s42-short.wav",
+        "iphone": "voxcpm2-local/f16-vulkan-main-n10-s42-iphone.wav",
+        "docker": "voxcpm2-local/f16-vulkan-main-n10-s42-docker.wav",
+        "gaming": "voxcpm2-local/f16-vulkan-main-n10-s42-gaming.wav",
+        "hardware": "voxcpm2-local/f16-vulkan-main-n10-s42-hardware.wav",
+        "numbers": "voxcpm2-local/f16-vulkan-main-n10-s42-numbers.wav"
+      }
+    },
+    {
+      "id": "cosy-vulkan",
+      "model": "cosy",
+      "records": {
+        "short": "cosyvoice3-local/q8_0-vulkan-main-n10-s42-short.wav",
+        "iphone": "cosyvoice3-local/q8_0-vulkan-main-n10-s42-iphone.wav",
+        "docker": "cosyvoice3-local/q8_0-vulkan-main-n10-s42-docker.wav",
+        "gaming": "cosyvoice3-local/q8_0-vulkan-main-n10-s42-gaming.wav",
+        "hardware": "cosyvoice3-local/q8_0-vulkan-main-n10-s42-hardware.wav",
+        "numbers": "cosyvoice3-local/q8_0-vulkan-main-n10-s42-numbers.wav"
+      }
+    },
+    {
+      "id": "vox-cpu",
+      "model": "vox",
+      "records": {
+        "short": "voxcpm2-local/python-cpu-s42-short.wav",
+        "iphone": "voxcpm2-local/python-cpu-s42-iphone.wav",
+        "docker": "voxcpm2-local/python-cpu-s42-docker.wav",
+        "gaming": "voxcpm2-local/python-cpu-s42-gaming.wav",
+        "hardware": "voxcpm2-local/python-cpu-s42-hardware.wav",
+        "numbers": "voxcpm2-local/python-cpu-s42-numbers.wav"
+      }
+    },
+    {
+      "id": "cosy-cpu",
+      "model": "cosy",
+      "records": {
+        "short": "cosyvoice3-local/q8_0-cpu-main-n10-s42-short.wav",
+        "iphone": "cosyvoice3-local/q8_0-cpu-main-n10-s42-iphone.wav",
+        "docker": "cosyvoice3-local/q8_0-cpu-main-n10-s42-docker.wav",
+        "gaming": "cosyvoice3-local/q8_0-cpu-main-n10-s42-gaming.wav",
+        "hardware": "cosyvoice3-local/q8_0-cpu-main-n10-s42-hardware.wav",
+        "numbers": "cosyvoice3-local/q8_0-cpu-main-n10-s42-numbers.wav"
+      }
+    },
+    {
+      "id": "chatter-cpu",
+      "model": "chatter",
+      "records": {
+        "short": "chatterbox-multilingual-v3/python-v3-s42-short.wav",
+        "iphone": "chatterbox-multilingual-v3/python-v3-s42-iphone.wav",
+        "docker": "chatterbox-multilingual-v3/python-v3-s42-docker.wav",
+        "gaming": "chatterbox-multilingual-v3/python-v3-s42-gaming.wav",
+        "hardware": "chatterbox-multilingual-v3/python-v3-s42-hardware.wav",
+        "numbers": "chatterbox-multilingual-v3/python-v3-s42-numbers.wav"
+      }
+    }
+  ]
+}

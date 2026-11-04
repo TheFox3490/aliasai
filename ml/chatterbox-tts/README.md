@@ -88,3 +88,5 @@ ASR не оценивает естественность/акцент/прави
 - https://github.com/resemble-ai/chatterbox
 - https://huggingface.co/ResembleAI/chatterbox
 - https://github.com/resemble-ai/Perth
+
+Общий актуальный плеер: `audio-examples/comparison/index.html`. Отдельные HTML-страницы удалены; старые отчёты сохранены как снимки предыдущих экспериментов. Заполнение единого набора и актуальная сводка: `ml/tts-gallery/README.md`.

@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "repository": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+  "voice": "aiden",
+  "language": "Russian",
+  "threads": 8,
+  "maxNewTokens": 1024,
+  "instruct": null,
+  "cases": [
+    {
+      "id": "docker",
+      "text": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Docker (контейнеризация).",
+      "source": "ml/tts/benchmark-cases.json",
+      "scenario": "regression-docker-correction",
+      "index": 0,
+      "seeds": [
+        42
+      ]
+    },
+    {
+      "id": "gaming",
+      "text": "Ага, теперь пазл сложился: Half-Life — это же Valve! А портативная консоль, которая сейчас очень популярна, — это Steam Deck, ну и VR-шлем Index у них тоже есть. Так что мой ответ — Valve.",
+      "source": "ml/tts/benchmark-cases.json",
+      "scenario": "live-2",
+      "index": 4,
+      "seeds": [
+        42
+      ]
+    }
+  ]
+}

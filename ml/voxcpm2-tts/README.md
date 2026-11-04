@@ -46,10 +46,12 @@ Streaming — RTX seed42, retry=False, grow1→2→4, context3. Измеряет
 WAV PCM16. ASR после синтеза: полные WAV, GigaAM CTC INT8 и Whisper small INT8,
 без подсказок. Акцент, естественность, склонения и интонацию оценивает слушатель.
 
-Плеер: `audio-examples/voxcpm2-local/index.html`, отчёт:
+Плеер: `audio-examples/comparison/index.html`, отчёт:
 `docs/research/2026-11-03-voxcpm2-local.md/.json`. Старые веса/аудио/runtime
 защищены preservation.json; отчёты и HTML могут дополняться ссылками и обратной связью.
 
 Источники: https://github.com/OpenBMB/VoxCPM,
 https://huggingface.co/openbmb/VoxCPM2,
 https://github.com/0xShug0/audio.cpp/tree/v0.9.3.
+
+Общий актуальный плеер: `audio-examples/comparison/index.html`. Отдельные HTML-страницы удалены; старые отчёты сохранены как снимки предыдущих экспериментов. Заполнение единого набора и актуальная сводка: `ml/tts-gallery/README.md`.

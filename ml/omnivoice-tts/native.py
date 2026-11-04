@@ -25,6 +25,9 @@ def main():
     parser.add_argument('--steps', type=int, choices=(8, 16, 32), default=32)
     parser.add_argument('--group', choices=('bench', 'listening', 'normalized', 'auto', 'fast'), default='bench')
     parser.add_argument('--case', nargs='+')
+    parser.add_argument('--cases-file', help='Explicit immutable comparison case file')
+    parser.add_argument('--timeout', type=int, default=7200, help='Whole resident batch limit, seconds')
+    parser.add_argument('--probe-prefix', help='Separate probe-* names for preserved diagnostic replays')
     args = parser.parse_args()
     FOLDER.mkdir(parents=True, exist_ok=True)
     lock_path = ROOT / 'ml/omnivoice-tts/model-lock.json'
@@ -43,6 +46,9 @@ def main():
         raise ValueError('Reference changed')
     files = [ROOT / 'ml/tts/benchmark-cases.json'] if args.group in ('bench', 'fast') else [
         ROOT / 'ml/silero-tts/listening-cases.json', ROOT / 'ml/moss-tts/listening-cases.json']
+    if args.cases_file:
+        files = [(ROOT / args.cases_file).resolve()]
+        assert files[0].is_relative_to(ROOT)
     cases = [case for file in files for case in json.loads(file.read_text(encoding='utf-8'))['cases']]
     if args.group == 'normalized':
         cases = [case for case in cases if case['id'] in ('numbers', 'date-time', 'hardware')]
@@ -56,6 +62,9 @@ def main():
         from omnivoice.utils.text import normalize_text
         normalize = normalize_text
     prefix = f'native-{args.profile}-{args.group}-n{args.steps}'
+    if args.probe_prefix:
+        assert re.fullmatch(r'probe-[a-zA-Z0-9_-]{1,70}',args.probe_prefix)
+        prefix = args.probe_prefix
     parameters = {'backend': 'vulkan', 'device': 0, 'threads': 4, 'steps': args.steps, 'seed': 42,
                   'language': 'ru', 'generatorWeightType': 'native' if args.profile == 'f32' else 'f16',
                   'codecWeightType': 'native', 'perfMode': 'flash_attention' if args.profile == 'f16-fa' else 'off',
@@ -102,7 +111,7 @@ def main():
     started = time.perf_counter()
     with log_path.open('xb') as log:
         process = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, cwd=ROOT,
-                                 creationflags=subprocess.CREATE_NO_WINDOW, timeout=1800)
+                                 creationflags=subprocess.CREATE_NO_WINDOW, timeout=args.timeout)
     wall = time.perf_counter() - started
     log = log_path.read_text(encoding='utf-8', errors='replace')
     if process.returncode:

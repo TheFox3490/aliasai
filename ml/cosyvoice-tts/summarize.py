@@ -1,6 +1,5 @@
 """Validate CosyVoice native records, preserve comparisons, and render listening HTML."""
 import hashlib
-import html
 import json
 from pathlib import Path
 import wave
@@ -118,7 +117,7 @@ def main():
     chatter_path = ROOT / 'docs/research/2026-11-03-chatterbox-multilingual-v3.json'
     if chatter_path.exists():
         data['chatterboxComparison'] = {'path': chatter_path.relative_to(ROOT).as_posix(), 'sha256': sha(chatter_path),
-                                       'player': 'audio-examples/chatterbox-multilingual-v3/index.html'}
+                                       'player': 'audio-examples/comparison/index.html'}
     data['nativeLocks'] = {name: {'sha256': sha(ROOT / name), 'directory': lock['directory'],
                                 'flavor': lock.get('flavor', 'vulkan'), 'files': len(lock['files'])}
                            for name, lock in native_locks.items()}
@@ -175,50 +174,14 @@ def main():
         lines += ['', '### ' + row['id'], '', row['text'], '']
         for kind in ('gigaam', 'whisper'):
             lines += [kind + ': ' + recognized[kind][row['id']], '']
-    lines += ['', '## Файлы и повторение', '', 'Плеер: `audio-examples/cosyvoice3-local/index.html`. '
+    lines += ['', '## Файлы и повторение', '', 'Плеер: `audio-examples/comparison/index.html`. '
               'Стенд/команды: `ml/cosyvoice-tts/README.md`. WAV/логи не перезаписываются.', '',
               '## Источники', '', '- https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512',
               '- https://github.com/FunAudioLLM/CosyVoice',
               '- https://github.com/0xShug0/audio.cpp/blob/v0.9.3/docs/models/cosyvoice3.md',
               '- https://huggingface.co/audio-cpp/audio.cpp-gguf']
     REPORT.with_suffix('.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
-    for item in old_qwen['asr']['results']:
-        recognized['whisper'][item['id']] = item['recognizedText']
-    for group in (old_numbers['asr'], qwen17['asr']):
-        for kind in recognized:
-            recognized[kind].update({row['id']: row['recognizedText'] for row in group[kind]})
-    recognized['gigaam'].update({row['id']: row['recognizedText'] for row in omni['asr']['results']})
-    recognized['whisper'].update({row['id']: row['recognizedText'] for row in omni['whisperDiagnostics']['results']})
-
-    def card(row, label):
-        href = '../' + (ROOT / row['wav']['path']).relative_to(ROOT / 'audio-examples').as_posix()
-        out = '<article><h3>' + html.escape(label) + '</h3><audio controls preload="metadata" src="' + html.escape(href) + '"></audio>'
-        out += f'<small>Аудио {row["wav"]["durationSeconds"]:.2f}с · синтез {row["synthesisSeconds"]:.2f}с · RTF {row["realTimeFactor"]:.2f}</small>'
-        for kind in recognized:
-            if row['id'] in recognized[kind]:
-                out += '<details><summary>' + kind + '</summary><p>' + html.escape(recognized[kind][row['id']]) + '</p></details>'
-        return out + '</article>'
-    titles = {'short': 'Обычная русская реплика', 'hardware': 'RTX и гигабайты', 'numbers': 'Числа и дроби',
-              'iphone': 'iPhone, GitHub и TypeScript', 'docker': 'Ответ DeepSeek: Docker', 'gaming': 'Ответ DeepSeek: игры',
-              'short-repeat': 'Контроль: повтор короткой фразы'}
-    sections = []
-    for case in config['cases']:
-        cards = ''.join(card(row, 'CosyVoice3 · ' + row['parameters']['precision'].upper() + ' · ' + row['parameters']['backend'] +
-                             ' · ' + str(row['parameters']['steps']) + ' шагов · seed' + str(row['parameters']['seed']))
-                        for row in rows if row['case']['id'] == case['id'])
-        cards += ''.join(card(row, 'Qwen0.6B Aiden · прежний Python FP32') for row in small if row['case'] == case['id'])
-        cards += ''.join(card(row, 'Qwen1.7B Aiden · Python FP32 · seed' + str(row['seed'])) for row in big if row['case'] == case['id'])
-        cards += ''.join(card(row, 'OmniVoice · прежний Vulkan · ' + str(row['parameters']['steps']) + ' шагов') for row in omnirefs if row['case']['id'] == case['id'])
-        if cards:
-            sections.append('<section id="' + case['id'] + '"><h2>' + titles[case['id']] + '</h2><p>' + html.escape(case['text']) + '</p><div class="grid">' + cards + '</div></section>')
-    page = '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>CosyVoice3: сравнение речи</title><style>body{font:16px/1.5 system-ui;max-width:1180px;margin:32px auto;padding:0 24px;background:#f5f7f9;color:#24313d}section{background:white;padding:24px;border-radius:16px;margin:24px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}audio{width:100%}h3{font-size:17px}small{color:#56616c}.note{background:#fff0ca;padding:14px;border-radius:8px}details{margin-top:12px}</style>'
-    page += '<h1>CosyVoice3 · локальные примеры</h1><p>Те же исходные русские фразы, числа и названия. Голос задан прежним синтетическим русским образцом Qwen Aiden, как у OmniVoice. Записи людей не используются. Числа заранее не развёрнуты.</p><p class="note">Расшифровки под спойлерами помогают проверить слова. Акцент, интонацию и чтение дроби оцените на слух. Время — до готовой реплики; потоковая выдача здесь не проверялась. Старые записи получены при другом фоне ноутбука.</p><p><a href="../omnivoice-cpu/index.html">Прежнее сравнение OmniVoice и Qwen</a> · <a href="../qwen3-tts-1.7b-20261103/index.html">Qwen1.7B</a></p>'
-    if chatter_path.exists():
-        page += '<p><a href="../chatterbox-multilingual-v3/index.html">Следующие примеры: Chatterbox Multilingual V3</a></p>'
-    page += ''.join(sections) + '<script>document.querySelectorAll("audio").forEach(a=>a.addEventListener("play",()=>document.querySelectorAll("audio").forEach(b=>{if(a!==b)b.pause()})))</script></html>'
-    (FOLDER / 'index.html').write_text(page, encoding='utf-8')
-    (FOLDER / 'README.md').write_text('Откройте index.html: CosyVoice3 CPU/Vulkan и сохранённые Qwen/OmniVoice на тех же исходных текстах.\nОтчёт docs/research/2026-11-03-cosyvoice3-local.md.\n', encoding='utf-8')
-    print(json.dumps({'newSamples': len(rows), 'asrChecks': 2*len(rows), 'previousFilesVerified': len(preserved['sha256'])}))
+    (FOLDER / 'README.md').write_text('Общий плеер: ../comparison/index.html\nИсторический отчёт сохранён в docs/research.\n', encoding='utf-8')
 
 
 if __name__ == '__main__':

@@ -24,7 +24,7 @@ try {
         Invoke-CheckedPython (Join-Path $projectRoot '.venv/Scripts/python.exe') @('ml/tts/check_number_probes.py','--output-dir','audio-examples/voxcpm2-local','--sample-glob','*-s4[23]-[a-z]*.json')
     }
     if ($Mode -in @('summary','all')) {
-        Invoke-CheckedPython $python @('ml/voxcpm2-tts/summarize.py')
+        Invoke-CheckedPython $python @('ml/tts-gallery/build.py', '--zip')
         Invoke-CheckedPython $python @('ml/voxcpm2-tts/preservation.py')
     }
 } finally { Pop-Location }

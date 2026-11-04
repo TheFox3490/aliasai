@@ -40,7 +40,8 @@ def main():
     parser.add_argument('--threads',type=int,choices=(4,8),default=8)
     parser.add_argument('--sample-rate',type=int,choices=(24000,48000),default=24000)
     parser.add_argument('--speaker',choices=('aidar','baya','kseniya','xenia','eugene'),default='eugene')
-    parser.add_argument('--case',help='Run only one frozen case')
+    parser.add_argument('--case', nargs='+', help='Run selected frozen cases')
+    parser.add_argument('--cases-file', help='Explicit immutable comparison case file')
     parser.add_argument('--group',choices=('bench','voices','listening','adapted'),default='bench')
     args = parser.parse_args()
     FOLDER.mkdir(parents=True,exist_ok=True)
@@ -52,8 +53,11 @@ def main():
         if path.stat().st_size != entry['bytes'] or sha(path) != entry['sha256']:
             raise ValueError('Pinned Silero asset changed: '+name)
     cases_file = ROOT/'ml/tts/benchmark-cases.json' if args.group in ('bench','voices') else ROOT/'ml/silero-tts'/('listening-cases.json' if args.group=='listening' else 'pronunciation-cases.json')
+    if args.cases_file:
+        cases_file = (ROOT / args.cases_file).resolve()
+        assert cases_file.is_relative_to(ROOT)
     config = json.loads(cases_file.read_text(encoding='utf-8'))
-    cases = [case for case in config['cases'] if not args.case or case['id']==args.case]
+    cases = [case for case in config['cases'] if not args.case or case['id'] in args.case]
     if args.group == 'voices':
         cases = [case for case in cases if case['id']!='short-repeat']
     if not cases:

@@ -27,9 +27,11 @@ pwsh -NoProfile -File ml/silero-tts/run.ps1 -Mode All
 `pronunciation-cases.json` отдельно показывает ручные кириллические подсказки.
 Трасса `prepare_text_input` побитово воспроизвела WAV без инструментирования.
 
-Плеер: `audio-examples/silero-tts-v5_6-ru/index.html`.
+Плеер: `audio-examples/comparison/index.html`.
 Отчёт: `docs/research/2026-11-03-silero-tts-cpu.md/.json`.
 Автоматическое ASR не оценивает естественность, ударения или тембр.
 
 У снимка LICENSE заголовок `Attribution-NonCommercial-ShareAlike 4.0 International`;
 README обозначает CC BY-NC. Оба исходных файла сохранены с SHA.
+
+Общий актуальный плеер: `audio-examples/comparison/index.html`. Отдельные HTML-страницы удалены; старые отчёты сохранены как снимки предыдущих экспериментов. Заполнение единого набора и актуальная сводка: `ml/tts-gallery/README.md`.

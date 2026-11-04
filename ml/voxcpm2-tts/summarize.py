@@ -1,6 +1,5 @@
 """Validate VoxCPM2 measurements and make a listening page with historical controls."""
 import hashlib
-import html
 import json
 from pathlib import Path
 import wave
@@ -97,7 +96,7 @@ def main():
     data['findings'] = findings
     REPORT.with_suffix('.json').write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     lines = ['# VoxCPM2: локальный русский синтез', '', 'Дата: 3 ноября 2026. Intel i7-1355U / Iris Xe / 32GiB / Windows. '
-             'Плеер: audio-examples/voxcpm2-local/index.html.', '', 'Пользователь после прослушивания отверг VoxCPM2: числительные превращаются в кашу. OmniVoice остаётся его прежним ориентиром качества.', '', '## Измерения', '',
+             'Плеер: audio-examples/comparison/index.html.', '', 'Пользователь после прослушивания отверг VoxCPM2: числительные превращаются в кашу. OmniVoice остаётся его прежним ориентиром качества.', '', '## Измерения', '',
              '| Проба | Синтез, с | Аудио, с | RTF |', '|---|---:|---:|---:|']
     for row in rows:
         lines.append(f'| {row["id"]} | {row["synthesisSeconds"]:.2f} | {row["wav"]["durationSeconds"]:.2f} | {row["realTimeFactor"]:.2f} |')
@@ -116,51 +115,8 @@ def main():
               '- https://huggingface.co/openbmb/VoxCPM2/tree/' + model['revision'],
               '- https://github.com/0xShug0/audio.cpp/tree/v0.9.3']
     REPORT.with_suffix('.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
-    render(config, rows, asr)
     print(json.dumps({'samples': len(rows), 'asrChecks': 2*len(rows), 'preserved': len(preserved['sha256'])}))
 
-def render(config, rows, asr):
-    omni = load(ROOT / 'docs/research/2026-11-03-omnivoice-local-tts.json')
-    qwen = load(ROOT / 'docs/research/2026-11-03-qwen-tts-1.7b.json')
-    controls = [r for r in omni['results'] if r['id'] in {'native-f16-fa-bench-n32-short', 'native-f16-fa-bench-n32-iphone', 'native-f16-fa-listening-n32-hardware', 'native-f16-fa-listening-n8-hardware', 'native-f16-fa-listening-n8-numbers'}]
-    recognized = {kind: {r['id']: r['recognizedText'] for r in asr[kind]} for kind in ('gigaam', 'whisper')}
-    for kind in recognized:
-        recognized[kind].update({r['id']: r['recognizedText'] for r in qwen['asr'][kind]})
-    recognized['gigaam'].update({r['id']: r['recognizedText'] for r in omni['asr']['results']})
-    recognized['whisper'].update({r['id']: r['recognizedText'] for r in omni['whisperDiagnostics']['results']})
-    def card(row, label):
-        check(row)
-        href = '../' + (ROOT / row['wav']['path']).relative_to(ROOT / 'audio-examples').as_posix()
-        output = '<article><h3>' + html.escape(label) + '</h3><audio controls preload="metadata" src="' + html.escape(href) + '"></audio>'
-        output += f'<small>Аудио {row["wav"]["durationSeconds"]:.2f}с · синтез {row["synthesisSeconds"]:.2f}с · RTF {row["realTimeFactor"]:.2f}</small>'
-        if row.get('firstCompleteChunkFileSecondsIncludingLoad'):
-            output += f'<p>Первая порция: {row["firstCompleteChunkFileSecondsIncludingLoad"]:.2f}с с загрузкой модели.</p>'
-        for kind in recognized:
-            if row['id'] in recognized[kind]:
-                output += '<details><summary>' + kind + '</summary><p>' + html.escape(recognized[kind][row['id']]) + '</p></details>'
-        return output + '</article>'
-    sections = []
-    titles = {'short': 'Русская реплика', 'hardware': 'RTX и гигабайты', 'numbers': 'Числа и дробь', 'iphone': 'iPhone, GitHub, TypeScript', 'docker': 'Ответ DeepSeek: Docker', 'gaming': 'Ответ DeepSeek: игры', 'short-repeat': 'Повтор короткой фразы'}
-    for case in config['cases']:
-        cards = ''
-        for row in rows:
-            if row['case']['id'] == case['id']:
-                label = 'VoxCPM2 · официальный Python CPU FP32' if row['engine'].startswith('official') else 'VoxCPM2 · C++ Vulkan F16'
-                if row['parameters'].get('streaming'):
-                    label += ' · потоковая проба'
-                cards += card(row, label + ' · seed' + str(row.get('seed', row['parameters'].get('seed', 42))))
-        for row in controls:
-            if row['case']['id'] == case['id']:
-                cards += card(row, 'OmniVoice · Vulkan · ' + str(row['parameters']['steps']) + ' шагов')
-        for row in qwen['results']:
-            if row['case'] == case['id']:
-                cards += card(row, 'Qwen1.7B · CPU · seed' + str(row['seed']))
-        sections.append('<section id="' + case['id'] + '"><h2>' + titles[case['id']] + '</h2><p>' + html.escape(case['text']) + '</p><div class="grid">' + cards + '</div></section>')
-    page = '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>VoxCPM2: прослушивание</title><style>body{font:16px/1.5 system-ui;max-width:1180px;margin:32px auto;padding:0 24px;background:#f5f7f9;color:#24313d}section{background:white;padding:24px;border-radius:16px;margin:24px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}audio{width:100%}h3{font-size:17px}small{color:#56616c}.note{background:#fff0ca;padding:14px;border-radius:8px}details{margin-top:12px}</style>'
-    page += '<h1>VoxCPM2 · русский синтез</h1><p>Официальные веса: C++ Vulkan F16 и три контрольные записи официального Python CPU FP32. Тот же синтетический русский образец Qwen Aiden.</p><p class="note">Исходные тексты, числа не развёрнуты. Все попытки сохранены. ASR под спойлерами не оценивает акцент, интонацию и склонение дроби. Историческая скорость Omni/Qwen измерялась при другом фоне ноутбука. Первая потоковая порция измерена вместе с загрузкой, это не тёплый TTFA.</p><p><a href="../omnivoice-cpu/index.html">OmniVoice и Qwen</a> · <a href="../cosyvoice3-local/index.html">CosyVoice3</a> · <a href="../chatterbox-multilingual-v3/index.html">Chatterbox V3</a></p>'
-    page += ''.join(sections) + '<script>document.querySelectorAll("audio").forEach(a=>a.addEventListener("play",()=>document.querySelectorAll("audio").forEach(b=>{if(a!==b)b.pause()})))</script></html>'
-    (FOLDER / 'index.html').write_text(page, encoding='utf-8')
-    (FOLDER / 'README.md').write_text('Откройте index.html — VoxCPM2, OmniVoice и Qwen.\nОтчёт: docs/research/2026-11-03-voxcpm2-local.md.\n', encoding='utf-8')
 
 if __name__ == '__main__':
     main()

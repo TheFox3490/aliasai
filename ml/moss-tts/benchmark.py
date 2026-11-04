@@ -43,7 +43,8 @@ def main():
     parser.add_argument('--threads', type=int, choices=(1, 2, 4, 8), default=4)
     parser.add_argument('--voice', default='Ava', help='Official preset, or qwen-reference for a synthetic Russian reference')
     parser.add_argument('--group', choices=('bench', 'listening', 'cleanup'), default='bench')
-    parser.add_argument('--case')
+    parser.add_argument('--case', nargs='+')
+    parser.add_argument('--cases-file', help='Explicit immutable comparison case file')
     parser.add_argument('--streaming', type=int, choices=(0, 1), default=1)
     args = parser.parse_args()
     FOLDER.mkdir(parents=True, exist_ok=True)
@@ -59,9 +60,12 @@ def main():
                 raise ValueError('Model changed: ' + name)
     cases_files = [ROOT / 'ml/tts/benchmark-cases.json'] if args.group == 'bench' else [
         ROOT / 'ml/silero-tts/listening-cases.json', ROOT / 'ml/moss-tts/listening-cases.json']
+    if args.cases_file:
+        cases_files = [(ROOT / args.cases_file).resolve()]
+        assert cases_files[0].is_relative_to(ROOT)
     cases = [item for file in cases_files for item in json.loads(file.read_text(encoding='utf-8'))['cases']]
     if args.case:
-        cases = [item for item in cases if item['id'] == args.case]
+        cases = [item for item in cases if item['id'] in args.case]
     if not cases:
         parser.error('Unknown case')
     parameters = {'voice': args.voice, 'threads': args.threads, 'streaming': bool(args.streaming),

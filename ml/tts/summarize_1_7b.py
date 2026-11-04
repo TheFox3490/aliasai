@@ -1,6 +1,5 @@
 """Verify official 1.7B samples and render a comparison with unchanged 0.6B/Omni WAVs."""
 import hashlib
-import html
 import json
 from pathlib import Path
 import wave
@@ -120,7 +119,7 @@ def main():
     lines += ['', 'RTF меньше1 — быстрее воспроизведения. Сравнение времени с историческими измерениями описательное: фон/температура/питание не фиксировались. Загрузка модели и первый полный вызов отдельно сохранены в JSON.', '',
               'Все6 WAV завершились EOS, SHA/PCM16mono24kHz/точные исходные тексты проверены. '
               'Модель и пакеты закреплены ревизиями/хешами. Старые файлы проверены по SHA: ' + str(len(previous['sha256'])) + '.', '',
-              'Плеер: `audio-examples/qwen3-tts-1.7b-20261103/index.html`. В каждой секции старые0.6B Python и OmniVoice, а также новые1.7B. '
+              'Плеер: `audio-examples/comparison/index.html`. В каждой секции старые0.6B Python и OmniVoice, а также новые1.7B. '
               'Omni для RTX32шага, для чисел8шагов — иных исходных числовых образцов в этой серии нет. '
               'Различаются модель/голосовой путь/движок; сравниваем фактическое звучание, не приписываем всю разницу одному размеру.', '',
               'Пользователь после прошлых проб предпочёл OmniVoice обеим реализациям Qwen0.6B на RTX/дробях. '
@@ -141,41 +140,7 @@ def main():
               'Веса: https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice . '
               'Методика: ' + notes]
     Path(str(REPORT) + '.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
-    transcripts = {kind: {row['id']: row['recognizedText'] for row in asr[kind]} for kind in ('gigaam', 'whisper')}
-    for row in old['asr']['results']:
-        baseline = next((item for item in baselines if item['id'] == row['id']), None)
-        if baseline:
-            assert row['sha256'] == baseline['wav']['sha256']
-            transcripts['whisper'][row['id']] = row['recognizedText']
-    previous_asr = load(ROOT / 'audio-examples/qwen3-tts-number-probes-20261103/asr-results.json')
-    for kind in ('gigaam', 'whisper'):
-        transcripts[kind].update({row['id']: row['recognizedText'] for row in previous_asr[kind]})
-    for name, kind in (('asr-results.json', 'gigaam'), ('whisper-diagnostics.json', 'whisper')):
-        transcripts[kind].update({row['id']: row['recognizedText'] for row in load(omni_folder / name)['results']})
-
-    def card(row, label):
-        href = '../' + (ROOT / row['wav']['path']).relative_to(ROOT / 'audio-examples').as_posix()
-        result = '<article><h3>' + html.escape(label) + '</h3><audio controls preload="metadata" src="' + html.escape(href) + '"></audio>'
-        result += f'<small>Аудио {row["wav"]["durationSeconds"]:.2f}с · синтез {row["synthesisSeconds"]:.2f}с</small>'
-        for kind in ('gigaam', 'whisper'):
-            if row['id'] in transcripts[kind]:
-                result += '<details><summary>' + kind + '</summary><p>' + html.escape(transcripts[kind][row['id']]) + '</p></details>'
-        return result + '</article>'
-    titles = {'hardware': 'RTX и гигабайты', 'numbers': 'Числа и дроби', 'short': 'Обычная русская реплика', 'iphone': 'iPhone, GitHub и TypeScript'}
-    sections = []
-    for case in config['cases']:
-        cards = ''.join(card(row, 'Qwen1.7B · Python FP32 · Aiden · seed' + str(row['seed'])) for row in results if row['case'] == case['id'])
-        cards += card(next(row for row in baselines if row['case'] == case['id']), 'Qwen0.6B · прежний Python FP32 · Aiden · seed42')
-        ref = next(row for row in omni if row['case']['id'] == case['id'])
-        cards += card(ref, 'OmniVoice · прежний Vulkan · ' + str(ref['parameters']['steps']) + ' шагов')
-        sections.append('<section id="' + case['id'] + '"><h2>' + titles[case['id']] + '</h2><p>' + html.escape(case['text']) + '</p><div class="grid">' + cards + '</div></section>')
-    page = '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Qwen1.7B против0.6B и OmniVoice</title>'
-    page += '<style>body{font:16px/1.5 system-ui;max-width:1180px;margin:32px auto;padding:0 24px;background:#f5f7f9;color:#24313d}section{background:white;padding:24px;border-radius:16px;margin:24px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}audio{width:100%}h3{font-size:17px}small{color:#56616c}.note{background:#fff0ca;padding:14px;border-radius:8px}details{margin-top:12px}</style>'
-    page += '<h1>Qwen3-TTS1.7B · сравнение</h1><p>Шесть новых записей: исходные RTX и числа с двумя seed, компас и английские названия с одним. Без подготовки текста и instruct. Рядом прежние0.6B Python и OmniVoice.</p><p class="note">ASR под спойлерами помогает проверить слова. Она не подтверждает правильное произношение дроби, акцент или естественность. Все попытки сохранены. Время исторических записей измерялось при другом фоне ноутбука.</p><p><a href="../omnivoice-cpu/index.html">Полное прежнее сравнение OmniVoice/Qwen0.6B</a></p>'
-    page += ''.join(sections) + '<script>document.querySelectorAll("audio").forEach(a=>a.addEventListener("play",()=>document.querySelectorAll("audio").forEach(b=>{if(a!==b)b.pause()})))</script></html>'
-    (FOLDER / 'index.html').write_text(page, encoding='utf-8')
-    (FOLDER / 'README.md').write_text('Откройте index.html: Qwen1.7B и сохранённые0.6B/OmniVoice на тех же исходных фразах.\nОтчёт docs/research/2026-11-03-qwen-tts-1.7b.md.\n', encoding='utf-8')
-    print(json.dumps({'samples': len(results), 'audioPlayers': 14, 'asrChecks': 12, 'previousFilesVerified': len(previous['sha256'])}))
+    (FOLDER / 'README.md').write_text('Общий плеер: ../comparison/index.html\nИсторический отчёт сохранён в docs/research.\n', encoding='utf-8')
 
 
 if __name__ == '__main__':

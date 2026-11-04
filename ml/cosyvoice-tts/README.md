@@ -93,3 +93,5 @@ flow/HiFT. Batch wall с загрузкой отдельно сохранён. �
 - https://github.com/FunAudioLLM/CosyVoice
 - https://github.com/0xShug0/audio.cpp/blob/v0.9.3/docs/models/cosyvoice3.md
 - https://huggingface.co/audio-cpp/audio.cpp-gguf
+
+Общий актуальный плеер: `audio-examples/comparison/index.html`. Отдельные HTML-страницы удалены; старые отчёты сохранены как снимки предыдущих экспериментов. Заполнение единого набора и актуальная сводка: `ml/tts-gallery/README.md`.

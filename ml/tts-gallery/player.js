@@ -9,7 +9,7 @@
   const phrases = new Map(data.phrases.map(p => [p.id,p]));
   const state = {mode:'compare',phrase:'hardware',libraryPhrase:'all',models:new Set(models.keys()),search:'',
     comparisonScope:'sample',libraryScope:'all',preparation:'all',variants:new Map(),page:0,sort:'model',slots:{a:null,b:null},
-    stats:{dataset:'shared2',backend:'all',sort:'newest',excludeLoss:false,profiles:{}}};
+    stats:{dataset:'all6',backend:'all',sort:'newest',excludeLoss:false,profiles:{}}};
   let queue = [], queueActive = false, queuedAudio = null;
   const kindLabels = {sample:'Основная запись',history:'История настройки',technical:'Техническая проба',chunk:'Часть потока',copy:'Рабочая копия'};
   const status = value => { $('status').textContent = value; };
@@ -48,7 +48,7 @@
     if (/vulkan/i.test(r.backend)) score+=5;
     if (r.model==='omni') score+=Number(r.steps||0);
     if (r.model==='qwen06'&&r.sourceFolder==='qwen3-tts-benchmark-20261102') score+=8;
-    if (r.name.includes('vulkan-all')) score+=5;
+    if (r.name.includes('vulkan-all')) score+=12;
     if (/aiden|eugene|qwen-reference/i.test(r.voice||'')) score+=4;
     if (r.sampleRate===24000) score+=2;
     return score;
@@ -72,10 +72,10 @@
     if (r.preparedText && r.preparedText!==r.inputText) result+=`<details><summary>Штатная подготовка текста</summary><p>${esc(r.preparedText)}</p></details>`;
     for(const kind of ['gigaam','whisper']) {
       const entries=r.asr.filter(a=>a.kind===kind);
-      if(entries.length) result+=`<details><summary>Расшифровка ${kind==='gigaam'?'GigaAM':'Whisper'}</summary>${entries.map(a=>`<p>${esc(a.text)}</p>`).join('')}</details>`;
+      if(entries.length) result+=`<details><summary>Расшифровка ${kind==='gigaam'?'GigaAM':'Whisper'}</summary>${entries.map(a=>`<p>${esc(a.text||'Пустая расшифровка')}</p>${a.metrics?`<p class="muted">ASR против исходного текста: WER ${fmt(100*a.metrics.wer)}% · CER ${fmt(100*a.metrics.cer)}%${a.controlled?' · единая проверка':' · историческая проверка'}. Не оценка естественности.</p>`:''}`).join('')}</details>`;
     }
     if(!r.asr.length) result+='<details><summary>Расшифровка ASR</summary><p class="muted">Для этого файла полная расшифровка не сохранена.</p></details>';
-    result+=`<details><summary>Файл и условия измерения</summary><p>${esc(r.id)}<br>${r.sampleRate/1000} кГц · ${r.channels} канал(а)<br>${esc(r.timingNote||'Границы замера смотрите в исходных метаданных. У исторических проб они различаются.')}</p><p class="row-name">SHA-256: ${esc(r.sha256)}</p>${r.metadata?`<a href="${esc(r.metadata)}" target="_blank" rel="noopener">Исходные метаданные</a>`:''}</details>`;
+    result+=`<details><summary>Файл и условия измерения</summary><p>${esc(r.id)}<br>${esc(r.measurementSeries||'Дата серии не записана')}<br>${r.sampleRate/1000} кГц · ${r.channels} канал(а)<br>${esc(r.timingNote||'Границы замера смотрите в исходных метаданных. У исторических проб они различаются.')}</p><p class="row-name">SHA-256: ${esc(r.sha256)}</p>${r.metadata?`<a href="${esc(r.metadata)}" target="_blank" rel="noopener">Исходные метаданные</a>`:''}</details>`;
     return result;
   }
   function content(r) {
@@ -216,7 +216,7 @@
   $('stop-all').onclick=()=>stopAll('Воспроизведение остановлено');
   $('statistics-tab').onclick=()=>{state.mode='statistics';render();$('main').scrollTop=0;};
   $('main').addEventListener('keydown',event=>{if(event.target.matches('[data-stat-point]')&&(event.key==='Enter'||event.key===' ')){event.preventDefault();event.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));}});
-  $('reset').onclick=()=>{state.models=new Set(models.keys());state.search='';state.preparation='all';state.comparisonScope='sample';state.libraryScope='all';state.libraryPhrase='all';state.phrase='hardware';state.page=0;state.stats={dataset:'shared2',backend:'all',sort:'newest',excludeLoss:false,profiles:{}};$('search').value='';$('preparation').value='all';document.querySelectorAll('#model-filters input').forEach(i=>i.checked=true);render();};
+  $('reset').onclick=()=>{state.models=new Set(models.keys());state.search='';state.preparation='all';state.comparisonScope='sample';state.libraryScope='all';state.libraryPhrase='all';state.phrase='hardware';state.page=0;state.stats={dataset:'all6',backend:'all',sort:'newest',excludeLoss:false,profiles:{}};$('search').value='';$('preparation').value='all';document.querySelectorAll('#model-filters input').forEach(i=>i.checked=true);render();};
   $('about-button').onclick=()=>$('about').showModal(); $('close-about').onclick=()=>$('about').close();
   render();
 })();

@@ -1,6 +1,5 @@
 """Verify the OmniVoice experiment and build a local listening report."""
 import hashlib
-import html
 import json
 from pathlib import Path
 import re
@@ -152,11 +151,11 @@ def main():
     cosy_path = ROOT / 'docs/research/2026-11-03-cosyvoice3-local.json'
     if cosy_path.exists():
         data['cosyvoiceComparison'] = {'path': cosy_path.relative_to(ROOT).as_posix(), 'sha256': sha(cosy_path),
-                                      'player': 'audio-examples/cosyvoice3-local/index.html'}
+                                      'player': 'audio-examples/comparison/index.html'}
     chatter_path = ROOT / 'docs/research/2026-11-03-chatterbox-multilingual-v3.json'
     if chatter_path.exists():
         data['chatterboxComparison'] = {'path': chatter_path.relative_to(ROOT).as_posix(), 'sha256': sha(chatter_path),
-                                       'player': 'audio-examples/chatterbox-multilingual-v3/index.html'}
+                                       'player': 'audio-examples/comparison/index.html'}
     findings = [
         'Ordinary thermopaste speech is recovered by GigaAM at both 32 and 8 steps. Raw RTX3070/RTX4070/8GB is recovered by both ASR at 32 steps. At 8 steps the 3070 phrase degrades in both transcripts.',
         'Raw 8-step numbers preserve 2026,12,25 in transcripts; the decimal 3.14 is ambiguous (Whisper writes 3.4). Mixed English probes preserve iPhone/TypeScript but both ASR render GitHub approximately as git-hop; exact pronunciation requires listening.',
@@ -180,79 +179,13 @@ def main():
               '## Методика и ограничения', ''] + ['- ' + note for note in method]
     lines += ['', '## Проверка слов', '', f'GigaAM: {len(asr["results"])} полных WAV. Независимый Whisper small INT8 beam5: {len(whisper["results"])} примеров.',
               'Исходный текст, фактический текст после опциональной подготовки и обе расшифровки сохранены в JSON и в плеере.', '',
-              '## Файлы и повторение', '', 'Плеер: `audio-examples/omnivoice-cpu/index.html`.',
+              '## Файлы и повторение', '', 'Плеер: `audio-examples/comparison/index.html`.',
               'Стенд/команды: `ml/omnivoice-tts/README.md`. Старые файлы проверены по SHA: ' + str(len(previous['sha256'])) + '.', '',
               '## Источники', '', '- https://github.com/k2-fsa/OmniVoice', '- https://huggingface.co/k2-fsa/OmniVoice',
               '- https://github.com/0xShug0/audio.cpp/releases/tag/v0.9.3', '- https://github.com/0xShug0/audio.cpp/blob/v0.9.3/docs/models/omnivoice.md', '',
               'Код OmniVoice Apache-2.0; основные веса CC-BY-NC; отдельная лицензия Higgs-кодека сохранена. Эксперимент исследовательский.']
     REPORT.with_suffix('.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
-    if qwen_numbers:
-        with REPORT.with_suffix('.md').open('a', encoding='utf-8') as stream:
-            stream.write('\n## Дополнение: Qwen на тех же RTX и числах\n\n'
-                         'В плеер добавлены четыре новых WAV: исходные hardware/numbers через исправленный Vulkan и официальный Python FP32, Aiden/Russian/seed42. Тексты не развёрнуты и полностью совпадают с исходными OmniVoice. EOS всех четырёх проверен, GigaAM и Whisper сохранены под спойлерами. Общее лидерство по этим пробам не утверждается: Qwen тоже даёт спорные числа/дробь в расшифровках; произношение и интонацию сравнивает пользователь.\n\n'
-                         'Подробный отчёт: `docs/research/2026-11-03-qwen-tts-number-probes.md`.\n')
-    if qwen17:
-        with REPORT.with_suffix('.md').open('a', encoding='utf-8') as stream:
-            stream.write('\n## Дополнение: официальный Qwen1.7B\n\n'
-                         'Добавлены6 новых CPU FP32 WAV без подготовки текста/instruct: RTX и числа с seed42/43, компас и iPhone с seed42. '
-                         'Прежние0.6B Python и Omni сохранены. Отдельный плеер `audio-examples/qwen3-tts-1.7b-20261103/index.html`, '
-                         'отчёт `docs/research/2026-11-03-qwen-tts-1.7b.md`. Это проверка качества старшей модели, не измерение её Vulkan-версии.\n')
-    def card(row, label, q=False):
-        href = '../' + (ROOT / row['wav']['path']).relative_to(ROOT / 'audio-examples').as_posix()
-        seconds = row['synthesisSeconds']; duration = row['durationSeconds'] if q else row['wav']['durationSeconds']
-        result = f'<article><h3>{html.escape(label)}</h3><audio controls preload="metadata" src="{html.escape(href)}"></audio><small>Аудио {duration:.2f} с · синтез {seconds:.2f} с · RTF {row["realTimeFactor"]:.2f}</small>'
-        if not q:
-            effective = row.get('effectiveText', row['text'])
-            if effective != row['text']:
-                result += '<p class="note">Фактически озвучивается: ' + html.escape(effective) + '</p>'
-        for source, values in (('GigaAM', recognized), ('Whisper', independent)):
-            if row['id'] in values:
-                result += '<details><summary>Расшифровка ' + source + '</summary><p>' + html.escape(values[row['id']] or 'Пустая расшифровка') + '</p></details>'
-        return result + '</article>'
-    def get(identifier):
-        return next(row for row in rows if row['id'] == identifier)
-    def qwen17_cards(case):
-        return ''.join(card(row, 'Qwen1.7B Aiden · официальный Python FP32 · seed' + str(row['seed']) + ' · исходный текст', q=True)
-                       for row in qwen17_rows if row['case'] == case)
-    sections = []
-    for case, title in (('short', 'Короткая русская реплика'), ('iphone', 'iPhone, GitHub и TypeScript')):
-        selected = [get('native-f16-fa-bench-n32-' + case), get('native-f16-fa-fast-n16-' + case)]
-        cards = ''.join(card(row, 'OmniVoice · ' + str(row['parameters']['steps']) + ' шагов · Vulkan') for row in selected)
-        if case == 'short':
-            cards += card(get('bench-t4-n32-short'), 'OmniVoice · официальный Python CPU · 32 шага')
-        cards += card(next(row for row in qwen_rows if row['case'] == case), 'Qwen Aiden · прежняя запись Vulkan', q=True)
-        if qwen17:
-            cards += card(next(row for row in qwen['results'] if row['case'] == case and row['engine'] == 'python'), 'Qwen0.6B Aiden · прежний Python FP32', q=True)
-        cards += qwen17_cards(case)
-        sections.append('<section><h2>' + title + '</h2><p>' + html.escape(selected[0]['text']) + '</p><div class="grid">' + cards + '</div></section>')
-    for case, title in (('thermopaste', 'Термопаста: качество и выбор голоса'), ('hardware', 'RTX и гигабайты'), ('numbers', 'Числа и дроби')):
-        selected = [row for row in rows if row['case']['id'] == case]
-        cards = ''.join(card(row, 'OmniVoice · ' + str(row['parameters']['steps']) + ' шагов · ' +
-                           ('штатная подготовка чисел' if row['group'] == 'normalized' else 'голос без образца' if row['group'] == 'auto' else 'исходный текст')) for row in selected)
-        cards += ''.join(card(row, 'Qwen Aiden · ' + ('Vulkan' if row['engine'] == 'vulkan-all' else 'официальный Python FP32') + ' · исходный текст', q=True)
-                         for row in number_rows if row['case'] == case)
-        cards += qwen17_cards(case)
-        sections.append('<section id="' + case + '"><h2>' + title + '</h2><p>' + html.escape(selected[0]['text']) + '</p><div class="grid">' + cards + '</div></section>')
-    page = '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>OmniVoice: примеры и сравнение с Qwen</title>' + \
-        '<style>body{font:16px/1.5 system-ui;max-width:1180px;margin:32px auto;padding:0 24px;background:#f5f7f9;color:#24313d}section{background:white;padding:24px;border-radius:16px;margin:24px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}audio{width:100%}h3{font-size:17px}small{color:#56616c}.note{background:#fff0ca;padding:14px;border-radius:8px}details{margin-top:12px}</style>' + \
-        '<h1>OmniVoice · локальные примеры</h1><p>Основные примеры используют прежнюю синтетическую русскую запись Qwen Aiden как образец голоса. Отдельно показан голос без образца. Записи людей не используются.</p>' + \
-        '<p class="note">32 шага — стандартный режим; 16 и 8 шагов — отдельные опыты ускорения. Подготовка чисел штатной функцией показана отдельно с фактическим текстом. Дополнительных LLM-вызовов нет.</p>' + \
-        '<p>На 32 шагах обе ASR восстановили исходные RTX 3070/4070 и 8 ГБ. На 8 шагах номер 3070 искажается. Особенно внимательно прослушайте дробь 3,14 и произношение GitHub.</p>' + \
-        '<p class="note">По оценке пользователя, исходная дробь 3,14 тоже читается неверно; штатное развёртывание дополнительно ломает плавность и интонацию.</p>' + \
-        ('<p>Новое сравнение: Qwen Aiden через Vulkan и официальный Python FP32 на точно тех же исходных фразах, без подготовки чисел. <a href="#hardware">RTX и гигабайты</a> · <a href="#numbers">Числа и дроби</a>. Расшифровки — под спойлерами; они не заменяют прослушивание.</p>' if number_rows else '') + \
-        ('<p class="note">Добавлен Qwen1.7B: шесть новых записей без подготовки текста, включая два seed для RTX и чисел. <a href="../qwen3-tts-1.7b-20261103/index.html">Отдельный плеер1.7B /0.6B Python /OmniVoice</a>.</p>' if qwen17 else '') + \
-        ('<p><a href="../cosyvoice3-local/index.html">Новые примеры CosyVoice3 рядом с Qwen и OmniVoice</a></p>' if cosy_path.exists() else '') + \
-        ('<p><a href="../chatterbox-multilingual-v3/index.html">Новые примеры Chatterbox Multilingual V3</a></p>' if chatter_path.exists() else '') + \
-        '<p>Скорость на этом ноутбуке нестабильна и значительно ниже воспроизведения в стандартном режиме. ASR помогает проверить слова; естественность, акцент и английское произношение оцените на слух.</p>' + ''.join(sections) + \
-        '<details><summary>Все WAV и контрольные запуски</summary>' + ''.join('<p><a href="' + html.escape(Path(row['wav']['path']).name) + '">' + html.escape(row['id']) + '</a></p>' for row in rows) + \
-        ''.join('<p><a href="' + html.escape(Path(probe['wav']['path']).name) + '">Контроль Vulkan: ' + html.escape(probe['profile']) + '</a></p>' for probe in probes) + \
-        ''.join('<p><a href="../' + html.escape((ROOT / row['wav']['path']).relative_to(ROOT / 'audio-examples').as_posix()) + '">Qwen: ' + html.escape(row['id']) + '</a></p>' for row in number_rows) + '</details>' + \
-        '<script>document.querySelectorAll("audio").forEach(a=>a.addEventListener("play",()=>document.querySelectorAll("audio").forEach(b=>{if(a!==b)b.pause()})))</script></html>'
-    (FOLDER / 'index.html').write_text(page, encoding='utf-8')
-    (FOLDER / 'README.md').write_text('Откройте index.html: OmniVoice, сравнение с Qwen, числа и режимы 32/16/8 шагов.\nНовые Qwen Vulkan/Python на тех же исходных RTX/числах добавлены в соответствующие секции, ASR под спойлерами.\nОтчёты: docs/research/2026-11-03-omnivoice-local-tts.md и 2026-11-03-qwen-tts-number-probes.md.\n', encoding='utf-8')
-    print(json.dumps({'successfulSamples': len(rows), 'probes': len(probes), 'asrChecks': len(asr['results']),
-                      'whisperChecks': len(whisper['results']), 'qwenNumberSamples': len(number_rows), 'qwen17Samples': len(qwen17_rows),
-                      'previousFilesVerified': len(previous['sha256'])}))
+    (FOLDER / 'README.md').write_text('Общий плеер: ../comparison/index.html\nИсторический отчёт сохранён в docs/research.\n', encoding='utf-8')
 
 
 if __name__ == '__main__':

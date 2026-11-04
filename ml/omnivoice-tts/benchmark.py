@@ -45,6 +45,7 @@ def main():
     parser.add_argument('--steps', type=int, choices=(8, 16, 32), default=32)
     parser.add_argument('--group', choices=('bench', 'listening', 'normalized', 'auto', 'fast'), default='bench')
     parser.add_argument('--case', nargs='+')
+    parser.add_argument('--cases-file', help='Explicit immutable comparison case file')
     args = parser.parse_args()
     FOLDER.mkdir(parents=True, exist_ok=True)
     lock = json.loads(LOCK.read_text(encoding='utf-8'))
@@ -61,6 +62,9 @@ def main():
         raise ValueError('Synthetic reference differs')
     files = [ROOT / 'ml/tts/benchmark-cases.json'] if args.group in ('bench', 'fast') else [
         ROOT / 'ml/silero-tts/listening-cases.json', ROOT / 'ml/moss-tts/listening-cases.json']
+    if args.cases_file:
+        files = [(ROOT / args.cases_file).resolve()]
+        assert files[0].is_relative_to(ROOT)
     cases = [case for file in files for case in json.loads(file.read_text(encoding='utf-8'))['cases']]
     if args.group == 'normalized':
         cases = [case for case in cases if case['id'] in ('numbers', 'date-time', 'hardware')]

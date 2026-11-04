@@ -1,6 +1,5 @@
 """Verify official V3 WAVs and render comparisons with earlier local TTS."""
 import hashlib
-import html
 import json
 from pathlib import Path
 import wave
@@ -128,46 +127,13 @@ def main():
             lines += ['После штатного punc_norm: ' + row['effectiveText'], '']
         for kind in ('gigaam', 'whisper'):
             lines += [kind + ': ' + next(item['recognizedText'] for item in asr[kind] if item['id'] == row['id']), '']
-    lines += ['## Повторение и источники', '', 'Плеер: `audio-examples/chatterbox-multilingual-v3/index.html`. '
+    lines += ['## Повторение и источники', '', 'Плеер: `audio-examples/comparison/index.html`. '
               'Команды/ограничения в `ml/chatterbox-tts/README.md`.', '',
               '- https://github.com/resemble-ai/chatterbox', '- https://huggingface.co/ResembleAI/chatterbox', '- https://github.com/resemble-ai/Perth']
     REPORT.with_suffix('.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
-    render(config, rows, asr, cosys, cosy, omnirefs, omni, qwen)
     print(json.dumps({'samples': len(rows), 'asrChecks': 2*len(rows), 'previousFilesVerified': len(preserved['sha256'])}))
 
 
-def render(config, rows, asr, cosys, cosy, omnirefs, omni, qwen):
-    recognized = {kind: {} for kind in ('gigaam', 'whisper')}
-    for source in (asr, cosy['asr'], qwen['asr']):
-        for kind in recognized:
-            recognized[kind].update({row['id']: row['recognizedText'] for row in source[kind]})
-    recognized['gigaam'].update({row['id']: row['recognizedText'] for row in omni['asr']['results']})
-    recognized['whisper'].update({row['id']: row['recognizedText'] for row in omni['whisperDiagnostics']['results']})
-    def card(row, label):
-        href = '../' + (ROOT / row['wav']['path']).relative_to(ROOT / 'audio-examples').as_posix()
-        out = '<article><h3>' + html.escape(label) + '</h3><audio controls preload="metadata" src="' + html.escape(href) + '"></audio>'
-        out += f'<small>Аудио {row["wav"]["durationSeconds"]:.2f}с · синтез {row["synthesisSeconds"]:.2f}с · RTF {row["realTimeFactor"]:.2f}</small>'
-        if row in rows and row['effectiveText'] != row['text']:
-            out += '<p>Штатная пунктуация: ' + html.escape(row['effectiveText']) + '</p>'
-        for kind in recognized:
-            if row['id'] in recognized[kind]:
-                out += '<details><summary>' + kind + '</summary><p>' + html.escape(recognized[kind][row['id']]) + '</p></details>'
-        return out + '</article>'
-    sections = []
-    titles = {'short': 'Обычная русская реплика', 'hardware': 'RTX и гигабайты', 'numbers': 'Числа и дроби', 'iphone': 'iPhone, GitHub и TypeScript', 'docker': 'Ответ DeepSeek: Docker', 'gaming': 'Ответ DeepSeek: игры', 'short-repeat': 'Повтор короткой фразы'}
-    for case in config['cases']:
-        cards = ''.join(card(row, 'Chatterbox V3 · официальный CPU FP32 · seed' + str(row['seed'])) for row in rows if row['case']['id'] == case['id'])
-        cards += ''.join(card(row, 'CosyVoice3 · Q8 Vulkan · seed' + str(row['parameters']['seed'])) for row in cosys if row['case']['id'] == case['id'])
-        cards += ''.join(card(row, 'OmniVoice · Vulkan · ' + str(row['parameters']['steps']) + ' шагов') for row in omnirefs if row['case']['id'] == case['id'])
-        cards += ''.join(card(row, 'Qwen1.7B Aiden · Python FP32 · seed' + str(row['seed'])) for row in qwen['results'] if row['case'] == case['id'])
-        sections.append('<section id="' + case['id'] + '"><h2>' + titles[case['id']] + '</h2><p>' + html.escape(case['text']) + '</p><div class="grid">' + cards + '</div></section>')
-    page = '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Chatterbox Multilingual V3: сравнение речи</title><style>body{font:16px/1.5 system-ui;max-width:1180px;margin:32px auto;padding:0 24px;background:#f5f7f9;color:#24313d}section{background:white;padding:24px;border-radius:16px;margin:24px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}audio{width:100%}h3{font-size:17px}small{color:#56616c}.note{background:#fff0ca;padding:14px;border-radius:8px}details{margin-top:12px}</style>'
-    page += '<h1>Chatterbox Multilingual V3 · русский CPU</h1><p>Официальные исходные веса, явный русский язык и прежний синтетический русский образец Qwen Aiden. Те же исходные фразы, без внешнего развёртывания чисел.</p><p class="note">Все попытки сохранены. ASR под спойлерами помогает проверить слова, но не подтверждает правильное произношение дробей, акцент или интонацию. Скорость исторических записей измерялась при другом фоне ноутбука.</p><p><a href="../omnivoice-cpu/index.html">OmniVoice и Qwen</a> · <a href="../cosyvoice3-local/index.html">CosyVoice3</a></p>'
-    if (ROOT / 'audio-examples/voxcpm2-local/index.html').exists():
-        page += '<p><a href="../voxcpm2-local/index.html">Следующий кандидат: VoxCPM2</a></p>'
-    page += ''.join(sections) + '<script>document.querySelectorAll("audio").forEach(a=>a.addEventListener("play",()=>document.querySelectorAll("audio").forEach(b=>{if(a!==b)b.pause()})))</script></html>'
-    (FOLDER / 'index.html').write_text(page, encoding='utf-8')
-    (FOLDER / 'README.md').write_text('Откройте index.html: Chatterbox Multilingual V3 и сохранённые CosyVoice/Omni/Qwen.\nОтчёт docs/research/2026-11-03-chatterbox-multilingual-v3.md.\n', encoding='utf-8')
 
 
 if __name__ == '__main__':

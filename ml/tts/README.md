@@ -106,7 +106,7 @@ convert_llamacpp.py — отдельный исследовательский э
 в docs/research/2026-11-02-qwen-tts-voice-parity.md. Последовательное сравнение
 Python/CPU/Vulkan и английские названия — в
 docs/research/2026-11-02-qwen-tts-performance.md.
-Плеер: audio-examples/qwen3-tts-benchmark-20261102/index.html.
+Плеер: audio-examples/comparison/index.html.
 Изолированный пакет для новых опытов:
 .runtime/llama-qwen-tts-corrected-release-ggml/bin/llama-tts.exe.
 Подготовка: build_voice_vulkan.ps1, затем prepare_vulkan_bundle.ps1;
@@ -114,14 +114,14 @@ docs/research/2026-11-02-qwen-tts-performance.md.
 
 Отдельная экспериментальная CPU-сборка с патчем уже получила одну проверенную
 фразу Aiden. Отчёт — docs/research/2026-11-02-qwen-tts-native-cpu.md,
-аудио — audio-examples/qwen3-tts-0.6b-customvoice-llamacpp-cpu/index.html.
+аудио — audio-examples/comparison/index.html.
 Воспроизведение: prepare_native_toolchain.ps1 → build_native_cpu.ps1 →
 probe_native_cpu.py --id <новый-ID>. Системные инструменты не устанавливаются,
 рабочий runtime не заменяется. Подробности/ограничения/команды указаны в отчёте.
 
 ## Расхождение Aiden и исправленная исследовательская версия
 
-Новые пары для прослушивания: audio-examples/qwen3-tts-voice-parity/controls.html.
+Новые пары для прослушивания: audio-examples/comparison/index.html.
 Причины/контроли/исправления: docs/research/2026-11-02-qwen-tts-voice-parity.md.
 Старый matched Python42 содержал CRLF из TXT; его нельзя сравнивать с native42
 как побитово одинаковый текст. CLI теперь обрезает внешние пробелы/переводы строк,
@@ -140,7 +140,7 @@ opt-in --float32-text-projection / --outtype / --output-dir для этих ко
 Две исходные фразы из `number-probes.json`, без нормализации текста, озвучены
 голосом Aiden/Russian/seed42 в исправленном Vulkan и официальном Python FP32.
 Четыре новых WAV: `audio-examples/qwen3-tts-number-probes-20261103`.
-Общий плеер: `audio-examples/omnivoice-cpu/index.html`, секции RTX и чисел.
+Общий плеер: `audio-examples/comparison/index.html`, секции RTX и чисел.
 Обе ASR под спойлерами. Подробности/ограничения/флаги ошибок:
 `docs/research/2026-11-03-qwen-tts-number-probes.md`.
 
@@ -193,3 +193,5 @@ worker принимает явный `--repository`1.7B, default остаётс�
 `docs/research/2026-11-03-qwen-tts-1.7b.md`/`.json`.
 Native/GGUF/Vulkan1.7B здесь не измеряется; скорость CPU не выдаётся за предел
 возможной оптимизации. Исторические замеры0.6B/Omni записаны при другом фоне ПК.
+
+Общий актуальный плеер: `audio-examples/comparison/index.html`. Отдельные HTML-страницы удалены; старые отчёты сохранены как снимки предыдущих экспериментов. Заполнение единого набора и актуальная сводка: `ml/tts-gallery/README.md`.

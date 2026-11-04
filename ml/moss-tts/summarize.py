@@ -1,6 +1,5 @@
 """Verify WAV provenance and export the listening page and research report."""
 import hashlib
-import html
 import json
 from pathlib import Path
 import statistics
@@ -133,7 +132,7 @@ def main():
               '## Методика и ограничения', ''] + ['- ' + note for note in notes]
     lines += ['', '## Тексты и прослушивание', '',
               f'Успешных вызовов: {len(rows)}. Диагностических неудач: {len(failures)}. GigaAM-проверок полных WAV: {len(asr["results"])}; независимых Whisper-проверок подозрительных примеров: {len(whisper["results"])}.',
-              'Плеер: `audio-examples/moss-tts-nano-onnx/index.html`. Исходные ответы DeepSeek Docker/gaming и контроль компаса совпадают с Qwen/Silero; iPhone/GitHub/TypeScript — подготовленный тест.',
+              'Плеер: `audio-examples/comparison/index.html`. Исходные ответы DeepSeek Docker/gaming и контроль компаса совпадают с Qwen/Silero; iPhone/GitHub/TypeScript — подготовленный тест.',
               'Дополнительно: прежние русские ответы DeepSeek, омографы, даты/время/числа, RTX и Kubernetes, три варианта пунктуации.',
               'Развёрнутые исходные данные, исходные/эффективные тексты, SHA WAV, блоки потока и расшифровки — в соседнем JSON.', '',
               '## Повторение', '', '```powershell',
@@ -150,66 +149,7 @@ def main():
               '- https://huggingface.co/OpenMOSS-Team/MOSS-TTS-Nano-100M-ONNX',
               '- https://huggingface.co/OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX']
     REPORT.with_suffix('.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
-
-    def player(row, label, kind='moss'):
-        href = '../' + (ROOT / row['wav']['path']).relative_to(ROOT / 'audio-examples').as_posix()
-        if kind == 'moss':
-            seconds, duration, rtf = row['synthesisAndSaveSeconds'], row['wav']['durationSeconds'], row['realTimeFactor']
-            extra = f' · первый PCM {row["firstPcmBlockSeconds"]:.2f} с'
-            transcript = recognized.get(row['id'])
-        elif kind == 'qwen':
-            seconds, duration, rtf = row['synthesisSeconds'], row['durationSeconds'], row['realTimeFactor']
-            extra, transcript = '', None
-        else:
-            seconds, duration, rtf = row['synthesisSeconds'], row['wav']['durationSeconds'], row['realTimeFactor']
-            extra, transcript = '', None
-        details = ''
-        if kind == 'moss' and row['id'] in recognized:
-            details += '<details><summary>Расшифровка GigaAM</summary><p>' + html.escape(transcript or 'Пустая расшифровка') + '</p></details>'
-        if kind == 'moss' and row['id'] in whisper_text:
-            details += '<details><summary>Перепроверка Whisper</summary><p>' + html.escape(whisper_text[row['id']] or 'Пустая расшифровка') + '</p></details>'
-        return f'<article><h3>{html.escape(label)}</h3><audio controls preload="metadata" src="{html.escape(href)}"></audio><small>Аудио {duration:.2f} с · генерация {seconds:.2f} с · RTF {rtf:.3f}{extra}</small>' + details + '</article>'
-
-    def get(voice, case, group='bench', threads=4):
-        return next(row for row in rows if row['group'] == group and row['parameters']['voice'] == voice and
-                    row['parameters']['threads'] == threads and row['case']['id'] == case)
-    sections = []
-    titles = {'short': 'Короткая контрольная реплика', 'docker': 'Docker и контейнеризация',
-              'gaming': 'Игры и английские названия', 'iphone': 'iPhone, GitHub и TypeScript',
-              'compass-full': 'Связная игровая реплика', 'thermopaste': 'Термопаста',
-              'homographs': 'Омографы и ударения', 'numbers': 'Числа', 'date-time': 'Дата и время',
-              'hardware': 'Сокращения и номера моделей', 'unfamiliar': 'Технические термины',
-              'statement': 'Интонация: утверждение', 'question': 'Интонация: вопрос',
-              'exclamation': 'Интонация: восклицание'}
-    for case in ('short', 'docker', 'gaming', 'iphone'):
-        source = get('Ava', case)
-        cards = [player(get(voice, case), 'MOSS · ' + ('русский синтетический образец Qwen' if voice == 'qwen-reference' else voice))
-                 for voice in ('Ava', 'Adam', 'qwen-reference')]
-        q = next(row for row in qwen['results'] if row['engine'] == 'vulkan-all' and row['case'] == case)
-        s = next(row for row in silero['results'] if row['group'] == 'bench' and row['speaker'] == 'eugene' and
-                 row['sampleRate'] == 24000 and row['threads'] == 4 and row['case']['id'] == case)
-        cards += [player(q, 'Qwen · Aiden · прежняя запись Vulkan', 'qwen'), player(s, 'Silero · Eugene · прежняя запись', 'silero')]
-        sections.append('<section><h2>' + html.escape(titles[case]) + '</h2><p>' + html.escape(source['text']) + '</p>' +
-                        ('<p class="note">В этой исходной записи Silero латинские названия пропускает. Ручные замены здесь не применены.</p>' if case != 'short' else '') +
-                        '<div class="grid">' + ''.join(cards) + '</div></section>')
-    for case in [row['case']['id'] for row in rows if row['group'] == 'listening' and row['parameters']['voice'] == 'Ava']:
-        row = get('Ava', case, 'listening')
-        sections.append('<section><h2>' + html.escape(titles[case]) + '</h2><p>' + html.escape(row['text']) + '</p><div class="grid">' +
-                        ''.join(player(get(voice, case, 'listening'), 'MOSS · ' + ('русский синтетический образец Qwen' if voice == 'qwen-reference' else voice)) for voice in ('Ava', 'qwen-reference')) + '</div></section>')
-    profile_table = '<table><tr><th>Голос / потоки</th><th>RTF</th><th>Первый PCM</th></tr>' + ''.join(
-        f'<tr><td>{html.escape(name)}</td><td>{item["medianRtfDistinct"]:.3f}</td><td>{item["medianFirstPcmBlockSeconds"]:.3f} с</td></tr>'
-        for name, item in profiles.items()) + '</table>'
-    page = '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>MOSS-TTS-Nano: примеры и сравнение</title>' + \
-        '<style>body{font:16px/1.5 system-ui;max-width:1180px;margin:32px auto;padding:0 24px;background:#f5f7f9;color:#24313d}section{background:white;padding:24px;border-radius:16px;margin:24px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px}audio{width:100%}h3{font-size:17px}small{color:#56616c}.note{background:#fff0ca;padding:14px;border-radius:8px}details{margin-top:12px}td,th{text-align:left;padding:6px 18px 6px 0}</style>' + \
-        '<h1>MOSS-TTS-Nano · ONNX CPU</h1><p>Исходные ответы без словарных замен и LLM-подготовки. Звук 48 кГц, стерео; без изменения высоты, темпа или громкости.</p>' + \
-        '<p class="note">На числах, времени, цене и RTX обе независимые ASR дали серьёзные искажения. Это повод внимательно прослушать эти примеры. Успешное завершение генерации не означает точного чтения текста.</p>' + \
-        '<p class="note">Ava и Adam — встроенные голоса с английскими образцами. Третий вариант использует прежнюю синтетическую русскую запись Qwen Aiden как образец, это не запись человека. ASR помогает проверить слова, но не оценивает естественность и произношение.</p>' + \
-        '<p>Первый PCM — готовность блока внутри движка, без загрузки модели и вывода на динамики. Озвучка приложения пока не подключена. Сравнение Qwen/Silero использует прежние файлы и измерения.</p>' + profile_table + ''.join(sections) + \
-        '<details><summary>Все измеренные MOSS WAV</summary>' + ''.join('<p><a href="' + html.escape(Path(row['wav']['path']).name) + '">' + html.escape(row['id']) + '</a></p>' for row in rows) + '</details>' + \
-        '<script>document.querySelectorAll("audio").forEach(a=>a.addEventListener("play",()=>document.querySelectorAll("audio").forEach(b=>{if(a!==b)b.pause()})))</script></html>'
-    (FOLDER / 'index.html').write_text(page, encoding='utf-8')
-    (FOLDER / 'README.md').write_text('Откройте index.html: исходные тексты, три голоса, сравнение с сохранёнными Qwen/Silero и дополнительные тесты.\nПолный отчёт: docs/research/2026-11-03-moss-tts-nano-onnx-cpu.md.\n', encoding='utf-8')
-    print(json.dumps({'success': len(rows), 'failures': len(failures), 'profiles': profiles}, indent=2))
+    (FOLDER / 'README.md').write_text('Общий плеер: ../comparison/index.html\nИсторический отчёт сохранён в docs/research.\n', encoding='utf-8')
 
 
 if __name__ == '__main__':

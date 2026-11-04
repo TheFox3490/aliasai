@@ -1,7 +1,6 @@
 """Validate and export all fixed TTS performance/listening cases."""
 from pathlib import Path
 import hashlib
-import html
 import json
 import statistics
 import platform
@@ -109,7 +108,7 @@ def main():
         '- Host working set не включает полную GPU allocation; на интегрированной GPU память общая. Поля нельзя трактовать как полный расход RAM+VRAM.',
         '- Результат — полный WAV. Streaming и задержка первого streaming-фрагмента не измерялись.',
         '', '## Происхождение текстов и прослушивание','',
-        'Плеер: audio-examples/qwen3-tts-benchmark-20261102/index.html — 16 сравнительных WAV. Четыре коротких повтора побитово совпали с первыми и оставлены для проверки времени в таблице, без дубликатов плееров. docker и gaming — точные прежние финальные ответы DeepSeek из сохранённого отчёта, без новых API-запросов. short — прежний контроль. iphone — подготовленный тест произношения, не ответ DeepSeek. Тексты не транслитерировались, pitch не менялся.',
+        'Плеер: audio-examples/comparison/index.html — 16 сравнительных WAV. Четыре коротких повтора побитово совпали с первыми и оставлены для проверки времени в таблице, без дубликатов плееров. docker и gaming — точные прежние финальные ответы DeepSeek из сохранённого отчёта, без новых API-запросов. short — прежний контроль. iphone — подготовленный тест произношения, не ответ DeepSeek. Тексты не транслитерировались, pitch не менялся.',
         '', 'Whisper-small расшифровки всех16уникальных сравнительных WAV сохранены в JSON/плеере. В CPU gaming и Vulkan-talker docker Whisper зациклился на буквах, включая beam5; оконная проверка восстановила позднюю часть текста. Независимая GigaAM v3 CTC INT8 на первых6с восстановила слова: «ага теперь пазл сложился а флайф это» и «о это классика упаковка приложения со всеми зависимостями в единый». Поэтому вырожденный Whisper-вывод не считается доказательством несловесного TTS. Все исходные WAV сохранены.',
         '', 'Полные TTS WAV могут быть длиннее20с; офлайн проверка не меняет capture-лимит приложения. ASR не доказывает естественность или правильность английского произношения, человеческого прослушивания агент не проводил.',
         '', '## Vulkan: отдельный пакет библиотек','',
@@ -127,26 +126,7 @@ def main():
         '.\\ml\\tts\\.venv\\Scripts\\python.exe ml/tts/summarize_benchmark.py', '```', '',
         'Существующие WAV/результаты не перезаписываются; resume проверяет SHA. Метаданные библиотек/EXE/моделей, аргументы команд, сырые результаты и ограничения — в соседнем JSON. Старые модели, runtime, WAV и приложение сохранены.']
     REPORT.with_suffix('.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
-    cards=[]
-    for case in config['cases']:
-        if case['id']=='short-repeat':
-            continue
-        entries=[]
-        for engine in ENGINES:
-            row=next(item for item in data['results'] if item['engine']==engine and item['case']==case['id'])
-            recognized=next((item['recognizedText'] for item in asr['results'] if item['id']==row['id']),None)
-            transcript=f'<details><summary>Whisper: проверка разборчивости</summary><p>{html.escape(recognized)}</p></details>' if recognized else ''
-            diagnostic=next((item for item in data['asrDiagnostics']['results'] if item['id']==row['id']),None)
-            if diagnostic:
-                transcript+=f'<details><summary>Дополнительная проверка ASR: beam5 и фрагменты</summary><p>{html.escape(diagnostic["beam5"])}</p>'+''.join(f'<p>{window["startSeconds"]:.0f}с: {html.escape(window["recognizedText"])}</p>' for window in diagnostic['independentWindows'])+'</details>'
-                other=next(item for item in data['gigaamDiagnostics']['results'] if item['requestId']==row['id'])
-                transcript+=f'<p><small>Whisper дал вырожденный вывод. Независимая GigaAM на первых 6с: {html.escape(other["text"])}</small></p>'
-            entries.append(f'<div class="sample"><h3>{html.escape(LABELS[engine])}</h3><audio controls preload="metadata" src="{html.escape(Path(row["wav"]["path"]).name)}"></audio><small>Аудио {row["durationSeconds"]:.2f}с · синтез {row["synthesisSeconds"]:.2f}с · RTF {row["realTimeFactor"]:.2f} · ожидание {row["wallSeconds"]:.2f}с</small>{transcript}</div>')
-        cards.append(f'<section><h2>{html.escape(CASE_LABELS[case["id"]])}</h2><p>{html.escape(case["text"])}</p><div class="grid">'+''.join(entries)+'</div></section>')
-    page='<!doctype html><html lang="ru"><meta charset="utf-8"><title>Qwen TTS: CPU / Vulkan / Python</title><style>body{font:16px/1.5 system-ui;max-width:1150px;margin:32px auto;padding:0 24px;background:#f6f7f9;color:#24313d}section{background:white;border-radius:16px;margin:24px 0;padding:24px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:24px}audio{width:100%}h3{font-size:17px}small{color:#53616c}details{margin-top:10px}details p{font-size:14px}</style><h1>Qwen3-TTS 0.6B · Aiden</h1><p>Одинаковые тексты: Python FP32, исправленный C++ CPU и два режима Vulkan. Все записи завершены EOS. Разные RNG/арифметика меняют интонацию и длительность. RTF меньше — быстрее; значения выше1 означают медленнее воспроизведения. Первое ожидание Python включает запуск, затем модель остаётся в памяти; C++ здесь запускается заново.</p><p>Английские названия переданы как написаны. docker/gaming — сохранённые ответы DeepSeek; iphone — отдельная тестовая фраза.</p>'+''.join(cards)+'</html>'
-    (FOLDER/'index.html').write_text(page,encoding='utf-8')
-    (FOLDER/'README.md').write_text('\n'.join(lines[:12])+'\n\nОткройте index.html для всех плееров. Полный отчёт — docs/research/2026-11-02-qwen-tts-performance.md.\n',encoding='utf-8')
-    print(json.dumps(data['summary'],ensure_ascii=False,indent=2))
+    (FOLDER / 'README.md').write_text('Общий плеер: ../comparison/index.html\nИсторический отчёт сохранён в docs/research.\n', encoding='utf-8')
 
 
 if __name__ == '__main__':

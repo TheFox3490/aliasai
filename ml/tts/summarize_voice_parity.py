@@ -105,18 +105,7 @@ def main():
     with target.open("x", encoding="utf-8") as stream:
         json.dump(report, stream, ensure_ascii=False, indent=2)
         stream.write("\n")
-    rows = "\n".join(f"<tr><th>{seed}</th><td><audio controls preload='none' src='python-control{seed}.wav'></audio></td><td><audio controls preload='none' src='native-corrected{seed}.wav'></audio></td></tr>" for seed in (42, 43, 44))
-    html = """<!doctype html><html lang='ru'><meta charset='utf-8'><title>Aiden — проверка голоса</title>
-<style>body{font:16px/1.5 system-ui;max-width:1100px;margin:40px auto;padding:0 24px;background:#f2f7f6;color:#183c40}table{border-collapse:collapse;width:100%;background:white}th,td{padding:14px;border-bottom:1px solid #dbe7e4}audio{width:100%;min-width:260px}details{margin:24px 0}p{max-width:900px}</style>
-<h1>Aiden: Python и исправленный llama.cpp</h1><p>Точный текст во всех трёх парах: «Это компас? Он помогает определить стороны света.» Без завершающего перевода строки. Озвучка не менялась постобработкой.</p>
-<p>Каждый seed — отдельный дубль. Одинаковый номер не означает одинаковую последовательность случайных чисел в двух движках. Сравнивайте также диапазон вариантов внутри одного столбца.</p>
-<table><tr><th>Seed</th><th>Официальный Python FP32</th><th>llama.cpp: исправленный sampler и точные embeddings</th></tr>""" + rows + """</table>
-<details><summary>Контроль декодера: одни и те же коды</summary><p>Слева исходный Python; справа те же codec IDs, декодированные native. Различие waveform менее 0,1% L2.</p><audio controls preload='none' src='python-trace42.wav'></audio><audio controls preload='none' src='native-from-python42.wav'></audio></details>
-<details><summary>Контроль CRLF в исходном TXT</summary><p>Один текст и seed42, но первый файл содержит завершающий CRLF. Это реальное различие входа модели, влияющее на просодию.</p><audio controls preload='none' src='python-crlf42.wav'></audio><audio controls preload='none' src='python-nocrlf1024-42.wav'></audio></details>
-<p>Выбор Aiden и codec EOS подтверждены. Разборчивость дополнительно проверена ASR; естественность и тембр оцените прослушиванием. Это исследование корректности, не тест скорости.</p></html>"""
-    with (FOLDER / "index.html").open("x", encoding="utf-8") as stream:
-        stream.write(html)
-    print(json.dumps({"report": str(target), "pitch": {key: val["roughF0MedianHz"] for key, val in report["audio"].items()}, "textBoundaryControl": report["textBoundaryControl"]}, ensure_ascii=False, indent=2))
+    print('Прослушивание: audio-examples/comparison/index.html')
 
 
 if __name__ == "__main__":

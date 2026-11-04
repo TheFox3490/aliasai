@@ -37,11 +37,7 @@ def main():
     with target.open("x", encoding="utf-8") as stream:
         json.dump(report, stream, ensure_ascii=False, indent=2)
         stream.write("\n")
-    rows = "\n".join(f"<tr><th>{seed}</th><td><audio controls preload='none' src='python-control{seed}.wav'></audio></td><td><audio controls preload='none' src='native-corrected{seed}.wav'></audio></td></tr>" for seed in report["seeds"])
-    html = """<!doctype html><html lang='ru'><meta charset='utf-8'><title>Aiden — шесть контрольных пар</title><style>body{font:16px/1.5 system-ui;max-width:1100px;margin:40px auto;padding:0 24px;background:#f2f7f6;color:#183c40}table{width:100%;background:white;border-collapse:collapse}td,th{padding:12px;border-bottom:1px solid #dbe7e4}audio{width:100%;min-width:260px}</style><h1>Aiden: шесть контрольных пар</h1><p>Один точный текст: «Это компас? Он помогает определить стороны света.» Завершающих CRLF нет. Каждый seed — отдельный дубль; одинаковые номера не означают одинаковый RNG. Все подряд seed42–47 сохранены без отбора и изменения pitch.</p><table><tr><th>Seed</th><th>Официальный Python FP32</th><th>Исправленный llama.cpp</th></tr>""" + rows + """</table><p>Это проверка характера голоса, не скорости. Тембр оцените прослушиванием: F0 и ASR не являются проверкой идентичности диктора.</p><p><a href='index.html'>Контроли одинаковых codec IDs и CRLF</a></p></html>"""
-    with (FOLDER / "controls.html").open("x", encoding="utf-8") as stream:
-        stream.write(html)
-    print(json.dumps(report["summary"], ensure_ascii=False, indent=2))
+    print('Прослушивание: audio-examples/comparison/index.html')
 
 
 if __name__ == "__main__":

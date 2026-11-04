@@ -11,6 +11,7 @@ from urllib.parse import quote, unquote
 import wave
 import zipfile
 from analysis import build_analysis
+from quality import metrics
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).parent
@@ -23,7 +24,7 @@ MODELS = [
     ('omni', 'OmniVoice', 'Наиболее удачное звучание среди проверенных вариантов, но медленный синтез.', 'omnivoice-cpu'),
     ('qwen06', 'Qwen3-TTS · 0.6B', 'Хорош на простом русском тексте; ошибки в RTX и дробях.', 'qwen3-tts-benchmark-20261102'),
     ('qwen17', 'Qwen3-TTS · 1.7B', 'Увеличение размера модели не решило проблему числительных.', 'qwen3-tts-1.7b-20261103'),
-    ('silero', 'Silero · v5_6_ru', 'Быстрый, но роботизированный; латиница требует подготовки.', 'silero-tts-v5_6-ru'),
+    ('silero', 'Silero · v5_6_ru', 'Быстрый, но роботизированный; латиница и числа требуют подготовки.', 'silero-tts-v5_6-ru'),
     ('moss', 'MOSS-TTS-Nano', 'Выраженный английский акцент; ошибки в числительных.', 'moss-tts-nano-onnx'),
     ('cosy', 'CosyVoice3', 'Обычный текст звучит приемлемо; дроби и числа нестабильны.', 'cosyvoice3-local'),
     ('chatter', 'Chatterbox · V3', 'Воспринимается китайский акцент; числительные искажены.', 'chatterbox-multilingual-v3'),
@@ -185,6 +186,8 @@ def make_record(path, candidate, digest, normalization):
                         f'{rate/1000:g} кГц', f'{threads} потоков' if threads else None, f'seed {seed}' if seed is not None else None,
                         'повтор' if repeat else None) if v)
     if params.get('perfMode') == 'flash_attention': profile += ' · Flash Attention'
+    if model_id(folder)=='cosy' and row.get('nativeLockSha256')==sha(ROOT/'ml/cosyvoice-tts/native-cpu-lock.json'):
+        profile += ' · CPU portable'
     if text(row.get('profile')): profile = row['profile'] + ' · ' + profile
     if not profile: profile = identifier
     note = ''
@@ -232,7 +235,7 @@ def main():
                     asrs.append({'kind': actual_kind, 'text': recognized, 'sha': r.get('sha256') or r.get('wavSha256'),
                                  'id': r.get('id') or r.get('requestId'), 'folder': p.parent.name, 'source': p.relative_to(ROOT).as_posix()})
             continue
-        if p.name == 'text-normalization.json':
+        if p.name.startswith('text-normalization') and p.suffix=='.json':
             for r in data.get('cases', []):
                 if r.get('wavSha256') and r.get('normalizerCalls'):
                     normalization[r['wavSha256']] = ' '.join(text(c.get('sentence')) for c in r['normalizerCalls'])
@@ -260,21 +263,31 @@ def main():
         assert r['sha256'] == audit['pythonSeed42']['sha256']
         r['text'] = r['inputText'] = audit['matchedText']
     known = {}
+    baseline_path=ROOT/'artifacts/tts-completion/preservation.json'
+    baseline=load(baseline_path) if baseline_path.exists() else None
+    prior_completion=ROOT/'docs/research/2026-11-04-tts-completion.json'
+    known_new={r['id'] for r in load(prior_completion).get('newRecords',[])} if baseline is None and prior_completion.exists() else None
     for file in ('ml/tts/benchmark-cases.json','ml/tts/number-probes.json'):
         for case in load(ROOT / file)['cases']:
             if case['id'] in TITLES: known[norm(case['text'])] = (case['id'], TITLES[case['id']])
     phrases = {}
     for row in rows:
+        is_new=('audio-examples/'+row['id'] not in baseline) if baseline is not None else (row['id'] in known_new if known_new is not None else None)
+        row['measurementSeries']='Дополнение 04.11.2026' if is_new else ('Сохранён ранее' if is_new is False else None)
         key = norm(row['text'])
         identifier, title = known.get(key, ('phrase-' + hashlib.sha256(key.encode()).hexdigest()[:10], key[:80] or 'Текст не сохранён'))
         row['phrase'] = identifier
         phrases[identifier] = {'id': identifier, 'title': title, 'text': row['text']}
         matches = [a for a in asrs if (a['sha'] and a['sha'] == row['sha256']) or (not a['sha'] and a['folder']==row['sourceFolder'] and a['id']==row['name'])]
+        matches.sort(key=lambda a: a['source'] != 'audio-examples/completion-asr/asr-results.json')
         seen = set()
         for a in matches:
             k = a['kind'], a['text']
             if k not in seen:
-                row['asr'].append({k:a[k] for k in ('kind','text','source')}); seen.add(k)
+                entry = {k:a[k] for k in ('kind','text','source')}
+                entry['controlled'] = a['source'] == 'audio-examples/completion-asr/asr-results.json'
+                entry['metrics'] = metrics(row['text'],a['text']) if row['kind']=='sample' else None
+                row['asr'].append(entry); seen.add(k)
     assert len({r['id'] for r in rows}) == len(paths)
     assert all(sha(p) == before[p] for p in paths), 'WAV changed during catalog build'
     order = list(TITLES)
@@ -303,13 +316,16 @@ def main():
         portable_html = page.replace(embedded, portable_embed)
         destination = ROOT/'artifacts/aliasai-tts-gallery.zip'
         metadata = {(OUT / unquote(r['metadata'])).resolve() for r in rows if r['metadata']}
+        metadata.update((ROOT/a['source']).resolve() for r in rows for a in r['asr'])
+        metadata.update((HERE/name).resolve() for name in ('cohorts.json','canonical-cases.json','releases.json'))
+        metadata.update(p.resolve() for p in (BASE/'silero-tts-v5_6-ru').glob('text-normalization*.json'))
         assert all(p.is_relative_to(ROOT) and p.is_file() for p in metadata)
         with zipfile.ZipFile(destination,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as archive:
             prefix = 'AliasAI-TTS/'
             archive.writestr(prefix+'index.html','<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=audio-examples/comparison/index.html"><a href="audio-examples/comparison/index.html">Открыть общий плеер</a>')
             archive.writestr(prefix+'audio-examples/comparison/index.html',portable_html)
             archive.writestr(prefix+'audio-examples/comparison/catalog.json',portable_json)
-            archive.writestr(prefix+'README.txt','Распакуйте всю папку, затем откройте index.html в браузере.\nВнутри 8 моделей и все244сохранённых WAV, включая историю/фрагменты/копии.\nPython, Node.js и сервер не нужны. Не перемещайте HTML отдельно от папок аудио.\nРасшифровки ASR не являются оценкой естественности речи; историческая скорость измерена при разных условиях.\n')
+            archive.writestr(prefix+'README.txt',f'Распакуйте всю папку, затем откройте index.html в браузере.\nВнутри 8 моделей и все {len(paths)} сохранённых WAV, включая историю/фрагменты/копии.\nPython, Node.js и сервер не нужны. Не перемещайте HTML отдельно от папок аудио.\nРасшифровки ASR не являются оценкой естественности речи; историческая скорость измерена при разных условиях.\n')
             for p in sorted(set(paths)|metadata):
                 archive.write(p,prefix+p.relative_to(ROOT).as_posix())
         with zipfile.ZipFile(destination) as archive:

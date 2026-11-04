@@ -1,7 +1,6 @@
 """Export a reproducible Silero experiment and an offline listening comparison."""
 from pathlib import Path
 import hashlib
-import html
 import json
 import statistics
 import wave
@@ -94,7 +93,7 @@ def main():
         lines.append('| '+item['rawText'].replace('|','\\|')+' | '+normalized.replace('|','\\|')+' |')
     lines += ['', 'Пропадают Docker, Half-Life, Valve, Steam Deck, VR/Index, iPhone, GitHub, TypeScript. Это поведение штатного пакета; вход приложения/веса не исправлялись. Для отдельной демонстрации pronunciation-cases.json явно заменяет их на Докер/Халф-Лайф/Вэлв/Стим Дек/виар/Индекс/Айфон/Гитхаб/Тайпскрипт. Это ручные подсказки, а не утверждение об идеальной английской фонетике.',
         '', '## Прослушивание и проверки','',
-        'Откройте audio-examples/silero-tts-v5_6-ru/index.html. Голоса: Eugene, Aidar, Baya, Kseniya, Xenia; русские фразы48кГц/4потока, сравнение с Qwen24кГц и явные кириллические варианты. Одинаковые короткие повторы не показаны повторными плеерами.',
+        'Откройте audio-examples/comparison/index.html. Голоса: Eugene, Aidar, Baya, Kseniya, Xenia; русские фразы48кГц/4потока, сравнение с Qwen24кГц и явные кириллические варианты. Одинаковые короткие повторы не показаны повторными плеерами.',
         '', '61 измерение/пример:20 исходной CPU-матрицы,16 других голосов на исходных текстах,15 русских реплик для пяти голосов,10 кириллических вариантов. Отдельный первый smoke не входит в матрицу. Все вызовы apply_tts вернули непустую волну без NaN/Inf; ограничения token/EOS Qwen к Silero не применяются. Проверены SHA/PCM16/mono/длина. Внутренние смысловые пропуски не считать успешным чтением всего текста только по валидному WAV.',
         '', '15 выбранных реплик проверены независимой GigaAM без подсказок после замеров. ASR одинаково расшифровала текст про термопасту у всех пяти голосов; исходные латинские названия исчезли и в ASR, кириллические имена появились. Ударения/эмоциональность/естественность и точность имён оценить на слух, ASR этого не доказывает. Агент не проводил человеческого прослушивания.',
         '', 'Веса148МБ, SHA04cc9b1d08ce38bcaa9d02c488d80d3e6806d17f7eaa7c95982f36a3cbf50b2e. Каталог закреплён на e382298387332f2bf461fe6eadfde99104611b0c. URL веса не версионирован; первый файл закреплён SHA, последующие запуски отказываются принимать другой. Official torch.package PackageImporter, CPU PyTorch2.10.0+cpu/Python3.12.12, отдельный uv.lock; окружения Qwen/ASR не менялись.',
@@ -111,33 +110,7 @@ def main():
         '.\\ml\\silero-tts\\.venv\\Scripts\\python.exe ml/silero-tts/summarize.py','```', '',
         'Это отдельный этап поверх уже подготовленных Qwen/ASR и прежних WAV. Resume генерации сверяет SHA и не затирает результаты. Плеер ссылается на прежние Qwen WAV; они не генерировались заново. Подробные исходные тексты, сырые метрики, подписи интерфейса, SHA и ограничения сохранены в соседнем JSON.']
     REPORT.with_suffix('.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
-    recognized={item['requestId']:item['text'] for item in asr['results']}
-    def player(row,label,reference=False):
-        if reference:
-            source='../qwen3-tts-benchmark-20261102/'+Path(row['wav']['path']).name
-            seconds=row['synthesisSeconds'];duration=row['durationSeconds'];rtf=row['realTimeFactor'];extra=''
-        else:
-            source=Path(row['wav']['path']).name;seconds=row['synthesisSeconds'];duration=row['wav']['durationSeconds'];rtf=row['realTimeFactor']
-            extra=f'<details><summary>ASR: слова</summary><p>{html.escape(recognized[row["id"]])}</p></details>' if row['id'] in recognized else ''
-        return f'<article><h3>{html.escape(label)}</h3><audio controls preload="metadata" src="{html.escape(source)}"></audio><small>Аудио {duration:.2f}с · синтез {seconds:.3f}с · RTF {rtf:.3f}</small>{extra}</article>'
-    sections=['<section><h2>Пять голосов: одна русская реплика</h2><p>'+html.escape(get('listening','eugene',48000,4,'thermopaste')['text'])+'</p><div class="grid">'+''.join(player(get('listening',speaker,48000,4,'thermopaste'),speaker.capitalize()) for speaker in SPEAKERS)+'</div></section>']
-    for case in ('compass-full','homographs'):
-        row=get('listening','eugene',48000,4,case)
-        sections.append('<section><h2>'+('Связная русская речь' if case=='compass-full' else 'Омографы: ударения оценить на слух')+'</h2><p>'+html.escape(row['text'])+'</p><div class="grid">'+''.join(player(get('listening',speaker,48000,4,case),speaker.capitalize()) for speaker in SPEAKERS)+'</div></section>')
-    for case in ('short','docker','gaming','iphone'):
-        silero=get('bench','eugene',24000,4,case)
-        comparison=[row for row in qwen['results'] if row['case']==case and row['engine'] in ('python','vulkan-all')]
-        normalized=next(item for item in normalization['cases'] if item['id']==case)
-        note='<p class="notice">Silero фактически передаёт в синтез: '+html.escape(' '.join(item['sentence'] for item in normalized['normalizerCalls']))+'</p>' if case!='short' else ''
-        section='<section><h2>Исходный текст: '+html.escape(case)+'</h2><p>'+html.escape(silero['text'])+'</p>'+note+'<div class="grid">'+player(silero,'Silero Eugene · CPU24кГц')+''.join(player(row,'Qwen Aiden · '+('Python CPU' if row['engine']=='python' else 'Vulkan'),True) for row in comparison)+'</div>'
-        if case!='short':
-            adapted=get('adapted','eugene',48000,4,case)
-            section+='<details open><summary>Отдельный вариант: имена написаны кириллицей</summary><p>'+html.escape(adapted['text'])+'</p>'+player(adapted,'Silero Eugene · с подсказками48кГц')+'</details>'
-        sections.append(section+'</section>')
-    page='<!doctype html><html lang="ru"><meta charset="utf-8"><title>Silero TTS: пять голосов и сравнение с Qwen</title><style>body{font:16px/1.5 system-ui;max-width:1150px;margin:32px auto;padding:0 24px;background:#f5f7f9;color:#24313d}section{background:white;padding:24px;border-radius:16px;margin:24px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}audio{width:100%}h3{font-size:17px}small{color:#56616c}.notice{background:#fff0ca;padding:14px;border-radius:8px}details{margin-top:12px}</style><h1>Silero TTS v5_6_ru · локальный CPU</h1><p>Все пять голосов, русская речь и те же тексты, что в Qwen. Прогретый Silero быстрее воспроизведения; первый вызов включает загрузку и JIT. Синтез без изменения громкости, темпа или высоты после модели.</p><p class="notice">Русская модель удаляет латинские названия. Сырой тест сохранён, а кириллические подсказки показаны отдельно. ASR не оценивает тембр, ударения или точность английской фонетики. Qwen ниже — прежние сохранённые записи.</p>'+''.join(sections)+'<script>document.querySelectorAll("audio").forEach(a=>a.addEventListener("play",()=>document.querySelectorAll("audio").forEach(b=>{if(a!==b)b.pause()})))</script></html>'
-    (FOLDER/'index.html').write_text(page,encoding='utf-8')
-    (FOLDER/'README.md').write_text('Откройте index.html: пять голосов Silero, русские реплики, исходные латинские названия и отдельно кириллические подсказки.\n\nПолный отчёт: docs/research/2026-11-03-silero-tts-cpu.md. Ни одна старая запись Qwen не заменялась.\n',encoding='utf-8')
-    print(json.dumps(profiles,ensure_ascii=False,indent=2))
+    (FOLDER / 'README.md').write_text('Общий плеер: ../comparison/index.html\nИсторический отчёт сохранён в docs/research.\n', encoding='utf-8')
 
 
 if __name__=='__main__':main()

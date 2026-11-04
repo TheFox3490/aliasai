@@ -92,9 +92,9 @@ def main():
                    'dtype': model.tts_model.config.dtype, 'threads': 8, 'interopThreads': 1, 'compile': False,
                    'denoiser': False, 'minimalInferenceDependencies': True}
     assert environment['device'] == 'cpu' and environment['dtype'] == 'float32'
-    lifecycle_path = FOLDER / 'official-lifecycle.json'
-    assert not lifecycle_path.exists(), 'Keep prior lifecycle; do not overwrite an earlier partial official batch'
-    lifecycle_path.write_text(json.dumps({'timings': lifecycle, 'environment': environment, 'cpuView': view_lock}, indent=2) + '\n', encoding='utf-8')
+    lifecycle_path = FOLDER / ('official-lifecycle-' + str(time.time_ns()) + '.json')
+    with lifecycle_path.open('x', encoding='utf-8') as stream:
+        json.dump({'timings': lifecycle, 'environment': environment, 'cpuView': view_lock}, stream, indent=2)
     stops, attempts = [], []
     def on_stop(module, inputs, output):
         stops.append(int(output.detach().argmax(dim=-1)[0].cpu().item()))
@@ -134,7 +134,8 @@ def main():
         row = {'id': identifier, 'valid': True, 'engine': 'official-voxcpm2-python-cpu', 'case': case, 'text': case['text'],
                'effectiveText': case['text'], 'reference': reference, 'seed': 42,
                'parameters': {'steps': 10, 'guidanceScale': 2, 'minTokens': 2, 'maxTokens': 4096, 'normalize': False, 'denoise': False, 'retryBadcase': True, 'retryBadcaseMaxTimes': 3, 'streaming': False},
-               'environment': environment, 'generation': {'attempts': list(attempts), 'lastSuccessfulSeed': model.tts_model.last_successful_seed},
+               'environment': environment, 'lifecyclePath': lifecycle_path.relative_to(ROOT).as_posix(),
+               'generation': {'attempts': list(attempts), 'lastSuccessfulSeed': model.tts_model.last_successful_seed},
                'synthesisSeconds': seconds, 'realTimeFactor': seconds / duration, 'firstDecodedAudioSeconds': None,
                'timingNote': 'Resident public generate API, includes reference encoding on every call/LM/DiT/AudioVAE; excludes imports/model load/WAV write. Stop-head observation hook adds a tiny host read per patch. Not a controlled parity/speed experiment versus native.',
                'modelLockSha256': sha(HERE / 'model-lock.json'), 'sourceLockSha256': sha(HERE / 'source-lock.json'),

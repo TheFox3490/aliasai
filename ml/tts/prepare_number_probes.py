@@ -37,7 +37,7 @@ def main():
     for name, digest in previous['sha256'].items():
         assert hashes[Path(name).as_posix()] == digest, name
     target.write_text(json.dumps({'verifiedFileCount': len(hashes), 'sha256': hashes,
-        'intentionalUpdates': ['audio-examples/omnivoice-cpu/index.html', 'docs/research/2026-11-03-omnivoice-local-tts.md', 'docs/research/2026-11-03-omnivoice-local-tts.json']}, indent=2) + '\n', encoding='utf-8')
+        'intentionalUpdates': ['audio-examples/comparison/index.html', 'docs/research/2026-11-03-omnivoice-local-tts.md', 'docs/research/2026-11-03-omnivoice-local-tts.json']}, indent=2) + '\n', encoding='utf-8')
     print('Preserved previous files: ' + str(len(hashes)))
 
 
