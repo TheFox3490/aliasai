@@ -11,6 +11,12 @@ app.setPath('userData', userData);
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 const received = [];
 let failNormalization = false;
+let answerGate, normalizationGate;
+function gate() {
+  let release;
+  const waiting = new Promise(resolve => { release = resolve; });
+  return { waiting, release };
+}
 const server = createServer(async (req, res) => {
   try {
     assert.equal(req.url, '/v1/chat/completions');
@@ -22,8 +28,10 @@ const server = createServer(async (req, res) => {
     assert.ok(body.messages.every(message => typeof message.content === 'string'));
     received.push(body.messages);
     const system = body.messages[0].content;
-    const content = system.includes('Проверка подключения') || system.includes('одним словом') ? 'Готов.'
-      : system.includes('подготавливаешь русский текст') ? (failNormalization ? '' : 'Код ноль ноль четыре два.') : 'Код 0042.';
+    const check = system.includes('Проверка подключения') || system.includes('одним словом');
+    const normalization = system.includes('подготавливаешь русский текст');
+    if (!check) await (normalization ? normalizationGate : answerGate)?.waiting;
+    const content = check ? 'Готов.' : normalization ? (failNormalization ? '' : 'Код ноль ноль четыре два.') : 'Код 0042.';
     res.setHeader('Content-Type', 'application/json');
     res.end(JSON.stringify({ model: 'fixture-text', choices: [{ finish_reason: 'stop', message: { content } }] }));
   } catch (error) { res.writeHead(400); res.end(String(error)); }
@@ -106,6 +114,9 @@ async function run(win) {
   assert.deepEqual(options, ['none','rules','llm']);
   const meta = { schemaVersion:1, startedAt:new Date().toISOString(), stopReason:'released', limitSeconds:20, microphoneLabel:'Fixture',
     requested:{deviceId:'default',noiseSuppression:false,echoCancellation:false,autoGainControl:false}, trackSettings:{},audioContextSampleRate:48000 };
+  const send = `window.aliasAI.sendDialogue({dialogueId:${JSON.stringify(dialogueId)},wav:Uint8Array.from(atob(${JSON.stringify(wavBase64)}),c=>c.charCodeAt(0)),metadata:${JSON.stringify(meta)}})`;
+  const oldReply = `document.querySelector('.dialogue-assistant')`;
+  const newReply = `Array.from(document.querySelectorAll('.dialogue-assistant')).at(-1)`;
   for (const mode of ['none','rules','llm']) {
     if (mode === 'llm') {
       await choose('Нормализация', 'llm'); await wait(`document.querySelector('[aria-label="Модель нормализации"]') && !document.querySelector('[aria-label="Модель нормализации"]').disabled`);
@@ -114,14 +125,29 @@ async function run(win) {
     await wait(`!document.querySelector('[aria-label="Нормализация"]').disabled`);
     const config = await js(`window.aliasAI.getDialogue(${JSON.stringify(dialogueId)})`);
     assert.equal(config.config.speech.normalization.method, mode);
-    await js(`window.aliasAI.sendDialogue({dialogueId:${JSON.stringify(dialogueId)},wav:Uint8Array.from(atob(${JSON.stringify(wavBase64)}),c=>c.charCodeAt(0)),metadata:${JSON.stringify(meta)}})`);
+    if (mode === 'llm') {
+      answerGate = gate();
+      normalizationGate = gate();
+      await js(`void (window.pendingDialogue = ${send})`);
+      await wait(`document.body.innerText.includes('Модель готовит ответ…')`);
+      assert.equal(await js(`${oldReply}.querySelector('.voice-play').disabled`), false);
+      await js(`${oldReply}.querySelector('.voice-play').click()`);
+      await wait(`!${oldReply}.querySelector('audio').paused`);
+      answerGate.release();
+      await wait(`${newReply}?.querySelector('.voice-time').textContent.includes('Генерация голоса…')`);
+      assert.equal(await js(`!!${newReply}.querySelector('.dialogue-turn-meta')`), false);
+      assert.equal(await js(`${oldReply}.querySelector('.voice-play').disabled`), false);
+      normalizationGate.release();
+      await js('window.pendingDialogue');
+      await wait(`${newReply}.querySelector('.dialogue-turn-meta')?.textContent.includes('с целиком')`);
+    } else await js(send);
     const turn = (await js(`window.aliasAI.getDialogue(${JSON.stringify(dialogueId)})`)).turns.at(-1);
     assert.equal(turn.reply, 'Код 0042.');
     assert.equal(turn.tts, 'ready', turn.speechError);
     assert.equal(turn.synthesis.text, mode === 'none' ? 'Код 0042.' : 'Код ноль ноль четыре два.');
   }
   failNormalization = true;
-  await js(`window.aliasAI.sendDialogue({dialogueId:${JSON.stringify(dialogueId)},wav:Uint8Array.from(atob(${JSON.stringify(wavBase64)}),c=>c.charCodeAt(0)),metadata:${JSON.stringify(meta)}})`);
+  await js(send);
   const failedSpeech = (await js(`window.aliasAI.getDialogue(${JSON.stringify(dialogueId)})`)).turns.at(-1);
   assert.equal(failedSpeech.reply, 'Код 0042.');
   assert.equal(failedSpeech.status, 'completed');

@@ -167,7 +167,7 @@ export function DialogueView({ profiles }: { profiles: ModelProfile[] }) {
         </fieldset></details>
         <button className="desktop-button px-3" disabled={captureBusy || !dialogue} onClick={() => recorder.phase === 'off' ? void recorder.connect() : recorder.disconnect()}>{recorder.phase === 'off' ? 'Включить микрофон' : 'Выключить микрофон'}</button>
       </div>
-      <p className="text-xs text-stone-500">Озвучка отключена.<br />Судья пропускает без проверки.</p>
+      <p className="text-xs text-stone-500">Судья пропускает без проверки.</p>
     </aside>
     <div className="dialogue-main">
       <div className="dialogue-heading"><h2 className="text-sm font-semibold">Свободный диалог</h2><span className="text-xs text-stone-500">{!dialogue ? 'Выберите режим и начните разговор' : dialogue.config.mode === 'audio' ? 'Gemma слышит исходное аудио' : `${modelName} читает результат ASR`}</span>
@@ -185,13 +185,13 @@ export function DialogueView({ profiles }: { profiles: ModelProfile[] }) {
           </div>
           {turn.status === 'completed' && <div className="dialogue-assistant"><b className="text-xs text-teal-800">{modelName}</b>
             <VoiceMessage id={`${dialogue.id}:${turn.id}:assistant`} label={`Голосовой ответ ${modelName}`} duration={turn.synthesis?.durationSeconds ?? 0}
-              blocked={captureBusy || busy} playback={playback} autoPlay={!!turn.synthesis && autoReply === turn.synthesis.id}
+              blocked={captureBusy} playback={playback} autoPlay={!busy && !!turn.synthesis && autoReply === turn.synthesis.id}
               loadAudio={turn.synthesis ? () => window.aliasAI.readSynthesisAudio(turn.synthesis!.id) : undefined}
-              unavailableText={turn.tts === 'failed' ? 'Озвучка не удалась' : turn.tts === null && busy ? 'Подготовка аудио…' : 'Озвучка отключена'} />
+              unavailableText={turn.tts === 'failed' ? 'Озвучка не удалась' : turn.tts === null && status.phase === 'speaking' && status.turnId === turn.id ? 'Генерация голоса…' : 'Озвучка отключена'} />
             {turn.speechError && <details className="text-xs"><summary>Ошибка озвучки</summary>{turn.speechError}</details>}
             <details className="dialogue-transcript" data-reply-text><summary>Текст ответа</summary><p className="dialogue-text">{turn.reply}</p></details>
             {turn.reasoning_content?.trim() && <details className="dialogue-transcript" data-reasoning-text><summary>Рассуждения модели</summary><p className="dialogue-text">{turn.reasoning_content}</p></details>}
-            <p className="dialogue-turn-meta">{((turn.timing.totalMs ?? 0) / 1000).toFixed(1)} с целиком · генерация {((turn.timing.generationMs ?? 0) / 1000).toFixed(1)} с</p></div>}
+            {turn.timing.totalMs !== undefined && <p className="dialogue-turn-meta">{(turn.timing.totalMs / 1000).toFixed(1)} с целиком{turn.timing.generationMs !== undefined && ` · генерация ${(turn.timing.generationMs / 1000).toFixed(1)} с`}</p>}</div>}
           {turn.tokens && <p className="text-[10px] text-stone-500">Контекст запроса: {turn.tokens.input.toLocaleString('ru-RU')} вход + {turn.tokens.output.toLocaleString('ru-RU')} ответ / {turn.tokens.limit.toLocaleString('ru-RU')} токенов.</p>}
           {turn.error && <div role={turn.status === 'failed' ? 'alert' : 'status'} className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-800" data-dialogue-error={turn.failure?.kind}>
             {turn.failure && <b className="block mb-1">{({ context: 'Контекст переполнен', generation: 'Ошибка генерации', timeout: 'Ответ не получен вовремя', processing: 'Ошибка обработки реплики' })[turn.failure.kind]}</b>}
