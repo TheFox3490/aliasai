@@ -20,8 +20,23 @@ test('reasoning is preserved exactly in reasoning_content; only final content be
  const canonical=parseRemoteChatResponse(response({content:' Ответ ',reasoning_content:'\ncanonical\n',reasoning:'other'}));assert.equal(canonical.reasoning_content,'\ncanonical\n');
  const request=remoteChatRequest([...messages,{role:'assistant',content:parsed.text,reasoning_content:parsed.reasoning_content},{role:'user',content:'Следующая'}]);
  assert.equal(request.messages[2].reasoning_content,'  Мысли\nкак есть  ');assert.equal(request.messages[2].content,'Ответ');
- assert.equal(request.max_tokens,4096);assert.equal(request.include_reasoning,true);assert.equal(request.reasoning.effort,'high');
+ assert.equal(request.max_tokens,8192);assert.equal(request.include_reasoning,true);assert.equal(request.reasoning.effort,'high');
  for(const bad of [response({content:'Без мыслей'}),response({content:'',reasoning:'мысли'}),response({content:'Ответ',reasoning:'мысли',tool_calls:[{}]}),response(undefined,{model:'different'}),response(undefined,{choices:[{finish_reason:'length',message:{content:'частично',reasoning:'мысли'}}]})])assert.throws(()=>parseRemoteChatResponse(bad),RemoteChatError);
+});
+
+test('independent normalization gets its own budget and accepts a final answer without preserved reasoning',async()=>{
+ let body;
+ const engine=new RouterChatEngine('.',async(_url,options)=>{
+  body=JSON.parse(options.body);
+  return new Response(JSON.stringify(response({content:'Подготовленный текст'})));
+ },credentials);
+ try {
+  const result=await engine.chat({requestId:'normalization',messages,maxTokens:6144,independent:true},()=>{});
+  assert.equal(body.max_tokens,6144);
+  assert.equal(body.reasoning.effort,'low');
+  assert.equal(body.include_reasoning,false);
+  assert.equal(result.text,'Подготовленный текст');
+ } finally {engine.dispose();}
 });
 
 test('remote mode refuses audio before HTTP; legacy configs still mean Gemma',async()=>{

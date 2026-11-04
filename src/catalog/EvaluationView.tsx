@@ -3,7 +3,9 @@ import type { RecordingSummary, RecordingSession } from '../../shared/catalog';
 import type { EvaluationReport, MetricProfile } from '../../shared/evaluation';
 import { errorRate, profileRules, summarize } from '../../shared/evaluation';
 import { errorText } from './useCatalog';
-import { asrModels, asrPrecision, configModel } from '../../shared/asr';
+import { profileRole } from '../../shared/model-profiles';
+import type { ModelProfile } from '../../shared/model-profiles';
+import { asrLabel } from '../../shared/asr';
 import type { AsrModel } from '../../shared/asr';
 
 type History = Awaited<ReturnType<typeof window.aliasAI.listEvaluations>>;
@@ -11,7 +13,7 @@ const percent = (value: number | null) => value === null ? '—' : `${(value * 1
 const seconds = (value: number | null) => value === null ? '—' : `${(value / 1000).toFixed(2)} с`;
 const labels = { pending: 'Ожидает', running: 'Распознаётся', completed: 'Готово', failed: 'Ошибка', cancelled: 'Остановлено', interrupted: 'Прервано', skipped: 'Пропущено' };
 
-export function EvaluationView({ sessions, onPlay }: { sessions: RecordingSession[]; onPlay: (id: string) => void }) {
+export function EvaluationView({ profiles, sessions, onPlay }: { profiles: ModelProfile[]; sessions: RecordingSession[]; onPlay: (id: string) => void }) {
   const [candidates, setCandidates] = useState<RecordingSummary[]>([]), [total, setTotal] = useState(0);
   const [sessionId, setSessionId] = useState(''), [selected, setSelected] = useState<Set<string>>(new Set());
   const [threads, setThreads] = useState<4 | 8>(8), [profile, setProfile] = useState<MetricProfile>('ru-basic-v1'), [mode, setMode] = useState<'new' | 'latest'>('new');
@@ -81,7 +83,7 @@ export function EvaluationView({ sessions, onPlay }: { sessions: RecordingSessio
     <section className="evaluation-panel" aria-label="Пакетная оценка ASR">
       <div className="evaluation-options">
         <select className="desktop-select col-span-2" aria-label="Модель оценки" value={model} disabled={!!activeId || submitting} onChange={event => setModel(event.target.value as AsrModel)}>
-          {Object.entries(asrModels).map(([id, label]) => <option key={id} value={id}>{label} · CPU {asrPrecision[id as AsrModel]}</option>)}
+          {profiles.filter(profile => profileRole(profile) === 'asr').map(profile => <option key={profile.id} value={profile.id}>{profile.name}</option>)}
         </select>
         <select className="desktop-select" aria-label="Профиль оценки" value={profile} disabled={!!activeId || submitting} onChange={event => setProfile(event.target.value as MetricProfile)}><option value="ru-basic-v1">Русский · базовый</option><option value="verbatim-v1">Строгий</option></select>
         <select className="desktop-select" aria-label="Потоки оценки" value={threads} disabled={!!activeId || submitting} onChange={event => setThreads(Number(event.target.value) as 4 | 8)}><option value={8}>8 потоков CPU</option><option value={4}>4 потока CPU</option></select>
@@ -96,7 +98,7 @@ export function EvaluationView({ sessions, onPlay }: { sessions: RecordingSessio
         }}>
           {!report && <option value="">История пакетов</option>}
           {report && !history.some(entry => entry.id === report.id) && <option value={report.id}>Текущий пакет</option>}
-          {history.map(entry => <option key={entry.id} value={entry.id}>{new Date(entry.createdAt).toLocaleString('ru-RU')} · {asrModels[configModel(entry.config)]} · {entry.count} · {labels[entry.status]} · {entry.profile} · CPU {entry.config.cpuThreads}</option>)}
+          {history.map(entry => <option key={entry.id} value={entry.id}>{new Date(entry.createdAt).toLocaleString('ru-RU')} · {asrLabel(entry.config)} · {entry.count} · {labels[entry.status]} · {entry.profile}</option>)}
         </select>
         {history.length > 0 && history.length % 50 === 0 && <button className="desktop-button px-2" onClick={() => void window.aliasAI.listEvaluations(history.length).then(next => setHistory(current => [...current, ...next])).catch(err => setError(errorText(err)))}>Ещё</button>}
       </div>
@@ -104,7 +106,7 @@ export function EvaluationView({ sessions, onPlay }: { sessions: RecordingSessio
         <div className="evaluation-summary" title={`S=${summary.words.substitutions}, D=${summary.words.deletions}, I=${summary.words.insertions}, N=${summary.words.reference}. Статус: ${report.status}. ${report.rules}`}>
           <p><b>WER {percent(summary.wer)} · CER {percent(summary.cer)}</b> · оценено {summary.scored}/{summary.selected} · ошибок запуска {summary.failures}</p>
           <p>Холодные n={summary.cold.n}: медиана {seconds(summary.cold.median)}, p95 {seconds(summary.cold.p95)} · прогретые n={summary.warm.n}: {seconds(summary.warm.median)} / {seconds(summary.warm.p95)}</p>
-          <p className="truncate" title={`${asrModels[configModel(report.config)]} · ${report.profile} · CPU ${report.config.cpuThreads}`}>{asrModels[configModel(report.config)]} · {report.profile} · CPU {report.config.cpuThreads} · {report.mode === 'new' ? 'новые прогоны' : 'последние попытки'} · {labels[report.status]} · S/D/I/N: {summary.words.substitutions}/{summary.words.deletions}/{summary.words.insertions}/{summary.words.reference}</p>
+          <p className="truncate" title={`${asrLabel(report.config)} · ${report.profile}`}>{asrLabel(report.config)} · {report.profile} · {report.mode === 'new' ? 'новые прогоны' : 'последние попытки'} · {labels[report.status]} · S/D/I/N: {summary.words.substitutions}/{summary.words.deletions}/{summary.words.insertions}/{summary.words.reference}</p>
         </div>
         <div className="evaluation-results" aria-label="Результаты пакета">
           {report.items.map(entry => <button key={entry.ordinal} className={`evaluation-row ${entry.ordinal === ordinal ? 'bg-teal-50' : ''}`} aria-pressed={entry.ordinal === ordinal} onClick={() => { setOrdinal(entry.ordinal); onPlay(entry.source.id); }}>

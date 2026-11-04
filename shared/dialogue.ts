@@ -1,6 +1,7 @@
 import type { AsrModel, AsrResult } from './asr.js';
 import type { RecordingMetadata } from './recording.js';
 import type { ModelProfile } from './model-profiles.js';
+import { isAudioProfileId } from './model-profiles.js';
 import type { NormalizationConfig, SynthesisModel } from './tts.js';
 import { synthesisModels, validateNormalization } from './tts.js';
 
@@ -22,7 +23,7 @@ export interface DialogueTurn {
   id: string; createdAt: string; status: 'pending' | 'completed' | 'blocked' | 'failed' | 'cancelled' | 'interrupted';
   audioId: string; durationSeconds: number; transcript: string; reply: string; error: string;
   judge: JudgeDecision | null; tts: 'disabled' | 'ready' | 'failed' | null;
-  synthesis?: { id: string; durationSeconds: number; text: string };
+  synthesis?: { id: string; durationSeconds: number; text: string; mime?: 'audio/wav' | 'audio/mpeg' };
   speechError?: string;
   timing: { totalMs?: number; asrMs?: number; modelLoadMs?: number; generationMs?: number };
   environment: Record<string, unknown>;
@@ -137,13 +138,14 @@ export const dialoguePrompt = [
 ].join('\n');
 export function validateDialogueConfig(value: DialogueConfig) {
   if (!value || !['audio', 'asr'].includes(value.mode) || !['cpu', 'vulkan'].includes(value.backend)
-      || !['whisper-small', 'gigaam-v3-ctc', 'qwen3-asr-0.6b'].includes(value.asr) || ![4, 8].includes(value.threads)) throw new Error('Некорректные настройки диалога.');
+      || (!['whisper-small', 'gigaam-v3-ctc', 'qwen3-asr-0.6b'].includes(value.asr) && !isAudioProfileId(value.asr)) || ![4, 8].includes(value.threads)) throw new Error('Некорректные настройки диалога.');
   if (value.model !== undefined && !['gemma4-e4b', deepseekModelId].includes(value.model)) throw new Error('Неизвестная модель собеседника.');
   if ((value.profile ? !value.profile.audio : isRemoteDialogue(value)) && value.mode !== 'asr') throw new Error('Модель принимает только текст ASR. Выберите ASR → текст → модель.');
   if (value.speech) validateDialogueSpeech(value.speech);
 }
 
 export function validateDialogueSpeech(speech: DialogueSpeech) {
-  if (!speech || (speech.model !== 'off' && (!Object.hasOwn(synthesisModels, speech.model) || !(synthesisModels[speech.model].voices as readonly string[]).includes(speech.voice)))) throw new Error('Некорректные настройки озвучки диалога.');
+  if (!speech || (speech.model !== 'off' && (typeof speech.voice !== 'string' || !speech.voice.trim() || speech.voice.length > 120
+      || (!isAudioProfileId(speech.model) && !Object.hasOwn(synthesisModels, speech.model))))) throw new Error('Некорректные настройки озвучки диалога.');
   validateNormalization(speech.normalization);
 }

@@ -146,7 +146,8 @@ export class RecordingCatalog {
     this.db.prepare(`UPDATE asr_runs SET status=?,finished_at=?,total_ms=?,error=?,result_text=?,environment_json=?,
       model_load_ms=?,inference_ms=?,cold_model=?,segments_json=? WHERE id=? AND status='running'`).run(
       status, new Date().toISOString(), totalMs, error.slice(0, 4000), result?.text ?? '', result ? JSON.stringify(result.environment) : null,
-      result?.modelLoadMs ?? null, result?.inferenceMs ?? null, result ? Number(result.coldModel) : null, JSON.stringify(result?.segments ?? []), id);
+      result?.modelLoadMs ?? null, result?.inferenceMs ?? null,
+      result && result.environment.coldModelReported !== false ? Number(result.coldModel) : null, JSON.stringify(result?.segments ?? []), id);
     return this.asrRun(id);
   }
 

@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Dialogue, DialogueConfig, DialogueSpeech, DialogueStatus, DialogueSummary } from '../../shared/dialogue';
-import { defaultDialogueConfig, defaultDialogueSpeech, dialogueModelName, dialoguePromptVersion, dialogueTokenLimit, isRemoteDialogue } from '../../shared/dialogue';
+import { defaultDialogueConfig, defaultDialogueSpeech, dialogueModelName, dialoguePromptVersion, dialogueTokenLimit } from '../../shared/dialogue';
 import type { ModelProfile } from '../../shared/model-profiles';
-import { gemmaProfile } from '../../shared/model-profiles';
+import { gemmaProfile, profileRole } from '../../shared/model-profiles';
 import { synthesisModels } from '../../shared/tts';
 import { NormalizationControls } from '../synthesis/NormalizationControls';
-import { asrModels } from '../../shared/asr';
+
 import { useRecorder } from '../audio/useRecorder';
 import type { Take } from '../audio/useRecorder';
 import { errorText } from '../catalog/useCatalog';
@@ -35,12 +35,12 @@ export function DialogueView({ profiles }: { profiles: ModelProfile[] }) {
     if (next && id === current.current?.id) setDialogue(next);
   }, []);
 
-  async function send(take: Take) {
+  async function submitTurn(action: (id: string) => Promise<void>) {
     const id = current.current?.id;
     if (!mounted.current || !id || submitting.current || changing.current) return;
     submitting.current = true; setPending(true); setError(''); stopPlayback();
     try {
-      await window.aliasAI.sendDialogue({ dialogueId: id, wav: new Uint8Array(take.wav), metadata: take.metadata });
+      await action(id);
       const next = await window.aliasAI.getDialogue(id);
       if (mounted.current && current.current?.id === id) { setDialogue(next); setAutoReply(next.turns.at(-1)?.synthesis?.id ?? ''); }
     }
@@ -49,6 +49,9 @@ export function DialogueView({ profiles }: { profiles: ModelProfile[] }) {
       submitting.current = false;
       if (mounted.current) { setPending(false); void refresh().catch(err => setError(errorText(err))); }
     }
+  }
+  function send(take: Take) {
+    return submitTurn(id => window.aliasAI.sendDialogue({ dialogueId: id, wav: new Uint8Array(take.wav), metadata: take.metadata }));
   }
   const recorder = useRecorder(!!dialogue && !busy, { onCaptured: take => void send(take), onBeforeCapture: stopPlayback });
   const captureBusy = ['opening', 'recording', 'stopping'].includes(recorder.phase);
@@ -103,7 +106,7 @@ export function DialogueView({ profiles }: { profiles: ModelProfile[] }) {
   const previousPromptInContext = dialogue?.turns.filter(turn => turn.status === 'completed')
     .some(turn => turn.environment.promptVersion !== dialoguePromptVersion);
   const selectedProfile = profiles.find(profile => profile.id === (config.profileId ?? config.model ?? gemmaProfile.id)) ?? gemmaProfile;
-  const activeRemote = dialogue ? isRemoteDialogue(dialogue.config) : selectedProfile.kind === 'http';
+  const ttsProfiles = profiles.filter(profile => profileRole(profile) === 'tts');
   const speech = config.speech ?? defaultDialogueSpeech;
   const modelName = dialogueModelName(dialogue?.config ?? config);
 
@@ -122,7 +125,7 @@ export function DialogueView({ profiles }: { profiles: ModelProfile[] }) {
             const profile = profiles.find(item => item.id === e.target.value)!;
             setConfig({ ...config, model: undefined, profileId: profile.id, profile, backend: profile.backend ?? config.backend, ...(!profile.audio ? { mode: 'asr' as const } : {}) });
           }}>
-            {profiles.map(profile => <option value={profile.id} key={profile.id}>{profile.name}</option>)}
+            {profiles.filter(profile => profileRole(profile) === 'chat' && profile.kind === 'http').map(profile => <option value={profile.id} key={profile.id}>{profile.name}</option>)}
           </select>
         </label>
         <label className="annotation-label">Вход следующего диалога
@@ -132,25 +135,21 @@ export function DialogueView({ profiles }: { profiles: ModelProfile[] }) {
         </label>
         <label className="annotation-label">ASR {config.mode === 'audio' ? 'для судьи' : 'для собеседника и судьи'}
           <select aria-label="ASR диалога" className="desktop-select" value={config.asr} onChange={e => setConfig({ ...config, asr: e.target.value as DialogueConfig['asr'] })}>
-            {(['gigaam-v3-ctc', 'whisper-small', 'qwen3-asr-0.6b'] as const).map(model => <option key={model} value={model}>{asrModels[model]}</option>)}
+            {profiles.filter(profile => profileRole(profile) === 'asr' && !profile.audio).map(profile => <option key={profile.id} value={profile.id}>{profile.name}</option>)}
           </select>
         </label>
-        {selectedProfile.kind !== 'http' && <label className="annotation-label">Устройство локальной модели
-          <select aria-label="Устройство Gemma" className="desktop-select" value={config.backend} onChange={e => setConfig({ ...config, backend: e.target.value as DialogueConfig['backend'] })}>
-            <option value="vulkan">Vulkan · встроенная GPU</option><option value="cpu">CPU</option>
-          </select>
-        </label>}
+
       </fieldset>
       <button className="desktop-button px-3" disabled={captureBusy || busy} onClick={() => void change()}>Новый диалог</button>
-      <p className="text-xs text-stone-500">Настройки применяются к новому диалогу. Текущий: {dialogue ? `${modelName} · ${dialogue.config.mode === 'audio' ? 'аудио' : 'ASR'}${activeRemote ? '' : ` · ${dialogue.config.backend}`}` : 'не создан'}.</p>
+      <p className="text-xs text-stone-500">Настройки применяются к новому диалогу. Текущий: {dialogue ? `${modelName} · ${dialogue.config.mode === 'audio' ? 'аудио' : 'ASR'}` : 'не создан'}.</p>
       <fieldset disabled={captureBusy || busy} className="dialogue-config">
         <legend className="text-xs font-semibold text-stone-600">Озвучка реплики</legend>
         <label className="annotation-label">Модель озвучки<select className="desktop-select" aria-label="Модель озвучки" value={speech.model} onChange={e => {
           const model = e.target.value as DialogueSpeech['model'];
-          void changeSpeech(model === 'off' ? { ...speech, model } : { model, voice: synthesisModels[model].voices[0], normalization: { ...speech.normalization, latin: synthesisModels[model].latin } });
-        }}><option value="off">Выключена</option>{Object.entries(synthesisModels).map(([id, item]) => <option key={id} value={id}>{item.label}</option>)}</select></label>
+          void changeSpeech(model === 'off' ? { ...speech, model } : { model, voice: ttsProfiles.find(profile => profile.id === model)?.voice ?? 'reference', normalization: { ...speech.normalization, latin: model === 'silero' ? 'cyrillic' : 'preserve' } });
+        }}><option value="off">Выключена</option>{ttsProfiles.map(profile => <option key={profile.id} value={profile.id}>{profile.name}</option>)}</select></label>
         {speech.model !== 'off' && <label className="annotation-label">Голос<select className="desktop-select" value={speech.voice} onChange={e => void changeSpeech({ ...speech, voice: e.target.value })}>
-          {synthesisModels[speech.model].voices.map(voice => <option key={voice}>{voice}</option>)}
+          {(speech.model === 'silero' ? [...new Set([speech.voice, ...synthesisModels.silero.voices])] : [speech.voice]).map(voice => <option key={voice}>{voice}</option>)}
         </select></label>}
         <NormalizationControls profiles={profiles} value={speech.normalization} onChange={normalization => void changeSpeech({ ...speech, normalization })} allowNone />
       </fieldset>
@@ -170,7 +169,7 @@ export function DialogueView({ profiles }: { profiles: ModelProfile[] }) {
       <p className="text-xs text-stone-500">Судья пропускает без проверки.</p>
     </aside>
     <div className="dialogue-main">
-      <div className="dialogue-heading"><h2 className="text-sm font-semibold">Свободный диалог</h2><span className="text-xs text-stone-500">{!dialogue ? 'Выберите режим и начните разговор' : dialogue.config.mode === 'audio' ? 'Gemma слышит исходное аудио' : `${modelName} читает результат ASR`}</span>
+      <div className="dialogue-heading"><h2 className="text-sm font-semibold">Свободный диалог</h2><span className="text-xs text-stone-500">{!dialogue ? 'Выберите режим и начните разговор' : dialogue.config.mode === 'audio' ? `${modelName} получает исходное аудио` : `${modelName} читает результат ASR`}</span>
         {previousPromptInContext && <p className="w-full text-xs text-amber-800" role="status">Обновлён собеседник. Начните новый диалог, чтобы старые ответы не влияли на игру.</p>}
       </div>
       <div className="dialogue-messages" ref={list} tabIndex={0} aria-label="История диалога">
@@ -185,7 +184,7 @@ export function DialogueView({ profiles }: { profiles: ModelProfile[] }) {
           </div>
           {turn.status === 'completed' && <div className="dialogue-assistant"><b className="text-xs text-teal-800">{modelName}</b>
             <VoiceMessage id={`${dialogue.id}:${turn.id}:assistant`} label={`Голосовой ответ ${modelName}`} duration={turn.synthesis?.durationSeconds ?? 0}
-              blocked={captureBusy} playback={playback} autoPlay={!busy && !!turn.synthesis && autoReply === turn.synthesis.id}
+              blocked={captureBusy} playback={playback} mime={turn.synthesis?.mime} autoPlay={!busy && !!turn.synthesis && autoReply === turn.synthesis.id}
               loadAudio={turn.synthesis ? () => window.aliasAI.readSynthesisAudio(turn.synthesis!.id) : undefined}
               unavailableText={turn.tts === 'failed' ? 'Озвучка не удалась' : turn.tts === null && status.phase === 'speaking' && status.turnId === turn.id ? 'Генерация голоса…' : 'Озвучка отключена'} />
             {turn.speechError && <details className="text-xs"><summary>Ошибка озвучки</summary>{turn.speechError}</details>}
@@ -197,6 +196,8 @@ export function DialogueView({ profiles }: { profiles: ModelProfile[] }) {
             {turn.failure && <b className="block mb-1">{({ context: 'Контекст переполнен', generation: 'Ошибка генерации', timeout: 'Ответ не получен вовремя', processing: 'Ошибка обработки реплики' })[turn.failure.kind]}</b>}
             <p>{turn.error}</p>
             {turn.failure?.details && turn.failure.details !== turn.error && <details className="mt-1"><summary>Подробности ошибки</summary><p className="whitespace-pre-wrap break-words mt-1">{turn.failure.details}</p></details>}
+            {turn.id === last?.id && ['failed', 'interrupted', 'cancelled'].includes(turn.status) && <button className="desktop-button mt-2 block px-3"
+              disabled={busy || captureBusy} onClick={() => void submitTurn(id => window.aliasAI.retryDialogue(id, turn.id))}>Повторить записанную реплику</button>}
           </div>}
         </article>)}
       </div>

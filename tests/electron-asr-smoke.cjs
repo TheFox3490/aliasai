@@ -61,20 +61,20 @@ async function run() {
   const cold = await completed(fixture.verifiedId, 1);
   assert.equal(cold.status, 'succeeded', cold.error);
   assert.equal(cold.config.cpuThreads, 8);
-  assert.equal(cold.coldModel, true);
-  if(model==='whisper-small')assert.equal(cold.environment.effectiveDecoding.initial_prompt, null);
-  else if(model==='gigaam-v3-ctc'){assert.equal(cold.config.model,model);assert.equal(cold.environment.effectiveDecoding.decoder,'ctc-greedy');assert.deepEqual(cold.environment.providers,['CPUExecutionProvider']);}
-  else if(gemma) {assert.equal(cold.config.model,model);assert.equal(cold.config.contextSize,65536);assert.equal(cold.environment.enableThinking,false);assert.equal(cold.environment.thinkingTemplateVerified,true);assert.equal(cold.environment.runtimeLockSha256,cold.config.runtimeLockSha256);assert.equal(cold.environment.modelLockSha256,cold.config.modelLockSha256);assert.equal(cold.environment.serverTimings.cache_n,0);assert.ok(cold.environment.usage.completion_tokens>0);assert.equal(cold.environment.reasoningCharacters,0);}
-  else {assert.equal(cold.config.model,model);assert.equal(cold.config.computeType,'float32');assert.equal(cold.environment.effectiveDevice,'cpu');assert.equal(cold.environment.effectiveDecoding.context,'');assert.equal(cold.environment.runtimeLockSha256,cold.config.runtimeLockSha256);assert.ok(cold.environment.generatedTokens>0&&cold.environment.generatedTokens<=256);}
-  if(!gemma)assert.equal(cold.environment.effectiveDecoding.hotwords, null);
+  assert.equal(cold.config.pipeline, 'http-asr-v1');
+  assert.equal(cold.config.model, model);
+  assert.equal(cold.environment.endpoint, cold.config.endpoint);
+  if (gemma) assert.equal(cold.environment.promptVersion, 'ru-verbatim-v1');
   assert.ok(/[А-Яа-яЁё]/.test(cold.text), 'UTF-8 Russian result must cross the worker/IPC boundary intact');
   assert.equal(await js(`Array.from(document.querySelectorAll('button')).find(b=>b.textContent.trim()==='В черновик').disabled`), true);
   await click('Распознать');
   const warm = await completed(fixture.verifiedId, 2);
   assert.equal(warm.status, 'succeeded', warm.error);
-  assert.equal(warm.coldModel, false);
-  assert.equal(warm.modelLoadMs, 0);
-  console.info(`PASS: real CPU ${cold.config.computeType} model → persisted UTF-8 draft; resident model reused. Cold total ${(cold.totalMs/1000).toFixed(2)}s, warm inference ${(warm.inferenceMs/1000).toFixed(2)}s`);
+  if (warm.environment.coldModelReported) {
+    assert.equal(warm.coldModel, false);
+    assert.equal(warm.modelLoadMs, 0);
+  }
+  console.info('PASS: external model over HTTP → persisted UTF-8 draft.');
 
   await click('Распознать');
   await waitFor(`window.aliasAI.getAsrStatus().then(s=>s.busy)`);
@@ -113,16 +113,10 @@ async function run() {
   if(model!=='whisper-small') {
     // The explicit draft-copy remounts the ASR panel; test both real engine switches.
     await select('Модель ASR','whisper-small');await click('Распознать');
-    const whisper=await completed(fixture.draftId,2);assert.equal(whisper.status,'succeeded',whisper.error);assert.equal(whisper.config.model,'small');
+    const whisper=await completed(fixture.draftId,2);assert.equal(whisper.status,'succeeded',whisper.error);assert.equal(whisper.config.model,'whisper-small');
     await select('Модель ASR',model);await click('Распознать');
-    const back=await completed(fixture.draftId,3);assert.equal(back.status,'succeeded',back.error);assert.equal(back.config.model,model);assert.equal(back.coldModel,true);
-    if(gemma) {
-      await select('Модель ASR','gemma4-e4b-thinking');await click('Распознать');
-      const thinking=await completed(fixture.draftId,4);assert.equal(thinking.status,'succeeded',thinking.error);assert.equal(thinking.config.enableThinking,true);assert.equal(thinking.environment.enableThinking,true);assert.equal(thinking.environment.thinkingTemplateVerified,true);assert.equal(thinking.coldModel,true);assert.ok(!/<think>|<\|channel>/.test(thinking.text));
-      writeFileSync(path.join(profile,'thinking-result.json'),JSON.stringify(thinking,null,2));
-      console.info('PASS: actual thinking profile uses its verified template and persists a separate final transcript');
-    }
-    const options=await js(`document.querySelector('[aria-label="История ASR"]').textContent`);assert.match(options,gemma?/Gemma/:model==='gigaam-v3-ctc'?/GigaAM/:/Qwen/);assert.match(options,/Whisper/);
+    const back=await completed(fixture.draftId,3);assert.equal(back.status,'succeeded',back.error);assert.equal(back.config.model,model);
+    const options=await js(`document.querySelector('[aria-label="История ASR"]').textContent`);assert.match(options,gemma?/Gemma/:model==='gigaam-v3-ctc'?/GigaAM/:/Qwen/);assert.match(options,/Whisper/i);
     await click('Оценка');await waitFor(`document.querySelectorAll('.evaluation-candidate').length===2`);
     await click('Выбрать загруженные');await waitFor(`Array.from(document.querySelectorAll('button')).some(b=>b.textContent.trim()==='Начать (2)'&&!b.disabled)`);
     await select('Модель оценки',model);await select('Режим оценки','latest');await click('Начать (2)');
@@ -133,7 +127,7 @@ async function run() {
     await select('Модель оценки','whisper-small');await click('Начать (2)');await waitFor(`window.aliasAI.getEvaluationStatus().then(id=>!id)`);
     await waitFor(`Array.from(document.querySelectorAll('button')).some(b=>b.textContent.trim()==='Начать (2)'&&!b.disabled)`);
     const w=await js(`window.aliasAI.listEvaluations().then(r=>window.aliasAI.getEvaluation(r[0].id))`);
-    assert.equal(w.config.model,'small');assert.equal(w.items.find(i=>i.source.id===fixture.verifiedId).status,'skipped');
+    assert.equal(w.config.model,'whisper-small');assert.equal(w.items.find(i=>i.source.id===fixture.verifiedId).status,'skipped');
     await sleep(1200);
     const fit=await js(`(()=>{const dock=document.querySelector('[data-playback-dock]').getBoundingClientRect();return {h:innerHeight,body:document.body.scrollHeight,outside:Array.from(document.querySelectorAll('.evaluation-panel select,.evaluation-panel button,.evaluation-panel textarea,.evaluation-results')).filter(e=>!e.parentElement.closest('.evaluation-results')).filter(e=>e.getBoundingClientRect().bottom>dock.top+1).map(e=>e.getAttribute('aria-label')||e.textContent)};})()`);
     assert.equal(fit.h,fit.body);assert.deepEqual(fit.outside,[],JSON.stringify(fit));

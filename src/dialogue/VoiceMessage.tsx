@@ -8,9 +8,9 @@ function clock(value: number) {
 }
 
 /** The same player accepts a captured WAV or, later, synthesized reply audio. */
-export function VoiceMessage({ id, label, duration, loadAudio, blocked, playback, autoPlay = false, unavailableText = 'Аудио недоступно' }: {
+export function VoiceMessage({ id, label, duration, loadAudio, blocked, playback, mime = 'audio/wav', autoPlay = false, unavailableText = 'Аудио недоступно' }: {
   id: string; label: string; duration: number; loadAudio?: () => Promise<Uint8Array>;
-  blocked: boolean; playback: VoicePlayback; autoPlay?: boolean; unavailableText?: string;
+  blocked: boolean; playback: VoicePlayback; mime?: string; autoPlay?: boolean; unavailableText?: string;
 }) {
   const audio = useRef<HTMLAudioElement>(null), url = useRef(''), attempt = useRef(0), mounted = useRef(true), wantsPlay = useRef(false);
   const blockedRef = useRef(blocked); blockedRef.current = blocked;
@@ -59,7 +59,7 @@ export function VoiceMessage({ id, label, duration, loadAudio, blocked, playback
       const bytes = await loader.current();
       if (token !== attempt.current || !current()) return;
       if (url.current) URL.revokeObjectURL(url.current);
-      url.current = URL.createObjectURL(new Blob([new Uint8Array(bytes).buffer], { type: 'audio/wav' }));
+      url.current = URL.createObjectURL(new Blob([new Uint8Array(bytes).buffer], { type: mime }));
       setReady(false); setSrc(url.current);
     } catch {
       if (token === attempt.current && current()) { wantsPlay.current = false; setLoading(false); setError('Не удалось открыть аудио. Нажмите воспроизведение, чтобы повторить.'); }

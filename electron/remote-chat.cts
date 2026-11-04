@@ -27,7 +27,7 @@ export async function readRemoteCredentials(root: string): Promise<Credentials> 
   if (!url.pathname.endsWith('/chat/completions')) url.pathname += '/chat/completions';
   return { key, endpoint: url.toString() };
 }
-export function remoteChatRequest(messages: ChatMessage[], profile = deepseekProfile) {
+export function remoteChatRequest(messages: ChatMessage[], profile = deepseekProfile, maxTokens?: number, independent = false) {
   if (!Array.isArray(messages) || !messages.length || messages.some(m => !m || !['system', 'user', 'assistant'].includes(m.role)
     || (typeof m.content !== 'string' && !(profile.audio && m.role === 'user' && Array.isArray(m.content)
       && m.content.every(part => part.type === 'input_audio' && part.input_audio?.format === 'wav' && typeof part.input_audio.data === 'string'))))) {
@@ -36,14 +36,14 @@ export function remoteChatRequest(messages: ChatMessage[], profile = deepseekPro
   const wire = messages.map(m => ({ role: m.role, content: m.content,
     ...(profile.reasoning === 'preserve' && m.role === 'assistant' && typeof m.reasoning_content === 'string' ? { reasoning_content: m.reasoning_content } : {}) }));
   const legacy = profile.model === deepseekModelId;
-  return { model: profile.model, messages: wire, ...(legacy && profile.reasoning === 'preserve' ? { reasoning: { effort: 'high' }, include_reasoning: true } : {}),
-    max_tokens: legacy ? 4096 : Math.min(2048, Math.floor(profile.contextSize / 2)),
+  return { model: profile.model, messages: wire, ...(legacy ? { reasoning: { effort: independent ? 'low' : 'high' }, include_reasoning: !independent } : {}),
+    max_tokens: maxTokens ?? profile.maxTokens ?? (legacy ? 8192 : Math.min(2048, Math.floor(profile.contextSize / 2))),
     temperature: 1, ...(legacy ? { top_p: 1, seed: 42 } : {}), stream: false };
 }
-export function parseRemoteChatResponse(response: any, profile = deepseekProfile) {
+export function parseRemoteChatResponse(response: any, profile = deepseekProfile, maxTokens?: number) {
   if (profile.model === deepseekModelId && response?.model !== deepseekModelId) throw new RemoteChatError('generation', 'RouterAI вернул другую модель; результат не принят.');
   const choice = response?.choices?.[0], message = choice?.message;
-  if (choice?.finish_reason !== 'stop') throw new RemoteChatError('generation', `DeepSeek не завершил ответ (${choice?.finish_reason ?? 'нет результата'}); частичный ответ не принят. Бюджет4096 включает reasoning.`);
+  if (choice?.finish_reason !== 'stop') throw new RemoteChatError('generation', `Модель не завершила ответ (${choice?.finish_reason ?? 'нет результата'}). Частичный ответ не принят.${maxTokens ? ` Бюджет генерации: ${maxTokens} токенов.` : ''}`);
   if (message?.tool_calls?.length || typeof message?.content !== 'string' || !message.content.trim()) throw new RemoteChatError('generation', 'Ответ DeepSeek пустой или содержит неподдерживаемый вызов инструмента.');
   // RouterAI exposes provider reasoning as `reasoning`; DeepSeek history uses
   // precisely `reasoning_content`. Copy the original string without trimming.
@@ -58,14 +58,14 @@ export class RouterChatEngine {
   private disposed = false;
   private busy = false;
   constructor(private root: string, private transport: typeof fetch = fetch, private credentials = readRemoteCredentials, private profile = deepseekProfile) {}
-  async chat(input: { requestId: string; messages: ChatMessage[] }, phase: (phase: string) => void): Promise<DialogueGenerationResult> {
+  async chat(input: { requestId: string; messages: ChatMessage[]; maxTokens?: number; independent?: boolean }, phase: (phase: string) => void): Promise<DialogueGenerationResult> {
     if (this.disposed) throw new RemoteChatError('generation', 'Remote engine остановлен.');
     if (this.busy) throw new RemoteChatError('generation', 'Уже выполняется запрос DeepSeek.');
     this.busy = true; const controller = new AbortController(); this.controller = controller;
     let key = '';
     const redact = (text: string) => (key ? text.split(key).join('[REDACTED]') : text).replace(/Bearer[ \t]+[A-Za-z0-9._~+\/=-]+/gi, 'Bearer [REDACTED]');
     try {
-      const body = remoteChatRequest(input.messages, this.profile), config = await this.credentials(this.root); key = config.key;
+      const body = remoteChatRequest(input.messages, this.profile, input.maxTokens, input.independent), config = await this.credentials(this.root); key = config.key;
       controller.signal.throwIfAborted(); phase('generating'); const started = performance.now();
       const response = await this.transport(config.endpoint, { method: 'POST', headers: { ...(key ? { Authorization: `Bearer ${key}` } : {}), 'Content-Type': 'application/json' },
         body: JSON.stringify(body), redirect: 'error', signal: AbortSignal.any([controller.signal, AbortSignal.timeout(180000)]) });
@@ -74,7 +74,7 @@ export class RouterChatEngine {
       if (!response.ok) throw new RemoteChatError(/context_length|exceed_context|context.{0,80}(?:exceed|long|large)|maximum context|token limit/i.test(text) ? 'context' : 'generation', `RouterAI HTTP ${response.status}: ${text.slice(0, 1000)}`);
       let raw: any;
       try { raw = JSON.parse(text); } catch { throw new RemoteChatError('generation', 'RouterAI вернул некорректный JSON.'); }
-      const parsed = parseRemoteChatResponse(raw, this.profile);
+      const parsed = parseRemoteChatResponse(raw, input.independent ? { ...this.profile, reasoning: 'none' } : this.profile, body.max_tokens);
       const history = body.messages.filter(m => m.role === 'assistant' && m.reasoning_content !== undefined);
       return { text: parsed.text, reasoning_content: parsed.reasoning_content, modelLoadMs: 0, inferenceMs: performance.now() - started, coldModel: false, segments: [],
         environment: { service: this.profile.model === deepseekModelId ? 'RouterAI' : 'OpenAI-compatible', modelId: this.profile.model, returnedModel: raw.model, upstreamProvider: raw.provider ?? null,

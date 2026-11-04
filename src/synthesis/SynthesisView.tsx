@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
+import { profileRole } from '../../shared/model-profiles';
 import type { ModelProfile } from '../../shared/model-profiles';
 import type { NormalizationConfig, NormalizedText, SynthesisModel, SynthesisRecord } from '../../shared/tts';
-import { synthesisModels } from '../../shared/tts';
+import { synthesisModels, synthesisLabel } from '../../shared/tts';
 import { errorText } from '../catalog/useCatalog';
 import { VoiceMessage } from '../dialogue/VoiceMessage';
 import type { VoicePlayback } from '../dialogue/VoiceMessage';
@@ -10,6 +11,8 @@ import { NormalizationControls } from './NormalizationControls';
 export function SynthesisView({ profiles, active }: { profiles: ModelProfile[]; active: boolean }) {
   const [original, setOriginal] = useState(''), [prepared, setPrepared] = useState('');
   const [model, setModel] = useState<SynthesisModel>('silero'), [voice, setVoice] = useState<string>('eugene');
+  const ttsProfiles = profiles.filter(profile => profileRole(profile) === 'tts');
+  const selectedProfile = ttsProfiles.find(profile => profile.id === model);
   const [method, setMethod] = useState<NormalizationConfig>({ method: 'rules', latin: 'cyrillic' });
   const [normalization, setNormalization] = useState<{ input: string; result: NormalizedText } | null>(null);
   const [rows, setRows] = useState<SynthesisRecord[]>([]), [more, setMore] = useState(false);
@@ -66,7 +69,7 @@ export function SynthesisView({ profiles, active }: { profiles: ModelProfile[]; 
   }
   function restore(row: SynthesisRecord) {
     setOriginal(row.original); setPrepared(row.source === 'original' ? '' : row.text);
-    setModel(row.model); setVoice(row.voice);
+    if (ttsProfiles.some(profile => profile.id === row.model)) { setModel(row.model); setVoice(row.voice); }
     setNormalization(row.normalization ? { input: row.original, result: row.normalization } : null);
     if (row.normalization && row.normalization.config.method !== 'none') setMethod(row.normalization.config);
   }
@@ -76,25 +79,25 @@ export function SynthesisView({ profiles, active }: { profiles: ModelProfile[]; 
       <label className="annotation-label">Движок
         <select className="desktop-select" aria-label="Движок синтеза" value={model} onChange={e => {
           const next = e.target.value as SynthesisModel;
-          setModel(next); setVoice(synthesisModels[next].voices[0]); setMethod({ ...method, latin: synthesisModels[next].latin });
-        }}>{Object.entries(synthesisModels).map(([id, entry]) => <option key={id} value={id}>{entry.label}</option>)}</select>
+          setModel(next); setVoice(ttsProfiles.find(profile => profile.id === next)?.voice ?? 'reference'); setMethod({ ...method, latin: next === 'silero' ? 'cyrillic' : 'preserve' });
+        }}>{ttsProfiles.map(profile => <option key={profile.id} value={profile.id}>{profile.name}</option>)}</select>
       </label>
       <label className="annotation-label">Голос
         <select className="desktop-select" aria-label="Голос синтеза" value={voice} onChange={e => setVoice(e.target.value)}>
-          {synthesisModels[model].voices.map(name => <option key={name}>{name}</option>)}
+          {(model === 'silero' ? [...new Set([voice, ...synthesisModels.silero.voices])] : [voice]).map(name => <option key={name}>{name}</option>)}
         </select>
       </label>
       <NormalizationControls profiles={profiles} value={method} onChange={setMethod} />
     </fieldset>
     <div className="studio-editors">
       <div>
-        <label className="annotation-label">Исходный текст<textarea ref={rawRef} aria-label="Исходный текст" value={original} onChange={e => setOriginal(e.target.value)} disabled={!!busy} maxLength={2000} /></label>
+        <label className="annotation-label">Исходный текст<textarea ref={rawRef} aria-label="Исходный текст" value={original} onChange={e => setOriginal(e.target.value)} disabled={!!busy} maxLength={16000} /></label>
         <div className="flex flex-wrap gap-2"><button className="desktop-button px-3" disabled={!!busy || !original.trim()} onClick={() => void run('Нормализация…', normalize)}>Нормализовать</button>
-          <button className="desktop-button px-3" disabled={!!busy || !original.trim()} onClick={() => void run(`Озвучка · ${synthesisModels[model].label}`, () => speak('original'))}>Озвучить исходный</button></div>
+          <button className="desktop-button px-3" disabled={!!busy || !original.trim()} onClick={() => void run(`Озвучка · ${selectedProfile?.name ?? model}`, () => speak('original'))}>Озвучить исходный</button></div>
       </div>
       <div>
-        <label className="annotation-label">Подготовленный текст<textarea ref={preparedRef} aria-label="Подготовленный текст" value={prepared} onChange={e => setPrepared(e.target.value)} disabled={!!busy} maxLength={2000} /></label>
-        <button className="desktop-button px-3" disabled={!!busy || !prepared.trim()} onClick={() => void run(`Озвучка · ${synthesisModels[model].label}`, () => speak('prepared'))}>Озвучить подготовленный</button>
+        <label className="annotation-label">Подготовленный текст<textarea ref={preparedRef} aria-label="Подготовленный текст" value={prepared} onChange={e => setPrepared(e.target.value)} disabled={!!busy} maxLength={16000} /></label>
+        <button className="desktop-button px-3" disabled={!!busy || !prepared.trim()} onClick={() => void run(`Озвучка · ${selectedProfile?.name ?? model}`, () => speak('prepared'))}>Озвучить подготовленный</button>
       </div>
     </div>
     <div className="flex gap-3 items-center text-xs text-stone-500"><span role="status">{busy || 'Чтобы озвучить часть текста, выделите её в поле.'}</span>
@@ -105,9 +108,9 @@ export function SynthesisView({ profiles, active }: { profiles: ModelProfile[]; 
     <h3 className="text-sm font-semibold">История синтеза</h3>
     {rows.length === 0 && <p className="text-xs text-stone-500">Готовые записи появятся здесь.</p>}
     {rows.map(row => <article className="studio-clip" key={row.id}>
-      <div className="flex flex-wrap justify-between gap-2 text-xs"><strong>{synthesisModels[row.model].label} · {row.voice}</strong><span>{(row.timing.totalMs / 1000).toFixed(2)} с до WAV · {new Date(row.createdAt).toLocaleString('ru-RU')}</span></div>
+      <div className="flex flex-wrap justify-between gap-2 text-xs"><strong>{row.profileName ?? synthesisLabel(row.model)} · {row.voice}</strong><span>{(row.timing.totalMs / 1000).toFixed(2)} с до аудио · {new Date(row.createdAt).toLocaleString('ru-RU')}</span></div>
       <p className="text-sm whitespace-pre-wrap break-words">{row.text}</p>
-      <VoiceMessage id={row.id} label="Запись синтеза" duration={row.durationSeconds} playback={playback} blocked={!active} autoPlay={active && latest === row.id} loadAudio={() => window.aliasAI.readSynthesisAudio(row.id)} />
+      <VoiceMessage id={row.id} label="Запись синтеза" duration={row.durationSeconds} mime={row.mime} playback={playback} blocked={!active} autoPlay={active && latest === row.id} loadAudio={() => window.aliasAI.readSynthesisAudio(row.id)} />
       <div className="flex flex-wrap justify-between gap-2 text-xs text-stone-500"><span>{row.source === 'dialogue' ? 'Диалог' : row.source === 'prepared' ? 'Подготовленный текст' : 'Исходный текст'}{row.normalization ? ` · ${row.normalization.model ?? ({ none: 'без нормализации', rules: 'локальные правила', llm: 'нейросеть' })[row.normalization.config.method]}` : ''}</span>
         <button className="desktop-button px-3" disabled={!!busy} onClick={() => restore(row)}>Вернуть в редактор</button></div>
     </article>)}

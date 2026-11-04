@@ -7,7 +7,7 @@ import type { RuntimeInfo } from '../shared/runtime.js';
 import { RecordingCatalog } from './catalog.cjs';
 import type { SaveRecordingRequest } from '../shared/recording.js';
 import type { AnnotationUpdate, CatalogQuery, SessionInput, SessionUpdate } from '../shared/catalog.js';
-import { AsrManager, PythonAsrEngine } from './asr.cjs';
+import { AsrManager } from './asr-manager.cjs';
 import { EvaluationManager } from './evaluation.cjs';
 import type { EvaluationRequest } from '../shared/evaluation.js';
 import type { AsrModel } from '../shared/asr.js';
@@ -16,9 +16,11 @@ import { ConversationController, NullJudge } from './dialogue.cjs';
 import type { DialogueConfig, DialogueSend, DialogueSpeech } from '../shared/dialogue.js';
 import type { NormalizationConfig, StudioRequest } from '../shared/tts.js';
 import type { ModelProfileInput } from '../shared/model-profiles.js';
+import { profileRole } from '../shared/model-profiles.js';
 import { ModelProfiles } from './model-profiles.cjs';
 import { createChatEngine, SynthesisStudio } from './synthesis-studio.cjs';
 import { captureAudioIssue } from '../shared/wav.js';
+import { httpAsr } from './speech-http.cjs';
 
 const pagePath = path.join(__dirname, '../../dist/index.html');
 const pageUrl = pathToFileURL(pagePath).href;
@@ -86,26 +88,33 @@ void app.whenReady().then(async () => {
   // Remove the native menu entirely: auto-hide still reveals it on Alt/Alt+Shift.
   Menu.setApplicationMenu(null);
   catalog = await RecordingCatalog.open(app.getPath('userData'));
-  asr = new AsrManager(catalog, path.join(__dirname, '../..'));
-  evaluation = new EvaluationManager(catalog, asr);
   dialogues = await DialogueStore.open(app.getPath('userData'));
   const root = path.join(__dirname, '../..'), userData = app.getPath('userData');
   profiles = new ModelProfiles(userData, root, {
     available: () => safeStorage.isAsyncEncryptionAvailable(), encrypt: key => safeStorage.encryptStringAsync(key),
     decrypt: async key => (await safeStorage.decryptStringAsync(key)).result,
   });
+  function asrProfile(id: string) {
+    const profile = profiles.get(id);
+    if (profileRole(profile) !== 'asr' || !profile.endpoint) throw new Error('Выберите HTTP-профиль распознавания.');
+    return profile;
+  }
+  asr = new AsrManager(catalog, id => httpAsr(profiles, asrProfile(id)), (threads, model) => {
+    const profile = asrProfile(model);
+    return { pipeline: 'http-asr-v1', model, name: profile.name, endpoint: profile.endpoint!, modelId: profile.model, cpuThreads: threads, language: 'ru' };
+  });
+  evaluation = new EvaluationManager(catalog, asr);
   studio = new SynthesisStudio(root, userData, profiles);
   conversation = new ConversationController(dialogues, root, {
-    asr: model => new PythonAsrEngine(root, model),
-    chat: config => createChatEngine(root, profiles, config.profile ?? profiles.get(config.model ?? 'gemma4-e4b'), config.backend),
+    asr: model => httpAsr(profiles, asrProfile(model)),
+    chat: config => createChatEngine(root, profiles, config.profile?.kind === 'http' ? config.profile : profiles.get(config.profile?.id ?? config.model ?? 'gemma4-e4b')),
   }, new NullJudge(), {
     async speak(text, signal, config) {
       const speech = config.speech;
       if (!speech || speech.model === 'off') return 'disabled';
-      if (speech.normalization.method === 'llm' && profiles.get(speech.normalization.profileId!).kind !== 'http') conversation.release();
       const normalized = await studio.normalize(text, speech.normalization, signal);
       const record = await studio.synthesize({ text: normalized.text, original: text, model: speech.model, voice: speech.voice, normalization: normalized, source: 'dialogue' }, signal);
-      return { id: record.id, durationSeconds: record.durationSeconds, text: record.text };
+      return { id: record.id, durationSeconds: record.durationSeconds, text: record.text, mime: record.mime };
     }, stop() {},
   });
   const researchAccess = () => {
@@ -118,6 +127,8 @@ void app.whenReady().then(async () => {
   ipcMain.handle('dialogue:create', async (event, config: DialogueConfig) => {
     assertSender(event); await conversation.cancel(); conversation.release();
     const profile = profiles.get(config.profileId ?? config.model ?? 'gemma4-e4b');
+    if (profileRole(profile) !== 'chat' || profile.kind !== 'http') throw new Error('Выберите HTTP-профиль собеседника.');
+    asrProfile(config.asr);
     return dialogues.create({ ...config, profileId: profile.id, profile });
   });
   ipcMain.handle('dialogue:speech', (event, id: string, speech: DialogueSpeech) => {
@@ -128,11 +139,22 @@ void app.whenReady().then(async () => {
   ipcMain.handle('dialogue:status', event => { assertSender(event); return conversation.status(); });
   ipcMain.handle('dialogue:cancel', async event => { assertSender(event); await conversation.cancel(); });
   ipcMain.handle('dialogue:audio', async (event, id: string, turnId: string) => { assertSender(event); return (await dialogues.audio(id, turnId)).bytes; });
-  ipcMain.handle('dialogue:send', (event, request: DialogueSend) => {
-    assertSender(event);
+  function sendDialogue(request: DialogueSend) {
     if (studio.busy) throw new Error('Сначала завершите синтез или проверку модели.');
     if (asr.status().busy || evaluation.status()) throw new Error('Сначала завершите исследовательский прогон.');
     asr.stop(); return conversation.send(request);
+  }
+  ipcMain.handle('dialogue:send', (event, request: DialogueSend) => {
+    assertSender(event); return sendDialogue(request);
+  });
+  ipcMain.handle('dialogue:retry', async (event, id: string, turnId: string) => {
+    assertSender(event);
+    const turn = dialogues.get(id).turns.at(-1);
+    if (conversation.status().busy || !turn || turn.id !== turnId || !['failed', 'interrupted', 'cancelled'].includes(turn.status))
+      throw new Error('Можно повторить последний незавершённый ход.');
+    const { bytes, metadata } = await dialogues.audio(id, turnId);
+    if (dialogues.get(id).turns.at(-1)?.id !== turnId) throw new Error('В диалоге уже есть более новый ход.');
+    return sendDialogue({ dialogueId: id, wav: bytes, metadata });
   });
   const studioAccess = () => {
     if (conversation.status().busy || asr.status().busy || evaluation.status()) throw new Error('Дождитесь окончания диалога или исследования.');
@@ -140,7 +162,6 @@ void app.whenReady().then(async () => {
   };
   ipcMain.handle('studio:normalize', (event, text: string, config: NormalizationConfig) => {
     assertSender(event); studioAccess();
-    if (config?.method === 'llm' && profiles.get(config.profileId!).kind !== 'http') { conversation.release(); asr.stop(); }
     return studio.normalize(text, config);
   });
   ipcMain.handle('studio:synthesize', (event, input: StudioRequest) => { assertSender(event); studioAccess(); return studio.synthesize(input); });

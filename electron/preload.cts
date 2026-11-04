@@ -6,6 +6,7 @@ const api: AliasApi = {
   createDialogue: config => ipcRenderer.invoke('dialogue:create', config),
   getDialogue: id => ipcRenderer.invoke('dialogue:get', id),
   sendDialogue: request => ipcRenderer.invoke('dialogue:send', request),
+  retryDialogue: (id, turnId) => ipcRenderer.invoke('dialogue:retry', id, turnId),
   getDialogueStatus: () => ipcRenderer.invoke('dialogue:status'),
   cancelDialogue: () => ipcRenderer.invoke('dialogue:cancel'),
   readDialogueAudio: (dialogueId, turnId) => ipcRenderer.invoke('dialogue:audio', dialogueId, turnId),

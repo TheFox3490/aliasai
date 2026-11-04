@@ -18,6 +18,7 @@ export interface AliasApi {
   createDialogue: (config: DialogueConfig) => Promise<Dialogue>;
   getDialogue: (id: string) => Promise<Dialogue>;
   sendDialogue: (request: DialogueSend) => Promise<void>;
+  retryDialogue: (id: string, turnId: string) => Promise<void>;
   getDialogueStatus: () => Promise<DialogueStatus>;
   cancelDialogue: () => Promise<void>;
   readDialogueAudio: (dialogueId: string, turnId: string) => Promise<Uint8Array>;

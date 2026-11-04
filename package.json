@@ -10,6 +10,7 @@
     "build": "npm run typecheck && tsc -p tsconfig.electron.json && vite build",
     "start": "npm run build && node scripts/start-electron.cjs",
     "start:built": "node scripts/start-electron.cjs",
+    "package:windows": "npm run build && node scripts/package-windows.cjs",
     "build:electron": "tsc -p tsconfig.electron.json",
     "test": "npm run build:electron && node --test tests/audio.test.ts tests/catalog.test.cjs tests/asr.test.cjs tests/evaluation.test.cjs tests/llama.test.cjs tests/dialogue.test.cjs tests/remote-chat.test.cjs tests/tts.test.cjs",
     "test:audio-smoke": "npm run build && node scripts/run-audio-smoke.cjs",

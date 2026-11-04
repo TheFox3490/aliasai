@@ -1,6 +1,7 @@
 import type { CatalogState } from './useCatalog';
 import type { ReferenceStatus, RecordingSession } from '../../shared/catalog';
 import { useRef, useState } from 'react';
+import type { ModelProfile } from '../../shared/model-profiles';
 import { AsrView } from './AsrView';
 import { TrashDialog } from './TrashDialog';
 import type { TrashTarget } from './TrashDialog';
@@ -8,7 +9,7 @@ import type { TrashTarget } from './TrashDialog';
 const statusLabels: Record<ReferenceStatus, string> = { draft: 'Черновик', verified: 'Проверено по аудио', excluded: 'Исключено из оценки' };
 const date = (value: string) => new Date(value).toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
 
-export function CatalogView({ catalog, sessions, onTrashed, onEditSession }: { catalog: CatalogState; sessions: RecordingSession[]; onTrashed?: (id: string) => void; onEditSession: (id: string) => void }) {
+export function CatalogView({ profiles, catalog, sessions, onTrashed, onEditSession }: { profiles: ModelProfile[]; catalog: CatalogState; sessions: RecordingSession[]; onTrashed?: (id: string) => void; onEditSession: (id: string) => void }) {
   const [mode, setMode] = useState<'reference' | 'asr'>('reference');
   const [trashTarget, setTrashTarget] = useState<TrashTarget | null>(null);
   const [confirming, setConfirming] = useState(false);
@@ -94,7 +95,7 @@ export function CatalogView({ catalog, sessions, onTrashed, onEditSession }: { c
           </button>
         </div>
         {mode === 'asr' && catalog.error && <p role="status" className="shrink-0 text-xs text-red-700">{catalog.error}</p>}
-        {mode === 'asr' && !detail.deletedAt ? <AsrView detail={detail} canUseDraft={!form.referenceText.trim() && !disabled}
+        {mode === 'asr' && !detail.deletedAt ? <AsrView profiles={profiles} detail={detail} canUseDraft={!form.referenceText.trim() && !disabled}
           onUseDraft={text => { catalog.updateForm({ referenceText: text, referenceStatus: 'draft' }); setMode('reference'); }} /> : <>
         <fieldset disabled={disabled} className="annotation-fields">
           <div className="grid min-w-0 grid-cols-2 gap-3">

@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { setImmediate } from 'node:timers/promises';
 import type { RecordingCatalog } from './catalog.cjs';
-import type { AsrManager } from './asr.cjs';
+import type { AsrManager } from './asr-manager.cjs';
 import type { AsrRun } from '../shared/asr.js';
 import { configModel } from '../shared/asr.js';
 import type { EvaluationReport, EvaluationRequest } from '../shared/evaluation.js';
@@ -38,7 +38,7 @@ export class EvaluationManager {
     if (this.active || this.asr.status().busy) throw new Error('Дождитесь завершения текущего распознавания.');
     if (!input || !Array.isArray(input.ids) || !input.ids.length || input.ids.length > 500 || new Set(input.ids).size !== input.ids.length
       || !Object.hasOwn(profileRules, input.profile) || !['new', 'latest'].includes(input.mode)) throw new Error('Выберите от 1 до 500 разных записей и профиль оценки.');
-    const config = this.asr.configuration(input.threads, input.model);
+    const config = this.asr.configuration(input.threads, input.model ?? 'whisper-small');
     const sources = input.ids.map(id => this.catalog.get(id));
     if (sources.some(source => source.deletedAt)) throw new Error('Восстановите записи из корзины перед оценкой.');
     const report: EvaluationReport = { id: randomUUID(), createdAt: new Date().toISOString(), finishedAt: null, status: 'running',

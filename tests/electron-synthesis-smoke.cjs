@@ -4,13 +4,16 @@ const assert = require('node:assert/strict');
 const { createServer } = require('node:http');
 const { mkdtempSync } = require('node:fs');
 const path = require('node:path');
+const compiled = path.resolve(process.env.ALIASAI_TEST_COMPILED ?? path.join(__dirname, '../dist-electron'));
+const { encodeWav } = require(path.join(compiled, 'shared/wav.js'));
+const wav = Buffer.from(encodeWav([Float32Array.from({ length: 48000 }, (_, i) => Math.sin(i * .1) * .12)], 24000));
 
 const root = path.resolve(__dirname, '..');
 const userData = mkdtempSync(path.join(root, 'artifacts/studio-ui-'));
 app.setPath('userData', userData);
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 const received = [];
-let failNormalization = false;
+let failNormalization = false, failAnswer = false;
 let answerGate, normalizationGate;
 function gate() {
   let release;
@@ -19,10 +22,32 @@ function gate() {
 }
 const server = createServer(async (req, res) => {
   try {
-    assert.equal(req.url, '/v1/chat/completions');
+    const chunks = [];
+    for await (const chunk of req) chunks.push(chunk);
+    const raw = Buffer.concat(chunks);
+    if (req.url === '/aliasai/normalize') {
+      return res.end(JSON.stringify({ text: JSON.parse(raw).text.replace('0042', 'ноль ноль четыре два') }));
+    }
     assert.equal(req.headers.authorization, 'Bearer fixture-key');
-    let raw = '';
-    for await (const chunk of req) raw += chunk;
+    if (req.url === '/v1/audio/transcriptions') {
+      assert.match(req.headers['content-type'], /^multipart\/form-data/);
+      assert.ok(raw.includes('name="model"') && raw.includes('fixture-asr') && raw.includes(wav));
+      return res.end(JSON.stringify({ text: 'Код ноль ноль четыре два.', model: 'fixture-asr' }));
+    }
+    if (req.url === '/v1/audio/speech') {
+      const body = JSON.parse(raw);
+      assert.ok(body.input);
+      assert.ok(['eugene', 'reference'].includes(body.voice));
+      if (body.model === 'fixture-pcm') {
+        await pause(3500);
+        res.setHeader('Content-Type', 'audio/pcm');
+        return res.end(wav.subarray(44));
+      }
+      assert.equal(body.model, 'silero');
+      res.setHeader('Content-Type', 'audio/wav');
+      return res.end(wav);
+    }
+    assert.equal(req.url, '/v1/chat/completions');
     const body = JSON.parse(raw);
     assert.equal(body.model, 'fixture-text');
     assert.ok(body.messages.every(message => typeof message.content === 'string'));
@@ -31,6 +56,10 @@ const server = createServer(async (req, res) => {
     const check = system.includes('Проверка подключения') || system.includes('одним словом');
     const normalization = system.includes('подготавливаешь русский текст');
     if (!check) await (normalization ? normalizationGate : answerGate)?.waiting;
+    if (failAnswer && !normalization && !check) {
+      res.writeHead(503, { 'Content-Type': 'application/json' });
+      return res.end(JSON.stringify({ error: { message: 'Fixture offline' } }));
+    }
     const content = check ? 'Готов.' : normalization ? (failNormalization ? '' : 'Код ноль ноль четыре два.') : 'Код 0042.';
     res.setHeader('Content-Type', 'application/json');
     res.end(JSON.stringify({ model: 'fixture-text', choices: [{ finish_reason: 'stop', message: { content } }] }));
@@ -50,6 +79,15 @@ async function run(win) {
   const click = title => js(`Array.from(document.querySelectorAll('button')).find(x=>x.textContent.trim()===${JSON.stringify(title)}).click()`);
   const choose = (label, value) => js(`{const e=document.querySelector('[aria-label=${JSON.stringify(label)}]');e.value=${JSON.stringify(value)};e.dispatchEvent(new Event('change',{bubbles:true}));}`);
   await wait('window.aliasAI && document.querySelector("[role=tab]")');
+  const endpoint = `http://127.0.0.1:${server.address().port}/v1`;
+  const saveProfile = fields => js(`window.aliasAI.saveModelProfile(${JSON.stringify({
+    kind:'http', contextSize:8192, audio:false, reasoning:'none', endpoint, key:'fixture-key', ...fields
+  })})`);
+  await saveProfile({ id:'silero', role:'tts', name:'Тестовый WAV', model:'silero', voice:'eugene' });
+  await saveProfile({ id:'omni', role:'tts', name:'Тестовый PCM', model:'fixture-pcm', voice:'reference', format:'pcm', pcmSampleRate:24000 });
+  const asrProfile = await saveProfile({ role:'asr', name:'Тестовый ASR', model:'fixture-asr' });
+  const reloadProfiles = waitForLoad(win); win.reload(); await reloadProfiles;
+  await wait('document.querySelector("[role=tab]")');
   await click('Синтез');
   await js(`{ const e=document.querySelector('textarea[aria-label="Исходный текст"]'); Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set.call(e,'Код 0042. Компас.'); e.dispatchEvent(new Event('input',{bubbles:true})); }`);
   await click('Нормализовать');
@@ -92,9 +130,7 @@ async function run(win) {
   assert.equal(await js(`Array.from(document.querySelectorAll('.studio-clip audio')).every(audio=>audio.paused)`), true);
 
   await click('Модели');
-  assert.equal(await js('document.querySelectorAll(".studio-profile").length'), 2);
-  const endpoint = `http://127.0.0.1:${server.address().port}/v1`;
-  const profile = await js(`window.aliasAI.saveModelProfile(${JSON.stringify({kind:'http', name:'Тестовая модель', model:'fixture-text', contextSize:8192, audio:false, reasoning:'none', endpoint, key:'fixture-key'})})`);
+  const profile = await saveProfile({ name:'Тестовая модель', model:'fixture-text' });
   assert.equal(profile.key, undefined);
   assert.equal(await js(`window.aliasAI.testModelProfile(${JSON.stringify(profile.id)})`), 'Готов.');
   assert.equal((await js(`window.aliasAI.normalizeText('Код 0042.',${JSON.stringify({method:'llm',latin:'cyrillic',profileId:profile.id})})`)).text, 'Код ноль ноль четыре два.');
@@ -104,6 +140,7 @@ async function run(win) {
   await click('Диалог');
   await wait(`Array.from(document.querySelector('[aria-label="Модель собеседника"]').options).some(option=>option.textContent==='Тестовая модель')`);
   await choose('Модель собеседника', profile.id);
+  await choose('ASR диалога', asrProfile.id);
   assert.equal(await js(`document.querySelector('[aria-label="Вход диалога"]').value`), 'asr');
   await click('Новый диалог');
   await wait(`document.querySelector('[data-dialogue-id]').dataset.dialogueId`);
@@ -113,7 +150,7 @@ async function run(win) {
   const options = await js(`Array.from(document.querySelector('[aria-label="Нормализация"]').options, option=>option.value)`);
   assert.deepEqual(options, ['none','rules','llm']);
   const meta = { schemaVersion:1, startedAt:new Date().toISOString(), stopReason:'released', limitSeconds:20, microphoneLabel:'Fixture',
-    requested:{deviceId:'default',noiseSuppression:false,echoCancellation:false,autoGainControl:false}, trackSettings:{},audioContextSampleRate:48000 };
+    requested:{deviceId:'default',noiseSuppression:false,echoCancellation:false,autoGainControl:false}, trackSettings:{},audioContextSampleRate:24000 };
   const send = `window.aliasAI.sendDialogue({dialogueId:${JSON.stringify(dialogueId)},wav:Uint8Array.from(atob(${JSON.stringify(wavBase64)}),c=>c.charCodeAt(0)),metadata:${JSON.stringify(meta)}})`;
   const oldReply = `document.querySelector('.dialogue-assistant')`;
   const newReply = `Array.from(document.querySelectorAll('.dialogue-assistant')).at(-1)`;
@@ -152,18 +189,37 @@ async function run(win) {
   assert.equal(failedSpeech.reply, 'Код 0042.');
   assert.equal(failedSpeech.status, 'completed');
   assert.equal(failedSpeech.tts, 'failed');
+  failAnswer = true;
+  await js(send);
+  await wait(`document.querySelector('[data-dialogue-error="generation"]')`);
+  const failed = (await js(`window.aliasAI.getDialogue(${JSON.stringify(dialogueId)})`)).turns.at(-1);
+  assert.equal(failed.status, 'failed');
+  failAnswer = false;
+  await click('Повторить записанную реплику');
+  await wait(`document.querySelectorAll('.dialogue-assistant').length === 5`);
+  const retried = (await js(`window.aliasAI.getDialogue(${JSON.stringify(dialogueId)})`)).turns.at(-1);
+  assert.equal(retried.environment.sourceSha256, failed.environment.sourceSha256);
+  assert.equal(retried.status, 'completed');
+  await wait(`!document.querySelector('[aria-label="Модель озвучки"]').disabled`);
+  const recording = await js(`window.aliasAI.saveRecording({wav:Uint8Array.from(atob(${JSON.stringify(wavBase64)}),c=>c.charCodeAt(0)),metadata:${JSON.stringify(meta)}})`);
+  const run = await js(`window.aliasAI.transcribeRecording(${JSON.stringify(recording.id)}, 8, ${JSON.stringify(asrProfile.id)})`);
+  assert.equal(run.status, 'succeeded');
+  assert.equal(run.config.pipeline, 'http-asr-v1');
+  assert.equal(run.text, 'Код ноль ноль четыре два.');
+  assert.equal(run.coldModel, null);
   await click('Синтез');
   await wait(`document.querySelectorAll('.studio-clip').length===5`);
   assert.ok(received.length >= 6);
   assert.equal(await js('document.documentElement.scrollWidth <= innerWidth'), true);
-  console.log('PASS: real Electron tabs, selected text, OmniVoice cancel and background completion, retained drafts, encrypted HTTP profile, all dialogue modes, WAV playback and history.');
+  console.log('PASS: Electron HTTP ASR/chat/WAV/PCM, cancellation and background completion, retained drafts, encrypted profiles, all normalization modes, playback and history.');
   app.quit();
 }
 
 server.listen(0, '127.0.0.1', () => {
+  process.env.ALIASAI_RULES_URL = `http://127.0.0.1:${server.address().port}/aliasai/normalize`;
   app.once('browser-window-created', (_event, win) => {
     waitForLoad(win).then(() => run(win)).catch(error => { console.error(error); app.exit(1); });
   });
-  require('../dist-electron/electron/main.cjs');
+  require(path.join(compiled, 'electron/main.cjs'));
 });
 app.on('will-quit', () => server.close());

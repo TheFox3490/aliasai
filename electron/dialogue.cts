@@ -1,7 +1,5 @@
-import type { AsrEngine } from './asr.cjs';
-import { PythonAsrEngine } from './asr.cjs';
-import { GemmaGenerationError, LlamaServerEngine } from './llama.cjs';
-import { RemoteChatError, RouterChatEngine } from './remote-chat.cjs';
+import type { AsrEngine } from './asr-manager.cjs';
+import { RemoteChatError } from './remote-chat.cjs';
 import type { AsrResult } from '../shared/asr.js';
 import type { ChatMessage, DialogueAsr, DialogueConfig, DialogueGenerationResult, DialogueSend, DialogueStatus, DialogueTurn, JudgeDecision } from '../shared/dialogue.js';
 import { dialoguePrompt, dialoguePromptVersion, dialogueTokenLimit, isRemoteDialogue, preservesDialogueReasoning } from '../shared/dialogue.js';
@@ -29,9 +27,8 @@ export class ConversationController {
   private asr: AsrEngine | null = null;
   private chatEngine: ChatEngine | null = null;
   private residentConfig = '';
-  constructor(readonly store: DialogueStore, private root: string,
-    private factories: { asr: (model: DialogueAsr) => AsrEngine; chat: (config: DialogueConfig) => ChatEngine } = { asr: (model: DialogueAsr): AsrEngine => new PythonAsrEngine(root, model),
-      chat: (config: DialogueConfig): ChatEngine => isRemoteDialogue(config) ? new RouterChatEngine(root) : new LlamaServerEngine(root, 'gemma4-e4b-no-thinking', undefined, config.backend) },
+  constructor(readonly store: DialogueStore, _root: string,
+    private factories: { asr: (model: DialogueAsr) => AsrEngine; chat: (config: DialogueConfig) => ChatEngine },
     private judge: Judge = new NullJudge(), private tts: SpeechSynthesizer = new NullTts(), private timeoutMs = 240_000) {}
 
   status(): DialogueStatus { return { busy: !!this.active, dialogueId: this.active?.dialogueId ?? null, turnId: this.active?.turn?.id ?? null, phase: this.active?.phase ?? 'idle' }; }
@@ -92,9 +89,9 @@ export class ConversationController {
         signal.throwIfAborted(); this.chatEngine ??= this.factories.chat(config); job.phase = 'generating';
         try { return await this.chatEngine.chat({ ...input, messages }, () => {}); }
         catch (error) {
-          if (error instanceof GemmaGenerationError || error instanceof RemoteChatError) throw error;
+          if (error instanceof RemoteChatError || (error instanceof Error && error.name === 'GemmaGenerationError')) throw error;
           const details = String(error instanceof Error ? error.message : error);
-          throw isRemoteDialogue(config) ? new RemoteChatError('generation', details) : new GemmaGenerationError('generation', details);
+          throw new RemoteChatError('generation', details);
         }
       };
       let result: DialogueGenerationResult;
@@ -142,8 +139,12 @@ export class ConversationController {
       delete job.turn.reasoning_content;
       const reason = signal.reason instanceof Error ? signal.reason : error;
       job.turn.error = signal.reason === 'user' ? 'Ответ остановлен.' : (reason instanceof Error ? reason.message : String(reason));
-      if (signal.reason !== 'user') job.turn.failure = { kind: reason instanceof GemmaGenerationError || reason instanceof RemoteChatError ? reason.kind : reason instanceof DialogueTimeoutError ? 'timeout' : 'processing',
-        details: reason instanceof GemmaGenerationError || reason instanceof RemoteChatError ? reason.details : job.turn.error };
+      if (signal.reason !== 'user') {
+        const generationFailure = reason instanceof RemoteChatError || (reason instanceof Error && reason.name === 'GemmaGenerationError')
+          ? reason as RemoteChatError : null;
+        job.turn.failure = { kind: generationFailure?.kind ?? (reason instanceof DialogueTimeoutError ? 'timeout' : 'processing'),
+          details: generationFailure?.details ?? job.turn.error };
+      }
     } finally {
       if (job.turn) { job.turn.timing.totalMs = performance.now() - started; this.store.update(job.turn); }
     }

@@ -15,7 +15,7 @@ import { DialogueView } from './dialogue/DialogueView';
 import { PttKeySelect } from './audio/PttKeySelect';
 import { SynthesisView } from './synthesis/SynthesisView';
 import { ModelsView } from './synthesis/ModelsView';
-import { gemmaProfile, deepseekProfile } from '../shared/model-profiles';
+import { defaultProfiles } from '../shared/model-profiles';
 import type { ModelProfile } from '../shared/model-profiles';
 
 function actualSetting(value: boolean | string | undefined) {
@@ -32,7 +32,7 @@ function recordingCount(count: number) {
 export function App() {
   const [view, setView] = useState<WorkspaceView>('record');
   const [studioOpened, setStudioOpened] = useState(false);
-  const [profiles, setProfiles] = useState<ModelProfile[]>([gemmaProfile, deepseekProfile]);
+  const [profiles, setProfiles] = useState<ModelProfile[]>(defaultProfiles);
   const refreshProfiles = () => { void window.aliasAI.listModelProfiles?.().then(setProfiles).catch(() => {}); };
   useEffect(refreshProfiles, []);
   const collection = useCollection();
@@ -177,7 +177,7 @@ export function App() {
 
         <RecordingPanel recorder={recorder} collection={collection} onSave={() => void saveCurrentTake()}
           onDiscard={takeNavigation.requestDiscard} onNext={nextWord} onEditSession={id => void editSession(id)} />
-      </div> : view === 'catalog' ? <CatalogView catalog={catalog} sessions={collection.sessions} onTrashed={recorder.forgetTake} onEditSession={id => void editSession(id)} /> : <EvaluationView sessions={collection.sessions} onPlay={id => void catalog.select(id)} />}
+      </div> : view === 'catalog' ? <CatalogView profiles={profiles} catalog={catalog} sessions={collection.sessions} onTrashed={recorder.forgetTake} onEditSession={id => void editSession(id)} /> : <EvaluationView profiles={profiles} sessions={collection.sessions} onPlay={id => void catalog.select(id)} />}
 
       {view !== 'dialogue' && !studioView && <section aria-label="Последняя запись" className="playback-dock" data-playback-dock>
         <div className="playback-heading">

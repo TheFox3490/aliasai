@@ -1,4 +1,5 @@
-// Prepared integration contract; no IPC/UI or dialogue integration yet.
+import { isAudioProfileId } from './model-profiles.js';
+import type { AudioProfileId } from './model-profiles.js';
 export const qwenTtsModel = 'qwen3-tts-0.6b-customvoice';
 export const qwenTtsVoices = ['aiden', 'ryan', 'serena', 'vivian', 'uncle_fu', 'dylan', 'eric', 'ono_anna', 'sohee'] as const;
 export const sileroTtsVoices = ['eugene', 'xenia', 'aidar', 'baya', 'kseniya'] as const;
@@ -22,7 +23,8 @@ export const synthesisModels = {
   omni: { label: 'OmniVoice · Vulkan', voices: ['reference'], latin: 'preserve' },
   cosy: { label: 'CosyVoice 3 · Vulkan', voices: ['reference'], latin: 'preserve' },
 } as const;
-export type SynthesisModel = keyof typeof synthesisModels;
+export type SynthesisModel = keyof typeof synthesisModels | AudioProfileId;
+export const synthesisLabel = (id: SynthesisModel) => isAudioProfileId(id) ? id : synthesisModels[id]?.label ?? id;
 export type LatinPolicy = 'preserve' | 'cyrillic';
 export type NormalizationConfig = { method: 'none' | 'rules' | 'llm'; latin: LatinPolicy; profileId?: string };
 export type NormalizedText = { text: string; elapsedMs: number; config: NormalizationConfig; model?: string; modelId?: string };
@@ -31,6 +33,8 @@ export interface StudioRequest {
   normalization?: NormalizedText; source: 'original' | 'prepared' | 'dialogue';
 }
 export interface SynthesisRecord extends StudioRequest {
+  profileName?: string;
+  mime?: 'audio/wav' | 'audio/mpeg';
   id: string; createdAt: string; sha256: string; durationSeconds: number; sampleRate: number;
   timing: SynthesisResult['timing']; environment: Record<string, unknown>;
 }
@@ -39,7 +43,7 @@ export function validateNormalization(config: NormalizationConfig) {
     || (config.method === 'llm' && (typeof config.profileId !== 'string' || !config.profileId || config.profileId.length > 160))) throw new Error('Некорректный режим нормализации.');
 }
 export function validateStudioText(text: string) {
-  if (typeof text !== 'string' || !text.trim() || text.length > 2000 || /\p{Cc}/u.test(text.replace(/[\r\n\t]/g, ''))) throw new Error('Введите непустой текст до 2000 символов.');
+  if (typeof text !== 'string' || !text.trim() || text.length > 16000 || /\p{Cc}/u.test(text.replace(/[\r\n\t]/g, ''))) throw new Error('Введите непустой текст до 16 000 символов.');
 }
 export function validateSynthesisRequest(request: SynthesisRequest, voices: readonly string[] = qwenTtsVoices) {
   if (!request || typeof request.requestId !== 'string' || !/^[a-zA-Z0-9][a-zA-Z0-9._-]{0,100}$/.test(request.requestId)) throw new Error('Некорректный ID синтеза.');

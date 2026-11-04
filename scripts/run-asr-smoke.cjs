@@ -21,7 +21,9 @@ function run(stage) {
   });
 }
 (async () => {
-  if (!existsSync(path.join(root, gemma ? '.models/gemma-4-e4b-qat/gemma-4-E4B-it-qat-UD-Q4_K_XL.gguf' : qwen ? '.models/qwen3-asr-0.6b/model.safetensors' : gigaam ? '.models/gigaam-v3-ctc-int8/v3_ctc.int8.onnx' : '.models/faster-whisper-small/model.bin'))) throw new Error('Prepare the real model first: see README');
+  const port = gemma ? 8080 : gigaam || qwen ? 8081 : 8082;
+  const ready = await fetch(`http://127.0.0.1:${port}/health`).catch(() => null);
+  if (!ready?.ok) throw new Error(`Start the external ASR service on port ${port}: see inference/README.md`);
   const sourceDir = process.argv.slice(2).find(arg => !['--gigaam','--qwen','--gemma'].includes(arg)) || path.join(process.env.APPDATA, 'aliasai', 'recordings');
   let activeFiles = null;
   const sourceDatabase = path.join(sourceDir, '..', 'catalog.sqlite');
