@@ -1,5 +1,6 @@
 """Build and synthesize the eight fixed raw/prepared TTS pairs per engine."""
 
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -73,7 +74,63 @@ def run(command, label):
     print('DONE ' + label, flush=True)
 
 
+def render_qwen(jobs, cases_file):
+    config = load(ROOT / 'ml/tts/number-probes.json')
+    save(cases_file, {**config, 'cases': jobs})
+    for job in jobs:
+        identifier = 'qwen-' + job['id']
+        record_path = DEST / (identifier + '.json')
+        if record_path.exists():
+            check_audio(record_path, 'qwen', job['text'])
+            continue
+        run(['ml/tts/.venv/Scripts/python.exe', 'ml/tts/benchmark_native.py', '--engine', 'vulkan-all',
+             '--build', BUILD, '--debug-logs', '--cases-file', rel(cases_file), '--case', job['id'],
+             '--id', identifier, '--output-dir', rel(DEST)], identifier)
+
+
+def add_qwen_full():
+    data = load(STATE / 'completed.json')
+    source = {(row['caseId'], row['engine'], row['variant']): row for row in data['rows']}
+    assert len(source) == 32
+    jobs = []
+    added = []
+    cases = sorted(data['cases'], key=lambda case: case['id'] != 'docker')
+    for case in cases:
+        case_id = case['id']
+        full = source[case_id, 'silero', 'prepared']
+        variants = {'full': full['text']}
+        if case_id == 'docker':
+            assert full['text'].count('дакэр') == 1
+            variants['docker-control'] = full['text'].replace('дакэр', 'Докер')
+        for variant, text in variants.items():
+            assert not re.search(r'[A-Za-z\d]', text), case_id
+            previous = next((source[case_id, 'qwen', mode] for mode in ('prepared', 'raw')
+                             if source[case_id, 'qwen', mode]['text'] == text), None)
+            job_id = f'{case_id}-{variant}'
+            record = previous['record'] if previous else rel(DEST / f'qwen-{job_id}.json')
+            if previous is None:
+                jobs.append({'id': job_id, 'text': text, 'rawText': case['text']})
+            added.append({'caseId': case_id, 'engine': 'qwen', 'variant': variant, 'text': text,
+                          'record': record, 'historical': previous is not None,
+                          'normalizationMs': full['normalizationMs'] if variant == 'full' else None})
+    render_qwen(jobs, STATE / 'qwen-full-cases.json')
+    for row in added:
+        audio = check_audio(ROOT / row['record'], 'qwen', row['text'])
+        row.update(wav=audio['wav'], synthesisSeconds=audio['timing']['synthesisSeconds'],
+                   readySeconds=audio['wallSeconds'], coldSilero=None)
+    data['rows'].extend(added)
+    data['qwenFull'] = True
+    save(STATE / 'completed-qwen-full.json', data)
+    print(f'DONE {len(added)} additional positions, {len(jobs)} new recordings.', flush=True)
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--qwen-full', action='store_true', help='Extend the completed comparison with Cyrillic Qwen')
+    args = parser.parse_args()
+    if args.qwen_full:
+        add_qwen_full()
+        return
     STATE.mkdir(parents=True, exist_ok=True)
     DEST.mkdir(parents=True, exist_ok=True)
     cases = {c['id']: c for path in ('cases.json', 'followup-cases.json') for c in load(HERE / path)['cases']}
@@ -120,21 +177,10 @@ def main():
                              'normalizationMs': ms if variant == 'prepared' else 0})
     save(STATE / 'plan.json', {'cases': [cases[case_id] for case_id in CASE_IDS], 'rows': plan})
     silero_file = STATE / 'silero-cases.json'
-    qwen_file = STATE / 'qwen-cases.json'
     save(silero_file, {'cases': jobs['silero']})
-    config = load(ROOT / 'ml/tts/number-probes.json')
-    save(qwen_file, {**config, 'cases': jobs['qwen']})
     run(['ml/silero-tts/.venv/Scripts/python.exe', 'ml/silero-tts/benchmark.py', '--group', 'rules-ab',
          '--cases-file', rel(silero_file), '--speaker', 'eugene', '--sample-rate', '48000', '--threads', '4'], 'silero')
-    for job in jobs['qwen']:
-        identifier = 'qwen-' + job['id']
-        record_path = DEST / (identifier + '.json')
-        if record_path.exists():
-            check_audio(record_path, 'qwen', job['text'])
-            continue
-        run(['ml/tts/.venv/Scripts/python.exe', 'ml/tts/benchmark_native.py', '--engine', 'vulkan-all',
-             '--build', BUILD, '--debug-logs', '--cases-file', rel(qwen_file), '--case', job['id'],
-             '--id', identifier, '--output-dir', rel(DEST)], identifier)
+    render_qwen(jobs['qwen'], STATE / 'qwen-cases.json')
     for row in plan:
         audio = check_audio(ROOT / row['record'], row['engine'], row['text'])
         row['wav'] = audio['wav']

@@ -1,0 +1,1097 @@
+{
+  "cases": [
+    {
+      "id": "hardware",
+      "set": "prior",
+      "focus": "model",
+      "text": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+      "reference": "Это эр-ти-экс три тысячи семьдесят, а не эр-ти-экс четыре тысячи семьдесят. На ней восемь гигабайт памяти."
+    },
+    {
+      "id": "numbers",
+      "set": "prior",
+      "focus": "mixed",
+      "text": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+      "reference": "В две тысячи двадцать шестом году мы записали двенадцать реплик. Точность выросла на двадцать пять процентов, а среднее время ответа составило три целых четырнадцать сотых секунды."
+    },
+    {
+      "id": "version-leading-zero",
+      "set": "followup",
+      "focus": "version",
+      "text": "У меня версия 2.01, а у тебя версия 2.10.",
+      "reference": "У меня версия два точка ноль один, а у тебя версия два точка десять."
+    },
+    {
+      "id": "code-four",
+      "set": "followup",
+      "focus": "identifier",
+      "text": "Сверься с кодом 0042 перед отправкой.",
+      "reference": "Сверься с кодом ноль ноль четыре два перед отправкой."
+    },
+    {
+      "id": "iphone",
+      "set": "prior",
+      "focus": "name",
+      "text": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+      "reference": "На айфоне можно открыть Гитхаб и посмотреть проект на Тайпскрипте."
+    },
+    {
+      "id": "connection",
+      "set": "followup",
+      "focus": "name",
+      "text": "Подключи микрофон через USB-C, а колонки — по Bluetooth.",
+      "reference": "Подключи микрофон через ю-эс-би-си, а колонки — по блютуз."
+    },
+    {
+      "id": "short",
+      "set": "prior",
+      "focus": "plain",
+      "text": "Это компас? Он помогает определить стороны света.",
+      "reference": "Это компас? Он помогает определить стороны света."
+    },
+    {
+      "id": "docker",
+      "set": "prior",
+      "focus": "name",
+      "text": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Docker (контейнеризация).",
+      "reference": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Докер (контейнеризация)."
+    }
+  ],
+  "rows": [
+    {
+      "caseId": "hardware",
+      "engine": "silero",
+      "variant": "raw",
+      "text": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+      "record": "audio-examples/silero-tts-v5_6-ru/bench-eugene-48k-t4-hardware.json",
+      "historical": true,
+      "normalizationMs": 0,
+      "wav": {
+        "path": "audio-examples\\silero-tts-v5_6-ru\\bench-eugene-48k-t4-hardware.wav",
+        "sha256": "703f6ba5a07ce02ab0722c81bcfa3c60843f32253beb12c86faef608668f399d",
+        "samples": 95400,
+        "durationSeconds": 1.9875,
+        "rms": 0.08835397638238836,
+        "peak": 1.027265191078186,
+        "clippedSampleFraction": 4.192872117400419e-05
+      },
+      "synthesisSeconds": 3.1523977000033483,
+      "readySeconds": 9.08462500013411,
+      "coldSilero": true,
+      "recognition": {
+        "gigaam": "это они на ниг памяти",
+        "whisper": "Это они на них в памяти."
+      }
+    },
+    {
+      "caseId": "hardware",
+      "engine": "silero",
+      "variant": "prepared",
+      "text": "Это эр-ти-экс три тысячи семьдесят, а не эр-ти-экс четыре тысячи семьдесят. На ней восемь гигабайтов памяти.",
+      "record": "audio-examples/silero-tts-v5_6-ru/rules-ab-eugene-48k-t4-hardware-prepared.json",
+      "historical": false,
+      "normalizationMs": 1.6482,
+      "wav": {
+        "path": "audio-examples\\silero-tts-v5_6-ru\\rules-ab-eugene-48k-t4-hardware-prepared.wav",
+        "sha256": "ed47f26bbc6e674792a1e793b5746dbc122b801da64e3bf7324839fe2863f366",
+        "samples": 285000,
+        "durationSeconds": 5.9375,
+        "rms": 0.08344705726376457,
+        "peak": 0.9983370900154114,
+        "clippedSampleFraction": 0.0
+      },
+      "synthesisSeconds": 1.0830873999511823,
+      "readySeconds": 6.02141569997184,
+      "coldSilero": true,
+      "recognition": {
+        "gigaam": "это эртиикс три тысячи семьдесят а не эртиикс четыре тысячи семьдесят на ней восемь гигабайтов памяти",
+        "whisper": "Это RTX 3070, а не RTX 4070, на ней 8 гигабайтов памяти."
+      }
+    },
+    {
+      "caseId": "hardware",
+      "engine": "qwen",
+      "variant": "raw",
+      "text": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+      "record": "audio-examples/qwen3-tts-number-probes-20261103/vulkan-all-hardware.json",
+      "historical": true,
+      "normalizationMs": 0,
+      "wav": {
+        "path": "audio-examples\\qwen3-tts-number-probes-20261103\\vulkan-all-hardware.wav",
+        "sha256": "6387eac8f0138757800a6050d94152e7ea1f9a74cdb554e81f040b135a7a7ae1",
+        "durationSeconds": 9.36,
+        "frames": 117,
+        "rms": 0.12543911762326915,
+        "peak": 0.63751220703125
+      },
+      "synthesisSeconds": 18.34,
+      "readySeconds": 22.42973420000635,
+      "coldSilero": null,
+      "recognition": {
+        "gigaam": "это артиэкс тридцать семьдесят а не артиэкс четыреста семьдесят на ней восемь гб памяти",
+        "whisper": "Это RTX 3070, а не RTX 470, на ней 8GB памяти."
+      }
+    },
+    {
+      "caseId": "hardware",
+      "engine": "qwen",
+      "variant": "prepared",
+      "text": "Это RTX три тысячи семьдесят, а не RTX четыре тысячи семьдесят. На ней восемь гигабайтов памяти.",
+      "record": "audio-examples/offline-normalization/qwen-hardware-prepared.json",
+      "historical": false,
+      "normalizationMs": 2.0056,
+      "wav": {
+        "path": "audio-examples\\offline-normalization\\qwen-hardware-prepared.wav",
+        "sha256": "4abdb96e205fe0339cd55f433fb7193470c1883727f0e44edfbdb76cb4a9cd28",
+        "durationSeconds": 10.08,
+        "frames": 126,
+        "rms": 0.11671338655174371,
+        "peak": 0.807220458984375
+      },
+      "synthesisSeconds": 19.96,
+      "readySeconds": 23.531822700053453,
+      "coldSilero": null,
+      "recognition": {
+        "gigaam": "это артиэкс три тысячи семьдесят а не артиэкс четыре тысячи семьдесят на ней восемь гигабайтов памяти",
+        "whisper": "Это RTX 3070, а не RTX 4070, на ней 8 гигабайтов в памяти."
+      }
+    },
+    {
+      "caseId": "numbers",
+      "engine": "silero",
+      "variant": "raw",
+      "text": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+      "record": "audio-examples/silero-tts-v5_6-ru/bench-eugene-48k-t4-numbers.json",
+      "historical": true,
+      "normalizationMs": 0,
+      "wav": {
+        "path": "audio-examples\\silero-tts-v5_6-ru\\bench-eugene-48k-t4-numbers.wav",
+        "sha256": "9dfb8e39e5cf3f69dd988dd53cd34f9359ed2b6bd7a9f2508773aed247c7b67f",
+        "samples": 291600,
+        "durationSeconds": 6.075,
+        "rms": 0.08100362360990532,
+        "peak": 0.9339063167572021,
+        "clippedSampleFraction": 0.0
+      },
+      "synthesisSeconds": 0.8592682000016794,
+      "readySeconds": 0.8647992999758571,
+      "coldSilero": false,
+      "recognition": {
+        "gigaam": "в году мы записали реплик точность выросла на процентов а среднее время ответа составило секунды",
+        "whisper": "К году мы записали реплик, точность выросла на процентов, а среднее время ответа составила секунды."
+      }
+    },
+    {
+      "caseId": "numbers",
+      "engine": "silero",
+      "variant": "prepared",
+      "text": "В две тысячи двадцать шестом году мы записали двенадцать реплик. Точность выросла на двадцать пять процентов, а среднее время ответа составило три целых четырнадцать сотых секунды.",
+      "record": "audio-examples/silero-tts-v5_6-ru/rules-ab-eugene-48k-t4-numbers-prepared.json",
+      "historical": false,
+      "normalizationMs": 3.8833,
+      "wav": {
+        "path": "audio-examples\\silero-tts-v5_6-ru\\rules-ab-eugene-48k-t4-numbers-prepared.wav",
+        "sha256": "a0562668bfe0ad35fbde803d1492a1b74cc2191a7bb72442c019ab2fb38b73f8",
+        "samples": 451800,
+        "durationSeconds": 9.4125,
+        "rms": 0.07713968111022011,
+        "peak": 0.8809621930122375,
+        "clippedSampleFraction": 0.0
+      },
+      "synthesisSeconds": 0.3218256999971345,
+      "readySeconds": 0.32348810008261353,
+      "coldSilero": false,
+      "recognition": {
+        "gigaam": "в две тысячи двадцать шестом году мы записали двенадцать реплик точность выросла на двадцать пять процентов а среднее время ответа составило три целых четырнадцать сотых секунды",
+        "whisper": "В 2026 году мы записали 12 реплиг, точность выросла на 25%, а среднее время ответа составила 3,14 секунды."
+      }
+    },
+    {
+      "caseId": "numbers",
+      "engine": "qwen",
+      "variant": "raw",
+      "text": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+      "record": "audio-examples/qwen3-tts-number-probes-20261103/vulkan-all-numbers.json",
+      "historical": true,
+      "normalizationMs": 0,
+      "wav": {
+        "path": "audio-examples\\qwen3-tts-number-probes-20261103\\vulkan-all-numbers.wav",
+        "sha256": "4bae90d5e160e94e7a4c866b22703df7b0f55ee619c9e6c0d8e5f547107e290b",
+        "durationSeconds": 11.6,
+        "frames": 145,
+        "rms": 0.10618288775565582,
+        "peak": 0.6614990234375
+      },
+      "synthesisSeconds": 23.89,
+      "readySeconds": 27.030571599956602,
+      "coldSilero": null,
+      "recognition": {
+        "gigaam": "в две тысячи двадцать шесть году мы записали двенадцать реплик точность выросла на двадцать пять процентов а среднее время ответа составило три кизеч четырнадцать секунды",
+        "whisper": "В 2026 году мы записали 12 реплиг. Точность выросла на 25%, а среднее время ответа составила 3 кизетч 14 секунды."
+      }
+    },
+    {
+      "caseId": "numbers",
+      "engine": "qwen",
+      "variant": "prepared",
+      "text": "В две тысячи двадцать шестом году мы записали двенадцать реплик. Точность выросла на двадцать пять процентов, а среднее время ответа составило три целых четырнадцать сотых секунды.",
+      "record": "audio-examples/offline-normalization/qwen-numbers-prepared.json",
+      "historical": false,
+      "normalizationMs": 3.0969,
+      "wav": {
+        "path": "audio-examples\\offline-normalization\\qwen-numbers-prepared.wav",
+        "sha256": "d5cf3b6b87465e9213ed2154e30559e3457c1389854c39701c46019744839b62",
+        "durationSeconds": 11.84,
+        "frames": 148,
+        "rms": 0.09645302687037328,
+        "peak": 0.751708984375
+      },
+      "synthesisSeconds": 24.47,
+      "readySeconds": 27.746660600067116,
+      "coldSilero": null,
+      "recognition": {
+        "gigaam": "в две тысячи двадцать шестом году мы записали двенадцать реплик точность выросла на двадцать пять процентов а среднее время ответа составило три целых четырнадцать сотых секунды",
+        "whisper": "В 2026 году мы записали 12 реплиг. Точность выросла на 25%, а среднее время ответа составила 3,14 секунды."
+      }
+    },
+    {
+      "caseId": "version-leading-zero",
+      "engine": "silero",
+      "variant": "raw",
+      "text": "У меня версия 2.01, а у тебя версия 2.10.",
+      "record": "audio-examples/silero-tts-v5_6-ru/rules-ab-eugene-48k-t4-version-leading-zero-raw.json",
+      "historical": false,
+      "normalizationMs": 0,
+      "wav": {
+        "path": "audio-examples\\silero-tts-v5_6-ru\\rules-ab-eugene-48k-t4-version-leading-zero-raw.wav",
+        "sha256": "f6c013d87a0b98fffd431f431c173cfa5cc001d70522482e37b51239d3e69034",
+        "samples": 87000,
+        "durationSeconds": 1.8125,
+        "rms": 0.08881949896448242,
+        "peak": 0.9509004950523376,
+        "clippedSampleFraction": 0.0
+      },
+      "synthesisSeconds": 0.06711149995680898,
+      "readySeconds": 0.06835259997751564,
+      "coldSilero": false,
+      "recognition": {
+        "gigaam": "у меня версия а у тебя версия",
+        "whisper": "У меня версия, а у тебя версия."
+      }
+    },
+    {
+      "caseId": "version-leading-zero",
+      "engine": "silero",
+      "variant": "prepared",
+      "text": "У меня версия два точка ноль один, а у тебя версия два точка десять.",
+      "record": "audio-examples/silero-tts-v5_6-ru/rules-ab-eugene-48k-t4-version-leading-zero-prepared.json",
+      "historical": false,
+      "normalizationMs": 2.869,
+      "wav": {
+        "path": "audio-examples\\silero-tts-v5_6-ru\\rules-ab-eugene-48k-t4-version-leading-zero-prepared.wav",
+        "sha256": "e5b1dbc33e5dcc7e94900e3c5182dc03c6c59810cd397e2da533fb69d3f60f3f",
+        "samples": 192600,
+        "durationSeconds": 4.0125,
+        "rms": 0.0857978212351212,
+        "peak": 1.0086644887924194,
+        "clippedSampleFraction": 1.0384215991692628e-05
+      },
+      "synthesisSeconds": 0.12852759996894747,
+      "readySeconds": 0.12972119997721165,
+      "coldSilero": false,
+      "recognition": {
+        "gigaam": "у меня версия два точка ноль один а у тебя версия два точка десять",
+        "whisper": "У меня версия 2.01, а у тебя версия 2.10."
+      }
+    },
+    {
+      "caseId": "version-leading-zero",
+      "engine": "qwen",
+      "variant": "raw",
+      "text": "У меня версия 2.01, а у тебя версия 2.10.",
+      "record": "audio-examples/offline-normalization/qwen-version-leading-zero-raw.json",
+      "historical": false,
+      "normalizationMs": 0,
+      "wav": {
+        "path": "audio-examples\\offline-normalization\\qwen-version-leading-zero-raw.wav",
+        "sha256": "150bf04e3130aed0ea790b73c81ac490a0c4b813c6d88924c0a02b5f1cced386",
+        "durationSeconds": 3.84,
+        "frames": 48,
+        "rms": 0.13614142248574046,
+        "peak": 0.768890380859375
+      },
+      "synthesisSeconds": 8.22,
+      "readySeconds": 11.288952899980359,
+      "coldSilero": null,
+      "recognition": {
+        "gigaam": "у меня версия двадцать ин ади а у тебя версия двадцать один",
+        "whisper": "У меня версия 200 НАДИ, а у тебя версия 21."
+      }
+    },
+    {
+      "caseId": "version-leading-zero",
+      "engine": "qwen",
+      "variant": "prepared",
+      "text": "У меня версия два точка ноль один, а у тебя версия два точка десять.",
+      "record": "audio-examples/offline-normalization/qwen-version-leading-zero-prepared.json",
+      "historical": false,
+      "normalizationMs": 3.9337,
+      "wav": {
+        "path": "audio-examples\\offline-normalization\\qwen-version-leading-zero-prepared.wav",
+        "sha256": "c4bea2296b082eed350452b99407b68be7a4c92f600f6132f602bb40d13ff322",
+        "durationSeconds": 5.28,
+        "frames": 66,
+        "rms": 0.11242736306966453,
+        "peak": 0.609832763671875
+      },
+      "synthesisSeconds": 10.71,
+      "readySeconds": 13.7063847000245,
+      "coldSilero": null,
+      "recognition": {
+        "gigaam": "у меня версия два точка ноль один а у тебя версия два точка десять",
+        "whisper": "У меня версия 2.01, а у тебя версия 2.10."
+      }
+    },
+    {
+      "caseId": "code-four",
+      "engine": "silero",
+      "variant": "raw",
+      "text": "Сверься с кодом 0042 перед отправкой.",
+      "record": "audio-examples/silero-tts-v5_6-ru/rules-ab-eugene-48k-t4-code-four-raw.json",
+      "historical": false,
+      "normalizationMs": 0,
+      "wav": {
+        "path": "audio-examples\\silero-tts-v5_6-ru\\rules-ab-eugene-48k-t4-code-four-raw.wav",
+        "sha256": "7c256a1ed91003ca3242f556faaaf7d0e954b5ac90092bd3b5ac0dc75d209cef",
+        "samples": 84000,
+        "durationSeconds": 1.75,
+        "rms": 0.09142144841026509,
+        "peak": 0.9022235870361328,
+        "clippedSampleFraction": 0.0
+      },
+      "synthesisSeconds": 0.06148120004218072,
+      "readySeconds": 0.06276170001365244,
+      "coldSilero": false,
+      "recognition": {
+        "gigaam": "сверься с кодом перед отправкой",
+        "whisper": "сверься с кудом перед отправкой."
+      }
+    },
+    {
+      "caseId": "code-four",
+      "engine": "silero",
+      "variant": "prepared",
+      "text": "Сверься с кодом ноль ноль четыре два перед отправкой.",
+      "record": "audio-examples/silero-tts-v5_6-ru/rules-ab-eugene-48k-t4-code-four-prepared.json",
+      "historical": false,
+      "normalizationMs": 3.368,
+      "wav": {
+        "path": "audio-examples\\silero-tts-v5_6-ru\\rules-ab-eugene-48k-t4-code-four-prepared.wav",
+        "sha256": "7a8deddb1e06d37e44717ec4ccce8f60bd1ce17c40ffa238a5b893e2a53339fe",
+        "samples": 125400,
+        "durationSeconds": 2.6125,
+        "rms": 0.10077573706537087,
+        "peak": 0.8858053684234619,
+        "clippedSampleFraction": 0.0
+      },
+      "synthesisSeconds": 0.09166079992428422,
+      "readySeconds": 0.09301719989161938,
+      "coldSilero": false,
+      "recognition": {
+        "gigaam": "сверься с кодом ноль ноль четыре два перед отправкой",
+        "whisper": "Сверься с кодом 004-2 перед отправкой."
+      }
+    },
+    {
+      "caseId": "code-four",
+      "engine": "qwen",
+      "variant": "raw",
+      "text": "Сверься с кодом 0042 перед отправкой.",
+      "record": "audio-examples/offline-normalization/qwen-code-four-raw.json",
+      "historical": false,
+      "normalizationMs": 0,
+      "wav": {
+        "path": "audio-examples\\offline-normalization\\qwen-code-four-raw.wav",
+        "sha256": "2074193e8ef9c668fe1a5ec3c72ebbc68fe9d3d9ede453c2335f3ffb8e4cc293",
+        "durationSeconds": 3.68,
+        "frames": 46,
+        "rms": 0.10340810214126472,
+        "peak": 0.53326416015625
+      },
+      "synthesisSeconds": 8.17,
+      "readySeconds": 11.824674299918115,
+      "coldSilero": null,
+      "recognition": {
+        "gigaam": "сверься с кодом нальцо четыре два перед отправкой",
+        "whisper": "С версой с кодом 0.042 перед отправкой."
+      }
+    },
+    {
+      "caseId": "code-four",
+      "engine": "qwen",
+      "variant": "prepared",
+      "text": "Сверься с кодом ноль ноль четыре два перед отправкой.",
+      "record": "audio-examples/offline-normalization/qwen-code-four-prepared.json",
+      "historical": false,
+      "normalizationMs": 1.4369,
+      "wav": {
+        "path": "audio-examples\\offline-normalization\\qwen-code-four-prepared.wav",
+        "sha256": "7d12436425badc03a4ac25d919151323d38dc4ddc6372c2378a7f8cac3614017",
+        "durationSeconds": 4.88,
+        "frames": 61,
+        "rms": 0.13755060727825696,
+        "peak": 0.70330810546875
+      },
+      "synthesisSeconds": 9.85,
+      "readySeconds": 12.759047699975781,
+      "coldSilero": null,
+      "recognition": {
+        "gigaam": "сверься с кодом ноль ноль четыре два перед отправкой",
+        "whisper": "С версой с кодом 0042 перед отправкой."
+      }
+    },
+    {
+      "caseId": "iphone",
+      "engine": "silero",
+      "variant": "raw",
+      "text": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+      "record": "audio-examples/silero-tts-v5_6-ru/bench-eugene-48k-t4-iphone.json",
+      "historical": true,
+      "normalizationMs": 0,
+      "wav": {
+        "path": "audio-examples\\silero-tts-v5_6-ru\\bench-eugene-48k-t4-iphone.wav",
+        "sha256": "28efd06be2aed6bdf23a753ab9d7021d56795bdcfb8baea0e4f9388a9579aa75",
+        "samples": 97800,
+        "durationSeconds": 2.0375,
+        "rms": 0.10810544320713979,
+        "peak": 1.0859102010726929,
+        "clippedSampleFraction": 0.0001226993865030675
+      },
+      "synthesisSeconds": 0.09309590002521873,
+      "readySeconds": 0.09431610000319779,
+      "coldSilero": false,
+      "recognition": {
+        "gigaam": "нам можно открыть и посмотреть проектно",
+        "whisper": "но можно открыть и посмотреть проектно."
+      }
+    },
+    {
+      "caseId": "iphone",
+      "engine": "silero",
+      "variant": "prepared",
+      "text": "На айфоун можно открыть гитхаб и посмотреть проект на тайпскрипт.",
+      "record": "audio-examples/silero-tts-v5_6-ru/rules-ab-eugene-48k-t4-iphone-prepared.json",
+      "historical": false,
+      "normalizationMs": 5.0435,
+      "wav": {
+        "path": "audio-examples\\silero-tts-v5_6-ru\\rules-ab-eugene-48k-t4-iphone-prepared.wav",
+        "sha256": "f6c79c3c29df5c4d0f2588f3d41fd17efddcec83c0cebc2a59ebae4cbb280be5",
+        "samples": 160200,
+        "durationSeconds": 3.3375,
+        "rms": 0.09378511129435115,
+        "peak": 0.8932824730873108,
+        "clippedSampleFraction": 0.0
+      },
+      "synthesisSeconds": 0.11287620000075549,
+      "readySeconds": 0.11456589994486421,
+      "coldSilero": false,
+      "recognition": {
+        "gigaam": "на айфон можно открыть гидхэп и посмотреть проект на тепскрипт",
+        "whisper": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript."
+      }
+    },
+    {
+      "caseId": "iphone",
+      "engine": "qwen",
+      "variant": "raw",
+      "text": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+      "record": "audio-examples/qwen3-tts-benchmark-20261102/run-vulkan-all-iphone.json",
+      "historical": true,
+      "normalizationMs": 0,
+      "wav": {
+        "path": "audio-examples\\qwen3-tts-benchmark-20261102\\run-vulkan-all-iphone.wav",
+        "sha256": "a9cb2d463ddb4d357ba0ac14f02c37ea03f8a892a16d0d4abd3f82ffe5e0e0b9",
+        "durationSeconds": 4.0,
+        "frames": 50,
+        "rms": 0.13018208994952757,
+        "peak": 0.739410400390625
+      },
+      "synthesisSeconds": 11.59,
+      "readySeconds": 17.576589199947193,
+      "coldSilero": null,
+      "recognition": {
+        "gigaam": "на айфон можно открыть гидхоб и посмотреть проект на тепскрипт",
+        "whisper": "На iPhone можно открыть гид-хобби и посмотреть проект на TypeScript."
+      }
+    },
+    {
+      "caseId": "iphone",
+      "engine": "qwen",
+      "variant": "prepared",
+      "text": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+      "record": "audio-examples/qwen3-tts-benchmark-20261102/run-vulkan-all-iphone.json",
+      "historical": true,
+      "normalizationMs": 2.2114,
+      "wav": {
+        "path": "audio-examples\\qwen3-tts-benchmark-20261102\\run-vulkan-all-iphone.wav",
+        "sha256": "a9cb2d463ddb4d357ba0ac14f02c37ea03f8a892a16d0d4abd3f82ffe5e0e0b9",
+        "durationSeconds": 4.0,
+        "frames": 50,
+        "rms": 0.13018208994952757,
+        "peak": 0.739410400390625
+      },
+      "synthesisSeconds": 11.59,
+      "readySeconds": 17.576589199947193,
+      "coldSilero": null,
+      "recognition": {
+        "gigaam": "на айфон можно открыть гидхоб и посмотреть проект на тепскрипт",
+        "whisper": "На iPhone можно открыть гид-хобби и посмотреть проект на TypeScript."
+      }
+    },
+    {
+      "caseId": "connection",
+      "engine": "silero",
+      "variant": "raw",
+      "text": "Подключи микрофон через USB-C, а колонки — по Bluetooth.",
+      "record": "audio-examples/silero-tts-v5_6-ru/rules-ab-eugene-48k-t4-connection-raw.json",
+      "historical": false,
+      "normalizationMs": 0,
+      "wav": {
+        "path": "audio-examples\\silero-tts-v5_6-ru\\rules-ab-eugene-48k-t4-connection-raw.wav",
+        "sha256": "b7f5ca2c876165e309b2886fdade01b16917bfd28a085f597eea221c23b97a36",
+        "samples": 119400,
+        "durationSeconds": 2.4875,
+        "rms": 0.08663886945634217,
+        "peak": 0.8003506660461426,
+        "clippedSampleFraction": 0.0
+      },
+      "synthesisSeconds": 0.088039799942635,
+      "readySeconds": 0.08978919999208301,
+      "coldSilero": false,
+      "recognition": {
+        "gigaam": "подключи микрофон через околонкип",
+        "whisper": "Подключи микрофон через околонки."
+      }
+    },
+    {
+      "caseId": "connection",
+      "engine": "silero",
+      "variant": "prepared",
+      "text": "Подключи микрофон через юю эс би-си, а колонки — по блютуз.",
+      "record": "audio-examples/silero-tts-v5_6-ru/rules-ab-eugene-48k-t4-connection-prepared.json",
+      "historical": false,
+      "normalizationMs": 1.7043,
+      "wav": {
+        "path": "audio-examples\\silero-tts-v5_6-ru\\rules-ab-eugene-48k-t4-connection-prepared.wav",
+        "sha256": "30af2707c995b05054686b191859419356c0e7958d076430d40484983457cead",
+        "samples": 177000,
+        "durationSeconds": 3.6875,
+        "rms": 0.08503421562590996,
+        "peak": 0.8062055110931396,
+        "clippedSampleFraction": 0.0
+      },
+      "synthesisSeconds": 0.13172159995883703,
+      "readySeconds": 0.13252579991240054,
+      "coldSilero": false,
+      "recognition": {
+        "gigaam": "подключи микрофон через юэсбиси а колонки по блютуз",
+        "whisper": "Подключи микрофон через USB-C, а колонки по Bluetooth."
+      }
+    },
+    {
+      "caseId": "connection",
+      "engine": "qwen",
+      "variant": "raw",
+      "text": "Подключи микрофон через USB-C, а колонки — по Bluetooth.",
+      "record": "audio-examples/offline-normalization/qwen-connection-raw.json",
+      "historical": false,
+      "normalizationMs": 0,
+      "wav": {
+        "path": "audio-examples\\offline-normalization\\qwen-connection-raw.wav",
+        "sha256": "90b0e5f1bf810cab4680707fd4156b827142e3a611f47443b347361ed0eb0887",
+        "durationSeconds": 5.12,
+        "frames": 64,
+        "rms": 0.14354122410979037,
+        "peak": 0.90753173828125
+      },
+      "synthesisSeconds": 10.69,
+      "readySeconds": 13.490935600013472,
+      "coldSilero": null,
+      "recognition": {
+        "gigaam": "подключи микрофон через юсбси а колонки по блютут",
+        "whisper": "Подключи микрофон через USB-C, а колонки по Bluetooth."
+      }
+    },
+    {
+      "caseId": "connection",
+      "engine": "qwen",
+      "variant": "prepared",
+      "text": "Подключи микрофон через USB-C, а колонки — по Bluetooth.",
+      "record": "audio-examples/offline-normalization/qwen-connection-prepared.json",
+      "historical": false,
+      "normalizationMs": 1.6565,
+      "wav": {
+        "path": "audio-examples\\offline-normalization\\qwen-connection-prepared.wav",
+        "sha256": "90b0e5f1bf810cab4680707fd4156b827142e3a611f47443b347361ed0eb0887",
+        "durationSeconds": 5.12,
+        "frames": 64,
+        "rms": 0.14354122410979037,
+        "peak": 0.90753173828125
+      },
+      "synthesisSeconds": 10.33,
+      "readySeconds": 13.335158200003207,
+      "coldSilero": null,
+      "recognition": {
+        "gigaam": "подключи микрофон через юсбси а колонки по блютут",
+        "whisper": "Подключи микрофон через USB-C, а колонки по Bluetooth."
+      }
+    },
+    {
+      "caseId": "short",
+      "engine": "silero",
+      "variant": "raw",
+      "text": "Это компас? Он помогает определить стороны света.",
+      "record": "audio-examples/silero-tts-v5_6-ru/bench-eugene-48k-t4-short.json",
+      "historical": true,
+      "normalizationMs": 0,
+      "wav": {
+        "path": "audio-examples\\silero-tts-v5_6-ru\\bench-eugene-48k-t4-short.wav",
+        "sha256": "84b3e723d5af5b6514e1eafbc56b33045496626dcdc3ea601a6a89f16d2ad1c3",
+        "samples": 149400,
+        "durationSeconds": 3.1125,
+        "rms": 0.08662601633713875,
+        "peak": 0.9129646420478821,
+        "clippedSampleFraction": 0.0
+      },
+      "synthesisSeconds": 0.9461103999055922,
+      "readySeconds": 4.689601499936543,
+      "coldSilero": true,
+      "recognition": {
+        "gigaam": "это компас он помогает определить стороны света",
+        "whisper": "Это компас, он помогает определить стороны света."
+      }
+    },
+    {
+      "caseId": "short",
+      "engine": "silero",
+      "variant": "prepared",
+      "text": "Это компас? Он помогает определить стороны света.",
+      "record": "audio-examples/silero-tts-v5_6-ru/bench-eugene-48k-t4-short.json",
+      "historical": true,
+      "normalizationMs": 1.2279,
+      "wav": {
+        "path": "audio-examples\\silero-tts-v5_6-ru\\bench-eugene-48k-t4-short.wav",
+        "sha256": "84b3e723d5af5b6514e1eafbc56b33045496626dcdc3ea601a6a89f16d2ad1c3",
+        "samples": 149400,
+        "durationSeconds": 3.1125,
+        "rms": 0.08662601633713875,
+        "peak": 0.9129646420478821,
+        "clippedSampleFraction": 0.0
+      },
+      "synthesisSeconds": 0.9461103999055922,
+      "readySeconds": 4.689601499936543,
+      "coldSilero": true,
+      "recognition": {
+        "gigaam": "это компас он помогает определить стороны света",
+        "whisper": "Это компас, он помогает определить стороны света."
+      }
+    },
+    {
+      "caseId": "short",
+      "engine": "qwen",
+      "variant": "raw",
+      "text": "Это компас? Он помогает определить стороны света.",
+      "record": "audio-examples/qwen3-tts-benchmark-20261102/run-vulkan-all-short.json",
+      "historical": true,
+      "normalizationMs": 0,
+      "wav": {
+        "path": "audio-examples\\qwen3-tts-benchmark-20261102\\run-vulkan-all-short.wav",
+        "sha256": "0b351f34293b0c1afa756688bda833e2ca6266186cf0e4a4779ef7ea49b87eb6",
+        "durationSeconds": 4.16,
+        "frames": 52,
+        "rms": 0.13495311705889898,
+        "peak": 0.69085693359375
+      },
+      "synthesisSeconds": 11.48,
+      "readySeconds": 15.495435099990573,
+      "coldSilero": null,
+      "recognition": {
+        "gigaam": "это компас он помогает определить стороны света",
+        "whisper": "Это компас. Он помогает определить сторону света."
+      }
+    },
+    {
+      "caseId": "short",
+      "engine": "qwen",
+      "variant": "prepared",
+      "text": "Это компас? Он помогает определить стороны света.",
+      "record": "audio-examples/qwen3-tts-benchmark-20261102/run-vulkan-all-short.json",
+      "historical": true,
+      "normalizationMs": 2.0942,
+      "wav": {
+        "path": "audio-examples\\qwen3-tts-benchmark-20261102\\run-vulkan-all-short.wav",
+        "sha256": "0b351f34293b0c1afa756688bda833e2ca6266186cf0e4a4779ef7ea49b87eb6",
+        "durationSeconds": 4.16,
+        "frames": 52,
+        "rms": 0.13495311705889898,
+        "peak": 0.69085693359375
+      },
+      "synthesisSeconds": 11.48,
+      "readySeconds": 15.495435099990573,
+      "coldSilero": null,
+      "recognition": {
+        "gigaam": "это компас он помогает определить стороны света",
+        "whisper": "Это компас. Он помогает определить сторону света."
+      }
+    },
+    {
+      "caseId": "docker",
+      "engine": "silero",
+      "variant": "raw",
+      "text": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Docker (контейнеризация).",
+      "record": "audio-examples/silero-tts-v5_6-ru/bench-eugene-48k-t4-docker.json",
+      "historical": true,
+      "normalizationMs": 0,
+      "wav": {
+        "path": "audio-examples\\silero-tts-v5_6-ru\\bench-eugene-48k-t4-docker.wav",
+        "sha256": "42dd25208d556bc795580431cccf85521e7657e8c514bfc219dbd7dabbab3258",
+        "samples": 266400,
+        "durationSeconds": 5.55,
+        "rms": 0.0728756636098982,
+        "peak": 0.8678594827651978,
+        "clippedSampleFraction": 0.0
+      },
+      "synthesisSeconds": 0.22638379991985857,
+      "readySeconds": 0.22744419996161014,
+      "coldSilero": false,
+      "recognition": {
+        "gigaam": "о это классика упаковка приложения со всеми зависимостями в единый образ это же контейнеризация",
+        "whisper": "О, это классика, упаковка приложения со всеми зависимостями в единый образ, это же континеризация."
+      }
+    },
+    {
+      "caseId": "docker",
+      "engine": "silero",
+      "variant": "prepared",
+      "text": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же дакэр (контейнеризация).",
+      "record": "audio-examples/silero-tts-v5_6-ru/rules-ab-eugene-48k-t4-docker-prepared.json",
+      "historical": false,
+      "normalizationMs": 2.6722,
+      "wav": {
+        "path": "audio-examples\\silero-tts-v5_6-ru\\rules-ab-eugene-48k-t4-docker-prepared.wav",
+        "sha256": "0ab402d309c601c0a4c16f704c8ce44035b360a19da363e75dae44e1a0281a9b",
+        "samples": 279600,
+        "durationSeconds": 5.825,
+        "rms": 0.07166490696990836,
+        "peak": 0.885617733001709,
+        "clippedSampleFraction": 0.0
+      },
+      "synthesisSeconds": 0.28932600002735853,
+      "readySeconds": 0.29212210001423955,
+      "coldSilero": false,
+      "recognition": {
+        "gigaam": "о это классика упаковка приложения со всеми зависимостями в единый образ это ждтейнеризация",
+        "whisper": "О, это классика, упаковка приложения со всеми зависимостями в единый образ, это же докриконтинеризация."
+      }
+    },
+    {
+      "caseId": "docker",
+      "engine": "qwen",
+      "variant": "raw",
+      "text": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Docker (контейнеризация).",
+      "record": "audio-examples/qwen3-tts-benchmark-20261102/run-vulkan-all-docker.json",
+      "historical": true,
+      "normalizationMs": 0,
+      "wav": {
+        "path": "audio-examples\\qwen3-tts-benchmark-20261102\\run-vulkan-all-docker.wav",
+        "sha256": "9f3adc2bf8e6867e84ead5b3f258b560883420182675161e0e6734fd37ce3a86",
+        "durationSeconds": 8.48,
+        "frames": 106,
+        "rms": 0.10819261565038857,
+        "peak": 0.7349853515625
+      },
+      "synthesisSeconds": 21.33,
+      "readySeconds": 25.47570320003433,
+      "coldSilero": null,
+      "recognition": {
+        "gigaam": "о это классика упаковка приложения со всеми зависимостями в единый образ это же докор контейнеризация",
+        "whisper": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ это же доктор контейнеризации."
+      }
+    },
+    {
+      "caseId": "docker",
+      "engine": "qwen",
+      "variant": "prepared",
+      "text": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Docker (контейнеризация).",
+      "record": "audio-examples/qwen3-tts-benchmark-20261102/run-vulkan-all-docker.json",
+      "historical": true,
+      "normalizationMs": 3.1526,
+      "wav": {
+        "path": "audio-examples\\qwen3-tts-benchmark-20261102\\run-vulkan-all-docker.wav",
+        "sha256": "9f3adc2bf8e6867e84ead5b3f258b560883420182675161e0e6734fd37ce3a86",
+        "durationSeconds": 8.48,
+        "frames": 106,
+        "rms": 0.10819261565038857,
+        "peak": 0.7349853515625
+      },
+      "synthesisSeconds": 21.33,
+      "readySeconds": 25.47570320003433,
+      "coldSilero": null,
+      "recognition": {
+        "gigaam": "о это классика упаковка приложения со всеми зависимостями в единый образ это же докор контейнеризация",
+        "whisper": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ это же доктор контейнеризации."
+      }
+    },
+    {
+      "caseId": "docker",
+      "engine": "qwen",
+      "variant": "full",
+      "text": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же дакэр (контейнеризация).",
+      "record": "audio-examples/offline-normalization/qwen-docker-full.json",
+      "historical": false,
+      "normalizationMs": 2.6722,
+      "wav": {
+        "path": "audio-examples\\offline-normalization\\qwen-docker-full.wav",
+        "sha256": "bd292214b7dd543a09422835eff04f4266a6ac5f547c3631cc41b365c92446c5",
+        "durationSeconds": 8.24,
+        "frames": 103,
+        "rms": 0.13069986353427027,
+        "peak": 0.843292236328125
+      },
+      "synthesisSeconds": 16.43,
+      "readySeconds": 19.203323800000362,
+      "coldSilero": null,
+      "recognition": {
+        "gigaam": "о это классика упаковка приложения со всеми зависимостями введены образ это же дакар контейнеризация",
+        "whisper": "Оооо, это классика, упаковка приложения со всеми зависимостями виденный образ – это же даккор-контендеризация."
+      }
+    },
+    {
+      "caseId": "docker",
+      "engine": "qwen",
+      "variant": "docker-control",
+      "text": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Докер (контейнеризация).",
+      "record": "audio-examples/offline-normalization/qwen-docker-docker-control.json",
+      "historical": false,
+      "normalizationMs": null,
+      "wav": {
+        "path": "audio-examples\\offline-normalization\\qwen-docker-docker-control.wav",
+        "sha256": "7616b23c96ff28b570386274ecff340c39d291afd7827f8c69fec367f4187983",
+        "durationSeconds": 9.28,
+        "frames": 116,
+        "rms": 0.10679179432020472,
+        "peak": 0.91815185546875
+      },
+      "synthesisSeconds": 17.92,
+      "readySeconds": 20.74126270005945,
+      "coldSilero": null,
+      "recognition": {
+        "gigaam": "о это классика упаковка приложения со всеми зависимостями в единый образ это же докер контейнеризация",
+        "whisper": "Ооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооооо"
+      }
+    },
+    {
+      "caseId": "hardware",
+      "engine": "qwen",
+      "variant": "full",
+      "text": "Это эр-ти-экс три тысячи семьдесят, а не эр-ти-экс четыре тысячи семьдесят. На ней восемь гигабайтов памяти.",
+      "record": "audio-examples/offline-normalization/qwen-hardware-full.json",
+      "historical": false,
+      "normalizationMs": 1.6482,
+      "wav": {
+        "path": "audio-examples\\offline-normalization\\qwen-hardware-full.wav",
+        "sha256": "1d0255c1fa4739e70775f627184789851f71c7ed45b8f19b5574cc127bdcb87e",
+        "durationSeconds": 12.72,
+        "frames": 159,
+        "rms": 0.1267035500430771,
+        "peak": 0.668365478515625
+      },
+      "synthesisSeconds": 25.86,
+      "readySeconds": 28.976382099906914,
+      "coldSilero": null,
+      "recognition": {
+        "gigaam": "это эртиэкс три тысячи семьдесят а не эртиэкс четыре тысячи семьдесят на ней восемь гигабайтов памяти",
+        "whisper": "Это RTX 3070, а не RTX 4070, на ней 8 гигабайтов памяти."
+      }
+    },
+    {
+      "caseId": "numbers",
+      "engine": "qwen",
+      "variant": "full",
+      "text": "В две тысячи двадцать шестом году мы записали двенадцать реплик. Точность выросла на двадцать пять процентов, а среднее время ответа составило три целых четырнадцать сотых секунды.",
+      "record": "audio-examples/offline-normalization/qwen-numbers-prepared.json",
+      "historical": true,
+      "normalizationMs": 3.8833,
+      "wav": {
+        "path": "audio-examples\\offline-normalization\\qwen-numbers-prepared.wav",
+        "sha256": "d5cf3b6b87465e9213ed2154e30559e3457c1389854c39701c46019744839b62",
+        "durationSeconds": 11.84,
+        "frames": 148,
+        "rms": 0.09645302687037328,
+        "peak": 0.751708984375
+      },
+      "synthesisSeconds": 24.47,
+      "readySeconds": 27.746660600067116,
+      "coldSilero": null,
+      "recognition": {
+        "gigaam": "в две тысячи двадцать шестом году мы записали двенадцать реплик точность выросла на двадцать пять процентов а среднее время ответа составило три целых четырнадцать сотых секунды",
+        "whisper": "В 2026 году мы записали 12 реплиг. Точность выросла на 25%, а среднее время ответа составила 3,14 секунды."
+      }
+    },
+    {
+      "caseId": "version-leading-zero",
+      "engine": "qwen",
+      "variant": "full",
+      "text": "У меня версия два точка ноль один, а у тебя версия два точка десять.",
+      "record": "audio-examples/offline-normalization/qwen-version-leading-zero-prepared.json",
+      "historical": true,
+      "normalizationMs": 2.869,
+      "wav": {
+        "path": "audio-examples\\offline-normalization\\qwen-version-leading-zero-prepared.wav",
+        "sha256": "c4bea2296b082eed350452b99407b68be7a4c92f600f6132f602bb40d13ff322",
+        "durationSeconds": 5.28,
+        "frames": 66,
+        "rms": 0.11242736306966453,
+        "peak": 0.609832763671875
+      },
+      "synthesisSeconds": 10.71,
+      "readySeconds": 13.7063847000245,
+      "coldSilero": null,
+      "recognition": {
+        "gigaam": "у меня версия два точка ноль один а у тебя версия два точка десять",
+        "whisper": "У меня версия 2.01, а у тебя версия 2.10."
+      }
+    },
+    {
+      "caseId": "code-four",
+      "engine": "qwen",
+      "variant": "full",
+      "text": "Сверься с кодом ноль ноль четыре два перед отправкой.",
+      "record": "audio-examples/offline-normalization/qwen-code-four-prepared.json",
+      "historical": true,
+      "normalizationMs": 3.368,
+      "wav": {
+        "path": "audio-examples\\offline-normalization\\qwen-code-four-prepared.wav",
+        "sha256": "7d12436425badc03a4ac25d919151323d38dc4ddc6372c2378a7f8cac3614017",
+        "durationSeconds": 4.88,
+        "frames": 61,
+        "rms": 0.13755060727825696,
+        "peak": 0.70330810546875
+      },
+      "synthesisSeconds": 9.85,
+      "readySeconds": 12.759047699975781,
+      "coldSilero": null,
+      "recognition": {
+        "gigaam": "сверься с кодом ноль ноль четыре два перед отправкой",
+        "whisper": "С версой с кодом 0042 перед отправкой."
+      }
+    },
+    {
+      "caseId": "iphone",
+      "engine": "qwen",
+      "variant": "full",
+      "text": "На айфоун можно открыть гитхаб и посмотреть проект на тайпскрипт.",
+      "record": "audio-examples/offline-normalization/qwen-iphone-full.json",
+      "historical": false,
+      "normalizationMs": 5.0435,
+      "wav": {
+        "path": "audio-examples\\offline-normalization\\qwen-iphone-full.wav",
+        "sha256": "d4f5cfb1d904ecc275ad50a01ea152297829af502bcb1d1cd5b7cf84951c8e59",
+        "durationSeconds": 4.96,
+        "frames": 62,
+        "rms": 0.11306735082108293,
+        "peak": 0.5947265625
+      },
+      "synthesisSeconds": 10.43,
+      "readySeconds": 13.3575625999365,
+      "coldSilero": null,
+      "recognition": {
+        "gigaam": "на айфон можно открыть гидхаб и посмотреть проекты на тайпскрипт",
+        "whisper": "На iPhone можно открыть Github и посмотреть проекты на TypeScript."
+      }
+    },
+    {
+      "caseId": "connection",
+      "engine": "qwen",
+      "variant": "full",
+      "text": "Подключи микрофон через юю эс би-си, а колонки — по блютуз.",
+      "record": "audio-examples/offline-normalization/qwen-connection-full.json",
+      "historical": false,
+      "normalizationMs": 1.7043,
+      "wav": {
+        "path": "audio-examples\\offline-normalization\\qwen-connection-full.wav",
+        "sha256": "9eebe64c09d5b1d1fc71fb59bea757d8139d586bd9ae87d1e070bb4da7297cf7",
+        "durationSeconds": 5.2,
+        "frames": 65,
+        "rms": 0.10415045047338563,
+        "peak": 0.511749267578125
+      },
+      "synthesisSeconds": 10.38,
+      "readySeconds": 13.286052500014193,
+      "coldSilero": null,
+      "recognition": {
+        "gigaam": "подключи микрофон через ю ю эсбиси а колонки по блютус",
+        "whisper": "Подключи микрофон через ю-ю-с-б-си, а колонки по блютус."
+      }
+    },
+    {
+      "caseId": "short",
+      "engine": "qwen",
+      "variant": "full",
+      "text": "Это компас? Он помогает определить стороны света.",
+      "record": "audio-examples/qwen3-tts-benchmark-20261102/run-vulkan-all-short.json",
+      "historical": true,
+      "normalizationMs": 1.2279,
+      "wav": {
+        "path": "audio-examples\\qwen3-tts-benchmark-20261102\\run-vulkan-all-short.wav",
+        "sha256": "0b351f34293b0c1afa756688bda833e2ca6266186cf0e4a4779ef7ea49b87eb6",
+        "durationSeconds": 4.16,
+        "frames": 52,
+        "rms": 0.13495311705889898,
+        "peak": 0.69085693359375
+      },
+      "synthesisSeconds": 11.48,
+      "readySeconds": 15.495435099990573,
+      "coldSilero": null,
+      "recognition": {
+        "gigaam": "это компас он помогает определить стороны света",
+        "whisper": "Это компас. Он помогает определить сторону света."
+      }
+    }
+  ],
+  "qwenFull": true,
+  "uniqueWavs": 32,
+  "asrModelLockSha256": {
+    "gigaam": "1141ecf0263929227bc180c08f1ab9b15c8fd6f5326469317695d7e176a58be1",
+    "whisper": "8589cf2fa17b8aedbd66f971fb3137c70e4c176aa46d3c644c38ba492032fac7"
+  },
+  "asrOptions": {
+    "gigaam": {
+      "threads": 8,
+      "vad": false,
+      "hotwords": null
+    },
+    "whisper": {
+      "language": "ru",
+      "beam_size": 5,
+      "best_of": 5,
+      "temperature": 0.0,
+      "condition_on_previous_text": false,
+      "vad_filter": false,
+      "initial_prompt": null,
+      "prefix": null,
+      "hotwords": null
+    }
+  },
+  "readyMedianSeconds": {
+    "silero": {
+      "raw": 0.16088014998240396,
+      "prepared": 0.21232394996332005
+    },
+    "qwen": {
+      "raw": 16.536012149968883,
+      "prepared": 16.536012149968883,
+      "full": 14.600909900007537
+    }
+  }
+}

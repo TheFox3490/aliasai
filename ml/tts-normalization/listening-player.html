@@ -12,6 +12,7 @@
   nav { display: flex; gap: .65rem; align-items: center; flex-wrap: wrap; margin: 1.4rem 0; }
   button, select { font: inherit; padding: .4rem .6rem; }
   .pair { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-bottom: 1rem; }
+  .pair.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .clip { min-width: 0; border: 1px solid GrayText; border-radius: .7rem; padding: .85rem; }
   .clip h3 { margin: 0 0 .4rem; font-size: 1rem; }
   .clip audio { width: 100%; margin-top: .65rem; }
@@ -19,11 +20,12 @@
   .meta { font-size: .85rem; }
   details { margin-top: .55rem; }
   summary { cursor: pointer; }
-  @media (max-width: 37rem) { .pair { grid-template-columns: 1fr; } }
+  @media (max-width: 58rem) { .pair.three { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 37rem) { .pair, .pair.three { grid-template-columns: 1fr; } }
 </style>
 <main>
   <h1>Озвучка до и после нормализации</h1>
-  <p>В каждой паре голос и настройки одинаковы. Silero получает кириллицу, Qwen сохраняет английские названия. Время показывает ожидание целого WAV. Расшифровки GigaAM и Whisper можно открыть для сверки.</p>
+  <p>Варианты одной модели используют один голос и настройки. {{POLICY}} Время показывает ожидание целого WAV. Расшифровки GigaAM и Whisper можно открыть для сверки.</p>
   <nav aria-label="Выбор фразы">
     <button type="button" id="previous">Назад</button>
     <label for="cases">Фраза</label>

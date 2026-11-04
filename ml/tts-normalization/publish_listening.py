@@ -62,19 +62,30 @@ def wav_url(row, folder):
     return quote(Path(os.path.relpath(ROOT / row['wav']['path'], folder)).as_posix())
 
 
-def card(row):
-    name = 'Исходный текст' if row['variant'] == 'raw' else 'После подготовки'
+def variant_name(row):
+    return {
+        'raw': 'Исходный текст',
+        'prepared': 'Числа словами' if row['engine'] == 'qwen' else 'После подготовки',
+        'full': 'Полная нормализация',
+        'docker-control': 'Контроль с «Докер»',
+    }[row['variant']]
+
+
+def card(row, same_as):
+    name = variant_name(row)
     duration = row['wav']['durationSeconds']
     suffix = ' · архивный замер' if row['historical'] else ''
     if row['coldSilero']:
         suffix += ' · с загрузкой Silero'
-    if row['variant'] == 'prepared':
+    if row['variant'] in ('prepared', 'full'):
         suffix += f' · подготовка текста {row["normalizationMs"]:.2f} мс'
+    if same_as:
+        suffix += ' · тот же WAV, что «' + same_as + '»'
     source = escape(wav_url(row, DEST), quote=True)
     spoken = escape(row['text'])
     transcripts = ''.join(f'<p><strong>{label}</strong> — {escape(row["recognition"][engine])}</p>' for engine, label in ASR.items())
     return (f'<article class="clip"><h3>{name}</h3><div class="meta">Аудио {duration:.2f} с · '
-            f'готовый WAV {row["readySeconds"]:.2f} с{suffix}</div><audio controls preload="none" '
+            f'готовый WAV {row["readySeconds"]:.2f} с{escape(suffix)}</div><audio controls preload="none" '
             f'aria-label="{name}" src="{source}"></audio><details><summary>Текст и расшифровки</summary>'
             f'<p><strong>Вход синтеза</strong> — {spoken}</p>{transcripts}</details></article>')
 
@@ -86,30 +97,45 @@ def publish(data):
     lookup = {}
     for engine in ASR:
         lookup[engine] = {r['sha256']: r for r in asr[engine]}
-        assert unique == set(lookup[engine]) and len(asr[engine]) == len(unique)
+        assert unique <= set(lookup[engine]) and len(asr[engine]) == len(lookup[engine])
     by_pair = {}
     for row in rows:
         digest = row['wav']['sha256']
         assert sha(ROOT / row['wav']['path']) == digest
         row['recognition'] = {engine: lookup[engine][digest]['recognizedText'] for engine in ASR}
         by_pair.setdefault((row['caseId'], row['engine']), []).append(row)
-    assert len(rows) == 32 and len(by_pair) == 16
+    full = data.get('qwenFull', False)
+    assert len(rows) == (41 if full else 32) and len(by_pair) == 16
 
     options = []
     sections = []
-    for index, case in enumerate(data['cases']):
+    cases = sorted(data['cases'], key=lambda case: case['id'] != 'docker') if full else data['cases']
+    for index, case in enumerate(cases):
         case_id = case['id']
         options.append(f'<option value="{case_id}">{index + 1}. {LABELS[case_id]}</option>')
         hidden = ' hidden' if index else ''
         section = [f'<section data-case="{case_id}"{hidden}><h2>{LABELS[case_id]}</h2>', f'<p>{escape(case["text"])}</p>']
         for engine, title in ENGINES.items():
             pair = by_pair[case_id, engine]
-            assert [row['variant'] for row in pair] == ['raw', 'prepared']
-            control = ' <small>· одинаковый вход</small>' if pair[0]['text'] == pair[1]['text'] else ''
-            section.extend((f'<h2>{title}{control}</h2><div class="pair">', *(card(row) for row in pair), '</div>'))
+            variants = ['raw', 'prepared']
+            if full and engine == 'qwen':
+                variants.append('full')
+                if case_id == 'docker':
+                    variants.append('docker-control')
+            assert [row['variant'] for row in pair] == variants
+            layout = 'pair three' if len(pair) == 3 else 'pair'
+            section.append(f'<h2>{title}</h2><div class="{layout}">')
+            seen = {}
+            for row in pair:
+                digest = row['wav']['sha256']
+                section.append(card(row, seen.get(digest)))
+                seen.setdefault(digest, variant_name(row))
+            section.append('</div>')
         sections.append('\n'.join([*section, '</section>']))
     template = (HERE / 'listening-player.html').read_text(encoding='utf-8')
-    page = template.replace('{{OPTIONS}}', '\n'.join(options)).replace('{{SECTIONS}}', '\n'.join(sections))
+    policy = ('Для Qwen сравниваются исходный текст, подготовка чисел и полная подготовка с кириллицей.' if full
+              else 'Silero получает кириллицу, Qwen сохраняет английские названия.')
+    page = template.replace('{{OPTIONS}}', '\n'.join(options)).replace('{{SECTIONS}}', '\n'.join(sections)).replace('{{POLICY}}', policy)
     (DEST / 'index.html').write_text(page, encoding='utf-8')
     data['uniqueWavs'] = len(unique)
     data['asrModelLockSha256'] = asr['modelLockSha256']
@@ -118,7 +144,10 @@ def publish(data):
         engine: {variant: median(r['readySeconds'] for r in rows if r['engine'] == engine and r['variant'] == variant)
                  for variant in ('raw', 'prepared')} for engine in ENGINES
     }
-    report = ROOT / 'docs/research/2026-11-04-offline-tts-listening.json'
+    if full:
+        data['readyMedianSeconds']['qwen']['full'] = median(r['readySeconds'] for r in rows if r['variant'] == 'full')
+    report = ROOT / ('docs/research/2026-11-04-qwen-full-normalization.json' if full
+                     else 'docs/research/2026-11-04-offline-tts-listening.json')
     save(report, data)
     print(f'Published {len(rows)} comparison slots, {len(unique)} unique WAVs.')
     print(json.dumps(data['readyMedianSeconds']))
@@ -127,8 +156,9 @@ def publish(data):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--prepare-asr', action='store_true')
+    parser.add_argument('--qwen-full', action='store_true')
     args = parser.parse_args()
-    data = load(STATE / 'completed.json')
+    data = load(STATE / ('completed-qwen-full.json' if args.qwen_full else 'completed.json'))
     if args.prepare_asr:
         prepare_asr(data['rows'])
     else:
