@@ -56,6 +56,33 @@ async function run(win) {
   assert.equal(saved[0].original, 'Код 0042. Компас.');
   const wavBase64 = await js(`window.aliasAI.readSynthesisAudio(${JSON.stringify(saved[0].id)}).then(bytes=>btoa(Array.from(bytes,b=>String.fromCharCode(b)).join('')))`);
 
+  const draft = await js(`document.querySelector('textarea[aria-label="Подготовленный текст"]').value`);
+  await choose('Движок синтеза', 'omni');
+  await click('Озвучить подготовленный');
+  await wait(`document.querySelector('[aria-label="Время операции"]')`);
+  await pause(1800);
+  await click('Остановить');
+  await wait(`document.querySelector('.studio-panel [role="alert"]')?.textContent.includes('Операция отменена')`);
+  assert.equal((await js('window.aliasAI.listSyntheses()')).length, 1);
+  await click('Озвучить подготовленный');
+  await wait(`document.querySelector('[aria-label="Время операции"]')`);
+  await click('Модели');
+  await wait(`document.querySelector('[aria-label="Синтез речи"]').hidden`);
+  await click('Синтез');
+  assert.equal(await js(`document.querySelector('[aria-label="Исходный текст"]').value`), saved[0].original);
+  assert.equal(await js(`document.querySelector('[aria-label="Подготовленный текст"]').value`), draft);
+  assert.equal(await js(`document.querySelector('[aria-label="Движок синтеза"]').value`), 'omni');
+  await wait(`document.querySelector('[aria-label="Время операции"]')`);
+  await click('Модели');
+  const until = Date.now() + 90000;
+  let duringOtherTab;
+  do { duringOtherTab = await js('window.aliasAI.listSyntheses()'); if (duringOtherTab.length === 2) break; await pause(400); } while (Date.now() < until);
+  assert.equal(duringOtherTab.length, 2, await js(`document.querySelector('[aria-label="Синтез речи"]').textContent`));
+  assert.equal(duringOtherTab[0].model, 'omni');
+  await click('Синтез');
+  await wait(`document.querySelectorAll('.studio-clip').length === 2`);
+  assert.equal(await js(`Array.from(document.querySelectorAll('.studio-clip audio')).every(audio=>audio.paused)`), true);
+
   await click('Модели');
   assert.equal(await js('document.querySelectorAll(".studio-profile").length'), 2);
   const endpoint = `http://127.0.0.1:${server.address().port}/v1`;
@@ -100,10 +127,10 @@ async function run(win) {
   assert.equal(failedSpeech.status, 'completed');
   assert.equal(failedSpeech.tts, 'failed');
   await click('Синтез');
-  await wait(`document.querySelectorAll('.studio-clip').length===4`);
+  await wait(`document.querySelectorAll('.studio-clip').length===5`);
   assert.ok(received.length >= 6);
   assert.equal(await js('document.documentElement.scrollWidth <= innerWidth'), true);
-  console.log('PASS: real Electron tabs, selection, local rules, encrypted HTTP profile, LLM normalization, all three dialogue modes, WAV playback and history after reload.');
+  console.log('PASS: real Electron tabs, selected text, OmniVoice cancel and background completion, retained drafts, encrypted HTTP profile, all dialogue modes, WAV playback and history.');
   app.quit();
 }
 

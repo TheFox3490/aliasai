@@ -31,6 +31,7 @@ function recordingCount(count: number) {
 
 export function App() {
   const [view, setView] = useState<WorkspaceView>('record');
+  const [studioOpened, setStudioOpened] = useState(false);
   const [profiles, setProfiles] = useState<ModelProfile[]>([gemmaProfile, deepseekProfile]);
   const refreshProfiles = () => { void window.aliasAI.listModelProfiles?.().then(setProfiles).catch(() => {}); };
   useEffect(refreshProfiles, []);
@@ -56,7 +57,10 @@ export function App() {
     return true;
   }
   function nextWord() { recorder.reset(); collection.clearWord(); }
-  const takeNavigation = useTakeNavigation({ recorder, save: saveCurrentTake, discard: nextWord, flush: catalog.flush, changeView: setView });
+  const takeNavigation = useTakeNavigation({ recorder, save: saveCurrentTake, discard: nextWord, flush: catalog.flush, changeView: next => {
+    if (next === 'synthesis') setStudioOpened(true);
+    setView(next);
+  } });
   const navigationDisabled = captureBusy || takeNavigation.busy || catalog.closing || collection.opening;
 
   async function editSession(id: string) {
@@ -118,7 +122,8 @@ export function App() {
         <span className="ml-auto text-xs text-stone-500">{recordingCount(catalog.totalAll)}</span>
       </header>
 
-      {view === 'dialogue' ? <DialogueView profiles={profiles} /> : view === 'synthesis' ? <SynthesisView profiles={profiles} /> : view === 'models' ? <ModelsView profiles={profiles} onSaved={refreshProfiles} /> : view === 'record' ? <div className="workspace">
+      {studioOpened && <SynthesisView profiles={profiles} active={view === 'synthesis'} />}
+      {view === 'dialogue' ? <DialogueView profiles={profiles} /> : view === 'synthesis' ? null : view === 'models' ? <ModelsView profiles={profiles} onSaved={refreshProfiles} /> : view === 'record' ? <div className="workspace">
         <section aria-label="Настройки микрофона" className="input-panel" data-sidebar>
           <label className="block text-xs font-semibold text-stone-600">Микрофон
             <select aria-label="Микрофон" title={active?.label} value={preferences.deviceId} disabled={locked}

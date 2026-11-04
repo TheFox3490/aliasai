@@ -165,8 +165,13 @@ export class SynthesisStudio {
         coldModel: true, environment, timing: { readyMs: 0, modelLoadMs: 0, synthesisMs, saveMs: performance.now() - saving, totalMs,
           realTimeFactor: synthesisMs / 1000 / info.durationSeconds } };
     } finally {
-      const resolved = await realpath(scratch);
-      if (path.dirname(resolved) === await realpath(base) && path.basename(resolved).startsWith(id + '-')) await rm(resolved, { recursive: true, force: true });
+      // A Windows handle can briefly outlive process cancellation. Cleanup must not replace the synthesis result or error.
+      try {
+        const resolved = await realpath(scratch);
+        if (path.dirname(resolved) === await realpath(base) && path.basename(resolved).startsWith(id + '-')) {
+          await rm(resolved, { recursive: true, force: true, maxRetries: 4, retryDelay: 150 });
+        }
+      } catch (error) { console.warn('Не удалось убрать временные файлы синтеза:', (error as NodeJS.ErrnoException).code); }
     }
   }
 }
