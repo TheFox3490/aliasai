@@ -1,0 +1,1422 @@
+{
+  "versions": {
+    "rutextnorm": "2.1.0",
+    "ru-normalizr": "1.3.0"
+  },
+  "python": "3.12.12",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "casesSha256": "500bf85dd7fbc8220b35a41aeaf0f39a49237313e65bb58fb626350d9232ab93",
+  "followupSha256": "8505a19ccc9710d74c108ec89e71af6408729699aa55d645117072e16abf54ec",
+  "lockSha256": "25b19b2c56aabc619ec2a97e9be979af3eddabae5b1c3b2bce4a9848a96a9a76",
+  "timingProtocol": "One warm-up pass, then ten repeats of the complete phrase set per profile in-process. Imports, setup and flag_uncertain are excluded.",
+  "cases": [
+    {
+      "id": "short",
+      "set": "prior",
+      "focus": "plain",
+      "text": "Это компас? Он помогает определить стороны света.",
+      "reference": "Это компас? Он помогает определить стороны света."
+    },
+    {
+      "id": "docker",
+      "set": "prior",
+      "focus": "name",
+      "text": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Docker (контейнеризация).",
+      "reference": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Докер (контейнеризация)."
+    },
+    {
+      "id": "gaming",
+      "set": "prior",
+      "focus": "name",
+      "text": "Ага, теперь пазл сложился: Half-Life — это же Valve! А портативная консоль, которая сейчас очень популярна, — это Steam Deck, ну и VR-шлем Index у них тоже есть. Так что мой ответ — Valve.",
+      "reference": "Ага, теперь пазл сложился: Халф-Лайф — это же Вэлв! А портативная консоль, которая сейчас очень популярна, — это Стим Дек, ну и ви-ар-шлем Индекс у них тоже есть. Так что мой ответ — Вэлв."
+    },
+    {
+      "id": "iphone",
+      "set": "prior",
+      "focus": "name",
+      "text": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+      "reference": "На айфоне можно открыть Гитхаб и посмотреть проект на Тайпскрипте."
+    },
+    {
+      "id": "hardware",
+      "set": "prior",
+      "focus": "model",
+      "text": "Это RTX 3070, а не RTX 4070. На ней 8 ГБ памяти.",
+      "reference": "Это эр-ти-экс три тысячи семьдесят, а не эр-ти-экс четыре тысячи семьдесят. На ней восемь гигабайт памяти."
+    },
+    {
+      "id": "numbers",
+      "set": "prior",
+      "focus": "mixed",
+      "text": "В 2026 году мы записали 12 реплик. Точность выросла на 25 процентов, а среднее время ответа составило 3,14 секунды.",
+      "reference": "В две тысячи двадцать шестом году мы записали двенадцать реплик. Точность выросла на двадцать пять процентов, а среднее время ответа составило три целых четырнадцать сотых секунды."
+    },
+    {
+      "id": "percent-case",
+      "set": "new",
+      "focus": "percent",
+      "text": "Скидка до 25% действует до вечера.",
+      "reference": "Скидка до двадцати пяти процентов действует до вечера."
+    },
+    {
+      "id": "memory-case",
+      "set": "new",
+      "focus": "measure",
+      "text": "Ноутбук с 12 ГБ памяти справился.",
+      "reference": "Ноутбук с двенадцатью гигабайтами памяти справился."
+    },
+    {
+      "id": "version",
+      "set": "new",
+      "focus": "version",
+      "text": "Это версия 3.14, а число в примере — 3,14.",
+      "reference": "Это версия три точка четырнадцать, а число в примере — три целых четырнадцать сотых."
+    },
+    {
+      "id": "decimal-zero",
+      "set": "new",
+      "focus": "decimal",
+      "text": "Задержка составила 0,05 секунды.",
+      "reference": "Задержка составила ноль целых пять сотых секунды."
+    },
+    {
+      "id": "temperature",
+      "set": "new",
+      "focus": "measure",
+      "text": "Ночью было −7 °C.",
+      "reference": "Ночью было минус семь градусов Цельсия."
+    },
+    {
+      "id": "date-case",
+      "set": "new",
+      "focus": "date",
+      "text": "Нужно закончить к 5 мая 2027 года.",
+      "reference": "Нужно закончить к пятому мая две тысячи двадцать седьмого года."
+    },
+    {
+      "id": "time",
+      "set": "new",
+      "focus": "time",
+      "text": "Поезд отправляется в 08:05.",
+      "reference": "Поезд отправляется в восемь часов пять минут."
+    },
+    {
+      "id": "ordinal",
+      "set": "new",
+      "focus": "ordinal",
+      "text": "Мы встретились на 21-м этаже.",
+      "reference": "Мы встретились на двадцать первом этаже."
+    },
+    {
+      "id": "money",
+      "set": "new",
+      "focus": "money",
+      "text": "Билет стоит 1 299,50 ₽.",
+      "reference": "Билет стоит тысячу двести девяносто девять рублей пятьдесят копеек."
+    },
+    {
+      "id": "range",
+      "set": "new",
+      "focus": "range",
+      "text": "Этот рюкзак весит от 2 до 4 кг.",
+      "reference": "Этот рюкзак весит от двух до четырёх килограммов."
+    },
+    {
+      "id": "code",
+      "set": "new",
+      "focus": "identifier",
+      "text": "Введите код 007, включая оба нуля.",
+      "reference": "Введите код ноль ноль семь, включая оба нуля."
+    },
+    {
+      "id": "network",
+      "set": "new",
+      "focus": "name",
+      "text": "Роутер ASUS раздаёт Wi-Fi, а мышь подключается по Bluetooth.",
+      "reference": "Роутер Асус раздаёт вай-фай, а мышь подключается по блютуз."
+    },
+    {
+      "id": "thousands",
+      "set": "new",
+      "focus": "cardinal",
+      "text": "Мы получили более 1 500 голосов.",
+      "reference": "Мы получили более тысячи пятисот голосов."
+    },
+    {
+      "id": "fraction",
+      "set": "new",
+      "focus": "fraction",
+      "text": "Добавь 1/2 литра воды.",
+      "reference": "Добавь половину литра воды."
+    },
+    {
+      "id": "version-three",
+      "set": "followup",
+      "focus": "version",
+      "text": "Обновились до версии 2.10.3, а вес пакета — 2,10 МБ.",
+      "reference": "Обновились до версии два точка десять точка три, а вес пакета — две целых десять сотых мегабайта."
+    },
+    {
+      "id": "code-four",
+      "set": "followup",
+      "focus": "identifier",
+      "text": "Сверься с кодом 0042 перед отправкой.",
+      "reference": "Сверься с кодом ноль ноль четыре два перед отправкой."
+    },
+    {
+      "id": "bare-year-count",
+      "set": "followup",
+      "focus": "cardinal",
+      "text": "Мы разобрали 2024 записи за неделю.",
+      "reference": "Мы разобрали две тысячи двадцать четыре записи за неделю."
+    },
+    {
+      "id": "more-memory",
+      "set": "followup",
+      "focus": "measure",
+      "text": "Сравнили ноутбук с 16 ГБ памяти и ноутбук с 32 ГБ.",
+      "reference": "Сравнили ноутбук с шестнадцатью гигабайтами памяти и ноутбук с тридцатью двумя гигабайтами."
+    },
+    {
+      "id": "connection",
+      "set": "followup",
+      "focus": "name",
+      "text": "Подключи микрофон через USB-C, а колонки — по Bluetooth.",
+      "reference": "Подключи микрофон через ю-эс-би-си, а колонки — по блютуз."
+    },
+    {
+      "id": "version-leading-zero",
+      "set": "followup",
+      "focus": "version",
+      "text": "У меня версия 2.01, а у тебя версия 2.10.",
+      "reference": "У меня версия два точка ноль один, а у тебя версия два точка десять."
+    }
+  ],
+  "timings": {
+    "rutextnorm": {
+      "calls": 260,
+      "medianMs": 0.1114,
+      "p95Ms": 0.2943
+    },
+    "ru-tts-ipa": {
+      "calls": 260,
+      "medianMs": 2.16685,
+      "p95Ms": 3.4819
+    },
+    "ru-tts-dictionary": {
+      "calls": 260,
+      "medianMs": 1.7347000000000001,
+      "p95Ms": 2.5906
+    },
+    "ru-safe": {
+      "calls": 260,
+      "medianMs": 1.6532,
+      "p95Ms": 2.5983
+    },
+    "ru-tts-ipa-guarded": {
+      "calls": 260,
+      "medianMs": 1.8789500000000001,
+      "p95Ms": 2.8269
+    }
+  },
+  "results": [
+    {
+      "caseId": "short",
+      "profile": "rutextnorm",
+      "output": "Это компас? Он помогает определить стороны света.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": []
+    },
+    {
+      "caseId": "docker",
+      "profile": "rutextnorm",
+      "output": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же доккер (контейнеризация).",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": [
+        [
+          84,
+          90,
+          "Docker",
+          "foreign word (transliteration is approximate)"
+        ]
+      ]
+    },
+    {
+      "caseId": "gaming",
+      "profile": "rutextnorm",
+      "output": "Ага, теперь пазл сложился: халф-лифе — это же валве! А портативная консоль, которая сейчас очень популярна, — это стеам декк, ну и ви ар-шлем индекс у них тоже есть. Так что мой ответ — валве.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": [
+        [
+          27,
+          36,
+          "Half-Life",
+          "foreign word (transliteration is approximate)"
+        ],
+        [
+          46,
+          51,
+          "Valve",
+          "foreign word (transliteration is approximate)"
+        ],
+        [
+          114,
+          119,
+          "Steam",
+          "foreign word (transliteration is approximate)"
+        ],
+        [
+          120,
+          124,
+          "Deck",
+          "foreign word (transliteration is approximate)"
+        ],
+        [
+          131,
+          134,
+          "VR-",
+          "foreign word (transliteration is approximate)"
+        ],
+        [
+          139,
+          144,
+          "Index",
+          "foreign word (transliteration is approximate)"
+        ],
+        [
+          182,
+          187,
+          "Valve",
+          "foreign word (transliteration is approximate)"
+        ]
+      ]
+    },
+    {
+      "caseId": "iphone",
+      "profile": "rutextnorm",
+      "output": "На айфон можно открыть гизуб и посмотреть проект на тыпескрипт.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": [
+        [
+          24,
+          30,
+          "GitHub",
+          "foreign word (transliteration is approximate)"
+        ],
+        [
+          54,
+          64,
+          "TypeScript",
+          "foreign word (transliteration is approximate)"
+        ]
+      ]
+    },
+    {
+      "caseId": "hardware",
+      "profile": "rutextnorm",
+      "output": "Это ар ти экс три тысячи семьдесят, а не ар ти экс четыре тысячи семьдесят. На ней восемь гигабайт памяти.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": []
+    },
+    {
+      "caseId": "numbers",
+      "profile": "rutextnorm",
+      "output": "В две тысячи двадцать шестом году мы записали двенадцать реплик. Точность выросла на двадцать пять процентов, а среднее время ответа составило три целых и четырнадцать сотых секунды.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": [
+        [
+          24,
+          26,
+          "12",
+          "bare number (case / cardinal-vs-ordinal undetermined)"
+        ],
+        [
+          55,
+          57,
+          "25",
+          "bare number (case / cardinal-vs-ordinal undetermined)"
+        ]
+      ]
+    },
+    {
+      "caseId": "percent-case",
+      "profile": "rutextnorm",
+      "output": "Скидка до двадцать пять процентов действует до вечера.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": []
+    },
+    {
+      "caseId": "memory-case",
+      "profile": "rutextnorm",
+      "output": "Ноутбук с двенадцать гигабайт памяти справился.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": []
+    },
+    {
+      "caseId": "version",
+      "profile": "rutextnorm",
+      "output": "Это версия три.четырнадцать, а число в примере — три целых и четырнадцать сотых.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": []
+    },
+    {
+      "caseId": "decimal-zero",
+      "profile": "rutextnorm",
+      "output": "Задержка составила ноль целых и пять сотых секунды.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": []
+    },
+    {
+      "caseId": "temperature",
+      "profile": "rutextnorm",
+      "output": "Ночью было минус семь градусов цельсия .",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": [
+        [
+          15,
+          16,
+          "C",
+          "foreign word (transliteration is approximate)"
+        ]
+      ]
+    },
+    {
+      "caseId": "date-case",
+      "profile": "rutextnorm",
+      "output": "Нужно закончить к пятого мая две тысячи двадцать седьмого года.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": []
+    },
+    {
+      "caseId": "time",
+      "profile": "rutextnorm",
+      "output": "Поезд отправляется в восемь часов пять минут.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": []
+    },
+    {
+      "caseId": "ordinal",
+      "profile": "rutextnorm",
+      "output": "Мы встретились на двадцать первом этаже.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": []
+    },
+    {
+      "caseId": "money",
+      "profile": "rutextnorm",
+      "output": "Билет стоит тысяча двести девяносто девять целых и пятьдесят сотых ₽.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": [
+        [
+          12,
+          13,
+          "1",
+          "bare number (case / cardinal-vs-ordinal undetermined)"
+        ]
+      ]
+    },
+    {
+      "caseId": "range",
+      "profile": "rutextnorm",
+      "output": "Этот рюкзак весит от двух до четырёх кг.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": []
+    },
+    {
+      "caseId": "code",
+      "profile": "rutextnorm",
+      "output": "Введите код ноль ноль семь, включая оба нуля.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": []
+    },
+    {
+      "caseId": "network",
+      "profile": "rutextnorm",
+      "output": "Роутер асус раздаёт ви-фи, а мышь подключается по блуетуз.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": [
+        [
+          20,
+          25,
+          "Wi-Fi",
+          "foreign word (transliteration is approximate)"
+        ],
+        [
+          50,
+          59,
+          "Bluetooth",
+          "foreign word (transliteration is approximate)"
+        ]
+      ]
+    },
+    {
+      "caseId": "thousands",
+      "profile": "rutextnorm",
+      "output": "Мы получили более тысячи пятисот голосов.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": [
+        [
+          20,
+          23,
+          "500",
+          "bare number (case / cardinal-vs-ordinal undetermined)"
+        ]
+      ]
+    },
+    {
+      "caseId": "fraction",
+      "profile": "rutextnorm",
+      "output": "Добавь одна вторая литра воды.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": []
+    },
+    {
+      "caseId": "version-three",
+      "profile": "rutextnorm",
+      "output": "Обновились до версии два точка десять точка три, а вес пакета — две целых и десять сотых мегабайта",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": []
+    },
+    {
+      "caseId": "code-four",
+      "profile": "rutextnorm",
+      "output": "Сверься с кодом ноль ноль четыре два перед отправкой.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": []
+    },
+    {
+      "caseId": "bare-year-count",
+      "profile": "rutextnorm",
+      "output": "Мы разобрали две тысячи двадцать четыре записи за неделю.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": [
+        [
+          13,
+          17,
+          "2024",
+          "four-digit number (year or cardinal?)"
+        ]
+      ]
+    },
+    {
+      "caseId": "more-memory",
+      "profile": "rutextnorm",
+      "output": "Сравнили ноутбук с шестнадцать гигабайт памяти и ноутбук с тридцать два гигабайта",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": []
+    },
+    {
+      "caseId": "connection",
+      "profile": "rutextnorm",
+      "output": "Подключи микрофон через ю эс би-к, а колонки — по блуетуз.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": [
+        [
+          24,
+          29,
+          "USB-C",
+          "foreign word (transliteration is approximate)"
+        ],
+        [
+          46,
+          55,
+          "Bluetooth",
+          "foreign word (transliteration is approximate)"
+        ]
+      ]
+    },
+    {
+      "caseId": "version-leading-zero",
+      "profile": "rutextnorm",
+      "output": "У меня версия два.ноль один, а у тебя версия два.десять.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": []
+    },
+    {
+      "caseId": "short",
+      "profile": "ru-tts-ipa",
+      "output": "Это компас? Он помогает определить стороны света.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "docker",
+      "profile": "ru-tts-ipa",
+      "output": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же дакэр (контейнеризация).",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "gaming",
+      "profile": "ru-tts-ipa",
+      "output": "Ага, теперь пазл сложился: хэлф-лайф — это же вэлв! А портативная консоль, которая сейчас очень популярна, — это стим дэк, ну и ви ар-шлем индэкс у них тоже есть. Так что мой ответ — вэлв.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "iphone",
+      "profile": "ru-tts-ipa",
+      "output": "На айфоун можно открыть джисзюб и посмотреть проект на типэскрипт.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "hardware",
+      "profile": "ru-tts-ipa",
+      "output": "Это ар ти икс три тысячи семьдесят, а не ар ти икс четыре тысячи семьдесят. На ней восемь гигабайтов памяти.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "numbers",
+      "profile": "ru-tts-ipa",
+      "output": "В две тысячи двадцать шестом году мы записали двенадцать реплик. Точность выросла на двадцать пять процентов, а среднее время ответа составило три целых четырнадцать сотых секунды.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "percent-case",
+      "profile": "ru-tts-ipa",
+      "output": "Скидка до двадцати пяти процентов действует до вечера.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "memory-case",
+      "profile": "ru-tts-ipa",
+      "output": "Ноутбук с двенадцати гигабайтов памяти справился.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "version",
+      "profile": "ru-tts-ipa",
+      "output": "Это версия три целых четырнадцать сотых, а число в примере — три целых четырнадцать сотых.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "decimal-zero",
+      "profile": "ru-tts-ipa",
+      "output": "Задержка составила ноль целых пять сотых секунды.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "temperature",
+      "profile": "ru-tts-ipa",
+      "output": "Ночью было минус семь градусов Цельсия.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "date-case",
+      "profile": "ru-tts-ipa",
+      "output": "Нужно закончить к пятому мая две тысячи двадцать седьмого года.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "time",
+      "profile": "ru-tts-ipa",
+      "output": "Поезд отправляется в восемь, ноль пять.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "ordinal",
+      "profile": "ru-tts-ipa",
+      "output": "Мы встретились на двадцать первом этаже.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "money",
+      "profile": "ru-tts-ipa",
+      "output": "Билет стоит одну тысячу двести девяносто девять рублей пятьдесят копеек.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "range",
+      "profile": "ru-tts-ipa",
+      "output": "Этот рюкзак весит от двух до четырёх килограмм.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "code",
+      "profile": "ru-tts-ipa",
+      "output": "Введите код семь, включая оба нуля.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "network",
+      "profile": "ru-tts-ipa",
+      "output": "Роутер эй эс юю эс раздаёт вайфай, а мышь подключается по блутус.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "thousands",
+      "profile": "ru-tts-ipa",
+      "output": "Мы получили более одной тысячи пятисот голосов.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "fraction",
+      "profile": "ru-tts-ipa",
+      "output": "Добавь одну вторую литра воды.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "version-three",
+      "profile": "ru-tts-ipa",
+      "output": "Обновились до версии два точка десять точка три, а вес пакета — две целых десять сотых мегабайта.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "code-four",
+      "profile": "ru-tts-ipa",
+      "output": "Сверься с кодом сорок два перед отправкой.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "bare-year-count",
+      "profile": "ru-tts-ipa",
+      "output": "Мы разобрали две тысячи двадцать четыре записи за неделю.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "more-memory",
+      "profile": "ru-tts-ipa",
+      "output": "Сравнили ноутбук с шестнадцати гигабайтов памяти и ноутбук с тридцати двух гигабайтов.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "connection",
+      "profile": "ru-tts-ipa",
+      "output": "Подключи микрофон через юю эс би-си, а колонки — по блутус.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "version-leading-zero",
+      "profile": "ru-tts-ipa",
+      "output": "У меня версия две целых одна сотая, а у тебя версия две целых десять сотых.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "short",
+      "profile": "ru-tts-dictionary",
+      "output": "Это компас? Он помогает определить стороны света.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "docker",
+      "profile": "ru-tts-dictionary",
+      "output": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же докэр (контейнеризация).",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "gaming",
+      "profile": "ru-tts-dictionary",
+      "output": "Ага, теперь пазл сложился: хэлф-лайф — это же вэлв! А портативная консоль, которая сейчас очень популярна, — это стим дэк, ну и ви ар-шлем индэкс у них тоже есть. Так что мой ответ — вэлв.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "iphone",
+      "profile": "ru-tts-dictionary",
+      "output": "На ифон можно открыть джисзюб и посмотреть проект на типэскрипт.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "hardware",
+      "profile": "ru-tts-dictionary",
+      "output": "Это ар ти икс три тысячи семьдесят, а не ар ти икс четыре тысячи семьдесят. На ней восемь гигабайтов памяти.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "numbers",
+      "profile": "ru-tts-dictionary",
+      "output": "В две тысячи двадцать шестом году мы записали двенадцать реплик. Точность выросла на двадцать пять процентов, а среднее время ответа составило три целых четырнадцать сотых секунды.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "percent-case",
+      "profile": "ru-tts-dictionary",
+      "output": "Скидка до двадцати пяти процентов действует до вечера.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "memory-case",
+      "profile": "ru-tts-dictionary",
+      "output": "Ноутбук с двенадцати гигабайтов памяти справился.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "version",
+      "profile": "ru-tts-dictionary",
+      "output": "Это версия три целых четырнадцать сотых, а число в примере — три целых четырнадцать сотых.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "decimal-zero",
+      "profile": "ru-tts-dictionary",
+      "output": "Задержка составила ноль целых пять сотых секунды.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "temperature",
+      "profile": "ru-tts-dictionary",
+      "output": "Ночью было минус семь градусов Цельсия.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "date-case",
+      "profile": "ru-tts-dictionary",
+      "output": "Нужно закончить к пятому мая две тысячи двадцать седьмого года.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "time",
+      "profile": "ru-tts-dictionary",
+      "output": "Поезд отправляется в восемь, ноль пять.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "ordinal",
+      "profile": "ru-tts-dictionary",
+      "output": "Мы встретились на двадцать первом этаже.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "money",
+      "profile": "ru-tts-dictionary",
+      "output": "Билет стоит одну тысячу двести девяносто девять рублей пятьдесят копеек.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "range",
+      "profile": "ru-tts-dictionary",
+      "output": "Этот рюкзак весит от двух до четырёх килограмм.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "code",
+      "profile": "ru-tts-dictionary",
+      "output": "Введите код семь, включая оба нуля.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "network",
+      "profile": "ru-tts-dictionary",
+      "output": "Роутер эй эс юю эс раздаёт ви-фи, а мышь подключается по блюэтусз.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "thousands",
+      "profile": "ru-tts-dictionary",
+      "output": "Мы получили более одной тысячи пятисот голосов.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "fraction",
+      "profile": "ru-tts-dictionary",
+      "output": "Добавь одну вторую литра воды.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "version-three",
+      "profile": "ru-tts-dictionary",
+      "output": "Обновились до версии два точка десять точка три, а вес пакета — две целых десять сотых мегабайта.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "code-four",
+      "profile": "ru-tts-dictionary",
+      "output": "Сверься с кодом сорок два перед отправкой.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "bare-year-count",
+      "profile": "ru-tts-dictionary",
+      "output": "Мы разобрали две тысячи двадцать четыре записи за неделю.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "more-memory",
+      "profile": "ru-tts-dictionary",
+      "output": "Сравнили ноутбук с шестнадцати гигабайтов памяти и ноутбук с тридцати двух гигабайтов.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "connection",
+      "profile": "ru-tts-dictionary",
+      "output": "Подключи микрофон через юю эс би-си, а колонки — по блюэтусз.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "version-leading-zero",
+      "profile": "ru-tts-dictionary",
+      "output": "У меня версия две целых одна сотая, а у тебя версия две целых десять сотых.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "short",
+      "profile": "ru-safe",
+      "output": "Это компас? Он помогает определить стороны света.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "docker",
+      "profile": "ru-safe",
+      "output": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же Docker (контейнеризация).",
+      "digitsRemain": false,
+      "latinRemains": true,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "gaming",
+      "profile": "ru-safe",
+      "output": "Ага, теперь пазл сложился: Half-Life — это же Valve! А портативная консоль, которая сейчас очень популярна, — это Steam Deck, ну и VR-шлем Index у них тоже есть. Так что мой ответ — Valve.",
+      "digitsRemain": false,
+      "latinRemains": true,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "iphone",
+      "profile": "ru-safe",
+      "output": "На iPhone можно открыть GitHub и посмотреть проект на TypeScript.",
+      "digitsRemain": false,
+      "latinRemains": true,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "hardware",
+      "profile": "ru-safe",
+      "output": "Это RTX три тысячи семьдесят, а не RTX четыре тысячи семьдесят. На ней восемь гигабайтов памяти.",
+      "digitsRemain": false,
+      "latinRemains": true,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "numbers",
+      "profile": "ru-safe",
+      "output": "В две тысячи двадцать шестом году мы записали двенадцать реплик. Точность выросла на двадцать пять процентов, а среднее время ответа составило три целых четырнадцать сотых секунды.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "percent-case",
+      "profile": "ru-safe",
+      "output": "Скидка до двадцати пяти процентов действует до вечера.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "memory-case",
+      "profile": "ru-safe",
+      "output": "Ноутбук с двенадцати гигабайтов памяти справился.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "version",
+      "profile": "ru-safe",
+      "output": "Это версия три целых четырнадцать сотых, а число в примере — три целых четырнадцать сотых.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "decimal-zero",
+      "profile": "ru-safe",
+      "output": "Задержка составила ноль целых пять сотых секунды.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "temperature",
+      "profile": "ru-safe",
+      "output": "Ночью было минус семь градусов Цельсия.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "date-case",
+      "profile": "ru-safe",
+      "output": "Нужно закончить к пятому мая две тысячи двадцать седьмого года.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "time",
+      "profile": "ru-safe",
+      "output": "Поезд отправляется в восемь, ноль пять.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "ordinal",
+      "profile": "ru-safe",
+      "output": "Мы встретились на двадцать первом этаже.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "money",
+      "profile": "ru-safe",
+      "output": "Билет стоит одну тысячу двести девяносто девять рублей пятьдесят копеек.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "range",
+      "profile": "ru-safe",
+      "output": "Этот рюкзак весит от двух до четырёх килограмм.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "code",
+      "profile": "ru-safe",
+      "output": "Введите код семь, включая оба нуля.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "network",
+      "profile": "ru-safe",
+      "output": "Роутер ASUS раздаёт Wi-Fi, а мышь подключается по Bluetooth.",
+      "digitsRemain": false,
+      "latinRemains": true,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "thousands",
+      "profile": "ru-safe",
+      "output": "Мы получили более одной тысячи пятисот голосов.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "fraction",
+      "profile": "ru-safe",
+      "output": "Добавь одну вторую литра воды.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "version-three",
+      "profile": "ru-safe",
+      "output": "Обновились до версии два точка десять точка три, а вес пакета — две целых десять сотых мегабайта.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "code-four",
+      "profile": "ru-safe",
+      "output": "Сверься с кодом сорок два перед отправкой.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "bare-year-count",
+      "profile": "ru-safe",
+      "output": "Мы разобрали две тысячи двадцать четыре записи за неделю.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "more-memory",
+      "profile": "ru-safe",
+      "output": "Сравнили ноутбук с шестнадцати гигабайтов памяти и ноутбук с тридцати двух гигабайтов.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "connection",
+      "profile": "ru-safe",
+      "output": "Подключи микрофон через USB-C, а колонки — по Bluetooth.",
+      "digitsRemain": false,
+      "latinRemains": true,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "version-leading-zero",
+      "profile": "ru-safe",
+      "output": "У меня версия две целых одна сотая, а у тебя версия две целых десять сотых.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "short",
+      "profile": "ru-tts-ipa-guarded",
+      "output": "Это компас? Он помогает определить стороны света.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "docker",
+      "profile": "ru-tts-ipa-guarded",
+      "output": "О, это классика! Упаковка приложения со всеми зависимостями в единый образ — это же дакэр (контейнеризация).",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "gaming",
+      "profile": "ru-tts-ipa-guarded",
+      "output": "Ага, теперь пазл сложился: хэлф-лайф — это же вэлв! А портативная консоль, которая сейчас очень популярна, — это стим дэк, ну и ви ар-шлем индэкс у них тоже есть. Так что мой ответ — вэлв.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "iphone",
+      "profile": "ru-tts-ipa-guarded",
+      "output": "На айфоун можно открыть гитхаб и посмотреть проект на тайпскрипт.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "hardware",
+      "profile": "ru-tts-ipa-guarded",
+      "output": "Это эр-ти-экс три тысячи семьдесят, а не эр-ти-экс четыре тысячи семьдесят. На ней восемь гигабайтов памяти.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "numbers",
+      "profile": "ru-tts-ipa-guarded",
+      "output": "В две тысячи двадцать шестом году мы записали двенадцать реплик. Точность выросла на двадцать пять процентов, а среднее время ответа составило три целых четырнадцать сотых секунды.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "percent-case",
+      "profile": "ru-tts-ipa-guarded",
+      "output": "Скидка до двадцати пяти процентов действует до вечера.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "memory-case",
+      "profile": "ru-tts-ipa-guarded",
+      "output": "Ноутбук с двенадцати гигабайтов памяти справился.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "version",
+      "profile": "ru-tts-ipa-guarded",
+      "output": "Это версия три точка четырнадцать, а число в примере — три целых четырнадцать сотых.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "decimal-zero",
+      "profile": "ru-tts-ipa-guarded",
+      "output": "Задержка составила ноль целых пять сотых секунды.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "temperature",
+      "profile": "ru-tts-ipa-guarded",
+      "output": "Ночью было минус семь градусов Цельсия.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "date-case",
+      "profile": "ru-tts-ipa-guarded",
+      "output": "Нужно закончить к пятому мая две тысячи двадцать седьмого года.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "time",
+      "profile": "ru-tts-ipa-guarded",
+      "output": "Поезд отправляется в восемь, ноль пять.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "ordinal",
+      "profile": "ru-tts-ipa-guarded",
+      "output": "Мы встретились на двадцать первом этаже.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "money",
+      "profile": "ru-tts-ipa-guarded",
+      "output": "Билет стоит одну тысячу двести девяносто девять рублей пятьдесят копеек.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "range",
+      "profile": "ru-tts-ipa-guarded",
+      "output": "Этот рюкзак весит от двух до четырёх килограмм.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "code",
+      "profile": "ru-tts-ipa-guarded",
+      "output": "Введите код ноль ноль семь, включая оба нуля.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "network",
+      "profile": "ru-tts-ipa-guarded",
+      "output": "Роутер эй эс юю эс раздаёт вай-фай, а мышь подключается по блютуз.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "thousands",
+      "profile": "ru-tts-ipa-guarded",
+      "output": "Мы получили более одной тысячи пятисот голосов.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "fraction",
+      "profile": "ru-tts-ipa-guarded",
+      "output": "Добавь одну вторую литра воды.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "version-three",
+      "profile": "ru-tts-ipa-guarded",
+      "output": "Обновились до версии два точка десять точка три, а вес пакета — две целых десять сотых мегабайта.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "code-four",
+      "profile": "ru-tts-ipa-guarded",
+      "output": "Сверься с кодом ноль ноль четыре два перед отправкой.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "bare-year-count",
+      "profile": "ru-tts-ipa-guarded",
+      "output": "Мы разобрали две тысячи двадцать четыре записи за неделю.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "more-memory",
+      "profile": "ru-tts-ipa-guarded",
+      "output": "Сравнили ноутбук с шестнадцати гигабайтов памяти и ноутбук с тридцати двух гигабайтов.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "connection",
+      "profile": "ru-tts-ipa-guarded",
+      "output": "Подключи микрофон через юю эс би-си, а колонки — по блютуз.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    },
+    {
+      "caseId": "version-leading-zero",
+      "profile": "ru-tts-ipa-guarded",
+      "output": "У меня версия два точка ноль один, а у тебя версия два точка десять.",
+      "digitsRemain": false,
+      "latinRemains": false,
+      "uncertainSpans": null
+    }
+  ],
+  "summary": {
+    "rutextnorm": {
+      "outputsWithDigits": 0,
+      "outputsWithLatin": 0,
+      "outputsWithRubleSign": 1
+    },
+    "ru-tts-ipa": {
+      "outputsWithDigits": 0,
+      "outputsWithLatin": 0,
+      "outputsWithRubleSign": 0
+    },
+    "ru-tts-dictionary": {
+      "outputsWithDigits": 0,
+      "outputsWithLatin": 0,
+      "outputsWithRubleSign": 0
+    },
+    "ru-safe": {
+      "outputsWithDigits": 0,
+      "outputsWithLatin": 6,
+      "outputsWithRubleSign": 0
+    },
+    "ru-tts-ipa-guarded": {
+      "outputsWithDigits": 0,
+      "outputsWithLatin": 0,
+      "outputsWithRubleSign": 0
+    }
+  }
+}
