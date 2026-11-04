@@ -42,9 +42,9 @@ def main():
     parser.add_argument('--speaker',choices=('aidar','baya','kseniya','xenia','eugene'),default='eugene')
     parser.add_argument('--case', nargs='+', help='Run selected frozen cases')
     parser.add_argument('--cases-file', help='Explicit immutable comparison case file')
-    parser.add_argument('--group',choices=('bench','voices','listening','adapted','gemma-full','deepseek-full'),default='bench')
+    parser.add_argument('--group',choices=('bench','voices','listening','adapted','gemma-full','deepseek-full','rules-ab'),default='bench')
     args = parser.parse_args()
-    if args.group in ('gemma-full', 'deepseek-full') and not args.cases_file:
+    if args.group in ('gemma-full', 'deepseek-full', 'rules-ab') and not args.cases_file:
         parser.error(f'--group {args.group} requires --cases-file')
     FOLDER.mkdir(parents=True,exist_ok=True)
     lock_file = ROOT / 'ml/silero-tts/model-lock.json'
@@ -100,6 +100,7 @@ def main():
         'adapted': 'Explicit manual Cyrillic name substitutions, see rawText and mapping; not the original benchmark.',
         'gemma-full': 'Exact Gemma full-normalization output from the case file. Official model-internal defaults apply.',
         'deepseek-full': 'Exact DeepSeek full-normalization output from the case file. Official model-internal defaults apply.',
+        'rules-ab': 'Exact raw or rule-normalized text in the A/B case file. Official model-internal defaults apply.',
     }.get(args.group, 'Exact frozen text, no transliteration/SSML/pitch changes. Official model-internal normalization defaults apply.')
     environment = {'python':platform.python_version(),'platform':platform.platform(),'torch':torch.__version__,
         'numpy':version('numpy'),'device':'cpu','threads':args.threads,'interopThreads':1,

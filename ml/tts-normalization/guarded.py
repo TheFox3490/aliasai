@@ -23,7 +23,9 @@ def spell_version(match):
     return match[1] + ' точка '.join(spoken)
 
 
-def prepare_spans(text):
+def prepare_spans(text, *, replace_names=True):
     text = VERSION.sub(spell_version, text)
     text = CODE.sub(lambda match: match[1] + spell_digits(match[2]), text)
-    return NAME.sub(lambda match: NAMES[match[0].casefold()], text)
+    if replace_names:
+        text = NAME.sub(lambda match: NAMES[match[0].casefold()], text)
+    return text

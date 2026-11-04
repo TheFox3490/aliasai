@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AliasAI · Озвучка до и после нормализации</title>
+<style>
+  :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+  body { margin: 0 auto; max-width: 68rem; padding: 1.4rem; }
+  h1 { font-size: 1.7rem; margin: 0 0 .6rem; }
+  h2 { font-size: 1.2rem; }
+  p { line-height: 1.45; }
+  nav { display: flex; gap: .65rem; align-items: center; flex-wrap: wrap; margin: 1.4rem 0; }
+  button, select { font: inherit; padding: .4rem .6rem; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-bottom: 1rem; }
+  .clip { min-width: 0; border: 1px solid GrayText; border-radius: .7rem; padding: .85rem; }
+  .clip h3 { margin: 0 0 .4rem; font-size: 1rem; }
+  .clip audio { width: 100%; margin-top: .65rem; }
+  .clip p { margin: .5rem 0; }
+  .meta { font-size: .85rem; }
+  details { margin-top: .55rem; }
+  summary { cursor: pointer; }
+  @media (max-width: 37rem) { .pair { grid-template-columns: 1fr; } }
+</style>
+<main>
+  <h1>Озвучка до и после нормализации</h1>
+  <p>В каждой паре голос и настройки одинаковы. Silero получает кириллицу, Qwen сохраняет английские названия. Время показывает ожидание целого WAV. Расшифровки GigaAM и Whisper можно открыть для сверки.</p>
+  <nav aria-label="Выбор фразы">
+    <button type="button" id="previous">Назад</button>
+    <label for="cases">Фраза</label>
+    <select id="cases">{{OPTIONS}}</select>
+    <button type="button" id="next">Дальше</button>
+  </nav>
+  {{SECTIONS}}
+</main>
+<script>
+  const selector = document.querySelector('#cases');
+  const previous = document.querySelector('#previous');
+  const next = document.querySelector('#next');
+  const clips = Array.from(document.querySelectorAll('audio'));
+  const sections = Array.from(document.querySelectorAll('[data-case]'));
+  function selectCase() {
+    for (const clip of clips) clip.pause();
+    for (const section of sections) section.hidden = section.dataset.case !== selector.value;
+    previous.disabled = selector.selectedIndex === 0;
+    next.disabled = selector.selectedIndex === selector.options.length - 1;
+  }
+  selector.addEventListener('change', selectCase);
+  previous.addEventListener('click', () => { selector.selectedIndex -= 1; selectCase(); });
+  next.addEventListener('click', () => { selector.selectedIndex += 1; selectCase(); });
+  for (const clip of clips) clip.addEventListener('play', () => {
+    for (const other of clips) if (other !== clip) other.pause();
+  });
+  selectCase();
+</script>
+</html>
