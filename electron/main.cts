@@ -1,4 +1,4 @@
-import { app, BrowserWindow, ipcMain, Menu, session, shell } from 'electron';
+import { app, BrowserWindow, ipcMain, Menu, safeStorage, session, shell } from 'electron';
 import type { IpcMainInvokeEvent } from 'electron';
 import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
@@ -7,13 +7,17 @@ import type { RuntimeInfo } from '../shared/runtime.js';
 import { RecordingCatalog } from './catalog.cjs';
 import type { SaveRecordingRequest } from '../shared/recording.js';
 import type { AnnotationUpdate, CatalogQuery, SessionInput, SessionUpdate } from '../shared/catalog.js';
-import { AsrManager } from './asr.cjs';
+import { AsrManager, PythonAsrEngine } from './asr.cjs';
 import { EvaluationManager } from './evaluation.cjs';
 import type { EvaluationRequest } from '../shared/evaluation.js';
 import type { AsrModel } from '../shared/asr.js';
 import { DialogueStore } from './dialogue-store.cjs';
-import { ConversationController } from './dialogue.cjs';
-import type { DialogueConfig, DialogueSend } from '../shared/dialogue.js';
+import { ConversationController, NullJudge } from './dialogue.cjs';
+import type { DialogueConfig, DialogueSend, DialogueSpeech } from '../shared/dialogue.js';
+import type { NormalizationConfig, StudioRequest } from '../shared/tts.js';
+import type { ModelProfileInput } from '../shared/model-profiles.js';
+import { ModelProfiles } from './model-profiles.cjs';
+import { createChatEngine, SynthesisStudio } from './synthesis-studio.cjs';
 import { captureAudioIssue } from '../shared/wav.js';
 
 const pagePath = path.join(__dirname, '../../dist/index.html');
@@ -24,6 +28,8 @@ let asr: AsrManager;
 let evaluation: EvaluationManager;
 let dialogues: DialogueStore;
 let conversation: ConversationController;
+let profiles: ModelProfiles;
+let studio: SynthesisStudio;
 let closeRequested = false;
 
 // One owner per profile: avoid duplicate resident CPU models and ambiguous interrupted runs.
@@ -83,22 +89,67 @@ void app.whenReady().then(async () => {
   asr = new AsrManager(catalog, path.join(__dirname, '../..'));
   evaluation = new EvaluationManager(catalog, asr);
   dialogues = await DialogueStore.open(app.getPath('userData'));
-  conversation = new ConversationController(dialogues, path.join(__dirname, '../..'));
+  const root = path.join(__dirname, '../..'), userData = app.getPath('userData');
+  profiles = new ModelProfiles(userData, root, {
+    available: () => safeStorage.isAsyncEncryptionAvailable(), encrypt: key => safeStorage.encryptStringAsync(key),
+    decrypt: async key => (await safeStorage.decryptStringAsync(key)).result,
+  });
+  studio = new SynthesisStudio(root, userData, profiles);
+  conversation = new ConversationController(dialogues, root, {
+    asr: model => new PythonAsrEngine(root, model),
+    chat: config => createChatEngine(root, profiles, config.profile ?? profiles.get(config.model ?? 'gemma4-e4b'), config.backend),
+  }, new NullJudge(), {
+    async speak(text, signal, config) {
+      const speech = config.speech;
+      if (!speech || speech.model === 'off') return 'disabled';
+      if (speech.normalization.method === 'llm' && profiles.get(speech.normalization.profileId!).kind !== 'http') conversation.release();
+      const normalized = await studio.normalize(text, speech.normalization, signal);
+      const record = await studio.synthesize({ text: normalized.text, original: text, model: speech.model, voice: speech.voice, normalization: normalized, source: 'dialogue' }, signal);
+      return { id: record.id, durationSeconds: record.durationSeconds, text: record.text };
+    }, stop() {},
+  });
   const researchAccess = () => {
     if (conversation.status().busy) throw new Error('Сначала остановите ответ в диалоге.');
+    if (studio.busy) throw new Error('Сначала завершите синтез или проверку модели.');
     conversation.release();
   };
   ipcMain.handle('dialogue:list', event => { assertSender(event); return dialogues.list(); });
   ipcMain.handle('dialogue:get', (event, id: string) => { assertSender(event); return dialogues.get(id); });
-  ipcMain.handle('dialogue:create', async (event, config: DialogueConfig) => { assertSender(event); await conversation.cancel(); conversation.release(); return dialogues.create(config); });
+  ipcMain.handle('dialogue:create', async (event, config: DialogueConfig) => {
+    assertSender(event); await conversation.cancel(); conversation.release();
+    const profile = profiles.get(config.profileId ?? config.model ?? 'gemma4-e4b');
+    return dialogues.create({ ...config, profileId: profile.id, profile });
+  });
+  ipcMain.handle('dialogue:speech', (event, id: string, speech: DialogueSpeech) => {
+    assertSender(event);
+    if (conversation.status().busy) throw new Error('Дождитесь окончания реплики.');
+    return dialogues.updateSpeech(id, speech);
+  });
   ipcMain.handle('dialogue:status', event => { assertSender(event); return conversation.status(); });
   ipcMain.handle('dialogue:cancel', async event => { assertSender(event); await conversation.cancel(); });
   ipcMain.handle('dialogue:audio', async (event, id: string, turnId: string) => { assertSender(event); return (await dialogues.audio(id, turnId)).bytes; });
   ipcMain.handle('dialogue:send', (event, request: DialogueSend) => {
     assertSender(event);
+    if (studio.busy) throw new Error('Сначала завершите синтез или проверку модели.');
     if (asr.status().busy || evaluation.status()) throw new Error('Сначала завершите исследовательский прогон.');
     asr.stop(); return conversation.send(request);
   });
+  const studioAccess = () => {
+    if (conversation.status().busy || asr.status().busy || evaluation.status()) throw new Error('Дождитесь окончания диалога или исследования.');
+    if (studio.busy) throw new Error('Дождитесь окончания операции или остановите её.');
+  };
+  ipcMain.handle('studio:normalize', (event, text: string, config: NormalizationConfig) => {
+    assertSender(event); studioAccess();
+    if (config?.method === 'llm' && profiles.get(config.profileId!).kind !== 'http') { conversation.release(); asr.stop(); }
+    return studio.normalize(text, config);
+  });
+  ipcMain.handle('studio:synthesize', (event, input: StudioRequest) => { assertSender(event); studioAccess(); return studio.synthesize(input); });
+  ipcMain.handle('studio:list', (event, offset?: number) => { assertSender(event); return studio.list(offset); });
+  ipcMain.handle('studio:audio', (event, id: string) => { assertSender(event); return studio.audio(id); });
+  ipcMain.handle('studio:cancel', async event => { assertSender(event); if (!conversation.status().busy) await studio.cancel(); });
+  ipcMain.handle('models:list', event => { assertSender(event); return profiles.list(); });
+  ipcMain.handle('models:save', (event, input: ModelProfileInput) => { assertSender(event); studioAccess(); return profiles.save(input); });
+  ipcMain.handle('models:test', (event, id: string) => { assertSender(event); studioAccess(); conversation.release(); return studio.testProfile(id); });
   // Only the application's main document may access audio input. No camera or subframes.
   session.defaultSession.setPermissionRequestHandler((contents, permission, callback, details) => {
     const types = 'mediaTypes' in details ? details.mediaTypes : undefined;
@@ -174,6 +225,6 @@ app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') app.quit();
 });
 app.on('before-quit', event => {
-  if (conversation?.status().busy) { event.preventDefault(); void conversation.cancel().finally(() => app.quit()); }
+  if (conversation?.status().busy || studio?.busy) { event.preventDefault(); void Promise.all([conversation?.cancel(), studio?.cancel()]).finally(() => app.quit()); }
 });
-app.on('will-quit', () => { conversation?.release(); dialogues?.close(); evaluation?.dispose(); asr?.dispose(); catalog?.close(); });
+app.on('will-quit', () => { conversation?.release(); studio?.close(); profiles?.close(); dialogues?.close(); evaluation?.dispose(); asr?.dispose(); catalog?.close(); });

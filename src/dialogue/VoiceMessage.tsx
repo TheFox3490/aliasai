@@ -8,9 +8,9 @@ function clock(value: number) {
 }
 
 /** The same player accepts a captured WAV or, later, synthesized reply audio. */
-export function VoiceMessage({ id, label, duration, loadAudio, blocked, playback, unavailableText = 'Аудио недоступно' }: {
+export function VoiceMessage({ id, label, duration, loadAudio, blocked, playback, autoPlay = false, unavailableText = 'Аудио недоступно' }: {
   id: string; label: string; duration: number; loadAudio?: () => Promise<Uint8Array>;
-  blocked: boolean; playback: VoicePlayback; unavailableText?: string;
+  blocked: boolean; playback: VoicePlayback; autoPlay?: boolean; unavailableText?: string;
 }) {
   const audio = useRef<HTMLAudioElement>(null), url = useRef(''), attempt = useRef(0), mounted = useRef(true), wantsPlay = useRef(false);
   const blockedRef = useRef(blocked); blockedRef.current = blocked;
@@ -67,6 +67,12 @@ export function VoiceMessage({ id, label, duration, loadAudio, blocked, playback
   }
   const position = Math.min(time, actualDuration || 0), progress = actualDuration ? position / actualDuration * 100 : 0;
   const available = !!loadAudio, enabled = available && !blocked && !loading;
+  const autoStarted = useRef('');
+  useEffect(() => {
+    if (!autoPlay || blocked || !available || autoStarted.current === id) return;
+    const timer = setTimeout(() => { autoStarted.current = id; void start(true); }, 0);
+    return () => clearTimeout(timer);
+  }, [autoPlay, blocked, available, id]);
   return <div className="voice-message" data-voice-id={id} role="group" aria-label={label}>
     <audio ref={audio} src={src || undefined} hidden preload="metadata"
       onLoadedMetadata={() => {

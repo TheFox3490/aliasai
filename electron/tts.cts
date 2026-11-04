@@ -1,11 +1,10 @@
-// Standalone integration adapter. Deliberately not imported by main/dialogue.
 import { spawn } from 'node:child_process';
 import type { ChildProcessWithoutNullStreams } from 'node:child_process';
 import { mkdir, readFile, lstat } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { inspectWav } from '../shared/wav.js';
-import { validateSynthesisRequest } from '../shared/tts.js';
+import { sileroTtsVoices, validateSynthesisRequest } from '../shared/tts.js';
 import type { SynthesisEngine, SynthesisPhase, SynthesisRequest, SynthesisResult } from '../shared/tts.js';
 
 type RawResult = Omit<SynthesisResult, 'wav' | 'timing'> & { modelLoadMs: number; synthesisMs: number; saveMs: number; realTimeFactor: number };
@@ -18,7 +17,7 @@ export class PythonTtsEngine implements SynthesisEngine {
   private disposed = false;
   private busy = false;
   constructor(private root: string, readonly outputDirectory: string,
-    private options: { timeoutMs?: number; launch?: (args: string[]) => ChildProcessWithoutNullStreams } = {}) {
+    private options: { timeoutMs?: number; launch?: (args: string[]) => ChildProcessWithoutNullStreams; silero?: boolean } = {}) {
     this.outputDirectory = path.resolve(outputDirectory);
   }
   private stop(error: Error) {
@@ -34,9 +33,10 @@ export class PythonTtsEngine implements SynthesisEngine {
     await mkdir(this.outputDirectory, { recursive: true });
     signal.throwIfAborted();
     if (this.disposed) throw new Error('TTS остановлен.');
-    const args = ['-u', path.join(this.root, 'ml/tts/worker.py'), '--model-dir', path.join(this.root, '.models/qwen3-tts-0.6b-customvoice'),
-      '--lock-file', path.join(this.root, 'ml/tts/model-lock.json'), '--output-dir', this.outputDirectory];
-    const child = this.options.launch ? this.options.launch(args) : spawn(path.join(this.root, 'ml/tts/.venv', process.platform === 'win32' ? 'Scripts/python.exe' : 'bin/python'), args,
+    const folder = this.options.silero ? 'ml/silero-tts' : 'ml/tts';
+    const args = ['-u', path.join(this.root, folder, 'worker.py'), '--model-dir', path.join(this.root, this.options.silero ? '.models/silero-tts-v5_6-ru' : '.models/qwen3-tts-0.6b-customvoice'),
+      '--lock-file', path.join(this.root, folder, 'model-lock.json'), '--output-dir', this.outputDirectory];
+    const child = this.options.launch ? this.options.launch(args) : spawn(path.join(this.root, folder, '.venv', process.platform === 'win32' ? 'Scripts/python.exe' : 'bin/python'), args,
       { cwd: this.root, windowsHide: true, stdio: 'pipe', env: { ...process.env, PYTHONUTF8: '1', PYTHONUNBUFFERED: '1', HF_HUB_OFFLINE: '1', HF_HUB_DISABLE_TELEMETRY: '1' } });
     this.child = child;
     this.ready = new Promise<void>((resolve, reject) => {
@@ -74,7 +74,7 @@ export class PythonTtsEngine implements SynthesisEngine {
     return this.ready;
   }
   async synthesize(request: SynthesisRequest, options: { signal?: AbortSignal; phase?: (phase: SynthesisPhase) => void } = {}): Promise<SynthesisResult> {
-    validateSynthesisRequest(request); options.signal?.throwIfAborted();
+    validateSynthesisRequest(request, this.options.silero ? sileroTtsVoices : undefined); options.signal?.throwIfAborted();
     if (this.disposed) throw new Error('TTS остановлен.');
     if (this.busy) throw new Error('Уже выполняется синтез.');
     this.busy = true;

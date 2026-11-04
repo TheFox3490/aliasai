@@ -41,7 +41,7 @@ def main():
     args = parser.parse_args()
     config_path = (ROOT / args.cases_file).resolve()
     folder = (ROOT / args.output_dir).resolve()
-    if not config_path.is_relative_to(ROOT) or not folder.is_relative_to(ROOT / 'audio-examples'):
+    if not config_path.is_relative_to(ROOT) or not any(folder.is_relative_to(ROOT / target) for target in ('audio-examples', 'artifacts/tts-jobs')):
         parser.error('Case file/output directory must stay in the workspace audio experiment')
     config = json.loads(config_path.read_text(encoding='utf-8'))
     if (config['voice'], config['language'], config['threads']) != ('aiden', 'Russian', 8):

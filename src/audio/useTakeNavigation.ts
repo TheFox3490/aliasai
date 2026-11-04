@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { RecorderState } from './useRecorder';
 
-export type WorkspaceView = 'record' | 'catalog' | 'evaluation' | 'dialogue';
+export type WorkspaceView = 'record' | 'catalog' | 'evaluation' | 'dialogue' | 'synthesis' | 'models';
 export type TakeIntent = { kind: 'view'; view: WorkspaceView } | { kind: 'close' | 'reload' | 'discard' };
 
 export function useTakeNavigation(options: {

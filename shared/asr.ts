@@ -58,7 +58,7 @@ export interface GemmaConfig extends CpuConfig {
   runtime: 'llama.cpp-b12032-win-cpu-x64';
   runtimeLockSha256: string;
   modelLockSha256: string;
-  contextSize: 65536;
+  contextSize: number;
   temperature: 1;
   topP: 0.95;
   topK: 64;

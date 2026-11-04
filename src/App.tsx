@@ -13,6 +13,10 @@ import { useTakeNavigation } from './audio/useTakeNavigation';
 import type { WorkspaceView } from './audio/useTakeNavigation';
 import { DialogueView } from './dialogue/DialogueView';
 import { PttKeySelect } from './audio/PttKeySelect';
+import { SynthesisView } from './synthesis/SynthesisView';
+import { ModelsView } from './synthesis/ModelsView';
+import { gemmaProfile, deepseekProfile } from '../shared/model-profiles';
+import type { ModelProfile } from '../shared/model-profiles';
 
 function actualSetting(value: boolean | string | undefined) {
   return value === undefined ? 'н/д' : typeof value === 'string' ? value : value ? 'вкл.' : 'выкл.';
@@ -27,6 +31,9 @@ function recordingCount(count: number) {
 
 export function App() {
   const [view, setView] = useState<WorkspaceView>('record');
+  const [profiles, setProfiles] = useState<ModelProfile[]>([gemmaProfile, deepseekProfile]);
+  const refreshProfiles = () => { void window.aliasAI.listModelProfiles?.().then(setProfiles).catch(() => {}); };
+  useEffect(refreshProfiles, []);
   const collection = useCollection();
   const recorder = useRecorder(view === 'record' && !collection.dialogOpen);
   const catalog = useCatalog();
@@ -82,7 +89,8 @@ export function App() {
     if (catalog.loadingDetail) recorder.audio.current?.pause();
   }, [catalog.loadingDetail]);
 
-  useEffect(() => { if (view === 'dialogue') { recorder.disconnect(); recorder.audio.current?.pause(); } }, [view]);
+  const studioView = view === 'synthesis' || view === 'models';
+  useEffect(() => { if (view === 'dialogue' || studioView) { recorder.disconnect(); recorder.audio.current?.pause(); } }, [view, studioView]);
 
   function changeView(next: WorkspaceView) {
     if (next !== view && !navigationDisabled) takeNavigation.requestView(next);
@@ -94,7 +102,7 @@ export function App() {
   }
 
   return (
-    <main className={`app-shell ${view === 'dialogue' ? 'app-shell-dialogue' : ''}`}>
+    <main className={`app-shell ${view === 'dialogue' || studioView ? 'app-shell-dialogue' : ''}`}>
       <header className="app-toolbar" data-app-toolbar>
         <span className="text-base font-semibold tracking-tight">AliasAI<span className="text-teal-700">.</span></span>
         <span className="toolbar-divider" />
@@ -104,11 +112,13 @@ export function App() {
           <button role="tab" aria-selected={view === 'catalog'} disabled={navigationDisabled} onClick={() => void changeView('catalog')}>Каталог</button>
           <button role="tab" aria-selected={view === 'evaluation'} disabled={navigationDisabled} onClick={() => void changeView('evaluation')}>Оценка</button>
           <button role="tab" aria-selected={view === 'dialogue'} disabled={navigationDisabled} onClick={() => void changeView('dialogue')}>Диалог</button>
+          <button role="tab" aria-selected={view === 'synthesis'} disabled={navigationDisabled} onClick={() => void changeView('synthesis')}>Синтез</button>
+          <button role="tab" aria-selected={view === 'models'} disabled={navigationDisabled} onClick={() => void changeView('models')}>Модели</button>
         </nav>
         <span className="ml-auto text-xs text-stone-500">{recordingCount(catalog.totalAll)}</span>
       </header>
 
-      {view === 'dialogue' ? <DialogueView /> : view === 'record' ? <div className="workspace">
+      {view === 'dialogue' ? <DialogueView profiles={profiles} /> : view === 'synthesis' ? <SynthesisView profiles={profiles} /> : view === 'models' ? <ModelsView profiles={profiles} onSaved={refreshProfiles} /> : view === 'record' ? <div className="workspace">
         <section aria-label="Настройки микрофона" className="input-panel" data-sidebar>
           <label className="block text-xs font-semibold text-stone-600">Микрофон
             <select aria-label="Микрофон" title={active?.label} value={preferences.deviceId} disabled={locked}
@@ -164,7 +174,7 @@ export function App() {
           onDiscard={takeNavigation.requestDiscard} onNext={nextWord} onEditSession={id => void editSession(id)} />
       </div> : view === 'catalog' ? <CatalogView catalog={catalog} sessions={collection.sessions} onTrashed={recorder.forgetTake} onEditSession={id => void editSession(id)} /> : <EvaluationView sessions={collection.sessions} onPlay={id => void catalog.select(id)} />}
 
-      {view !== 'dialogue' && <section aria-label="Последняя запись" className="playback-dock" data-playback-dock>
+      {view !== 'dialogue' && !studioView && <section aria-label="Последняя запись" className="playback-dock" data-playback-dock>
         <div className="playback-heading">
           <h2 className="shrink-0 text-xs font-semibold text-stone-600">{view !== 'record' ? 'Выбранная запись' : memoryTake && !memoryTake.saved ? 'Дубль на проверке' : 'Последняя сохранённая'}</h2>
           {playbackBytes && <span className="shrink-0 font-mono text-xs text-stone-500">{playbackDuration?.toFixed(2)} с · {Math.round(playbackBytes.byteLength / 1024)} КБ</span>}
@@ -177,8 +187,8 @@ export function App() {
       </section>}
 
       <footer className="app-statusbar">
-        <span className="truncate">{view === 'dialogue' ? 'Свободный разговор · TTS и судья пока заглушки' : view === 'evaluation' ? 'WER/CER по проверенным эталонам · отчёты сохраняются в SQLite' : view === 'catalog' ? catalog.saving ? 'Сохранение разметки…' : 'Разметка хранится в SQLite · WAV остаётся исходным' : recorder.hasPendingTake() ? 'Дубль ожидает сохранения или перезаписи' : active ? 'Вход подключён' : 'Ожидание подключения микрофона'}</span>
-        <span className="shrink-0">{view === 'dialogue' ? 'Собеседники: Gemma · DeepSeek' : 'Локальные ASR · CPU'}</span>
+        <span className="truncate">{view === 'dialogue' ? 'Голосовой диалог · озвучка по настройкам диалога' : view === 'synthesis' ? 'История синтеза сохраняется автоматически' : view === 'models' ? 'Локальные и облачные подключения' : view === 'evaluation' ? 'WER/CER по проверенным эталонам · отчёты сохраняются в SQLite' : view === 'catalog' ? catalog.saving ? 'Сохранение разметки…' : 'Разметка хранится в SQLite · WAV остаётся исходным' : recorder.hasPendingTake() ? 'Дубль ожидает сохранения или перезаписи' : active ? 'Вход подключён' : 'Ожидание подключения микрофона'}</span>
+        <span className="shrink-0">{view === 'dialogue' || studioView ? 'AliasAI' : 'Локальные ASR · CPU'}</span>
       </footer>
       {takeNavigation.intent && <TakeDecisionDialog intent={takeNavigation.intent} word={recorder.preparedContext?.word ?? ''}
         hasTake={!!take} saved={!!take?.saved} busy={takeNavigation.busy || captureBusy} error={takeNavigation.error}

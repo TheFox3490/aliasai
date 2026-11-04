@@ -3,8 +3,8 @@ import { randomUUID, createHash } from 'node:crypto';
 import { mkdir, readFile, lstat, unlink } from 'node:fs/promises';
 import path from 'node:path';
 import { saveRecording } from './recordings.cjs';
-import { validateDialogueConfig } from '../shared/dialogue.js';
-import type { Dialogue, DialogueConfig, DialogueSend, DialogueSummary, DialogueTurn } from '../shared/dialogue.js';
+import { validateDialogueConfig, validateDialogueSpeech } from '../shared/dialogue.js';
+import type { Dialogue, DialogueConfig, DialogueSend, DialogueSpeech, DialogueSummary, DialogueTurn } from '../shared/dialogue.js';
 
 const validId = (id: unknown): id is string => typeof id === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9._-]{0,159}$/.test(id);
 export class DialogueStore {
@@ -33,6 +33,13 @@ export class DialogueStore {
     const id = randomUUID(), createdAt = new Date().toISOString();
     this.db.prepare('INSERT INTO dialogues VALUES (?,?,?)').run(id, createdAt, JSON.stringify(config));
     return { id, createdAt, config: { ...config }, turns: [], count: 0 };
+  }
+  updateSpeech(id: string, speech: DialogueSpeech) {
+    validateDialogueSpeech(speech);
+    const dialogue = this.get(id);
+    dialogue.config.speech = speech;
+    this.db.prepare('UPDATE dialogues SET config=? WHERE id=?').run(JSON.stringify(dialogue.config), id);
+    return dialogue;
   }
   get(id: string): Dialogue {
     if (!validId(id)) throw new Error('Некорректный ID диалога.');

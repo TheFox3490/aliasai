@@ -2,7 +2,9 @@ import type { SaveRecordingRequest, SavedRecording } from './recording.js';
 import type { AnnotationUpdate, CatalogPage, CatalogQuery, RecordingDetail, RecordingSession, SessionInput, SessionUpdate, SessionUpdateResult } from './catalog.js';
 import type { EvaluationReport, EvaluationRequest } from './evaluation.js';
 import type { AsrModel, AsrRun, AsrRunPage, AsrStatus } from './asr.js';
-import type { Dialogue, DialogueConfig, DialogueSend, DialogueStatus, DialogueSummary } from './dialogue.js';
+import type { Dialogue, DialogueConfig, DialogueSend, DialogueSpeech, DialogueStatus, DialogueSummary } from './dialogue.js';
+import type { NormalizationConfig, NormalizedText, StudioRequest, SynthesisRecord } from './tts.js';
+import type { ModelProfile, ModelProfileInput } from './model-profiles.js';
 
 export interface RuntimeInfo {
   platform: string;
@@ -19,6 +21,15 @@ export interface AliasApi {
   getDialogueStatus: () => Promise<DialogueStatus>;
   cancelDialogue: () => Promise<void>;
   readDialogueAudio: (dialogueId: string, turnId: string) => Promise<Uint8Array>;
+  updateDialogueSpeech: (id: string, speech: DialogueSpeech) => Promise<Dialogue>;
+  normalizeText: (text: string, config: NormalizationConfig) => Promise<NormalizedText>;
+  synthesizeText: (input: StudioRequest) => Promise<SynthesisRecord>;
+  listSyntheses: (offset?: number) => Promise<SynthesisRecord[]>;
+  readSynthesisAudio: (id: string) => Promise<Uint8Array>;
+  cancelSynthesis: () => Promise<void>;
+  listModelProfiles: () => Promise<ModelProfile[]>;
+  saveModelProfile: (input: ModelProfileInput) => Promise<ModelProfile>;
+  testModelProfile: (id: string) => Promise<string>;
   getRuntimeInfo: () => Promise<RuntimeInfo>;
   saveRecording: (request: SaveRecordingRequest) => Promise<SavedRecording>;
   openRecordingsFolder: () => Promise<void>;

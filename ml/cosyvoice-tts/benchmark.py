@@ -28,6 +28,7 @@ def main():
     parser.add_argument('--backend', choices=('cpu', 'vulkan'), default='vulkan')
     parser.add_argument('--precision', choices=('q8_0', 'f32'), default='q8_0')
     parser.add_argument('--case', nargs='+')
+    parser.add_argument('--cases-file', type=Path)
     parser.add_argument('--tag', default='main')
     parser.add_argument('--seed', type=int, default=42)
     parser.add_argument('--steps', type=int, default=10)
@@ -36,15 +37,18 @@ def main():
     args = parser.parse_args()
     if not re.fullmatch(r'[a-zA-Z0-9_-]{1,40}', args.tag) or args.seed < 0 or args.steps < 1:
         parser.error('Invalid experiment parameters')
-    config_path = Path(__file__).parent / 'cases.json'
+    config_path = args.cases_file.resolve() if args.cases_file else Path(__file__).parent / 'cases.json'
+    if not config_path.is_relative_to(ROOT):
+        parser.error('Case file must stay in the workspace')
     config = load(config_path)
     cases = config['cases']
     if args.case:
         if not set(args.case) <= {row['id'] for row in cases}:
             parser.error('Unknown case')
         cases = [row for row in cases if row['id'] in args.case]
-    for case in cases:
-        assert case['text'] == next(row['text'] for row in load(ROOT / case['source'])['cases'] if row['id'] == case['id'])
+    if not args.cases_file:
+        for case in cases:
+            assert case['text'] == next(row['text'] for row in load(ROOT / case['source'])['cases'] if row['id'] == case['id'])
     lock_path = Path(__file__).parent / ('model-' + args.precision + '-lock.json')
     lock = load(lock_path)
     if args.cpu_portable and args.backend != 'cpu':

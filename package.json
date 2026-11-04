@@ -21,7 +21,8 @@
     "test:workflow-smoke": "npm run build && node scripts/run-workflow-smoke.cjs",
     "test:take-smoke": "npm run build && node scripts/run-take-smoke.cjs",
     "test:session-smoke": "npm run build && node scripts/run-session-smoke.cjs",
-    "test:dialogue-smoke": "npm run build && node scripts/run-dialogue-smoke.cjs"
+    "test:dialogue-smoke": "npm run build && node scripts/run-dialogue-smoke.cjs",
+    "test:synthesis-smoke": "npm run build && node scripts/run-synthesis-smoke.cjs"
   },
   "engines": {
     "node": ">=24.13.0 <25"

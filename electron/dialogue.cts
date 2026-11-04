@@ -4,12 +4,12 @@ import { GemmaGenerationError, LlamaServerEngine } from './llama.cjs';
 import { RemoteChatError, RouterChatEngine } from './remote-chat.cjs';
 import type { AsrResult } from '../shared/asr.js';
 import type { ChatMessage, DialogueAsr, DialogueConfig, DialogueGenerationResult, DialogueSend, DialogueStatus, DialogueTurn, JudgeDecision } from '../shared/dialogue.js';
-import { deepseekContextSize, dialogueContextSize, dialoguePrompt, dialoguePromptVersion, isRemoteDialogue } from '../shared/dialogue.js';
+import { dialoguePrompt, dialoguePromptVersion, dialogueTokenLimit, isRemoteDialogue, preservesDialogueReasoning } from '../shared/dialogue.js';
 import { DialogueStore } from './dialogue-store.cjs';
 import { captureAudioIssue } from '../shared/wav.js';
 
 export interface Judge { evaluate(input: { transcript: string; signal: AbortSignal }): Promise<JudgeDecision> }
-export interface SpeechSynthesizer { speak(text: string, signal: AbortSignal): Promise<'disabled'>; stop(): void }
+export interface SpeechSynthesizer { speak(text: string, signal: AbortSignal, config: DialogueConfig): Promise<'disabled' | NonNullable<DialogueTurn['synthesis']>>; stop(): void }
 export class NullJudge implements Judge {
   async evaluate({ signal }: { transcript: string; signal: AbortSignal }): Promise<JudgeDecision> { signal.throwIfAborted(); return { allow: true, status: 'skipped', reason: 'Судья отключён — пропущено без проверки.' }; }
 }
@@ -30,7 +30,7 @@ export class ConversationController {
   private chatEngine: ChatEngine | null = null;
   private residentConfig = '';
   constructor(readonly store: DialogueStore, private root: string,
-    private factories = { asr: (model: DialogueAsr): AsrEngine => new PythonAsrEngine(root, model),
+    private factories: { asr: (model: DialogueAsr) => AsrEngine; chat: (config: DialogueConfig) => ChatEngine } = { asr: (model: DialogueAsr): AsrEngine => new PythonAsrEngine(root, model),
       chat: (config: DialogueConfig): ChatEngine => isRemoteDialogue(config) ? new RouterChatEngine(root) : new LlamaServerEngine(root, 'gemma4-e4b-no-thinking', undefined, config.backend) },
     private judge: Judge = new NullJudge(), private tts: SpeechSynthesizer = new NullTts(), private timeoutMs = 240_000) {}
 
@@ -51,7 +51,8 @@ export class ConversationController {
     try {
       const turn = await this.store.add(request); job.turn = turn; signal.throwIfAborted();
       const dialogue = this.store.get(job.dialogueId), config = dialogue.config;
-      const configKey = JSON.stringify(config);
+      const { speech: _speech, ...modelConfig } = config;
+      const configKey = JSON.stringify(modelConfig);
       if (configKey !== this.residentConfig) { this.release(); this.residentConfig = configKey; }
       const source = await this.store.audio(dialogue.id, turn.id); signal.throwIfAborted();
       turn.environment = { sourceSha256: source.sha256, prompt: dialoguePrompt, promptVersion: dialoguePromptVersion, config };
@@ -61,7 +62,7 @@ export class ConversationController {
       for (const previous of history) {
         const content = config.mode === 'asr' ? previous.transcript : [{ type: 'input_audio' as const, input_audio: { data: (await this.store.audio(dialogue.id, previous.id)).bytes.toString('base64'), format: 'wav' as const } }];
         const assistant: ChatMessage = { role: 'assistant', content: previous.reply };
-        if (isRemoteDialogue(config)) {
+        if (preservesDialogueReasoning(config)) {
           if (typeof previous.reasoning_content !== 'string') throw new RemoteChatError('generation', 'В завершённой истории DeepSeek отсутствует сохранённый reasoning_content. Начните новый диалог; thinking не будет отброшен незаметно.');
           assistant.reasoning_content = previous.reasoning_content;
         }
@@ -112,7 +113,7 @@ export class ConversationController {
         job.phase = 'generating'; result = await generation;
       }
       signal.throwIfAborted();
-      if (isRemoteDialogue(config)) {
+      if (preservesDialogueReasoning(config)) {
         if (typeof result.reasoning_content !== 'string') throw new RemoteChatError('generation', 'DeepSeek не вернул reasoning_content; ответ не принят.');
         turn.reasoning_content = result.reasoning_content;
       }
@@ -121,9 +122,17 @@ export class ConversationController {
       const usage = result.environment.usage as { prompt_tokens?: number; completion_tokens?: number } | undefined;
       if (Number.isInteger(usage?.prompt_tokens) && Number.isInteger(usage?.completion_tokens)
           && usage!.prompt_tokens! >= 0 && usage!.completion_tokens! >= 0) {
-        turn.tokens = { input: usage!.prompt_tokens!, output: usage!.completion_tokens!, limit: isRemoteDialogue(config) ? deepseekContextSize : dialogueContextSize };
+        turn.tokens = { input: usage!.prompt_tokens!, output: usage!.completion_tokens!, limit: dialogueTokenLimit(config) };
       }
-      turn.tts = await this.tts.speak(result.text, signal); signal.throwIfAborted(); turn.status = 'completed';
+      turn.status = 'completed'; this.store.update(turn);
+      if (config.speech?.model && config.speech.model !== 'off') job.phase = 'speaking';
+      try {
+        const spoken = await this.tts.speak(result.text, signal, config);
+        if (spoken === 'disabled') turn.tts = 'disabled';
+        else { turn.synthesis = spoken; turn.tts = 'ready'; }
+      } catch (error) {
+        turn.tts = 'failed'; turn.speechError = signal.aborted ? 'Озвучка остановлена.' : (error instanceof Error ? error.message : String(error));
+      }
     } catch (error) {
       // Abort the sibling branch too; never publish its late result.
       if (!signal.aborted) job.controller.abort(error);
