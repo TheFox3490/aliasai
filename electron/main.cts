@@ -16,7 +16,7 @@ import { ConversationController, NullJudge } from './dialogue.cjs';
 import type { DialogueConfig, DialogueSend, DialogueSpeech } from '../shared/dialogue.js';
 import type { NormalizationConfig, StudioRequest } from '../shared/tts.js';
 import type { ModelProfileInput } from '../shared/model-profiles.js';
-import { profileRole } from '../shared/model-profiles.js';
+import { gemmaProfileId, isChatProfile, profileRole, sameChatConnection } from '../shared/model-profiles.js';
 import { ModelProfiles } from './model-profiles.cjs';
 import { createChatEngine, SynthesisStudio } from './synthesis-studio.cjs';
 import { captureAudioIssue } from '../shared/wav.js';
@@ -88,12 +88,13 @@ void app.whenReady().then(async () => {
   // Remove the native menu entirely: auto-hide still reveals it on Alt/Alt+Shift.
   Menu.setApplicationMenu(null);
   catalog = await RecordingCatalog.open(app.getPath('userData'));
-  dialogues = await DialogueStore.open(app.getPath('userData'));
   const root = path.join(__dirname, '../..'), userData = app.getPath('userData');
   profiles = new ModelProfiles(userData, root, {
     available: () => safeStorage.isAsyncEncryptionAvailable(), encrypt: key => safeStorage.encryptStringAsync(key),
     decrypt: async key => (await safeStorage.decryptStringAsync(key)).result,
   });
+  const savedProfiles = profiles.list();
+  dialogues = await DialogueStore.open(userData, id => savedProfiles.find(profile => profile.id === id));
   function asrProfile(id: string) {
     const profile = profiles.get(id);
     if (profileRole(profile) !== 'asr' || !profile.endpoint) throw new Error('Выберите HTTP-профиль распознавания.');
@@ -108,12 +109,11 @@ void app.whenReady().then(async () => {
   conversation = new ConversationController(dialogues, root, {
     asr: model => httpAsr(profiles, asrProfile(model)),
     chat: config => {
-      const snapshot = config.profile?.kind === 'http' ? config.profile : profiles.get(config.profile?.id ?? config.model ?? 'gemma4-e4b');
-      return createChatEngine(root, profiles, snapshot, profile => {
+      const snapshot = config.profile!;
+      return createChatEngine(profiles, snapshot, profile => {
         const current = profiles.get(profile.id);
-        // Keep the saved connection and history policy. Only apply current generation controls.
-        return current.model === profile.model && current.reasoning === profile.reasoning
-          ? { ...profile, maxTokens: current.maxTokens, reasoningEffort: current.reasoningEffort } : profile;
+        return sameChatConnection(current, profile) ? { ...profile, maxTokens: current.maxTokens,
+          reasoningEffort: current.reasoningEffort, thinkingFormat: current.thinkingFormat, reasoningReplay: current.reasoningReplay } : profile;
       });
     },
   }, new NullJudge(), {
@@ -140,12 +140,22 @@ void app.whenReady().then(async () => {
     }
     return dialogue;
   });
+  function dialogueConnection(config: DialogueConfig): DialogueConfig {
+    const profile = profiles.get(config.profileId ?? gemmaProfileId);
+    if (!isChatProfile(profile)) throw new Error('Выберите настроенный HTTP-профиль собеседника.');
+    asrProfile(config.asr);
+    return { mode: config.mode, asr: config.asr, speech: config.speech, profileId: profile.id, profile };
+  }
   ipcMain.handle('dialogue:create', async (event, config: DialogueConfig) => {
     assertSender(event); await conversation.cancel(); conversation.release();
-    const profile = profiles.get(config.profileId ?? config.model ?? 'gemma4-e4b');
-    if (profileRole(profile) !== 'chat' || profile.kind !== 'http') throw new Error('Выберите HTTP-профиль собеседника.');
-    asrProfile(config.asr);
-    return dialogues.create({ ...config, profileId: profile.id, profile });
+    return dialogues.create(dialogueConnection(config));
+  });
+  ipcMain.handle('dialogue:connection', (event, id: string, config: DialogueConfig) => {
+    assertSender(event);
+    if (conversation.status().busy) throw new Error('Дождитесь окончания реплики.');
+    const dialogue = dialogues.updateConnection(id, dialogueConnection(config));
+    conversation.release();
+    return dialogue;
   });
   ipcMain.handle('dialogue:speech', (event, id: string, speech: DialogueSpeech) => {
     assertSender(event);

@@ -2,8 +2,10 @@ import { DatabaseSync } from 'node:sqlite';
 import { randomUUID } from 'node:crypto';
 import path from 'node:path';
 import type { ModelProfile, ModelProfileInput, ProfileRole } from '../shared/model-profiles.js';
-import { deepseekProfile, defaultProfiles, profileRole, reasoningEfforts } from '../shared/model-profiles.js';
+import { deepseekProfile, defaultProfiles, profileRole, reasoningReplayFields, thinkingEfforts, thinkingFormats } from '../shared/model-profiles.js';
 import { readRemoteCredentials } from './remote-chat.cjs';
+import { migrateStore } from './sqlite-migration.cjs';
+import { migrateProfile } from './profile-migration.cjs';
 
 export function modelEndpoint(value: string, role: ProfileRole = 'chat') {
   let url: URL;
@@ -19,8 +21,17 @@ type KeyStorage = { available(): Promise<boolean>; encrypt(value: string): Promi
 export class ModelProfiles {
   private db: DatabaseSync;
   constructor(userData: string, private root: string, private keys: KeyStorage) {
-    this.db = new DatabaseSync(path.join(userData, 'models.sqlite'));
+    const file = path.join(userData, 'models.sqlite');
+    this.db = new DatabaseSync(file);
     this.db.exec('CREATE TABLE IF NOT EXISTS models (id TEXT PRIMARY KEY, data TEXT NOT NULL, secret BLOB)');
+    try {
+      migrateStore(this.db, file, 1, !!this.db.prepare('SELECT 1 FROM models LIMIT 1').get(), () => {
+        const update = this.db.prepare('UPDATE models SET data=? WHERE id=?');
+        for (const row of this.db.prepare('SELECT id,data FROM models').all()) {
+          update.run(JSON.stringify(migrateProfile(JSON.parse(String(row.data)))), row.id);
+        }
+      });
+    } catch (error) { this.db.close(); throw error; }
   }
   close() { this.db.close(); }
   list(): ModelProfile[] {
@@ -33,32 +44,32 @@ export class ModelProfiles {
     return result;
   }
   async save(input: ModelProfileInput) {
-    if (!input || input.kind !== 'http' || typeof input.name !== 'string' || !input.name.trim() || input.name.length > 120
+    if (!input || typeof input.name !== 'string' || !input.name.trim() || input.name.length > 120
       || typeof input.model !== 'string' || !input.model.trim() || input.model.length > 200 || !Number.isInteger(input.contextSize)
       || input.contextSize < 512 || input.contextSize > 4_194_304 || typeof input.audio !== 'boolean'
-      || !['none', 'preserve'].includes(input.reasoning) || (input.key !== undefined && (typeof input.key !== 'string' || input.key.length > 4096))) throw new Error('Некорректные настройки модели.');
+      || (input.key !== undefined && (typeof input.key !== 'string' || input.key.length > 4096))) throw new Error('Некорректные настройки модели.');
     const role = profileRole(input as ModelProfile);
     if (!['chat', 'asr', 'tts'].includes(role)) throw new Error('Неизвестная роль профиля.');
     const id = input.id ?? (role === 'chat' ? randomUUID() : `http:${randomUUID()}`);
     const prior = input.id ? this.get(input.id) : null;
     if (prior && profileRole(prior) !== role) throw new Error('Создайте новый профиль для другой роли.');
-    if (id === deepseekProfile.id && (input.model.trim() !== deepseekProfile.model || input.audio || input.reasoning !== 'preserve')) throw new Error('Для другой модели создайте отдельный профиль. Этот профиль сохраняет историю DeepSeek.');
-    const model: ModelProfile = { id, kind: 'http', role, model: input.model.trim(), name: input.name.trim(), contextSize: input.contextSize,
-      audio: role !== 'tts' && input.audio, reasoning: role === 'chat' ? input.reasoning : 'none' };
+    const model: ModelProfile = { id, role, model: input.model.trim(), name: input.name.trim(), contextSize: input.contextSize,
+      audio: role !== 'tts' && input.audio };
     for (const field of ['maxTokens', 'normalizationMaxTokens'] as const) {
       if (input[field] === undefined) continue;
       if (!Number.isSafeInteger(input[field]) || input[field]! < 1 || input[field]! > 131072) throw new Error('Некорректный бюджет генерации.');
       model[field] = input[field];
     }
     if (role === 'chat') {
+      if (input.thinkingFormat !== undefined && !thinkingFormats.includes(input.thinkingFormat)) throw new Error('Неизвестный формат управления рассуждениями.');
+      if (input.reasoningReplay !== undefined && !reasoningReplayFields.includes(input.reasoningReplay)) throw new Error('Неизвестное поле истории рассуждений.');
+      model.thinkingFormat = input.thinkingFormat;
+      model.reasoningReplay = input.reasoningReplay;
       for (const field of ['reasoningEffort', 'normalizationReasoningEffort'] as const) {
         const effort = input[field];
         if (effort === undefined) continue;
-        if (!reasoningEfforts.includes(effort)) throw new Error('Некорректное усилие рассуждений.');
+        if (!thinkingEfforts(model.thinkingFormat).includes(effort)) throw new Error('Некорректное усилие рассуждений для этого API.');
         model[field] = effort;
-      }
-      if (model.reasoning === 'preserve' && model.reasoningEffort === 'none') {
-        throw new Error('Отключение рассуждений в диалоге несовместимо с сохранением истории мышления.');
       }
     }
     if (role === 'tts') {
@@ -90,7 +101,6 @@ export class ModelProfiles {
     return model;
   }
   async credentials(profile: ModelProfile): Promise<{ key: string; endpoint: string }> {
-    if (profile.kind !== 'http') throw new Error('Для профиля не задан HTTP-сервер.');
     if (!profile.endpoint && profile.id === deepseekProfile.id) return readRemoteCredentials(this.root);
     const current = this.get(profile.id);
     if (!profile.endpoint || current.endpoint !== profile.endpoint) throw new Error('Адрес профиля изменился. Создайте новый диалог с актуальным профилем.');

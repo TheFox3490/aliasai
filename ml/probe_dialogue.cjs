@@ -4,6 +4,9 @@ const {mkdirSync,readFileSync,writeFileSync}=require('node:fs');
 const path=require('node:path'),assert=require('node:assert/strict');
 const {DialogueStore}=require('../dist-electron/electron/dialogue-store.cjs');
 const {ConversationController}=require('../dist-electron/electron/dialogue.cjs');
+const {HttpChatEngine}=require('../dist-electron/electron/remote-chat.cjs');
+const {httpAsr}=require('../dist-electron/electron/speech-http.cjs');
+const {gemmaProfile,speechProfiles}=require('../dist-electron/shared/model-profiles.js');
 const {encodeWav}=require('../dist-electron/shared/wav.js');
 const root=path.resolve(__dirname,'..');
 const directory=path.join(root,'artifacts',`dialogue-real-${Date.now()}`);mkdirSync(directory,{recursive:true});
@@ -25,11 +28,16 @@ function canonical(file) {
   if(synth.status!==0)throw Error(synth.stdout+synth.stderr);
   const wavs=[0,1,2].map(i=>canonical(path.join(directory,`speech-${i}.wav`)));
   wavs.forEach((wav,i)=>writeFileSync(path.join(directory,`input-${i}.wav`),wav));
-  const store=await DialogueStore.open(directory),controller=new ConversationController(store,root);
+  const asrProfile=speechProfiles.find(p=>p.id==='gigaam-v3-ctc');
+  const credentials=async profile=>({endpoint:profile.endpoint,key:''});
+  const store=await DialogueStore.open(directory),controller=new ConversationController(store,root,{
+    asr:()=>httpAsr({credentials},asrProfile),
+    chat:()=>new HttpChatEngine(gemmaProfile,()=>credentials(gemmaProfile)),
+  });
   const results=[];
   try {
     for(const mode of ['audio','asr']) {
-      const dialogue=store.create({mode,asr:'gigaam-v3-ctc',backend:'vulkan',threads:8});
+      const dialogue=store.create({mode,asr:asrProfile.id,profileId:gemmaProfile.id,profile:gemmaProfile});
       for(const [index,wav] of wavs.entries()) {
         const metadata={schemaVersion:1,startedAt:new Date().toISOString(),stopReason:'released',limitSeconds:20,microphoneLabel:'Synthetic test input: Microsoft Irina Desktop',requested:{deviceId:'fixture',noiseSuppression:false,autoGainControl:false,echoCancellation:false},trackSettings:{sampleRate:16000},audioContextSampleRate:16000};
         await controller.send({dialogueId:dialogue.id,wav,metadata});

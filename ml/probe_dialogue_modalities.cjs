@@ -17,7 +17,7 @@ if (!dialogueId) throw Error('Usage: node ml/probe_dialogue_modalities.cjs <dial
 const directory = path.join(root, 'artifacts', `dialogue-modalities-${Date.now()}`);
 fs.mkdirSync(directory, { recursive: true });
 const profile = path.join(process.env.APPDATA, 'aliasai');
-const database = path.join(profile, 'dialogues.sqlite');
+const database = process.env.ALIASAI_DIALOGUES_DB ?? path.join(profile, 'dialogues.sqlite');
 const db = new DatabaseSync(database, { readOnly: true });
 let dialogue, turns;
 try {
@@ -27,8 +27,8 @@ try {
   turns = db.prepare('SELECT data FROM turns WHERE dialogue_id=? ORDER BY rowid').all(dialogueId).map(row => JSON.parse(row.data));
 } finally { db.close(); }
 assert(turns.length > 1 && turns.every(t => t.status === 'completed'));
-assert.equal(dialogue.config.backend, 'vulkan');
-assert.equal(dialogue.config.threads, 8);
+assert.equal(dialogue.config.backend ?? turns[0].environment.gemma?.dialogueBackend, 'vulkan');
+assert.equal(dialogue.config.threads ?? turns[0].environment.gemma?.effectiveSettings?.n_threads ?? 8, 8);
 const audio = turns.map(turn => {
   assert(/^[a-zA-Z0-9._-]+$/.test(turn.audioId));
   assert.equal(turn.environment.prompt, dialoguePrompt);

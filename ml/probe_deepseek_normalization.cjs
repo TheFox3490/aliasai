@@ -3,7 +3,8 @@ const assert = require('node:assert/strict');
 const { createHash, randomUUID } = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
-const { RouterChatEngine } = require('../dist-electron/electron/remote-chat.cjs');
+const { HttpChatEngine, readRemoteCredentials } = require('../dist-electron/electron/remote-chat.cjs');
+const { deepseekProfile } = require('../dist-electron/shared/model-profiles.js');
 
 const root = path.resolve(__dirname, '..');
 const source = require('../docs/research/2026-11-04-gemma-silero-full-normalization.json');
@@ -31,7 +32,7 @@ if (twoStage) {
 const save = () => fs.writeFileSync(path.join(directory, 'results.json'), JSON.stringify(report, null, 2) + '\n');
 
 async function main() {
-  const engine = new RouterChatEngine(root);
+  const engine = new HttpChatEngine({...deepseekProfile, reasoningEffort: 'high'}, () => readRemoteCredentials(root));
   try {
     for (const input of source.inputs) {
       let currentText = input.text;

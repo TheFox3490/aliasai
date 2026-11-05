@@ -3,7 +3,8 @@ import { RemoteChatError } from './remote-chat.cjs';
 import type { AsrResult } from '../shared/asr.js';
 import type { NormalizedText } from '../shared/tts.js';
 import type { ChatMessage, DialogueAsr, DialogueConfig, DialogueGenerationResult, DialogueSend, DialogueStatus, DialogueTurn, JudgeDecision } from '../shared/dialogue.js';
-import { dialoguePrompt, dialoguePromptVersion, dialogueTokenLimit, isRemoteDialogue, preservesDialogueReasoning } from '../shared/dialogue.js';
+import { dialoguePrompt, dialoguePromptVersion, dialogueTokenLimit } from '../shared/dialogue.js';
+import { sameChatConnection } from '../shared/model-profiles.js';
 import { DialogueStore } from './dialogue-store.cjs';
 import { captureAudioIssue } from '../shared/wav.js';
 
@@ -20,7 +21,7 @@ export class NullTts implements SpeechSynthesizer {
   stop() {}
 }
 interface ChatEngine {
-  chat(input: { requestId: string; audioPath: string; sha256: string; threads: 4 | 8; messages: ChatMessage[] }, phase: (value: string) => void): Promise<DialogueGenerationResult>;
+  chat(input: { requestId: string; messages: ChatMessage[] }, phase: (value: string) => void): Promise<DialogueGenerationResult>;
   dispose(): void;
 }
 type Job = { dialogueId: string; turn: DialogueTurn | null; controller: AbortController; phase: DialogueStatus['phase']; done: Promise<void>; timer?: ReturnType<typeof setTimeout> };
@@ -39,6 +40,7 @@ export class ConversationController {
   send(request: DialogueSend): Promise<void> {
     if (this.active) throw new Error('Дождитесь ответа или остановите текущий ход.');
     const dialogue = this.store.get(request?.dialogueId);
+    if (!dialogue.config.profile) throw new Error('Выберите подключение для продолжения этого диалога.');
     const issue = captureAudioIssue(request.wav);
     if (issue) throw new Error(issue);
     const job: Job = { dialogueId: dialogue.id, turn: null, controller: new AbortController(), phase: 'saving', done: Promise.resolve() };
@@ -61,11 +63,12 @@ export class ConversationController {
       const history = dialogue.turns.filter(item => item.status === 'completed');
       const messages: ChatMessage[] = [{ role: 'system', content: dialoguePrompt }];
       for (const previous of history) {
-        const content = config.mode === 'asr' ? previous.transcript : [{ type: 'input_audio' as const, input_audio: { data: (await this.store.audio(dialogue.id, previous.id)).bytes.toString('base64'), format: 'wav' as const } }];
+        const content = config.mode === 'asr' ? previous.transcript || '[Речь не распознана]' : [{ type: 'input_audio' as const, input_audio: { data: (await this.store.audio(dialogue.id, previous.id)).bytes.toString('base64'), format: 'wav' as const } }];
         const assistant: ChatMessage = { role: 'assistant', content: previous.reply };
-        if (preservesDialogueReasoning(config)) {
-          if (typeof previous.reasoning_content !== 'string') throw new RemoteChatError('generation', 'В завершённой истории DeepSeek отсутствует сохранённый reasoning_content. Начните новый диалог; thinking не будет отброшен незаметно.');
+        const sourceProfile = (previous.environment.config as DialogueConfig | undefined)?.profile;
+        if (sourceProfile && config.profile && sameChatConnection(sourceProfile, config.profile)) {
           assistant.reasoning_content = previous.reasoning_content;
+          assistant.reasoning_details = previous.reasoning_details;
         }
         messages.push({ role: 'user', content }, assistant);
       }
@@ -74,7 +77,7 @@ export class ConversationController {
       turn.environment.historyPolicy = 'all-completed-turns';
       job.phase = 'preparing';
       this.asr ??= this.factories.asr(config.asr);
-      const input = { requestId: turn.id, audioPath: source.audioPath, sha256: source.sha256, threads: config.threads };
+      const input = { requestId: turn.id, audioPath: source.audioPath, sha256: source.sha256, threads: 8 as const };
       const recognition = this.asr.transcribe(input, () => {}).then(result => {
         signal.throwIfAborted(); turn.transcript = result.text; turn.timing.asrMs = result.modelLoadMs + result.inferenceMs;
         turn.environment.asr = result.environment; this.store.update(turn); return result.text;
@@ -91,9 +94,9 @@ export class ConversationController {
       void judgement.catch(() => {});
       const generate = async () => {
         signal.throwIfAborted(); this.chatEngine ??= this.factories.chat(config); job.phase = 'generating';
-        try { return await this.chatEngine.chat({ ...input, messages }, () => {}); }
+        try { return await this.chatEngine.chat({ requestId: turn.id, messages }, () => {}); }
         catch (error) {
-          if (error instanceof RemoteChatError || (error instanceof Error && error.name === 'GemmaGenerationError')) throw error;
+          if (error instanceof RemoteChatError) throw error;
           const details = String(error instanceof Error ? error.message : error);
           throw new RemoteChatError('generation', details);
         }
@@ -114,12 +117,10 @@ export class ConversationController {
         job.phase = 'generating'; result = await generation;
       }
       signal.throwIfAborted();
-      if (preservesDialogueReasoning(config)) {
-        if (typeof result.reasoning_content !== 'string') throw new RemoteChatError('generation', 'DeepSeek не вернул reasoning_content; ответ не принят.');
-        turn.reasoning_content = result.reasoning_content;
-      }
+      turn.reasoning_content = result.reasoning_content;
+      turn.reasoning_details = result.reasoning_details;
       turn.reply = result.text; turn.timing.modelLoadMs = result.modelLoadMs; turn.timing.generationMs = result.inferenceMs;
-      turn.environment[isRemoteDialogue(config) ? 'remote' : 'gemma'] = result.environment;
+      turn.environment.chat = result.environment;
       const usage = result.environment.usage as { prompt_tokens?: number; completion_tokens?: number } | undefined;
       if (Number.isInteger(usage?.prompt_tokens) && Number.isInteger(usage?.completion_tokens)
           && usage!.prompt_tokens! >= 0 && usage!.completion_tokens! >= 0) {
@@ -145,11 +146,12 @@ export class ConversationController {
       if (!job.turn) throw error;
       job.turn.reply = ''; job.turn.status = signal.reason === 'user' ? 'cancelled' : 'failed';
       delete job.turn.reasoning_content;
+      delete job.turn.reasoning_details;
       const reason = signal.reason instanceof Error ? signal.reason : error;
       job.turn.error = signal.reason === 'user' ? 'Ответ остановлен.' : (reason instanceof Error ? reason.message : String(reason));
       if (signal.reason !== 'user') {
-        const generationFailure = reason instanceof RemoteChatError || (reason instanceof Error && reason.name === 'GemmaGenerationError')
-          ? reason as RemoteChatError : null;
+        const generationFailure = reason instanceof RemoteChatError ? reason : null;
+        if (generationFailure) job.turn.error += ' Запись сохранена.';
         job.turn.failure = { kind: generationFailure?.kind ?? (reason instanceof DialogueTimeoutError ? 'timeout' : 'processing'),
           details: generationFailure?.details ?? job.turn.error };
       }

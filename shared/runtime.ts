@@ -16,6 +16,7 @@ export interface RuntimeInfo {
 export interface AliasApi {
   listDialogues: () => Promise<DialogueSummary[]>;
   createDialogue: (config: DialogueConfig) => Promise<Dialogue>;
+  updateDialogueConnection: (id: string, config: DialogueConfig) => Promise<Dialogue>;
   getDialogue: (id: string) => Promise<Dialogue>;
   sendDialogue: (request: DialogueSend) => Promise<void>;
   retryDialogue: (id: string, turnId: string) => Promise<void>;

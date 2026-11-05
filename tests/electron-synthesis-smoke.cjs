@@ -87,7 +87,7 @@ async function run(win) {
   await wait('window.aliasAI && document.querySelector("[role=tab]")');
   const endpoint = `http://127.0.0.1:${server.address().port}/v1`;
   const saveProfile = fields => js(`window.aliasAI.saveModelProfile(${JSON.stringify({
-    kind:'http', contextSize:8192, audio:false, reasoning:'none', endpoint, key:'fixture-key', ...fields
+    contextSize:8192, audio:false, endpoint, key:'fixture-key', ...fields
   })})`);
   await saveProfile({ id:'silero', role:'tts', name:'Тестовый WAV', model:'silero', voice:'eugene' });
   await saveProfile({ id:'omni', role:'tts', name:'Тестовый PCM', model:'fixture-pcm', voice:'reference', format:'pcm', pcmSampleRate:24000 });

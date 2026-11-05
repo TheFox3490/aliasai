@@ -7,14 +7,14 @@ import type { NormalizationConfig, NormalizedText, StudioRequest, SynthesisRecor
 import type { ChatMessage } from '../shared/dialogue.js';
 import type { ModelProfile } from '../shared/model-profiles.js';
 import { ModelProfiles } from './model-profiles.cjs';
-import { RemoteChatError, RouterChatEngine } from './remote-chat.cjs';
+import { RemoteChatError, HttpChatEngine } from './remote-chat.cjs';
 import { httpSpeech } from './speech-http.cjs';
 import { profileRole } from '../shared/model-profiles.js';
 
 const hash = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex');
-export function createChatEngine(root: string, profiles: ModelProfiles, profile: ModelProfile, updateTuning?: (profile: ModelProfile) => ModelProfile) {
-  if (profileRole(profile) !== 'chat' || profile.kind !== 'http') throw new Error('Укажите HTTP-профиль собеседника во вкладке «Модели».');
-  return new RouterChatEngine(root, fetch, () => profiles.credentials(profile), profile, updateTuning);
+export function createChatEngine(profiles: ModelProfiles, profile: ModelProfile, updateTuning?: (profile: ModelProfile) => ModelProfile) {
+  if (profileRole(profile) !== 'chat') throw new Error('Укажите HTTP-профиль собеседника во вкладке «Модели».');
+  return new HttpChatEngine(profile, () => profiles.credentials(profile), fetch, updateTuning);
 }
 export class SynthesisStudio {
   private db: DatabaseSync;
@@ -64,7 +64,7 @@ export class SynthesisStudio {
     if (config.method === 'none') return { text, config, elapsedMs: 0 };
     return this.run(parent, config.method === 'rules' ? 30_000 : 240_000, async signal => {
       const start = performance.now();
-      let output: string, model: ModelProfile | undefined, reasoning: string | undefined;
+      let output: string, model: ModelProfile | undefined, reasoning: Pick<NormalizedText, 'reasoning_content' | 'reasoning_details'> = {};
       if (config.method === 'rules') {
         const rulesUrl = process.env.ALIASAI_RULES_URL ?? 'http://127.0.0.1:8082/aliasai/normalize';
         const request = await fetch(rulesUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -79,11 +79,11 @@ export class SynthesisStudio {
         const prompt = await readFile(path.join(this.root, 'prompts', config.latin === 'cyrillic' ? 'tts-normalization-gemma-full-v1.txt' : 'tts-normalization-gemma-v1.txt'), 'utf8');
         const result = await this.complete(profile, prompt.trim(), text, signal);
         output = result.text;
-        reasoning = result.reasoning_content;
+        reasoning = { reasoning_content: result.reasoning_content, reasoning_details: result.reasoning_details };
       }
       validateStudioText(output); signal.throwIfAborted();
       return { text: output, elapsedMs: performance.now() - start, config, ...(model ? { model: model.name, modelId: model.model } : {}),
-        ...(reasoning?.trim() ? { reasoning_content: reasoning } : {}) };
+        ...reasoning };
     });
   }
   async testProfile(id: string) {
@@ -105,7 +105,7 @@ export class SynthesisStudio {
   }
   private async complete(profile: ModelProfile, prompt: string, text: string, signal: AbortSignal, maxTokens?: number) {
     signal.throwIfAborted();
-    const engine = createChatEngine(this.root, this.profiles, profile);
+    const engine = createChatEngine(this.profiles, profile);
     const stop = () => engine.dispose();
     signal.addEventListener('abort', stop, { once: true });
     try {

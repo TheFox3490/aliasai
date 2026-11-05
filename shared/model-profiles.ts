@@ -2,22 +2,29 @@ export const gemmaProfileId = 'gemma4-e4b';
 export const deepseekProfileId = 'deepseek/deepseek-v4.1-flash-1017';
 export type ProfileRole = 'chat' | 'asr' | 'tts';
 export type AudioProfileId = `http:${string}`;
-export const reasoningEfforts = ['omit', 'none', 'low', 'medium', 'high', 'max'] as const;
+export const reasoningEfforts = ['omit', 'none', 'on', 'low', 'medium', 'high', 'xhigh', 'max'] as const;
 export type ReasoningEffort = typeof reasoningEfforts[number];
+export const thinkingFormats = ['effort', 'nested', 'deepseek', 'template', 'qwen-template'] as const;
+export type ThinkingFormat = typeof thinkingFormats[number];
+export const reasoningReplayFields = ['reasoning_content', 'reasoning', 'reasoning_details'] as const;
+export type ReasoningReplayField = typeof reasoningReplayFields[number];
+export function thinkingEfforts(format: ThinkingFormat = 'effort'): readonly ReasoningEffort[] {
+  if (format === 'template') return ['omit', 'none', 'on'];
+  if (format === 'qwen-template') return ['omit', 'none', 'on', 'low', 'medium', 'xhigh'];
+  if (format === 'deepseek') return ['omit', 'none', 'low', 'high', 'max'];
+  return ['omit', 'none', 'low', 'medium', 'high', 'xhigh', 'max'];
+}
 
 export interface ModelProfile {
   id: string;
   role?: ProfileRole;
   name: string;
-  kind: 'gemma' | 'managed' | 'http';
   model: string;
   contextSize: number;
   audio: boolean;
-  reasoning: 'none' | 'preserve';
+  thinkingFormat?: ThinkingFormat;
+  reasoningReplay?: ReasoningReplayField;
   endpoint?: string;
-  gguf?: string;
-  projector?: string;
-  backend?: 'cpu' | 'vulkan';
   maxTokens?: number;
   normalizationMaxTokens?: number;
   reasoningEffort?: ReasoningEffort;
@@ -27,28 +34,28 @@ export interface ModelProfile {
   pcmSampleRate?: number;
 }
 
-export interface ModelProfileInput extends Omit<ModelProfile, 'id' | 'kind'> {
+export interface ModelProfileInput extends Omit<ModelProfile, 'id'> {
   id?: string;
-  kind: 'managed' | 'http';
   key?: string;
 }
 
-export const gemmaProfile: ModelProfile = { id: gemmaProfileId, name: 'Gemma 4 E4B · HTTP', kind: 'http', model: gemmaProfileId, endpoint: 'http://127.0.0.1:8080/v1/chat/completions', contextSize: 65536, audio: true, reasoning: 'none', maxTokens: 512 };
-export const deepseekProfile: ModelProfile = { id: deepseekProfileId, name: 'DeepSeek V4.1 Flash · RouterAI', kind: 'http', model: deepseekProfileId, contextSize: 1048576, audio: false, reasoning: 'preserve' };
+export const gemmaProfile: ModelProfile = { id: gemmaProfileId, name: 'Gemma 4 E4B · HTTP', model: gemmaProfileId, endpoint: 'http://127.0.0.1:8080/v1/chat/completions', contextSize: 65536, audio: true, thinkingFormat: 'template', maxTokens: 512 };
+export const deepseekProfile: ModelProfile = { id: deepseekProfileId, name: 'DeepSeek V4.1 Flash · RouterAI', model: deepseekProfileId, contextSize: 1048576, audio: false, thinkingFormat: 'nested', maxTokens: 16384, normalizationMaxTokens: 16384 };
 export const profileRole = (profile: ModelProfile): ProfileRole => profile.role ?? 'chat';
+export const isChatProfile = (profile: ModelProfile) => profileRole(profile) === 'chat' && (!!profile.endpoint || profile.id === deepseekProfileId);
+export const sameChatConnection = (a: ModelProfile, b: ModelProfile) => a.id === b.id && a.endpoint === b.endpoint && a.model === b.model;
 
-export function generationSettings(profile: Pick<ModelProfile, 'model' | 'contextSize' | 'maxTokens' | 'normalizationMaxTokens' | 'reasoningEffort' | 'normalizationReasoningEffort'>, independent = false) {
-  const deepseek = profile.model === deepseekProfileId;
+export function generationSettings(profile: Pick<ModelProfile, 'contextSize' | 'maxTokens' | 'normalizationMaxTokens' | 'reasoningEffort' | 'normalizationReasoningEffort'>, independent = false) {
   const maxTokens = independent ? profile.normalizationMaxTokens : profile.maxTokens;
   const effort = independent ? profile.normalizationReasoningEffort : profile.reasoningEffort;
   return {
-    maxTokens: maxTokens ?? (deepseek ? 16384 : independent ? 6144 : Math.min(2048, Math.floor(profile.contextSize / 2))),
-    effort: effort ?? (deepseek ? (independent ? 'low' : 'high') : 'omit'),
+    maxTokens: maxTokens ?? (independent ? 6144 : Math.min(2048, Math.floor(profile.contextSize / 2))),
+    effort: effort ?? 'omit',
   };
 }
 
 function speechProfile(id: string, role: 'asr' | 'tts', name: string, port: number, voice?: string): ModelProfile {
-  return { id, role, name, kind: 'http', model: id, contextSize: 8192, audio: false, reasoning: 'none', voice,
+  return { id, role, name, model: id, contextSize: 8192, audio: false, voice,
     endpoint: `http://127.0.0.1:${port}/v1/audio/${role === 'asr' ? 'transcriptions' : 'speech'}`, ...(role === 'tts' ? { format: 'wav' } : {}) };
 }
 export const speechProfiles = [

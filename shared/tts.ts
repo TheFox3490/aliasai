@@ -27,7 +27,7 @@ export type SynthesisModel = keyof typeof synthesisModels | AudioProfileId;
 export const synthesisLabel = (id: SynthesisModel) => isAudioProfileId(id) ? id : synthesisModels[id]?.label ?? id;
 export type LatinPolicy = 'preserve' | 'cyrillic';
 export type NormalizationConfig = { method: 'none' | 'rules' | 'llm'; latin: LatinPolicy; profileId?: string };
-export type NormalizedText = { text: string; elapsedMs: number; config: NormalizationConfig; model?: string; modelId?: string; reasoning_content?: string };
+export type NormalizedText = { text: string; elapsedMs: number; config: NormalizationConfig; model?: string; modelId?: string } & import('./reasoning.js').ReasoningData;
 export interface StudioRequest {
   text: string; original: string; model: SynthesisModel; voice: string;
   normalization?: NormalizedText; source: 'original' | 'prepared' | 'dialogue';

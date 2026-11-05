@@ -6,15 +6,16 @@ const { randomUUID } = require('node:crypto');
 const { DialogueStore } = require('../dist-electron/electron/dialogue-store.cjs');
 const { ConversationController, NullJudge } = require('../dist-electron/electron/dialogue.cjs');
 const { encodeWav } = require('../dist-electron/shared/wav.js');
-const { defaultDialogueConfig, deepseekModelId } = require('../dist-electron/shared/dialogue.js');
-const { GemmaGenerationError } = require('../dist-electron/electron/llama.cjs');
+const { defaultDialogueConfig } = require('../dist-electron/shared/dialogue.js');
+const { deepseekProfile, gemmaProfile } = require('../dist-electron/shared/model-profiles.js');
+const { remoteChatRequest, RemoteChatError } = require('../dist-electron/electron/remote-chat.cjs');
 const root = path.resolve(__dirname, '..');
 const deferred = () => { let resolve, reject; const promise = new Promise((a,b) => {resolve=a;reject=b}); return {promise,resolve,reject}; };
 const result = text => ({text,modelLoadMs:2,inferenceMs:3,coldModel:false,environment:{fixture:true},segments:[]});
 const request = id => ({dialogueId:id,wav:new Uint8Array(encodeWav([new Float32Array(8000).fill(.1)],16000)),metadata:{schemaVersion:1,startedAt:new Date().toISOString(),stopReason:'released',limitSeconds:20,microphoneLabel:'Fixture',requested:{deviceId:'default',noiseSuppression:false,autoGainControl:false,echoCancellation:false},trackSettings:{sampleRate:16000},audioContextSampleRate:16000}});
 async function fixture(mode = 'asr', options = {}) {
   const dir = path.join(root,'artifacts',`dialogue-unit-${randomUUID()}`); await mkdir(dir,{recursive:true});
-  const store = await DialogueStore.open(dir), dialogue = store.create({...defaultDialogueConfig,mode,...(options.model?{model:options.model}:{})});
+  const store = await DialogueStore.open(dir), dialogue = store.create({...defaultDialogueConfig,mode,...(options.profile?{profile:options.profile,profileId:options.profile.id}:{})});
   const calls=[], disposal={asr:0,chat:0}, tts=[];
   const factories = {asr:() => ({transcribe:options.recognize ?? (async()=>result('Привет, меня зовут Анна.')),dispose(){disposal.asr++;}}),chat:() => ({chat:async input=>{calls.push(structuredClone(input));return options.generate ? options.generate(input) : result('Привет, Анна!');},dispose(){disposal.chat++;options.disposed?.();}})};
   const controller=new ConversationController(store,root,factories,options.judge ?? new NullJudge(),{async speak(text,signal){signal.throwIfAborted();tts.push(text);return 'disabled'},stop(){}},options.timeoutMs ?? 3000);
@@ -26,12 +27,20 @@ test('dialogue migration backs up the database and removes only existing empty c
   const empty = f.store.create(defaultDialogueConfig);
   const recorded = await f.store.add(request(f.dialogue.id));
   const originalAudio = await f.store.audio(f.dialogue.id, recorded.id);
+  const unconfigured = f.store.create(defaultDialogueConfig);
+  await f.store.add(request(unconfigured.id));
+  const legacy = f.store.db.prepare('UPDATE dialogues SET config=? WHERE id=?');
+  legacy.run(JSON.stringify({mode:'asr',asr:'gigaam-v3-ctc',model:deepseekProfile.id,backend:'vulkan',threads:8}),f.dialogue.id);
+  legacy.run(JSON.stringify({mode:'audio',asr:'gigaam-v3-ctc',profile:{id:'old',name:'Старая модель',kind:'managed',gguf:'old.gguf'}}),unconfigured.id);
   f.store.db.exec('PRAGMA user_version=0');
   await f.close();
 
   const migrated = await DialogueStore.open(f.dir);
   assert.throws(() => migrated.get(empty.id), /не найден/);
   assert.equal(migrated.get(f.dialogue.id).turns[0].status, 'interrupted');
+  assert.deepEqual(migrated.get(f.dialogue.id).config,{mode:'asr',asr:'gigaam-v3-ctc',profileId:deepseekProfile.id,profile:deepseekProfile});
+  assert.equal(migrated.get(unconfigured.id).config.unresolvedProfile,'Старая модель');
+  assert.equal(migrated.updateConnection(unconfigured.id, defaultDialogueConfig).count,1);
   assert.equal((await migrated.audio(f.dialogue.id, recorded.id)).sha256, originalAudio.sha256);
   const newEmpty = migrated.create(defaultDialogueConfig);
   migrated.close();
@@ -39,7 +48,7 @@ test('dialogue migration backs up the database and removes only existing empty c
   const files = (await readdir(f.dir)).filter(file => file.endsWith('.bak'));
   assert.equal(files.length, 1);
   const backup = new DatabaseSync(path.join(f.dir, files[0]), { readOnly: true });
-  assert.equal(backup.prepare('SELECT COUNT(*) AS count FROM dialogues').get().count, 2);
+  assert.equal(backup.prepare('SELECT COUNT(*) AS count FROM dialogues').get().count, 3);
   backup.close();
   const reopened = await DialogueStore.open(f.dir);
   assert.equal(reopened.get(newEmpty.id).count, 0);
@@ -125,7 +134,7 @@ test('all completed pairs survive beyond six turns in both input modes; new dial
 
 test('generation/context errors preserve WAV and details across restart, do not publish replies or enter later history',async()=>{
  for (const kind of ['generation','context']) {
-  let fail=false;const f=await fixture('audio',{generate:async()=>{if(fail)throw new GemmaGenerationError(kind,'Native diagnostic');return result('Успешный ответ')}});
+  let fail=false;const f=await fixture('audio',{generate:async()=>{if(fail)throw new RemoteChatError(kind,'Native diagnostic');return result('Успешный ответ')}});
   try {
     await f.controller.send(request(f.dialogue.id));fail=true;
     await f.controller.send(request(f.dialogue.id));
@@ -170,25 +179,32 @@ test('bad audio is refused before creating a turn or loading engines; empty ASR 
   } finally {await f.close();}
 });
 
-test('DeepSeek preserves reasoning_content beyond six turns and restart; Gemma does not receive it',async()=>{
- let n=0;const f=await fixture('asr',{model:deepseekModelId,generate:async()=>({...result('Ответ '+(++n)),reasoning_content:' \nМысли '+n+'\n '})});
+test('thoughts survive a restart and full history; replay depends on the profile and original connection',async()=>{
+ const replay={...deepseekProfile,reasoningReplay:'reasoning_content'};
+ let n=0;const f=await fixture('asr',{profile:replay,generate:async()=>({...result('Ответ '+(++n)),reasoning_content:' \nМысли '+n+'\n '})});
  try{
   for(let i=0;i<9;i++)await f.controller.send(request(f.dialogue.id));
   const assistants=f.calls.at(-1).messages.filter(m=>m.role==='assistant');assert.equal(assistants.length,8);
   assert.deepEqual(assistants.map(m=>m.reasoning_content),Array.from({length:8},(_,i)=>' \nМысли '+(i+1)+'\n '));
+  assert.ok(remoteChatRequest(f.calls.at(-1).messages,deepseekProfile).messages.every(m=>!Object.hasOwn(m,'reasoning_content')));
+  assert.equal(remoteChatRequest(f.calls.at(-1).messages,replay).messages[2].reasoning_content,' \nМысли 1\n ');
   const reopened=await DialogueStore.open(f.dir),restored=reopened.get(f.dialogue.id);assert.equal(restored.turns[8].reasoning_content,' \nМысли 9\n ');reopened.close();
   const calls=[];const controller=new ConversationController(f.store,root,{asr:()=>({transcribe:async()=>result('Следующая подсказка'),dispose(){}}),chat:()=>({chat:async input=>{calls.push(input);return{...result('После restart'),reasoning_content:'новые мысли'}},dispose(){}})});
   await controller.send(request(f.dialogue.id));assert.equal(calls[0].messages.filter(m=>m.role==='assistant').at(-1).reasoning_content,' \nМысли 9\n ');await controller.dispose();
-  const local=f.store.create({...defaultDialogueConfig,mode:'asr'});await f.controller.send(request(local.id));await f.controller.send(request(local.id));
-  assert.ok(f.calls.at(-1).messages.every(m=>m.reasoning_content===undefined));assert.equal(f.store.get(local.id).turns[0].reasoning_content,undefined);
+  f.store.updateConnection(f.dialogue.id,{...defaultDialogueConfig,mode:'asr',profile:{...gemmaProfile,reasoningReplay:'reasoning_content'}});
+  await f.controller.send(request(f.dialogue.id));
+  assert.ok(f.calls.at(-1).messages.every(m=>m.reasoning_content===undefined));
+  assert.equal(f.calls.at(-1).messages.filter(m=>m.role==='assistant').length,10);
+  assert.equal(f.store.get(f.dialogue.id).turns[0].reasoning_content,' \nМысли 1\n ');
  }finally{await f.close();}
 });
 
-test('remote ASR judge gate precedes paid call; missing reasoning fails without publishing or poisoning history',async()=>{
- const denied=await fixture('asr',{model:deepseekModelId,judge:{evaluate:async()=>({allow:false,status:'checked',reason:'Нельзя'})}});
+test('remote ASR judge gate precedes paid call; plain replies remain valid without reasoning',async()=>{
+ const denied=await fixture('asr',{profile:deepseekProfile,judge:{evaluate:async()=>({allow:false,status:'checked',reason:'Нельзя'})}});
  try{await denied.controller.send(request(denied.dialogue.id));assert.equal(denied.calls.length,0);}finally{await denied.close();}
- let missing=true;const f=await fixture('asr',{model:deepseekModelId,generate:async()=>missing?result('Нельзя публиковать'):{...result('ОК'),reasoning_content:'сохранено'}});
- try{await f.controller.send(request(f.dialogue.id));const failed=f.store.get(f.dialogue.id).turns[0];assert.equal(failed.status,'failed');assert.equal(failed.failure.kind,'generation');assert.equal(failed.reply,'');assert.equal(failed.reasoning_content,undefined);assert.equal(f.tts.length,0);
-  missing=false;await f.controller.send(request(f.dialogue.id));assert.equal(f.calls.at(-1).messages.length,2);assert.equal(f.store.get(f.dialogue.id).turns[1].reasoning_content,'сохранено');
+ let missing=true;const details=[{type:'reasoning.text',text:'сохранено'}];
+ const f=await fixture('asr',{profile:deepseekProfile,generate:async()=>missing?result('Ответ'):{...result('ОК'),reasoning_details:details}});
+ try{await f.controller.send(request(f.dialogue.id));const first=f.store.get(f.dialogue.id).turns[0];assert.equal(first.status,'completed');assert.equal(first.reply,'Ответ');assert.equal(first.reasoning_content,undefined);assert.equal(f.tts.length,1);
+  missing=false;await f.controller.send(request(f.dialogue.id));assert.equal(f.calls.at(-1).messages.length,4);assert.deepEqual(f.store.get(f.dialogue.id).turns[1].reasoning_details,details);
  }finally{await f.close();}
 });

@@ -1,7 +1,8 @@
 // Paid RouterAI calls are explicit; resume never repeats a completed request.
 // Raw reasoning stays in ignored artifacts; exported reports contain hashes only.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),crypto=require('node:crypto');
-const {RouterChatEngine}=require('../dist-electron/electron/remote-chat.cjs');
+const {HttpChatEngine,readRemoteCredentials}=require('../dist-electron/electron/remote-chat.cjs');
+const {deepseekProfile}=require('../dist-electron/shared/model-profiles.js');
 const {LlamaServerEngine}=require('../dist-electron/electron/llama.cjs');
 const {dialoguePrompt,dialoguePromptVersion}=require('../dist-electron/shared/dialogue.js');
 const {root,sha}=require('./research_sources.cjs');
@@ -62,7 +63,7 @@ const metadata={date:'2026-11-02',mode,promptVersion:dialoguePromptVersion,promp
  historyPolicy:'all completed pairs; remote assistant.reasoning_content unchanged',scenarios};
 if(previous){assert.equal(previous.promptSha256,metadata.promptSha256);assert.deepEqual(previous.scenarios,scenarios);}
 const results=previous?.results||[];const save=()=>fs.writeFileSync(file,JSON.stringify({...metadata,results},null,2));
-const engine=mode==='remote'?new RouterChatEngine(root):new LlamaServerEngine(root,'gemma4-e4b-no-thinking',undefined,'vulkan');
+const engine=mode==='remote'?new HttpChatEngine({...deepseekProfile,reasoningReplay:'reasoning_content',reasoningEffort:'high'},()=>readRemoteCredentials(root)):new LlamaServerEngine(root,'gemma4-e4b-no-thinking',undefined,'vulkan');
 const safeMessages=messages=>messages.map(({reasoning_content,...m})=>({...m,...(typeof reasoning_content==='string'?{reasoningSha256:sha(reasoning_content),reasoningCharacters:reasoning_content.length}:{})}));
 (async()=>{console.log('Artifacts: '+directory);save();try{
  for(const scenario of scenarios){const history=(scenario.history||[]).map(m=>mode==='remote'?m:(({reasoning_content,...rest})=>rest)(m));

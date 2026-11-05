@@ -6,12 +6,15 @@ import { saveRecording } from './recordings.cjs';
 import { migrateStore } from './sqlite-migration.cjs';
 import { validateDialogueConfig, validateDialogueSpeech } from '../shared/dialogue.js';
 import type { Dialogue, DialogueConfig, DialogueSend, DialogueSpeech, DialogueSummary, DialogueTurn } from '../shared/dialogue.js';
+import { defaultProfiles } from '../shared/model-profiles.js';
+import type { ModelProfile } from '../shared/model-profiles.js';
+import { migrateDialogue } from './profile-migration.cjs';
 
 const validId = (id: unknown): id is string => typeof id === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9._-]{0,159}$/.test(id);
 export class DialogueStore {
   readonly db: DatabaseSync;
   readonly directory: string;
-  private constructor(userData: string) {
+  private constructor(userData: string, lookup: (id: string) => ModelProfile | undefined) {
     this.directory = path.join(userData, 'dialogue-audio');
     const file = path.join(userData, 'dialogues.sqlite');
     this.db = new DatabaseSync(file);
@@ -20,8 +23,18 @@ export class DialogueStore {
       CREATE TABLE IF NOT EXISTS turns(id TEXT PRIMARY KEY, dialogue_id TEXT NOT NULL REFERENCES dialogues(id), data TEXT NOT NULL);
       CREATE INDEX IF NOT EXISTS turns_dialogue ON turns(dialogue_id);`);
     try {
-      migrateStore(this.db, file, 1, !!this.db.prepare('SELECT 1 FROM dialogues LIMIT 1').get(), () => {
+      migrateStore(this.db, file, 2, !!this.db.prepare('SELECT 1 FROM dialogues LIMIT 1').get(), () => {
         this.db.exec('DELETE FROM dialogues WHERE NOT EXISTS (SELECT 1 FROM turns WHERE dialogue_id=dialogues.id)');
+        const update = this.db.prepare('UPDATE dialogues SET config=? WHERE id=?');
+        for (const row of this.db.prepare('SELECT id,config FROM dialogues').all()) {
+          update.run(JSON.stringify(migrateDialogue(JSON.parse(String(row.config)), lookup)), row.id);
+        }
+        for (const row of this.db.prepare('SELECT data FROM turns').all()) {
+          const turn = JSON.parse(String(row.data)) as DialogueTurn;
+          if (!turn.environment?.config) continue;
+          turn.environment.config = migrateDialogue(turn.environment.config as DialogueConfig, lookup, true);
+          this.update(turn);
+        }
       });
     } catch (error) { this.db.close(); throw error; }
     for (const row of this.db.prepare('SELECT id,data FROM turns').all()) {
@@ -29,7 +42,9 @@ export class DialogueStore {
       if (turn.status === 'pending') { turn.status = 'interrupted'; turn.error = 'Приложение закрылось во время ответа.'; this.update(turn); }
     }
   }
-  static async open(userData: string) { await mkdir(path.join(userData, 'dialogue-audio'), { recursive: true }); return new DialogueStore(userData); }
+  static async open(userData: string, lookup = (id: string) => defaultProfiles.find(profile => profile.id === id)) {
+    await mkdir(path.join(userData, 'dialogue-audio'), { recursive: true }); return new DialogueStore(userData, lookup);
+  }
   close() { this.db.close(); }
   list(): DialogueSummary[] {
     return this.db.prepare('SELECT d.*, (SELECT count(*) FROM turns WHERE dialogue_id=d.id) AS count FROM dialogues d ORDER BY rowid DESC LIMIT 200').all()
@@ -47,6 +62,13 @@ export class DialogueStore {
     dialogue.config.speech = speech;
     this.db.prepare('UPDATE dialogues SET config=? WHERE id=?').run(JSON.stringify(dialogue.config), id);
     return dialogue;
+  }
+  updateConnection(id: string, config: DialogueConfig) {
+    const dialogue = this.get(id);
+    const updated = { ...config, speech: dialogue.config.speech };
+    validateDialogueConfig(updated);
+    this.db.prepare('UPDATE dialogues SET config=? WHERE id=?').run(JSON.stringify(updated), id);
+    return { ...dialogue, config: updated };
   }
   get(id: string): Dialogue {
     if (!validId(id)) throw new Error('Некорректный ID диалога.');

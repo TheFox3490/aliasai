@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ModelProfile, ModelProfileInput, ProfileRole, ReasoningEffort } from '../../shared/model-profiles';
-import { deepseekProfileId, generationSettings, profileRole, reasoningEfforts } from '../../shared/model-profiles';
+import { deepseekProfileId, generationSettings, isChatProfile, profileRole, reasoningReplayFields, thinkingEfforts } from '../../shared/model-profiles';
 import { errorText } from '../catalog/useCatalog';
 
-const blank: ModelProfileInput = { kind: 'http', name: '', model: '', endpoint: '', contextSize: 8192, audio: false, reasoning: 'none' };
-const effortLabels: Record<ReasoningEffort, string> = { omit: 'Не передавать параметр', none: 'Выключить', low: 'Низкое', medium: 'Среднее', high: 'Высокое', max: 'Максимальное' };
+const blank: ModelProfileInput = { name: '', model: '', endpoint: '', contextSize: 8192, audio: false };
+const effortLabels: Record<ReasoningEffort, string> = { omit: 'Как на сервере', none: 'Выключить', on: 'Включить', low: 'Низкое', medium: 'Среднее', high: 'Высокое', xhigh: 'Очень высокое', max: 'Максимальное' };
 const roleLabels: Record<ProfileRole, string> = { chat: 'Собеседники и нормализация', asr: 'Распознавание речи', tts: 'Озвучка' };
 
 export function ModelsView({ profiles, onSaved }: { profiles: ModelProfile[]; onSaved: () => void }) {
@@ -16,7 +16,7 @@ export function ModelsView({ profiles, onSaved }: { profiles: ModelProfile[]; on
   function open(profile?: ModelProfile) {
     setMessage('');
     setEditor(profile ? {
-      ...profile, kind: 'http',
+      ...profile,
       endpoint: profile.endpoint ?? (profile.id === deepseekProfileId ? 'https://routerai.ru/api/v1' : ''),
       key: '',
     } : blank);
@@ -59,7 +59,7 @@ export function ModelsView({ profiles, onSaved }: { profiles: ModelProfile[]; on
             </div>
             {checking === profile.id
               ? <button className="desktop-button px-3" onClick={() => void window.aliasAI.cancelSynthesis()}>Остановить</button>
-              : profile.kind === 'http' && <button className="desktop-button px-3" disabled={!!checking} onClick={() => void test(profile.id)}>Проверить</button>}
+              : (profile.endpoint || isChatProfile(profile)) && <button className="desktop-button px-3" disabled={!!checking} onClick={() => void test(profile.id)}>Проверить</button>}
             <button className="desktop-button px-3" disabled={!!checking} onClick={() => open(profile)}>Изменить</button>
           </div>)}
         </section>;
@@ -81,7 +81,7 @@ function ModelProfileDialog({ initial, onClose, onSaved }: {
   const [form, setForm] = useState(initial);
   const [busy, setBusy] = useState(false), [error, setError] = useState('');
   const role = form.role ?? 'chat';
-  const defaults = { model: form.model, contextSize: form.contextSize };
+  const defaults = { contextSize: form.contextSize };
   const title = initial.id ? 'Изменить профиль' : 'Добавить профиль';
   useEffect(() => { dialog.current?.showModal(); nameInput.current?.focus(); }, []);
   function close() {
@@ -130,14 +130,23 @@ function ModelProfileDialog({ initial, onClose, onSaved }: {
               <label className="annotation-label">Контекст, токены<input required type="number" min={512} max={4194304} className="desktop-select" value={form.contextSize} onChange={e => setForm({ ...form, contextSize: Number(e.target.value) })} /></label>
               <label className="annotation-label">Лимит ответа<input type="number" min={1} max={131072} className="desktop-select" placeholder={String(generationSettings(defaults).maxTokens)} value={form.maxTokens ?? ''} onChange={e => setForm({ ...form, maxTokens: e.target.value ? Number(e.target.value) : undefined })} /></label>
               <label className="annotation-label">Лимит нормализации<input type="number" min={1} max={131072} className="desktop-select" placeholder={String(generationSettings(defaults, true).maxTokens)} value={form.normalizationMaxTokens ?? ''} onChange={e => setForm({ ...form, normalizationMaxTokens: e.target.value ? Number(e.target.value) : undefined })} /></label>
+              <label className="annotation-label">Формат управления thinking<select className="desktop-select" value={form.thinkingFormat ?? 'effort'} onChange={e => {
+                const thinkingFormat = e.target.value as ModelProfileInput['thinkingFormat'];
+                const available = thinkingEfforts(thinkingFormat);
+                setForm({ ...form, thinkingFormat,
+                  reasoningEffort: available.includes(form.reasoningEffort ?? 'omit') ? form.reasoningEffort : undefined,
+                  normalizationReasoningEffort: available.includes(form.normalizationReasoningEffort ?? 'omit') ? form.normalizationReasoningEffort : undefined });
+              }}>
+                <option value="effort">Плоский reasoning_effort</option><option value="nested">Вложенный reasoning.effort · RouterAI</option>
+                <option value="deepseek">Thinking и effort · прямой API DeepSeek</option><option value="template">Шаблон llama.cpp · вкл. / выкл.</option>
+                <option value="qwen-template">Шаблон Qwen 3.8 · llama.cpp</option>
+              </select></label>
               {([['reasoningEffort', 'Усилие ответа'], ['normalizationReasoningEffort', 'Усилие нормализации']] as const).map(([field, label]) =>
-                <label key={field} className="annotation-label">{label}<select className="desktop-select" value={form[field] ?? ''} onChange={e => setForm({ ...form, [field]: (e.target.value || undefined) as ReasoningEffort | undefined })}>
-                  <option value="">По умолчанию · {effortLabels[generationSettings(defaults, field === 'normalizationReasoningEffort').effort]}</option>
-                  {reasoningEfforts.map(effort => <option key={effort} value={effort}
-                    disabled={effort === 'none' && field === 'reasoningEffort' && form.reasoning === 'preserve'}>{effortLabels[effort]}</option>)}
+                <label key={field} className="annotation-label">{label}<select className="desktop-select" value={form[field] ?? 'omit'} onChange={e => setForm({ ...form, [field]: e.target.value as ReasoningEffort })}>
+                  {thinkingEfforts(form.thinkingFormat).map(effort => <option key={effort} value={effort}>{effortLabels[effort]}</option>)}
                 </select></label>)}
-              <label className="annotation-label">История мышления<select className="desktop-select" value={form.reasoning} onChange={e => setForm({ ...form, reasoning: e.target.value as ModelProfileInput['reasoning'] })}>
-                <option value="none">Обычные текстовые ответы</option><option value="preserve">Сохранять reasoning_content</option>
+              <label className="annotation-label">Возвращать мысли из истории<select className="desktop-select" value={form.reasoningReplay ?? ''} onChange={e => setForm({ ...form, reasoningReplay: (e.target.value || undefined) as ModelProfileInput['reasoningReplay'] })}>
+                <option value="">Выключено</option>{reasoningReplayFields.map(field => <option key={field} value={field}>{field}</option>)}
               </select></label>
               <label className="flex items-center gap-2 text-xs text-stone-600"><input type="checkbox" checked={form.audio} onChange={e => setForm({ ...form, audio: e.target.checked })} />Принимает WAV напрямую · звук отправляется на этот сервер</label>
             </div>

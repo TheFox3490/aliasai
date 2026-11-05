@@ -2,7 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Dialogue, DialogueConfig, DialogueSpeech, DialogueStatus, DialogueSummary, DialogueTurn } from '../../shared/dialogue';
 import { defaultDialogueConfig, defaultDialogueSpeech, dialogueModelName, dialoguePromptVersion, dialogueTokenLimit } from '../../shared/dialogue';
 import type { ModelProfile } from '../../shared/model-profiles';
-import { gemmaProfile, profileRole } from '../../shared/model-profiles';
+import { gemmaProfile, isChatProfile, profileRole, sameChatConnection } from '../../shared/model-profiles';
+import { reasoningDisplay } from '../../shared/reasoning';
 import { synthesisModels } from '../../shared/tts';
 import { NormalizationControls } from '../synthesis/NormalizationControls';
 
@@ -21,6 +22,7 @@ function ReplyNormalization({ turn }: { turn: DialogueTurn }) {
   const snapshot = turn.environment.config as DialogueConfig | undefined;
   const config = result?.config ?? snapshot?.speech?.normalization;
   const text = result?.text ?? turn.synthesis?.text;
+  const thinking = reasoningDisplay(result);
   if (text === undefined && !(config && turn.tts === 'failed')) return null;
   const model = config?.method === 'llm' ? result?.model ?? config.profileId : undefined;
   return <details className="dialogue-transcript" data-normalization>
@@ -29,8 +31,8 @@ function ReplyNormalization({ turn }: { turn: DialogueTurn }) {
       {config ? normalizationModes[config.method] : 'Режим не сохранён'}{model && ` · ${model}`}
     </p>
     <p className="dialogue-text" data-normalization-text>{text ?? 'Подготовленный текст недоступен.'}</p>
-    {result?.reasoning_content?.trim() && <details data-normalization-reasoning>
-      <summary>Рассуждения нормализатора</summary><p className="dialogue-text">{result.reasoning_content}</p>
+    {thinking && <details data-normalization-reasoning>
+      <summary>Рассуждения нормализатора</summary><p className="dialogue-text">{thinking}</p>
     </details>}
   </details>;
 }
@@ -74,7 +76,7 @@ export function DialogueView({ profiles }: { profiles: ModelProfile[] }) {
   function send(take: Take) {
     return submitTurn(id => window.aliasAI.sendDialogue({ dialogueId: id, wav: new Uint8Array(take.wav), metadata: take.metadata }));
   }
-  const recorder = useRecorder(!!dialogue && !busy, { onCaptured: take => void send(take), onBeforeCapture: stopPlayback });
+  const recorder = useRecorder(!!dialogue?.config.profile && !busy, { onCaptured: take => void send(take), onBeforeCapture: stopPlayback });
   const captureBusy = ['opening', 'recording', 'stopping'].includes(recorder.phase);
   useEffect(() => { if (recorder.phase === 'recording') stopPlayback(); }, [recorder.phase]);
 
@@ -97,12 +99,12 @@ export function DialogueView({ profiles }: { profiles: ModelProfile[] }) {
   useEffect(() => { if (list.current) list.current.scrollTop = list.current.scrollHeight; }, [dialogue?.id, dialogue?.count, last?.status, last?.transcript]);
 
   function stopPlayback() { playback.current?.stop(); playback.current = null; }
-  async function change(id?: string) {
+  async function change(id?: string, apply = false) {
     if (changing.current || captureBusy) return;
     changing.current = true; setPending(true); stopPlayback(); setError('');
     try {
       await window.aliasAI.cancelDialogue();
-      const next = id ? await window.aliasAI.getDialogue(id) : await window.aliasAI.createDialogue(config);
+      const next = id ? (apply ? await window.aliasAI.updateDialogueConnection(id, config) : await window.aliasAI.getDialogue(id)) : await window.aliasAI.createDialogue(config);
       if (mounted.current) { setCurrent(next); setItems(await window.aliasAI.listDialogues()); }
     } catch (err) { if (mounted.current) setError(errorText(err)); }
     finally { changing.current = false; if (mounted.current) setPending(false); }
@@ -123,10 +125,13 @@ export function DialogueView({ profiles }: { profiles: ModelProfile[] }) {
     finally { changing.current = false; if (mounted.current) setPending(false); }
   }
   const micLocked = recorder.phase !== 'off';
-  const ready = recorder.phase === 'ready' && !!dialogue && !busy;
+  const ready = recorder.phase === 'ready' && !!dialogue?.config.profile && !busy;
   const previousPromptInContext = dialogue?.turns.filter(turn => turn.status === 'completed')
     .some(turn => turn.environment.promptVersion !== dialoguePromptVersion);
-  const selectedProfile = profiles.find(profile => profile.id === (config.profileId ?? config.model ?? gemmaProfile.id)) ?? gemmaProfile;
+  const selectedProfile = profiles.find(profile => profile.id === (config.profileId ?? gemmaProfile.id)) ?? gemmaProfile;
+  const savedConnection = dialogue?.config.profile;
+  const canApply = dialogue && (!savedConnection || !sameChatConnection(savedConnection, selectedProfile)
+    || dialogue.config.mode !== config.mode || dialogue.config.asr !== config.asr);
   const ttsProfiles = profiles.filter(profile => profileRole(profile) === 'tts');
   const speech = config.speech ?? defaultDialogueSpeech;
   const modelName = dialogueModelName(dialogue?.config ?? config);
@@ -141,15 +146,15 @@ export function DialogueView({ profiles }: { profiles: ModelProfile[] }) {
         </select>
       </label>
       <fieldset disabled={captureBusy || busy} className="dialogue-config">
-        <label className="annotation-label">Модель следующего диалога
+        <label className="annotation-label">Модель собеседника
           <select aria-label="Модель собеседника" className="desktop-select" value={selectedProfile.id} onChange={e => {
             const profile = profiles.find(item => item.id === e.target.value)!;
-            setConfig({ ...config, model: undefined, profileId: profile.id, profile, backend: profile.backend ?? config.backend, ...(!profile.audio ? { mode: 'asr' as const } : {}) });
+            setConfig({ ...config, profileId: profile.id, profile, ...(!profile.audio ? { mode: 'asr' as const } : {}) });
           }}>
-            {profiles.filter(profile => profileRole(profile) === 'chat' && profile.kind === 'http').map(profile => <option value={profile.id} key={profile.id}>{profile.name}</option>)}
+            {profiles.filter(isChatProfile).map(profile => <option value={profile.id} key={profile.id}>{profile.name}</option>)}
           </select>
         </label>
-        <label className="annotation-label">Вход следующего диалога
+        <label className="annotation-label">Вход диалога
           <select aria-label="Вход диалога" className="desktop-select" value={config.mode} onChange={e => setConfig({ ...config, mode: e.target.value as DialogueConfig['mode'] })}>
             <option value="audio" disabled={!selectedProfile.audio}>Аудио → модель</option><option value="asr">ASR → текст → модель</option>
           </select>
@@ -162,7 +167,12 @@ export function DialogueView({ profiles }: { profiles: ModelProfile[] }) {
 
       </fieldset>
       <button className="desktop-button px-3" disabled={captureBusy || busy} onClick={() => void change()}>Новый диалог</button>
-      <p className="text-xs text-stone-500">Настройки применяются к новому диалогу. Текущий: {dialogue ? `${modelName} · ${dialogue.config.mode === 'audio' ? 'аудио' : 'ASR'}` : 'не создан'}.</p>
+      {canApply && <>
+        <button className="desktop-button px-3" disabled={captureBusy || busy || (config.mode === 'audio' && !selectedProfile.audio)}
+          onClick={() => void change(dialogue.id, true)}>Применить к текущему диалогу</button>
+        {config.mode === 'audio' && dialogue.count > 0 && <p className="text-xs text-stone-500">При продолжении выбранный сервер получит аудио завершённых реплик.</p>}
+      </>}
+      <p className="text-xs text-stone-500">{dialogue && !savedConnection ? 'Выберите подключение и примените его, чтобы продолжить.' : dialogue ? `Текущий: ${modelName} · ${dialogue.config.mode === 'audio' ? 'аудио' : 'ASR'}.` : 'Выберите подключение для нового диалога.'}</p>
       <fieldset disabled={captureBusy || busy} className="dialogue-config">
         <legend className="text-xs font-semibold text-stone-600">Озвучка реплики</legend>
         <label className="annotation-label">Модель озвучки<select className="desktop-select" aria-label="Модель озвучки" value={speech.model} onChange={e => {
@@ -185,33 +195,37 @@ export function DialogueView({ profiles }: { profiles: ModelProfile[] }) {
         <details className="dialogue-processing"><summary>Обработка звука</summary><fieldset disabled={micLocked} className="grid gap-1 text-xs text-stone-600 mt-2">
           {([['noiseSuppression', 'Шумоподавление'], ['autoGainControl', 'Автогромкость'], ['echoCancellation', 'Эхоподавление']] as const).map(([key, label]) => <label key={key} className="flex items-center gap-2"><input type="checkbox" checked={recorder.preferences[key]} onChange={e => recorder.setPreferences({ ...recorder.preferences, [key]: e.target.checked })} />{label}</label>)}
         </fieldset></details>
-        <button className="desktop-button px-3" disabled={captureBusy || !dialogue} onClick={() => recorder.phase === 'off' ? void recorder.connect() : recorder.disconnect()}>{recorder.phase === 'off' ? 'Включить микрофон' : 'Выключить микрофон'}</button>
+        <button className="desktop-button px-3" disabled={captureBusy || (!savedConnection && recorder.phase === 'off')} onClick={() => recorder.phase === 'off' ? void recorder.connect() : recorder.disconnect()}>{recorder.phase === 'off' ? 'Включить микрофон' : 'Выключить микрофон'}</button>
       </div>
       <p className="text-xs text-stone-500">Судья пропускает без проверки.</p>
     </aside>
     <div className="dialogue-main">
-      <div className="dialogue-heading"><h2 className="text-sm font-semibold">Свободный диалог</h2><span className="text-xs text-stone-500">{!dialogue ? 'Выберите режим и начните разговор' : dialogue.config.mode === 'audio' ? `${modelName} получает исходное аудио` : `${modelName} читает результат ASR`}</span>
+      <div className="dialogue-heading"><h2 className="text-sm font-semibold">Свободный диалог</h2><span className="text-xs text-stone-500">{!dialogue ? 'Выберите режим и начните разговор' : !savedConnection ? 'Требуется подключение' : dialogue.config.mode === 'audio' ? `${modelName} получает исходное аудио` : `${modelName} читает результат ASR`}</span>
         {previousPromptInContext && <p className="w-full text-xs text-amber-800" role="status">Обновлён собеседник. Начните новый диалог, чтобы старые ответы не влияли на игру.</p>}
       </div>
       <div className="dialogue-messages" ref={list} tabIndex={0} aria-label="История диалога">
         {!dialogue?.count && <div className="dialogue-empty"><p>Можно объяснять слова, задавать вопросы и уточнять ответы.</p><p className="mt-2 text-xs">{dialogue ? `Включите микрофон и удерживайте кнопку или ${recorder.pttKeyLabel}.` : 'Выберите режим слева и нажмите «Новый диалог».'}</p></div>}
-        {dialogue?.turns.map(turn => <article className="dialogue-turn" key={turn.id} data-turn-status={turn.status}>
+        {dialogue?.turns.map(turn => {
+          const snapshot = turn.environment.config as DialogueConfig | undefined;
+          const speaker = snapshot ? dialogueModelName(snapshot) : modelName;
+          const thinking = reasoningDisplay(turn);
+          return <article className="dialogue-turn" key={turn.id} data-turn-status={turn.status}>
           <div className="dialogue-user">
             <b className="text-xs text-stone-500">Вы</b>
             <VoiceMessage id={`${dialogue.id}:${turn.id}:user`} label="Голосовое сообщение пользователя" duration={turn.durationSeconds}
               loadAudio={() => window.aliasAI.readDialogueAudio(dialogue.id, turn.id)} blocked={captureBusy} playback={playback} />
-            {turn.transcript && <details className="dialogue-transcript"><summary>{dialogue.config.mode === 'audio' ? 'ASR для судьи · не передаётся Gemma' : 'Распознанный текст ASR'}</summary><p className="dialogue-text">{turn.transcript}</p></details>}
+            {turn.transcript && <details className="dialogue-transcript"><summary>{(snapshot?.mode ?? dialogue.config.mode) === 'audio' ? 'ASR для судьи' : 'Распознанный текст ASR'}</summary><p className="dialogue-text">{turn.transcript}</p></details>}
             <p className="dialogue-turn-meta">{turn.judge?.reason || (turn.status === 'pending' ? 'Ожидание судьи' : 'Судейство не выполнено')} · {labels[turn.status]}</p>
           </div>
-          {turn.status === 'completed' && <div className="dialogue-assistant"><b className="text-xs text-teal-800">{modelName}</b>
-            <VoiceMessage id={`${dialogue.id}:${turn.id}:assistant`} label={`Голосовой ответ ${modelName}`} duration={turn.synthesis?.durationSeconds ?? 0}
+          {turn.status === 'completed' && <div className="dialogue-assistant"><b className="text-xs text-teal-800">{speaker}</b>
+            <VoiceMessage id={`${dialogue.id}:${turn.id}:assistant`} label={`Голосовой ответ ${speaker}`} duration={turn.synthesis?.durationSeconds ?? 0}
               blocked={captureBusy} playback={playback} mime={turn.synthesis?.mime} autoPlay={!busy && !!turn.synthesis && autoReply === turn.synthesis.id}
               loadAudio={turn.synthesis ? () => window.aliasAI.readSynthesisAudio(turn.synthesis!.id) : undefined}
               unavailableText={turn.tts === 'failed' ? 'Озвучка не удалась' : turn.tts === null && status.phase === 'speaking' && status.turnId === turn.id ? 'Генерация голоса…' : 'Озвучка отключена'} />
             {turn.speechError && <details className="text-xs"><summary>Ошибка озвучки</summary>{turn.speechError}</details>}
             <details className="dialogue-transcript" data-reply-text><summary>Текст ответа</summary><p className="dialogue-text">{turn.reply}</p></details>
             <ReplyNormalization turn={turn} />
-            {turn.reasoning_content?.trim() && <details className="dialogue-transcript" data-reasoning-text><summary>Рассуждения модели</summary><p className="dialogue-text">{turn.reasoning_content}</p></details>}
+            {thinking && <details className="dialogue-transcript" data-reasoning-text><summary>Рассуждения модели</summary><p className="dialogue-text">{thinking}</p></details>}
             {turn.timing.totalMs !== undefined && <p className="dialogue-turn-meta">{(turn.timing.totalMs / 1000).toFixed(1)} с целиком{turn.timing.generationMs !== undefined && ` · генерация ${(turn.timing.generationMs / 1000).toFixed(1)} с`}</p>}</div>}
           {turn.tokens && <p className="text-[10px] text-stone-500">Контекст запроса: {turn.tokens.input.toLocaleString('ru-RU')} вход + {turn.tokens.output.toLocaleString('ru-RU')} ответ / {turn.tokens.limit.toLocaleString('ru-RU')} токенов.</p>}
           {turn.error && <div role={turn.status === 'failed' ? 'alert' : 'status'} className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-800" data-dialogue-error={turn.failure?.kind}>
@@ -219,9 +233,9 @@ export function DialogueView({ profiles }: { profiles: ModelProfile[] }) {
             <p>{turn.error}</p>
             {turn.failure?.details && turn.failure.details !== turn.error && <details className="mt-1"><summary>Подробности ошибки</summary><p className="whitespace-pre-wrap break-words mt-1">{turn.failure.details}</p></details>}
             {turn.id === last?.id && ['failed', 'interrupted', 'cancelled'].includes(turn.status) && <button className="desktop-button mt-2 block px-3"
-              disabled={busy || captureBusy} onClick={() => void submitTurn(id => window.aliasAI.retryDialogue(id, turn.id))}>Повторить записанную реплику</button>}
+              disabled={busy || captureBusy || !savedConnection} onClick={() => void submitTurn(id => window.aliasAI.retryDialogue(id, turn.id))}>Повторить записанную реплику</button>}
           </div>}
-        </article>)}
+        </article>; })}
       </div>
       <div className="dialogue-controls">
         <div className="flex items-center gap-3"><meter aria-label="Уровень микрофона диалога" min={0} max={1} value={recorder.meter.rms} className="flex-1" /><span className="font-mono text-xs text-stone-500">{recorder.elapsed.toFixed(1)} / {recorder.preferences.limitSeconds} с</span><button className="desktop-button px-3" disabled={!busy} onClick={() => void cancel()}>Остановить ответ</button></div>
@@ -232,7 +246,7 @@ export function DialogueView({ profiles }: { profiles: ModelProfile[] }) {
           {recorder.phase === 'recording' ? 'Идёт запись · отпустите, чтобы отправить' : busy ? phases[status.phase] === phases.idle ? 'Обработка реплики…' : phases[status.phase] : 'Удерживайте, чтобы говорить'}<span className="ptt-key">{recorder.pttKeyLabel}</span>
         </button>
         <p className={`dialogue-notice ${error ? 'text-red-700' : 'text-stone-500'}`} role="status">{error || recorder.notice}</p>
-        <p className="text-[10px] text-stone-400">В контексте вся завершённая история. Лимит модели — {dialogueTokenLimit(dialogue?.config ?? config).toLocaleString('ru-RU')} токенов.</p>
+        <p className="text-[10px] text-stone-400">Вся завершённая история передаётся без обрезки. Лимит модели — {dialogueTokenLimit(dialogue?.config ?? config).toLocaleString('ru-RU')} токенов.</p>
       </div>
     </div>
   </section>;

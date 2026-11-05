@@ -4,6 +4,7 @@ import type { AliasApi } from '../shared/runtime.js';
 const api: AliasApi = {
   listDialogues: () => ipcRenderer.invoke('dialogue:list'),
   createDialogue: config => ipcRenderer.invoke('dialogue:create', config),
+  updateDialogueConnection: (id, config) => ipcRenderer.invoke('dialogue:connection', id, config),
   getDialogue: id => ipcRenderer.invoke('dialogue:get', id),
   sendDialogue: request => ipcRenderer.invoke('dialogue:send', request),
   retryDialogue: (id, turnId) => ipcRenderer.invoke('dialogue:retry', id, turnId),

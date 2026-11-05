@@ -8,15 +8,16 @@ app.commandLine.appendSwitch('use-fake-device-for-media-stream');
 app.commandLine.appendSwitch('use-file-for-fake-audio-capture',path.join(profile,'input.wav'));
 const moduleUnderTest=require('../dist-electron/electron/dialogue.cjs');
 const calls=[];let delay=40,allowed=true,failureKind=null;
-const {GemmaGenerationError}=require('../dist-electron/electron/llama.cjs');
-const {deepseekModelId,isRemoteDialogue}=require('../dist-electron/shared/dialogue.js');
+const {deepseekModelId}=require('../dist-electron/shared/dialogue.js');
+const {deepseekProfile}=require('../dist-electron/shared/model-profiles.js');
+const {remoteChatRequest,RemoteChatError}=require('../dist-electron/electron/remote-chat.cjs');
 let audioDelay=0,audioFailures=0,dialogueStore;
 const result=text=>({text,modelLoadMs:1,inferenceMs:2,coldModel:false,environment:{fixture:true,usage:{prompt_tokens:100,completion_tokens:20}},segments:[]});
 const OriginalController=moduleUnderTest.ConversationController;
 moduleUnderTest.ConversationController=class extends OriginalController {
   constructor(store,root){super(store,root,{
     asr:()=>({transcribe:async()=>result('Привет, меня зовут Анна.'),dispose(){}}),
-    chat:config=>{let timer,reject;return {chat:input=>{calls.push(input);return new Promise((a,b)=>{reject=b;timer=setTimeout(()=>failureKind?b(new GemmaGenerationError(failureKind,'Native diagnostic')):a({...result('Привет, Анна! Можем поговорить.'),...(isRemoteDialogue(config)?{reasoning_content:'\nRemote thinking '+calls.length+'  '}:{})}),delay);});},dispose(){clearTimeout(timer);reject?.(Error('Fixture cancelled'));}};}
+    chat:config=>{let timer,reject;return {chat:input=>{calls.push(remoteChatRequest(input.messages,config.profile));return new Promise((a,b)=>{reject=b;timer=setTimeout(()=>failureKind?b(new RemoteChatError(failureKind,'Native diagnostic')):a({...result('Привет, Анна! Можем поговорить.'),...(config.profile.id===deepseekProfile.id?{reasoning_content:'\nRemote thinking '+calls.length+'  '}:{})}),delay);});},dispose(){clearTimeout(timer);reject?.(Error('Fixture cancelled'));}};}
   },{evaluate:async()=>({allow:allowed,status:allowed?'skipped':'checked',reason:allowed?'Судья отключён — пропущено без проверки.':'Тестовое нарушение'})});
     dialogueStore=store;
     if(stage==='restart') { const latest=store.list()[0]; if(latest){const turn=store.get(latest.id).turns.find(t=>t.status==='completed');turn.environment.promptVersion='ru-dialogue-v1';store.update(turn);} }
@@ -53,7 +54,7 @@ async function run(){
     const target=stage==='remote'?2:3;
     for(let i=stage==='remote'?0:2;i<target;i++){await press();await waitFor(`document.querySelectorAll('[data-turn-status="completed"]').length===${i+1} && !document.querySelector('[data-ptt]').disabled`);}
     const last=calls.at(-1);assert.ok(last.messages.every(m=>typeof m.content==='string'));
-    const assistants=last.messages.filter(m=>m.role==='assistant');assert.equal(assistants.length,target-1);assert.equal(assistants[0].reasoning_content,'\nRemote thinking 1  ');
+    const assistants=last.messages.filter(m=>m.role==='assistant');assert.equal(assistants.length,target-1);assert.ok(assistants.every(m=>!Object.hasOwn(m,'reasoning_content')));
     assert.equal(await js(`document.querySelectorAll('[data-reasoning-text]').length`),target);
     assert.equal(await js(`document.querySelector('[data-reasoning-text]').open`),false,'Thinking is collapsed, including after restart');
     assert.equal(await js(`document.querySelector('[data-reasoning-text] p').checkVisibility()`),false);
@@ -65,9 +66,17 @@ async function run(){
     await sleep(750);assert.equal(await js(`document.querySelector('[data-reasoning-text]').open`),true,'Status polling preserves disclosure state');
     win.setContentSize(700,560);await js(`document.querySelector('[data-reasoning-text]').scrollIntoView({block:'center'})`);await snapshot(stage+'-reasoning-open');win.setContentSize(1000,720);
     await js(`document.querySelector('[data-reasoning-text] summary').click()`);
-    assert.equal(await js(`document.querySelector('.dialogue-assistant b').textContent`),'DeepSeek V4.1 Flash');
+    assert.equal(await js(`document.querySelector('.dialogue-assistant b').textContent`),deepseekProfile.name);
     await snapshot(stage);win.setContentSize(700,560);await snapshot(stage+'-compact');
-    console.info('PASS: remote ASR-only UI, exact reasoning_content replay, independent collapsed reasoning disclosure, model labels and restart');app.quit();return;
+    if(stage==='remote-restart'){
+      await choose('Модель собеседника','gemma4-e4b');await click('Применить к текущему диалогу');
+      await waitFor(`document.querySelector('.dialogue-settings h2').textContent.includes('Gemma')`);
+      assert.equal(await js(`document.querySelector('[data-dialogue-id]').dataset.dialogueId`),state.remoteId);
+      assert.equal(await js(`document.querySelectorAll('[data-reasoning-text]').length`),target);
+      await press();await waitFor(`document.querySelectorAll('[data-turn-status="completed"]').length===${target+1}`);
+      assert.ok(calls.at(-1).messages.every(m=>!Object.hasOwn(m,'reasoning_content')));
+    }
+    console.info('PASS: remote ASR-only UI, thoughts saved but omitted from HTTP, independent collapsed reasoning disclosure, model labels and restart');app.quit();return;
   }
   if(stage==='restart'){
     const state=JSON.parse(readFileSync(path.join(profile,'state.json'),'utf8'));

@@ -1,25 +1,21 @@
 import type { AsrModel, AsrResult } from './asr.js';
 import type { RecordingMetadata } from './recording.js';
 import type { ModelProfile } from './model-profiles.js';
-import { isAudioProfileId } from './model-profiles.js';
+import { deepseekProfileId, gemmaProfile, isAudioProfileId } from './model-profiles.js';
+import type { ReasoningData } from './reasoning.js';
 import type { NormalizationConfig, NormalizedText, SynthesisModel } from './tts.js';
 import { synthesisModels, validateNormalization } from './tts.js';
 
 export type DialogueAsr = Exclude<AsrModel, 'gemma4-e4b-no-thinking' | 'gemma4-e4b-thinking'>;
-export const deepseekModelId = 'deepseek/deepseek-v4.1-flash-1017';
-export const deepseekContextSize = 1048576;
-export type DialogueModel = 'gemma4-e4b' | typeof deepseekModelId;
+export const deepseekModelId = deepseekProfileId;
 export interface DialogueSpeech { model: SynthesisModel | 'off'; voice: string; normalization: NormalizationConfig }
 export const defaultDialogueSpeech: DialogueSpeech = { model: 'off', voice: 'eugene', normalization: { method: 'rules', latin: 'cyrillic' } };
-export interface DialogueConfig { mode: 'asr' | 'audio'; asr: DialogueAsr; backend: 'cpu' | 'vulkan'; threads: 4 | 8; model?: DialogueModel; profileId?: string; profile?: ModelProfile; speech?: DialogueSpeech }
-export const isRemoteDialogue = (config: DialogueConfig) => config.profile ? config.profile.kind === 'http' : config.model === deepseekModelId;
-export const preservesDialogueReasoning = (config: DialogueConfig) => config.profile ? config.profile.reasoning === 'preserve' : config.model === deepseekModelId;
-export const dialogueTokenLimit = (config: DialogueConfig) => config.profile?.contextSize ?? (isRemoteDialogue(config) ? deepseekContextSize : dialogueContextSize);
-export const dialogueModelName = (config: DialogueConfig) => config.profile?.kind === 'gemma' ? 'Gemma'
-  : config.profile?.id === deepseekModelId || (!config.profile && isRemoteDialogue(config)) ? 'DeepSeek V4.1 Flash' : config.profile?.name ?? 'Gemma';
-export const defaultDialogueConfig: DialogueConfig = { mode: 'audio', asr: 'gigaam-v3-ctc', backend: 'vulkan', threads: 8 };
+export interface DialogueConfig { mode: 'asr' | 'audio'; asr: DialogueAsr; profileId?: string; profile?: ModelProfile; unresolvedProfile?: string; speech?: DialogueSpeech }
+export const dialogueTokenLimit = (config: DialogueConfig) => config.profile?.contextSize ?? dialogueContextSize;
+export const dialogueModelName = (config: DialogueConfig) => config.profile?.name ?? config.unresolvedProfile ?? gemmaProfile.name;
+export const defaultDialogueConfig: DialogueConfig = { mode: 'audio', asr: 'gigaam-v3-ctc', profileId: gemmaProfile.id, profile: gemmaProfile };
 export interface JudgeDecision { allow: boolean; status: 'skipped' | 'checked'; reason: string }
-export interface DialogueTurn {
+export interface DialogueTurn extends ReasoningData {
   id: string; createdAt: string; status: 'pending' | 'completed' | 'blocked' | 'failed' | 'cancelled' | 'interrupted';
   audioId: string; durationSeconds: number; transcript: string; reply: string; error: string;
   judge: JudgeDecision | null; tts: 'disabled' | 'ready' | 'failed' | null;
@@ -30,7 +26,6 @@ export interface DialogueTurn {
   environment: Record<string, unknown>;
   failure?: { kind: 'context' | 'generation' | 'timeout' | 'processing'; details: string };
   tokens?: { input: number; output: number; limit: number };
-  reasoning_content?: string;
 }
 export interface DialogueSummary { id: string; createdAt: string; config: DialogueConfig; count: number }
 export interface Dialogue extends DialogueSummary { turns: DialogueTurn[] }
@@ -39,8 +34,8 @@ export interface DialogueStatus {
   phase: 'idle' | 'saving' | 'preparing' | 'generating' | 'judging' | 'speaking';
 }
 export interface DialogueSend { dialogueId: string; wav: Uint8Array; metadata: RecordingMetadata }
-export type ChatMessage = { role: 'system' | 'assistant' | 'user'; content: string | { type: 'input_audio'; input_audio: { data: string; format: 'wav' } }[]; reasoning_content?: string };
-export type DialogueGenerationResult = AsrResult & { reasoning_content?: string };
+export type ChatMessage = { role: 'system' | 'assistant' | 'user'; content: string | { type: 'input_audio'; input_audio: { data: string; format: 'wav' } }[] } & ReasoningData;
+export type DialogueGenerationResult = AsrResult & ReasoningData;
 export const dialogueContextSize = 65536;
 export const dialogueMaxReplyTokens = 512;
 export const dialoguePromptVersion = 'user-v1-1';
@@ -138,10 +133,10 @@ export const dialoguePrompt = [
   "Ты: Давай, я готов! Объясняй.",
 ].join('\n');
 export function validateDialogueConfig(value: DialogueConfig) {
-  if (!value || !['audio', 'asr'].includes(value.mode) || !['cpu', 'vulkan'].includes(value.backend)
-      || (!['whisper-small', 'gigaam-v3-ctc', 'qwen3-asr-0.6b'].includes(value.asr) && !isAudioProfileId(value.asr)) || ![4, 8].includes(value.threads)) throw new Error('Некорректные настройки диалога.');
-  if (value.model !== undefined && !['gemma4-e4b', deepseekModelId].includes(value.model)) throw new Error('Неизвестная модель собеседника.');
-  if ((value.profile ? !value.profile.audio : isRemoteDialogue(value)) && value.mode !== 'asr') throw new Error('Модель принимает только текст ASR. Выберите ASR → текст → модель.');
+  if (!value || !['audio', 'asr'].includes(value.mode)
+      || (!['whisper-small', 'gigaam-v3-ctc', 'qwen3-asr-0.6b'].includes(value.asr) && !isAudioProfileId(value.asr))) throw new Error('Некорректные настройки диалога.');
+  if (!value.profile) throw new Error('Выберите подключение собеседника.');
+  if (value.mode === 'audio' && !value.profile.audio) throw new Error('Модель принимает только текст ASR. Выберите ASR → текст → модель.');
   if (value.speech) validateDialogueSpeech(value.speech);
 }
 
