@@ -2,7 +2,7 @@
 const { app, BrowserWindow } = require('electron');
 const assert = require('node:assert/strict');
 const { createServer } = require('node:http');
-const { mkdtempSync } = require('node:fs');
+const { mkdtempSync, writeFileSync } = require('node:fs');
 const { DatabaseSync } = require('node:sqlite');
 const path = require('node:path');
 const compiled = path.resolve(process.env.ALIASAI_TEST_COMPILED ?? path.join(__dirname, '../dist-electron'));
@@ -76,7 +76,10 @@ function waitForLoad(win) { return new Promise(resolve => win.webContents.once('
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 async function run(win) {
   win.webContents.setAudioMuted(true);
-  const js = source => win.webContents.executeJavaScript(source, true);
+  const js = async source => {
+    try { return await win.webContents.executeJavaScript(source, true); }
+    catch (error) { throw new Error(`Renderer script failed: ${source.slice(0, 500)}`, { cause: error }); }
+  };
   const wait = async (expression, timeout = 20000) => {
     const end = Date.now() + timeout;
     while (Date.now() < end) { if (await js(`Boolean(${expression})`)) return; await pause(80); }
@@ -165,10 +168,56 @@ async function run(win) {
   await js(`${fixtureRow}.querySelector('button:last-child').click()`);
   await wait(`${modal}?.open`);
   assert.equal(await js(`${modal}.querySelector('[name="name"]').value`), 'Тестовая модель');
+  const work = `${modal}.querySelector('form')`;
+  const demo = `${modal}.querySelector('[aria-label="Макет thinking"]')`;
+  const json = panel => js(`JSON.parse(${panel}.querySelector('.model-request-json').textContent)`);
+  const select = (panel, label, value) => js(`{
+    const input = Array.from(${panel}.querySelectorAll('label')).find(label => label.firstChild.textContent.trim() === ${JSON.stringify(label)}).querySelector('select');
+    input.value = ${JSON.stringify(value)};
+    input.dispatchEvent(new Event('change',{bubbles:true}));
+  }`);
+  const requestCount = received.length;
+  await js(`${work}.querySelector('details > summary').click()`);
+  assert.equal((await json(work)).reasoning_effort, undefined);
+  await select(work, 'Формат управления thinking', 'nested');
+  await select(work, 'Усилие ответа', 'low');
+  await select(work, 'Возвращать мысли из истории', 'reasoning_details');
+  const example = await json(work);
+  assert.deepEqual(example.reasoning, { effort: 'low' });
+  assert.equal(example.messages[2].reasoning_details[0].type, 'reasoning.summary');
+  assert.ok(await js(`${work}.querySelector('.model-request-json .json-key') && ${work}.querySelector('.model-request-json').textContent.split(String.fromCharCode(10))[1].startsWith('  ')`));
+  assert.ok(!JSON.stringify(example).includes('fixture-key'));
+  await js(`${work}.querySelector('.model-profile-advanced').scrollIntoView({block:'start'})`);
+  writeFileSync(path.join(userData, 'thinking-current.png'), (await win.webContents.capturePage()).toPNG());
+  await js(`{const e=${work}.querySelector('[aria-label="Вид запроса для примера"]'); e.value='normalization'; e.dispatchEvent(new Event('change',{bubbles:true}));}`);
+  assert.equal((await json(work)).reasoning, undefined);
+  assert.equal((await json(work)).messages.length, 2);
+
+  await click('Макет thinking');
+  assert.equal(await js(`${work}.hidden && !${demo}.hidden`), true);
+  assert.equal(await js(`${demo}.querySelectorAll('select').length`), 2);
+  await select(demo, 'Thinking', 'manual');
+  await select(demo, 'Формат управления thinking', 'qwen-template');
+  await select(demo, 'Усилие ответа', 'xhigh');
+  assert.equal((await json(demo)).reasoning_effort, 'xhigh');
+  await select(demo, 'Thinking', 'server');
+  await js(`${demo}.querySelector('input[type=checkbox]').click()`);
+  await js(`${demo}.querySelectorAll('input[type=checkbox]')[1].click()`);
+  assert.deepEqual((await json(demo)).chat_template_kwargs, { preserve_thinking: true });
+  assert.equal((await json(demo)).messages[2].reasoning_content, 'Стрелка может указывать на север.');
+  writeFileSync(path.join(userData, 'thinking-prototype.png'), (await win.webContents.capturePage()).toPNG());
+  await click('Текущий редактор');
+  assert.equal(await js(`${work}.querySelector('details').open`), true);
+  await js(`{const e=${work}.querySelector('[aria-label="Вид запроса для примера"]'); e.value='chat'; e.dispatchEvent(new Event('change',{bubbles:true}));}`);
+  assert.deepEqual((await json(work)).reasoning, { effort: 'low' });
+  await click('Макет thinking');
+  assert.deepEqual((await json(demo)).chat_template_kwargs, { preserve_thinking: true });
+  assert.equal(received.length, requestCount);
+  await click('Текущий редактор');
   const [width, height] = win.getContentSize();
   win.setSize(...win.getMinimumSize());
   await wait('innerHeight <= 600');
-  await js(`${modal}.querySelector('details > summary').click()`);
+  await js(`${modal}.querySelector('details').open = true`);
   assert.equal(await js(`${modal}.querySelector('details').open && ${modal}.querySelector('footer').getBoundingClientRect().bottom <= innerHeight`), true);
   win.webContents.focus();
   win.webContents.sendInputEvent({ type:'keyDown', keyCode:'Escape' });

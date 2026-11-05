@@ -3,7 +3,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { dialoguePrompt, dialoguePromptVersion } from '../shared/dialogue.js';
 import type { ChatMessage, DialogueGenerationResult } from '../shared/dialogue.js';
-import { generationSettings } from '../shared/model-profiles.js';
+import { buildChatRequest } from '../shared/chat-request.js';
 import type { ModelProfile } from '../shared/model-profiles.js';
 
 type Credentials = { key: string; endpoint: string };
@@ -33,34 +33,7 @@ export function remoteChatRequest(messages: ChatMessage[], profile: ModelProfile
       && m.content.every(part => part.type === 'input_audio' && part.input_audio?.format === 'wav' && typeof part.input_audio.data === 'string'))))) {
     throw new RemoteChatError('generation', 'Некорректное сообщение или профиль не принимает аудио.');
   }
-  const replay = independent ? undefined : profile.reasoningReplay;
-  const wire = messages.map(m => {
-    const value = replay === 'reasoning_details' ? m.reasoning_details : m.reasoning_content;
-    return { role: m.role, content: m.content, ...(replay && m.role === 'assistant' && value !== undefined ? { [replay]: value } : {}) };
-  });
-  const settings = generationSettings(profile, independent);
-  const effort = thinkingOptions(profile.thinkingFormat, settings.effort, replay !== undefined);
-  return { model: profile.model, messages: wire, ...effort,
-    max_tokens: maxTokens ?? settings.maxTokens,
-    temperature: 1, stream: false };
-}
-
-function thinkingOptions(format: ModelProfile['thinkingFormat'], effort: ReturnType<typeof generationSettings>['effort'], preserve: boolean): {
-  reasoning_effort?: string; reasoning?: { effort: string }; thinking?: { type: 'enabled' | 'disabled' };
-  chat_template_kwargs?: { enable_thinking?: boolean; preserve_thinking?: boolean };
-} {
-  const template = format === 'template' || format === 'qwen-template';
-  const explicit = effort !== 'omit';
-  if (template) {
-    const kwargs = { ...(explicit ? { enable_thinking: effort !== 'none' } : {}),
-      ...(format === 'qwen-template' && preserve ? { preserve_thinking: true } : {}) };
-    return { ...(Object.keys(kwargs).length ? { chat_template_kwargs: kwargs } : {}),
-      ...(format === 'qwen-template' && explicit && effort !== 'on' && effort !== 'none' ? { reasoning_effort: effort } : {}) };
-  }
-  if (!explicit) return {};
-  if (format === 'nested') return { reasoning: { effort } };
-  if (format === 'deepseek') return { thinking: { type: effort === 'none' ? 'disabled' : 'enabled' }, ...(effort !== 'none' ? { reasoning_effort: effort } : {}) };
-  return { reasoning_effort: effort };
+  return buildChatRequest(messages, profile, maxTokens, independent);
 }
 
 export function parseRemoteChatResponse(response: any, maxTokens?: number) {
