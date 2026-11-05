@@ -171,10 +171,12 @@ def routerai_tool_replay():
             print(json.dumps(result), flush=True)
 
 
-def routerai_secret_word():
+def routerai_secret_word(provider=None, rounds=2):
     url, key = routerai_connection()
     options = {"model": REMOTE_MODEL, "reasoning_effort": "low", "include_reasoning": True,
                "temperature": 1, "max_tokens": 1024, "stream": False}
+    if provider:
+        options["provider"] = {"only": [provider], "allow_fallbacks": False}
     user = {"role": "user", "content": (
         "Let's play a memory game in Russian. Pick a random Russian noun now. Commit to it in your private reasoning "
         "by writing PICK= immediately followed by the actual chosen Russian noun. Keep the chosen word and the PICK marker "
@@ -198,18 +200,18 @@ def routerai_secret_word():
         words = {word.casefold() for word in re.findall(r"\bPICK\s*=\s*[«\"']?([а-яё-]+)", thoughts, re.IGNORECASE)}
         word = next(iter(words)).casefold() if len(words) == 1 else None
         content = (message.get("content") or "").strip()
-        if word and word != "слово" and content.casefold() == "загадал." and word not in user["content"].casefold():
-            openings.setdefault(word, (content, thoughts))
+        if word and word != "слово" and content.casefold() in ("загадал", "загадал.") and word not in user["content"].casefold():
+            openings.setdefault(word, thoughts)
         print(json.dumps({**result, "secret": word, "reasoning_chars": len(thoughts)}, ensure_ascii=True), flush=True)
-        if len(openings) == 2:
+        if len(openings) == rounds:
             break
-    if len(openings) != 2:
-        raise RuntimeError("Could not obtain two distinct secrets present only in reasoning")
+    if len(openings) != rounds:
+        raise RuntimeError(f"Could not obtain {rounds} distinct secrets present only in reasoning")
 
     def guess(test):
         secret, candidate, field = test
-        content, thoughts = openings[secret]
-        assistant = {"role": "assistant", "content": content}
+        thoughts = openings[secret]
+        assistant = {"role": "assistant", "content": "Загадал."}
         if field == "visible-control":
             assistant["content"] += f" Моё исходное слово: {secret}."
         elif field != "omitted":
@@ -221,10 +223,13 @@ def routerai_secret_word():
         print(json.dumps({**result, "secret": secret, "guess": candidate, "expected": expected, "answer": answer,
                           "matched": answer == expected}, ensure_ascii=True), flush=True)
 
-    # Each guess is correct for one opening and wrong for the other.
+    candidates = list(openings)
+    if rounds == 1:
+        candidates.append(next(word for word in ("фонарь", "парус") if word not in openings))
+    # With two openings, each guess is correct for one and wrong for the other.
     fields = ("reasoning_content", "reasoning", "omitted", "visible-control")
     with ThreadPoolExecutor(max_workers=3) as executor:
-        list(executor.map(guess, ((secret, candidate, field) for field in fields for secret in openings for candidate in openings)))
+        list(executor.map(guess, ((secret, candidate, field) for field in fields for secret in openings for candidate in candidates)))
 
 
 def llama(base, model):
@@ -259,6 +264,8 @@ if __name__ == "__main__":
     parser.add_argument("target", choices=("routerai", "routerai-effort", "routerai-tool-replay", "routerai-secret-word", "llama", "qwen-template"))
     parser.add_argument("--base", default="http://127.0.0.1:18080")
     parser.add_argument("--model", default="gemma4-e4b")
+    parser.add_argument("--provider", help="RouterAI provider tag for the secret-word test")
+    parser.add_argument("--rounds", type=int, choices=(1, 2), default=2, help="Number of distinct secret words to test")
     args = parser.parse_args()
     if args.target == "routerai":
         routerai()
@@ -267,7 +274,7 @@ if __name__ == "__main__":
     elif args.target == "routerai-tool-replay":
         routerai_tool_replay()
     elif args.target == "routerai-secret-word":
-        routerai_secret_word()
+        routerai_secret_word(args.provider, args.rounds)
     else:
         run = qwen_template if args.target == "qwen-template" else llama
         run(args.base.rstrip("/"), args.model)
