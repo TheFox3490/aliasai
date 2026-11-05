@@ -18,7 +18,7 @@ A/B озвучки Silero и Qwen с правилами — §7.61.
 Спойлер с нормализацией в ответе модели — §7.67.
 Лимиты и усилие рассуждений в профиле — §7.68.
 Список подключений и отдельный редактор профиля — §7.69.
-Проверка thinking и Preserve Thinking для RouterAI и llama.cpp — `docs/reasoning-api-probe.md`.
+Проверка thinking и Preserve Thinking для RouterAI и llama.cpp — `docs/reasoning-api-probe.md`. В продолжении настоящего `tool_call` через RouterAI/BytePlus модель использовала `assistant.reasoning_content`. Для обычного чата такой эффект не обнаружен.
 
 Документ сохраняет обсуждение и результат перехода из WSL в Windows-native среду.
 Требования пользователя, утверждённый стек, предложения ассистента и незакрытые

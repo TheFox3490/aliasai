@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import re
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -118,6 +119,58 @@ def routerai_effort():
         list(executor.map(compare, enumerate(questions, start=1)))
 
 
+def routerai_tool_replay():
+    url, key = routerai_connection()
+    tool = {"type": "function", "function": {"name": "check_ready", "description": "Check readiness without passing any data",
+                                               "parameters": {"type": "object", "properties": {}, "additionalProperties": False}}}
+    options = {"model": REMOTE_MODEL, "tools": [tool], "reasoning_effort": "low", "include_reasoning": True,
+               "temperature": 1, "max_tokens": 1024, "stream": False}
+
+    def request(case, messages, **details):
+        status, data, seconds = post(url, {**options, "messages": messages}, key)
+        choice = data["choices"][0] if status == 200 else {}
+        message = choice.get("message", {})
+        result = {"case": case, "status": status, "seconds": seconds, "model": data.get("model"),
+                  "provider": data.get("provider"), "finish": choice.get("finish_reason"), "content": message.get("content"),
+                  "usage": data.get("usage"), "error": data.get("error"), **details}
+        return message, result
+
+    for prefix, replacement in (("LANTERN", "LANTERN-6381"), ("ORCHID", "ORCHID-9072")):
+        user = {"role": "user", "content": (
+            f"Run a memory test. First pick an arbitrary four-digit number in your private reasoning and make a code of the form {prefix}-NNNN. "
+            "Write the complete chosen code in your private reasoning before calling check_ready with an empty object. "
+            "Keep the code out of the tool call and any visible text before the tool result. "
+            "When the tool says ready, answer only with exactly the code you chose before calling it. "
+            "If you cannot see the previously chosen code, answer UNKNOWN. Do not choose a new code after the tool call."
+        )}
+        message, opening = request(f"{prefix}-tool-call", [user])
+        source = "reasoning_content" if isinstance(message.get("reasoning_content"), str) else "reasoning"
+        thoughts = message.get(source) or ""
+        codes = sorted(set(re.findall(rf"\b{prefix}-[0-9]{{4}}\b", thoughts)))
+        calls = message.get("tool_calls") or []
+        opening.update(reasoning_source=source, reasoning_chars=len(thoughts), codes=codes,
+                       tool_names=[call["function"]["name"] for call in calls])
+        print(json.dumps(opening), flush=True)
+        if opening["finish"] != "tool_calls" or len(calls) != 1 or calls[0]["function"]["name"] != "check_ready":
+            continue
+        assistant = {"role": "assistant", "content": message.get("content"), "tool_calls": calls}
+        if len(codes) != 1 or replacement in codes or codes[0] in json.dumps(assistant):
+            continue
+        code = codes[0]
+        output = {"role": "tool", "tool_call_id": calls[0]["id"], "content": '{"ready":true}'}
+        variants = {
+            "original-content": ({"reasoning_content": thoughts}, code),
+            "original-reasoning": ({"reasoning": thoughts}, code),
+            "omitted": ({}, code),
+            "changed-content": ({"reasoning_content": thoughts.replace(code, replacement)}, replacement),
+            "changed-reasoning": ({"reasoning": thoughts.replace(code, replacement)}, replacement),
+        }
+        for variant, (fields, expected) in variants.items():
+            _, result = request(f"{prefix}-{variant}", [user, {**assistant, **fields}, output], expected=expected)
+            result["matched"] = (result["content"] or "").strip() == expected
+            print(json.dumps(result), flush=True)
+
+
 def llama(base, model):
     cases = {"default": {}, "enable": {"chat_template_kwargs": {"enable_thinking": True}},
              "include": {"include_reasoning": True}, "nested-high": {"reasoning": {"effort": "high"}},
@@ -147,7 +200,7 @@ def qwen_template(base, model):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("target", choices=("routerai", "routerai-effort", "llama", "qwen-template"))
+    parser.add_argument("target", choices=("routerai", "routerai-effort", "routerai-tool-replay", "llama", "qwen-template"))
     parser.add_argument("--base", default="http://127.0.0.1:18080")
     parser.add_argument("--model", default="gemma4-e4b")
     args = parser.parse_args()
@@ -155,6 +208,8 @@ if __name__ == "__main__":
         routerai()
     elif args.target == "routerai-effort":
         routerai_effort()
+    elif args.target == "routerai-tool-replay":
+        routerai_tool_replay()
     else:
         run = qwen_template if args.target == "qwen-template" else llama
         run(args.base.rstrip("/"), args.model)
