@@ -1,5 +1,6 @@
 const test = require('node:test'), assert = require('node:assert/strict');
-const { mkdir, writeFile } = require('node:fs/promises');
+const { mkdir, readdir, writeFile } = require('node:fs/promises');
+const { DatabaseSync } = require('node:sqlite');
 const path = require('node:path');
 const { randomUUID } = require('node:crypto');
 const { DialogueStore } = require('../dist-electron/electron/dialogue-store.cjs');
@@ -19,6 +20,31 @@ async function fixture(mode = 'asr', options = {}) {
   const controller=new ConversationController(store,root,factories,options.judge ?? new NullJudge(),{async speak(text,signal){signal.throwIfAborted();tts.push(text);return 'disabled'},stop(){}},options.timeoutMs ?? 3000);
   return {dir,store,dialogue,controller,calls,disposal,tts,async close(){await controller.dispose();store.close();}};
 }
+
+test('dialogue migration backs up the database and removes only existing empty conversations once', async () => {
+  const f = await fixture();
+  const empty = f.store.create(defaultDialogueConfig);
+  const recorded = await f.store.add(request(f.dialogue.id));
+  const originalAudio = await f.store.audio(f.dialogue.id, recorded.id);
+  f.store.db.exec('PRAGMA user_version=0');
+  await f.close();
+
+  const migrated = await DialogueStore.open(f.dir);
+  assert.throws(() => migrated.get(empty.id), /не найден/);
+  assert.equal(migrated.get(f.dialogue.id).turns[0].status, 'interrupted');
+  assert.equal((await migrated.audio(f.dialogue.id, recorded.id)).sha256, originalAudio.sha256);
+  const newEmpty = migrated.create(defaultDialogueConfig);
+  migrated.close();
+
+  const files = (await readdir(f.dir)).filter(file => file.endsWith('.bak'));
+  assert.equal(files.length, 1);
+  const backup = new DatabaseSync(path.join(f.dir, files[0]), { readOnly: true });
+  assert.equal(backup.prepare('SELECT COUNT(*) AS count FROM dialogues').get().count, 2);
+  backup.close();
+  const reopened = await DialogueStore.open(f.dir);
+  assert.equal(reopened.get(newEmpty.id).count, 0);
+  reopened.close();
+});
 
 test('ASR gate precedes generation; natural replies and successful history persist outside reference catalog', async()=>{
   const gate=deferred(),entered=deferred(),f=await fixture('asr',{judge:{evaluate:async()=>{entered.resolve();return gate.promise;}}});

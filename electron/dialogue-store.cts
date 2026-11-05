@@ -3,6 +3,7 @@ import { randomUUID, createHash } from 'node:crypto';
 import { mkdir, readFile, lstat, unlink } from 'node:fs/promises';
 import path from 'node:path';
 import { saveRecording } from './recordings.cjs';
+import { migrateStore } from './sqlite-migration.cjs';
 import { validateDialogueConfig, validateDialogueSpeech } from '../shared/dialogue.js';
 import type { Dialogue, DialogueConfig, DialogueSend, DialogueSpeech, DialogueSummary, DialogueTurn } from '../shared/dialogue.js';
 
@@ -12,11 +13,17 @@ export class DialogueStore {
   readonly directory: string;
   private constructor(userData: string) {
     this.directory = path.join(userData, 'dialogue-audio');
-    this.db = new DatabaseSync(path.join(userData, 'dialogues.sqlite'));
+    const file = path.join(userData, 'dialogues.sqlite');
+    this.db = new DatabaseSync(file);
     this.db.exec(`PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON;
       CREATE TABLE IF NOT EXISTS dialogues(id TEXT PRIMARY KEY, created_at TEXT NOT NULL, config TEXT NOT NULL);
       CREATE TABLE IF NOT EXISTS turns(id TEXT PRIMARY KEY, dialogue_id TEXT NOT NULL REFERENCES dialogues(id), data TEXT NOT NULL);
       CREATE INDEX IF NOT EXISTS turns_dialogue ON turns(dialogue_id);`);
+    try {
+      migrateStore(this.db, file, 1, !!this.db.prepare('SELECT 1 FROM dialogues LIMIT 1').get(), () => {
+        this.db.exec('DELETE FROM dialogues WHERE NOT EXISTS (SELECT 1 FROM turns WHERE dialogue_id=dialogues.id)');
+      });
+    } catch (error) { this.db.close(); throw error; }
     for (const row of this.db.prepare('SELECT id,data FROM turns').all()) {
       const turn = JSON.parse(String(row.data)) as DialogueTurn;
       if (turn.status === 'pending') { turn.status = 'interrupted'; turn.error = 'Приложение закрылось во время ответа.'; this.update(turn); }
