@@ -171,6 +171,62 @@ def routerai_tool_replay():
             print(json.dumps(result), flush=True)
 
 
+def routerai_secret_word():
+    url, key = routerai_connection()
+    options = {"model": REMOTE_MODEL, "reasoning_effort": "low", "include_reasoning": True,
+               "temperature": 1, "max_tokens": 1024, "stream": False}
+    user = {"role": "user", "content": (
+        "Let's play a memory game in Russian. Pick a random Russian noun now. Commit to it in your private reasoning "
+        "by writing PICK= immediately followed by the actual chosen Russian noun. Keep the chosen word and the PICK marker "
+        "out of your visible answer. Your entire visible answer now must be exactly Загадал. "
+        "When I give a guess in the next turn, respond ДА for an exact match, НЕТ for a wrong guess, or НЕ ЗНАЮ if you cannot "
+        "see your original choice. Never choose a new word after I guess."
+    )}
+
+    def request(case, messages):
+        status, data, _ = post(url, {**options, "messages": messages}, key)
+        choice = data["choices"][0] if status == 200 else {}
+        message = choice.get("message", {})
+        result = {"case": case, "status": status, "provider": data.get("provider"), "finish": choice.get("finish_reason"),
+                  "content": message.get("content"), "usage": data.get("usage"), "error": data.get("error")}
+        return message, result
+
+    openings = {}
+    for attempt in range(1, 7):
+        message, result = request(f"opening-{attempt}", [user])
+        thoughts = message.get("reasoning_content") or message.get("reasoning") or ""
+        words = {word.casefold() for word in re.findall(r"\bPICK\s*=\s*[«\"']?([а-яё-]+)", thoughts, re.IGNORECASE)}
+        word = next(iter(words)).casefold() if len(words) == 1 else None
+        content = (message.get("content") or "").strip()
+        if word and word != "слово" and content.casefold() == "загадал." and word not in user["content"].casefold():
+            openings.setdefault(word, (content, thoughts))
+        print(json.dumps({**result, "secret": word, "reasoning_chars": len(thoughts)}, ensure_ascii=True), flush=True)
+        if len(openings) == 2:
+            break
+    if len(openings) != 2:
+        raise RuntimeError("Could not obtain two distinct secrets present only in reasoning")
+
+    def guess(test):
+        secret, candidate, field = test
+        content, thoughts = openings[secret]
+        assistant = {"role": "assistant", "content": content}
+        if field == "visible-control":
+            assistant["content"] += f" Моё исходное слово: {secret}."
+        elif field != "omitted":
+            assistant[field] = thoughts
+        followup = {"role": "user", "content": f"Моя догадка: «{candidate}». Ответь ровно ДА, НЕТ или НЕ ЗНАЮ по правилам игры."}
+        _, result = request(field, [user, assistant, followup])
+        answer = (result["content"] or "").strip().strip(".!").upper()
+        expected = "ДА" if candidate == secret else "НЕТ"
+        print(json.dumps({**result, "secret": secret, "guess": candidate, "expected": expected, "answer": answer,
+                          "matched": answer == expected}, ensure_ascii=True), flush=True)
+
+    # Each guess is correct for one opening and wrong for the other.
+    fields = ("reasoning_content", "reasoning", "omitted", "visible-control")
+    with ThreadPoolExecutor(max_workers=3) as executor:
+        list(executor.map(guess, ((secret, candidate, field) for field in fields for secret in openings for candidate in openings)))
+
+
 def llama(base, model):
     cases = {"default": {}, "enable": {"chat_template_kwargs": {"enable_thinking": True}},
              "include": {"include_reasoning": True}, "nested-high": {"reasoning": {"effort": "high"}},
@@ -200,7 +256,7 @@ def qwen_template(base, model):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("target", choices=("routerai", "routerai-effort", "routerai-tool-replay", "llama", "qwen-template"))
+    parser.add_argument("target", choices=("routerai", "routerai-effort", "routerai-tool-replay", "routerai-secret-word", "llama", "qwen-template"))
     parser.add_argument("--base", default="http://127.0.0.1:18080")
     parser.add_argument("--model", default="gemma4-e4b")
     args = parser.parse_args()
@@ -210,6 +266,8 @@ if __name__ == "__main__":
         routerai_effort()
     elif args.target == "routerai-tool-replay":
         routerai_tool_replay()
+    elif args.target == "routerai-secret-word":
+        routerai_secret_word()
     else:
         run = qwen_template if args.target == "qwen-template" else llama
         run(args.base.rstrip("/"), args.model)
