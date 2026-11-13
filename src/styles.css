@@ -155,6 +155,13 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 .model-generation-tabs button { @apply rounded-t px-3 py-1.5 text-sm text-stone-600 hover:bg-stone-200; }
 .model-generation-tabs button[aria-selected="true"] { @apply bg-teal-100 font-medium text-teal-900; }
 .model-generation-details { @apply rounded border border-stone-200 bg-white p-2; }
+.model-sampling-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 10px 12px; margin-top: 10px; }
+.model-sampling-fields .annotation-label { overflow-wrap: anywhere; }
+.model-sampling-hint { @apply text-xs font-normal text-stone-500; }
+.model-audio-control { @apply flex cursor-pointer items-center justify-between gap-2 rounded border border-stone-300 bg-white px-2 font-normal text-stone-700; min-height: 32px; }
+.model-audio-switch { @apply relative m-0 h-4 w-8 shrink-0 cursor-pointer appearance-none rounded-full bg-stone-500 checked:bg-teal-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-700 disabled:cursor-default disabled:opacity-50; }
+.model-audio-switch::before { @apply absolute top-0.5 left-0.5 size-3 rounded-full bg-white; content: ''; }
+.model-audio-switch:checked::before { transform: translateX(16px); }
 .model-request-preview { display: grid; gap: 8px; min-width: 0; }
 .model-request-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; }
 .model-request-json { @apply rounded-md border border-slate-700 bg-slate-900 font-mono text-slate-200; margin: 0; padding: 12px; max-height: 320px; overflow: auto; font-size: 12px; line-height: 1.55; user-select: text; }

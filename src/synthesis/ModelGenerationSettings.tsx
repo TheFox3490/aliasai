@@ -48,7 +48,6 @@ function GenerationSection({ target, profile, update, changeFormat }: {
   const deepseek = format === 'deepseek';
   const efforts = thinkingEfforts(format);
   const [manual, setManual] = useState(() => profile[fields.thinking] !== undefined || profile[fields.effort] !== undefined);
-  const [manualTemperature, setManualTemperature] = useState(() => profile[fields.temperature] !== undefined);
   const defaultLimit = defaultGenerationLimit(profile.contextSize, normalization);
   const limit = profile[fields.maxTokens];
   const [limitMode, setLimitMode] = useState(() => limit === null ? 'server' : limit === undefined ? 'default' : 'manual');
@@ -58,7 +57,6 @@ function GenerationSection({ target, profile, update, changeFormat }: {
     const preset = [gemmaProfile, deepseekProfile].find(preset => preset.id === profile.id);
     const presetLimit = preset?.[fields.maxTokens];
     setManual(false);
-    setManualTemperature(false);
     setLimitMode(presetLimit === undefined ? 'default' : 'manual');
     update({ [fields.maxTokens]: presetLimit, [fields.effort]: undefined, [fields.thinking]: undefined,
       [fields.temperature]: undefined, [fields.sampling]: undefined,
@@ -66,7 +64,7 @@ function GenerationSection({ target, profile, update, changeFormat }: {
   }
 
   return <div className="model-thinking-fields">
-    <button type="button" className="desktop-button model-thinking-wide justify-self-start" onClick={reset}>Сбросить по умолчанию</button>
+    <button type="button" className="desktop-button model-thinking-wide justify-self-start px-4" onClick={reset}>Сбросить по умолчанию</button>
     <fieldset className="model-generation-section model-generation-controls model-thinking-wide">
       <legend className="sr-only">{targetLabels[target]}</legend>
       <label className="annotation-label">Лимит, токены
@@ -107,25 +105,17 @@ function GenerationSection({ target, profile, update, changeFormat }: {
         </label>}
         {deepseek && <p className="model-thinking-wide text-xs text-stone-500">При выборе режима сервер отдаёт приоритет <code>thinking.type</code>.</p>}
       </>}
-      <label className="annotation-label">Температура
-        <select className="desktop-select" value={manualTemperature ? 'manual' : 'server'} onChange={e => {
-          const manual = e.target.value === 'manual';
-          setManualTemperature(manual);
-          if (!manual) update({ [fields.temperature]: undefined });
-        }}><option value="server">Как на сервере</option><option value="manual">Задать</option></select>
-      </label>
-      {manualTemperature && <label className="annotation-label">temperature
-        <NumberSetting name={fields.temperature} bounds={temperatureBounds} value={profile[fields.temperature]}
-          onChange={value => update({ [fields.temperature]: value })} />
-      </label>}
     </fieldset>
     <details className="model-generation-details model-thinking-wide">
       <summary className="cursor-pointer text-xs font-semibold text-stone-700">Параметры семплирования</summary>
-      <div className="model-thinking-fields mt-2">
+      <div className="model-sampling-fields">
+        <label className="annotation-label">temperature
+          <NumberSetting name={fields.temperature} bounds={temperatureBounds} value={profile[fields.temperature]}
+            onChange={value => update({ [fields.temperature]: value })} />
+        </label>
         {samplingKeys.map(key => {
           const bounds = samplingParameters[key];
           return <label className="annotation-label" key={key}>{key}
-            {'hint' in bounds && <span className="font-normal text-stone-500">{bounds.hint}</span>}
             <NumberSetting name={key} bounds={bounds} value={sampling?.[key]}
               onChange={value => {
                 const next = { ...sampling };
@@ -133,6 +123,7 @@ function GenerationSection({ target, profile, update, changeFormat }: {
                 else next[key] = value;
                 update({ [fields.sampling]: next });
               }} />
+            {'hint' in bounds && <span className="model-sampling-hint">{bounds.hint}</span>}
           </label>;
         })}
       </div>
@@ -172,8 +163,13 @@ export function ModelGenerationSettings({ profile, update }: {
       <label className="annotation-label">Контекст, токены
         <input required type="number" min={512} max={4194304} className="desktop-select" value={profile.contextSize} onChange={e => update({ contextSize: Number(e.target.value) })} />
       </label>
-      <label className="flex items-center gap-2 text-xs text-stone-600"><input type="checkbox" checked={profile.audio}
-        onChange={e => update({ audio: e.target.checked })} />Принимает WAV напрямую · звук отправляется на этот сервер</label>
+      <label className="annotation-label">Аудиовход WAV
+        <span className="model-audio-control">
+          Отправлять WAV на сервер
+          <input type="checkbox" role="switch" aria-label="Отправлять WAV на сервер" className="model-audio-switch" checked={profile.audio}
+            onChange={e => update({ audio: e.target.checked })} />
+        </span>
+      </label>
     </div>
     <div role="tablist" aria-label="Назначение запроса" className="model-generation-tabs">
       {targets.map(target => <button key={target} type="button" role="tab" id={`${id}-tab-${target}`}
