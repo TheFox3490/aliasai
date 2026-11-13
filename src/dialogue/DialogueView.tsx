@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { Dialogue, DialogueConfig, DialogueSpeech, DialogueStatus, DialogueSummary, DialogueTurn } from '../../shared/dialogue';
-import { defaultDialogueConfig, defaultDialogueSpeech, dialogueModelName, dialoguePromptVersion, dialogueTokenLimit } from '../../shared/dialogue';
+import { defaultDialogueConfig, defaultDialogueSpeech, defaultRouterAiSpeech, dialogueModelName, dialoguePromptVersion, dialogueTokenLimit } from '../../shared/dialogue';
 import type { ModelProfile } from '../../shared/model-profiles';
-import { gemmaProfile, isChatProfile, profileRole, sameChatConnection } from '../../shared/model-profiles';
+import { gemmaProfile, grokStt1Id, grokStt2Id, isChatProfile, isRouterAiChatProfile, profileRole, routerQwenTtsId, sameChatConnection } from '../../shared/model-profiles';
 import { reasoningDisplay } from '../../shared/reasoning';
 import { synthesisModels } from '../../shared/tts';
 import { NormalizationControls } from '../synthesis/NormalizationControls';
@@ -99,12 +99,21 @@ export function DialogueView({ profiles }: { profiles: ModelProfile[] }) {
   useEffect(() => { if (list.current) list.current.scrollTop = list.current.scrollHeight; }, [dialogue?.id, dialogue?.count, last?.status, last?.transcript]);
 
   function stopPlayback() { playback.current?.stop(); playback.current = null; }
+  function newDialogueConfig(): DialogueConfig {
+    if (!routerAi) return config;
+    if (config.asr === grokStt1Id && config.speech?.model === routerQwenTtsId
+        && dialogue?.config.asr === grokStt1Id && dialogue.config.speech?.model === routerQwenTtsId) {
+      return { ...config, asr: grokStt2Id, speech: { ...defaultRouterAiSpeech, normalization: config.speech.normalization } };
+    }
+    return { ...config, speech: config.speech ?? defaultRouterAiSpeech };
+  }
   async function change(id?: string, apply = false) {
     if (changing.current || captureBusy) return;
     changing.current = true; setPending(true); stopPlayback(); setError('');
     try {
       await window.aliasAI.cancelDialogue();
-      const next = id ? (apply ? await window.aliasAI.updateDialogueConnection(id, config) : await window.aliasAI.getDialogue(id)) : await window.aliasAI.createDialogue(config);
+      const next = id ? (apply ? await window.aliasAI.updateDialogueConnection(id, config) : await window.aliasAI.getDialogue(id)) :
+        await window.aliasAI.createDialogue(newDialogueConfig());
       if (mounted.current) { setCurrent(next); setItems(await window.aliasAI.listDialogues()); }
     } catch (err) { if (mounted.current) setError(errorText(err)); }
     finally { changing.current = false; if (mounted.current) setPending(false); }
@@ -133,7 +142,8 @@ export function DialogueView({ profiles }: { profiles: ModelProfile[] }) {
   const canApply = dialogue && (!savedConnection || !sameChatConnection(savedConnection, selectedProfile)
     || dialogue.config.mode !== config.mode || dialogue.config.asr !== config.asr);
   const ttsProfiles = profiles.filter(profile => profileRole(profile) === 'tts');
-  const speech = config.speech ?? defaultDialogueSpeech;
+  const routerAi = isRouterAiChatProfile(selectedProfile);
+  const speech = config.speech ?? (!dialogue && routerAi ? defaultRouterAiSpeech : defaultDialogueSpeech);
   const modelName = dialogueModelName(dialogue?.config ?? config);
 
   return <section className="dialogue-workspace" aria-label="Голосовой диалог" data-dialogue-id={dialogue?.id ?? ''}>
@@ -149,7 +159,12 @@ export function DialogueView({ profiles }: { profiles: ModelProfile[] }) {
         <label className="annotation-label">Модель собеседника
           <select aria-label="Модель собеседника" className="desktop-select" value={selectedProfile.id} onChange={e => {
             const profile = profiles.find(item => item.id === e.target.value)!;
-            setConfig({ ...config, profileId: profile.id, profile, ...(!profile.audio ? { mode: 'asr' as const } : {}) });
+            const router = isRouterAiChatProfile(profile);
+            const wasRouter = isRouterAiChatProfile(selectedProfile);
+            let asr = config.asr;
+            if (router && !wasRouter && (asr === defaultDialogueConfig.asr || asr === grokStt1Id)) asr = grokStt2Id;
+            if (!router && wasRouter && asr === grokStt2Id) asr = defaultDialogueConfig.asr;
+            setConfig({ ...config, asr, profileId: profile.id, profile, ...(!profile.audio ? { mode: 'asr' as const } : {}) });
           }}>
             {profiles.filter(isChatProfile).map(profile => <option value={profile.id} key={profile.id}>{profile.name}</option>)}
           </select>

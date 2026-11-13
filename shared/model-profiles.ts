@@ -117,6 +117,17 @@ function speechProfile(id: string, role: 'asr' | 'tts', name: string, port: numb
   return { id, role, name, model: id, contextSize: 8192, audio: false, voice,
     endpoint: `http://127.0.0.1:${port}/v1/audio/${role === 'asr' ? 'transcriptions' : 'speech'}`, ...(role === 'tts' ? { format: 'wav' } : {}) };
 }
+export const routerAiOrigin = 'https://routerai.ru';
+const routerAiSpeechBase = `${routerAiOrigin}/api/v1/audio`;
+export const grokStt1Id = 'http:router-asr';
+export const grokStt2Id = 'http:router-grok-stt-2';
+export const grokTtsId = 'http:router-grok-tts';
+export const routerQwenTtsId = 'http:router-tts';
+export const grokTtsVoice = 'eve';
+export const routerAiSpeechIds = [grokStt2Id, grokTtsId, grokStt1Id, routerQwenTtsId] as const;
+export const isRouterAiEndpoint = (endpoint?: string) => !!endpoint && URL.parse(endpoint)?.origin === routerAiOrigin;
+export const isRouterAiChatProfile = (profile: ModelProfile) => isRouterAiEndpoint(profile.endpoint) || (!profile.endpoint && profile.id === deepseekProfileId);
+
 export const speechProfiles = [
   speechProfile('gigaam-v3-ctc', 'asr', 'GigaAM v3 CTC · audio.cpp', 8081),
   speechProfile('http:gigaam-onnx', 'asr', 'GigaAM v3 CTC · ONNX INT8, контроль', 8082),
@@ -128,10 +139,14 @@ export const speechProfiles = [
   speechProfile('silero', 'tts', 'Silero v5.6 · CPU', 8082, 'eugene'),
   speechProfile('omni', 'tts', 'OmniVoice · audio.cpp', 8081, 'reference'),
   speechProfile('cosy', 'tts', 'CosyVoice 3 · audio.cpp', 8081, 'reference'),
-  { ...speechProfile('http:router-asr', 'asr', 'Grok STT 1.0 · RouterAI', 8081),
-    endpoint: 'https://routerai.ru/api/v1/audio/transcriptions', model: 'x-ai/grok-stt-1.0' },
-  { ...speechProfile('http:router-tts', 'tts', 'Qwen Audio 3 TTS Flash · RouterAI', 8081, 'loongjohn'),
-    endpoint: 'https://routerai.ru/api/v1/audio/speech', model: 'qwen/qwen-audio-3.0-tts-flash', format: 'mp3' as const },
-];
+  { id: grokStt2Id, role: 'asr', name: 'Grok STT 2.0 · RouterAI', model: 'x-ai/grok-stt-2.0',
+    endpoint: `${routerAiSpeechBase}/transcriptions`, contextSize: 8192, audio: false },
+  { id: grokTtsId, role: 'tts', name: 'Grok Voice TTS 1.0 · RouterAI', model: 'x-ai/grok-voice-tts-1.0',
+    endpoint: `${routerAiSpeechBase}/speech`, contextSize: 8192, audio: false, voice: grokTtsVoice, format: 'mp3' },
+  { id: grokStt1Id, role: 'asr', name: 'Grok STT 1.0 · RouterAI', model: 'x-ai/grok-stt-1.0',
+    endpoint: `${routerAiSpeechBase}/transcriptions`, contextSize: 8192, audio: false },
+  { id: routerQwenTtsId, role: 'tts', name: 'Qwen Audio 3 TTS Flash · RouterAI', model: 'qwen/qwen-audio-3.0-tts-flash',
+    endpoint: `${routerAiSpeechBase}/speech`, contextSize: 8192, audio: false, voice: 'loongjohn', format: 'mp3' },
+] satisfies ModelProfile[];
 export const defaultProfiles = [gemmaProfile, deepseekProfile, ...speechProfiles];
 export const isAudioProfileId = (id: unknown): id is AudioProfileId => typeof id === 'string' && /^http:[a-zA-Z0-9-]{1,100}$/.test(id);

@@ -1,7 +1,7 @@
 import type { AsrModel, AsrResult } from './asr.js';
 import type { RecordingMetadata } from './recording.js';
 import type { ModelProfile } from './model-profiles.js';
-import { deepseekProfileId, gemmaProfile, isAudioProfileId } from './model-profiles.js';
+import { deepseekProfileId, gemmaProfile, grokTtsId, grokTtsVoice, isAudioProfileId } from './model-profiles.js';
 import type { ReasoningData } from './reasoning.js';
 import type { NormalizationConfig, NormalizedText, SynthesisModel } from './tts.js';
 import { synthesisModels, validateNormalization } from './tts.js';
@@ -10,6 +10,7 @@ export type DialogueAsr = Exclude<AsrModel, 'gemma4-e4b-no-thinking' | 'gemma4-e
 export const deepseekModelId = deepseekProfileId;
 export interface DialogueSpeech { model: SynthesisModel | 'off'; voice: string; normalization: NormalizationConfig }
 export const defaultDialogueSpeech: DialogueSpeech = { model: 'off', voice: 'eugene', normalization: { method: 'rules', latin: 'cyrillic' } };
+export const defaultRouterAiSpeech: DialogueSpeech = { model: grokTtsId, voice: grokTtsVoice, normalization: { method: 'rules', latin: 'preserve' } };
 export interface DialogueConfig { mode: 'asr' | 'audio'; asr: DialogueAsr; profileId?: string; profile?: ModelProfile; unresolvedProfile?: string; speech?: DialogueSpeech }
 export const dialogueTokenLimit = (config: DialogueConfig) => config.profile?.contextSize ?? dialogueContextSize;
 export const dialogueModelName = (config: DialogueConfig) => config.profile?.name ?? config.unresolvedProfile ?? gemmaProfile.name;

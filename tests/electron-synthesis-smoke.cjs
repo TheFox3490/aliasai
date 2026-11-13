@@ -7,6 +7,7 @@ const { DatabaseSync } = require('node:sqlite');
 const path = require('node:path');
 const compiled = path.resolve(process.env.ALIASAI_TEST_COMPILED ?? path.join(__dirname, '../dist-electron'));
 const { encodeWav } = require(path.join(compiled, 'shared/wav.js'));
+const { deepseekProfileId, grokStt1Id, grokStt2Id, grokTtsId, routerQwenTtsId } = require(path.join(compiled, 'shared/model-profiles.js'));
 const wav = Buffer.from(encodeWav([Float32Array.from({ length: 48000 }, (_, i) => Math.sin(i * .1) * .12)], 24000));
 
 const root = path.resolve(__dirname, '..');
@@ -304,6 +305,16 @@ async function run(win) {
   await wait('document.querySelector("[role=tab]")');
   await click('Диалог');
   await wait(`Array.from(document.querySelector('[aria-label="Модель собеседника"]').options).some(option=>option.textContent==='Тестовая модель')`);
+  const selected = label => js(`document.querySelector('[aria-label=${JSON.stringify(label)}]').value`);
+  const hasOption = (label, id) => js(`Array.from(document.querySelector('[aria-label=${JSON.stringify(label)}]').options).some(option => option.value === ${JSON.stringify(id)})`);
+  await choose('Модель собеседника', deepseekProfileId);
+  assert.equal(await selected('ASR диалога'), grokStt2Id);
+  assert.equal(await selected('Модель озвучки'), grokTtsId);
+  assert.equal(await hasOption('ASR диалога', grokStt1Id), true);
+  assert.equal(await hasOption('Модель озвучки', routerQwenTtsId), true);
+  await choose('Модель собеседника', 'gemma4-e4b');
+  assert.equal(await selected('ASR диалога'), 'gigaam-v3-ctc');
+  assert.equal(await selected('Модель озвучки'), 'off');
   await choose('Модель собеседника', profile.id);
   await choose('ASR диалога', asrProfile.id);
   assert.equal(await js(`document.querySelector('[aria-label="Вход диалога"]').value`), 'asr');
@@ -411,6 +422,21 @@ async function run(win) {
   assert.equal(run.config.pipeline, 'http-asr-v1');
   assert.equal(run.text, 'Код ноль ноль четыре два.');
   assert.equal(run.coldModel, null);
+  const oldCloud = await js(`window.aliasAI.createDialogue(${JSON.stringify({
+    mode: 'asr', asr: grokStt1Id, profileId: deepseekProfileId,
+    speech: { model: routerQwenTtsId, voice: 'loongjohn', normalization: { method: 'none', latin: 'preserve' } }
+  })})`);
+  await wait(`Array.from(document.querySelector('[aria-label="Сохранённый диалог"]').options).some(option => option.value === ${JSON.stringify(oldCloud.id)})`);
+  await choose('Сохранённый диалог', oldCloud.id);
+  await wait(`document.querySelector('[data-dialogue-id]').dataset.dialogueId === ${JSON.stringify(oldCloud.id)}`);
+  assert.equal(await selected('ASR диалога'), grokStt1Id);
+  assert.equal(await selected('Модель озвучки'), routerQwenTtsId);
+  await click('Новый диалог');
+  await wait(`document.querySelector('[data-dialogue-id]').dataset.dialogueId !== ${JSON.stringify(oldCloud.id)}`);
+  assert.equal(await selected('ASR диалога'), grokStt2Id);
+  assert.equal(await selected('Модель озвучки'), grokTtsId);
+  const oldCloudAfter = await js(`window.aliasAI.getDialogue(${JSON.stringify(oldCloud.id)})`);
+  assert.deepEqual(oldCloudAfter.config, oldCloud.config);
   await click('Синтез');
   await wait(`document.querySelectorAll('.studio-clip').length===5`);
   assert.ok(received.length >= 6);

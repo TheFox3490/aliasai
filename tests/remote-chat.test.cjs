@@ -5,7 +5,7 @@ const {reasoningDisplay}=require('../dist-electron/shared/reasoning.js');
 const {DatabaseSync}=require('node:sqlite');
 const {ModelProfiles}=require('../dist-electron/electron/model-profiles.cjs');
 const {deepseekModelId,validateDialogueConfig,defaultDialogueConfig}=require('../dist-electron/shared/dialogue.js');
-const {deepseekProfile,gemmaProfile}=require('../dist-electron/shared/model-profiles.js');
+const {deepseekProfile,gemmaProfile,grokStt2Id,grokTtsId}=require('../dist-electron/shared/model-profiles.js');
 const key='sk-fixture-secret-12345',credentials=async()=>({key,endpoint:'https://fixture.invalid/api/v1/chat/completions'});
 const response=(message={content:'Ответ',reasoning:'  Мысли\nкак есть  '},extra={})=>({model:deepseekModelId,provider:'Fixture',choices:[{finish_reason:'stop',message:{role:'assistant',...message}}],usage:{prompt_tokens:10,completion_tokens:20,completion_tokens_details:{reasoning_tokens:15}},...extra});
 const messages=[{role:'system',content:'Игра'},{role:'user',content:'Подсказка'}];
@@ -65,6 +65,23 @@ test('credentials stay server-side; endpoint is HTTPS without redirects/query cr
  for(const endpoint of ['http://fixture.invalid/api','https://name:pass@fixture.invalid/api','https://fixture.invalid/api?key=secret']){
   await writeFile(path.join(dir,'remote-api.txt'),key+'\n'+endpoint);await assert.rejects(readRemoteCredentials(dir),RemoteChatError);
  }
+});
+
+test('Grok speech profiles reuse RouterAI credentials on the RouterAI origin only', async () => {
+ const dir = path.resolve('artifacts', `grok-profiles-${randomUUID()}`);
+ await mkdir(dir, { recursive: true });
+ await writeFile(path.join(dir, 'remote-api.txt'), key + '\nhttps://routerai.ru/api/v1\n');
+ const store = new ModelProfiles(dir, dir, {});
+ try {
+  const stt = store.get(grokStt2Id), tts = store.get(grokTtsId);
+  assert.equal(stt.model, 'x-ai/grok-stt-2.0');
+  assert.equal(tts.model, 'x-ai/grok-voice-tts-1.0');
+  assert.equal(tts.voice, 'eve');
+  assert.equal(tts.format, 'mp3');
+  for (const profile of [stt, tts]) assert.deepEqual(await store.credentials(profile), { endpoint: profile.endpoint, key });
+  const moved = await store.save({ ...tts, endpoint: 'https://fixture.invalid/api/v1' });
+  assert.equal((await store.credentials(moved)).key, '');
+ } finally { store.close(); }
 });
 
 test('reasoning is parsed independently of history policy, including structured blocks',()=>{

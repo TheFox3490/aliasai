@@ -2,7 +2,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { randomUUID } from 'node:crypto';
 import path from 'node:path';
 import type { ModelProfile, ModelProfileInput, ProfileRole } from '../shared/model-profiles.js';
-import { deepseekProfile, defaultProfiles, generationFields, inNumberBounds, profileRole, reasoningReplayFields, samplingParameters, temperatureBounds, thinkingEfforts, thinkingFormats, tokenLimitBounds, usesThinkingTemplate } from '../shared/model-profiles.js';
+import { deepseekProfile, defaultProfiles, generationFields, inNumberBounds, isRouterAiEndpoint, profileRole, reasoningReplayFields, routerAiSpeechIds, samplingParameters, temperatureBounds, thinkingEfforts, thinkingFormats, tokenLimitBounds, usesThinkingTemplate } from '../shared/model-profiles.js';
 import { readRemoteCredentials } from './remote-chat.cjs';
 import { migrateStore } from './sqlite-migration.cjs';
 import { migrateGenerationProfile, migrateProfile } from './profile-migration.cjs';
@@ -125,10 +125,9 @@ export class ModelProfiles {
     const current = this.get(profile.id);
     if (!profile.endpoint || current.endpoint !== profile.endpoint) throw new Error('Адрес профиля изменился. Создайте новый диалог с актуальным профилем.');
     const row = this.db.prepare('SELECT secret FROM models WHERE id=?').get(profile.id);
-    if (!(row?.secret instanceof Uint8Array) && ['http:router-asr', 'http:router-tts'].includes(profile.id)
-        && new URL(profile.endpoint).origin === 'https://routerai.ru') {
+    if (!(row?.secret instanceof Uint8Array) && routerAiSpeechIds.some(id => id === profile.id) && isRouterAiEndpoint(profile.endpoint)) {
       const router = await this.credentials(this.get(deepseekProfile.id)).catch(() => undefined);
-      if (router && new URL(router.endpoint).origin === 'https://routerai.ru') return { endpoint: profile.endpoint, key: router.key };
+      if (router && isRouterAiEndpoint(router.endpoint)) return { endpoint: profile.endpoint, key: router.key };
     }
     return { endpoint: profile.endpoint, key: row?.secret instanceof Uint8Array ? await this.keys.decrypt(Buffer.from(row.secret)) : '' };
   }
