@@ -164,7 +164,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 .model-audio-switch:checked::before { transform: translateX(16px); }
 .model-request-preview { display: grid; gap: 8px; min-width: 0; }
 .model-request-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; }
-.model-request-json { @apply rounded-md border border-slate-700 bg-slate-900 font-mono text-slate-200; margin: 0; padding: 12px; max-height: 320px; overflow: auto; font-size: 12px; line-height: 1.55; user-select: text; }
+.model-request-json { @apply rounded-md border border-slate-700 bg-slate-900 font-mono text-slate-200; margin: 0; padding: 12px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; line-height: 1.55; user-select: text; }
 .model-request-json .json-key { @apply text-sky-300; }
 .model-request-json .json-string { @apply text-emerald-300; }
 .model-request-json .json-literal { @apply text-amber-300; }

@@ -259,6 +259,22 @@ async function run(win) {
   await wait('innerHeight <= 600');
   await js(`${modal}.querySelector('details').open = true`);
   assert.equal(await js(`${modal}.querySelector('details').open && ${modal}.querySelector('footer').getBoundingClientRect().bottom <= innerHeight`), true);
+  const longModel = 'm'.repeat(200);
+  await fill('model', longModel);
+  await js(`${wavSwitch}.click()`);
+  await js(`{
+    const input = ${previewMode};
+    input.value = 'audio';
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+  }`);
+  assert.equal((await json()).model, longModel);
+  assert.equal((await json()).messages[1].content[0].type, 'input_audio');
+  assert.ok(await js(`{
+    const preview = ${work}.querySelector('[role="tabpanel"]:not([hidden]) .model-request-json');
+    const fields = ${work}.querySelector('.model-profile-fields');
+    preview.clientHeight > 320 && preview.scrollHeight <= preview.clientHeight &&
+      preview.scrollWidth <= preview.clientWidth && fields.scrollHeight > fields.clientHeight;
+  }`));
   win.webContents.focus();
   win.webContents.sendInputEvent({ type:'keyDown', keyCode:'Escape' });
   win.webContents.sendInputEvent({ type:'keyUp', keyCode:'Escape' });
