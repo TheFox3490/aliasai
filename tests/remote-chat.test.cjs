@@ -140,6 +140,9 @@ test('validates and persists optional token limits and independent sampling sett
   await assert.rejects(store.save({ ...input, temperature: 99999 }), /Температура/);
   await assert.rejects(store.save({ ...input, sampling: { top_p: 1.01 } }), /top_p/);
   await assert.rejects(store.save({ ...input, sampling: { top_k: 2.5 } }), /top_k/);
+  await assert.rejects(store.save({ ...input, sampling: { top_k: 99999 } }), /top_k/);
+  await assert.rejects(store.save({ ...input, normalizationSampling: { repeat_last_n: 99999 } }), /repeat_last_n/);
+  await assert.rejects(store.save({ ...input, sampling: { repeat_penalty: 0 } }), /repeat_penalty/);
   await assert.rejects(store.save({ ...input, sampling: { stream: 1 } }), /stream/);
   const { id } = await store.save(input);
   const profile = store.get(id);
@@ -154,6 +157,10 @@ test('validates and persists optional token limits and independent sampling sett
   assert.equal(normalization.min_p, 0.1);
   assert.equal(Object.hasOwn(normalization, 'top_k'), false);
   assert.equal(remoteChatRequest(messages, profile, 512).max_tokens, 512);
+  const legacy = remoteChatRequest(messages, { ...profile, sampling: { top_k: 99999, repeat_last_n: -1, seed: 99999 } });
+  assert.equal(Object.hasOwn(legacy, 'top_k'), false);
+  assert.equal(Object.hasOwn(legacy, 'repeat_last_n'), false);
+  assert.equal(legacy.seed, 99999);
  } finally { store.close(); }
 });
 

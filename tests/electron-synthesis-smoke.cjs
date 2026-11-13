@@ -214,6 +214,22 @@ async function run(win) {
   await fill('temperature', '99999', sampling);
   assert.equal((await json()).temperature, 2);
   await fill('temperature', '0', sampling);
+  for (const [name, input, expected] of [
+    ['top_p', '99999', 1], ['top_k', '99999', 4096], ['repeat_last_n', '99999', 32768],
+    ['presence_penalty', '-99999', -2], ['repeat_penalty', '0.5', 0.5], ['seed', '99999999999', 4294967295],
+  ]) {
+    await fill(name, input, sampling);
+    assert.equal((await json())[name], expected);
+    await fill(name, '', sampling);
+    assert.equal(Object.hasOwn(await json(), name), false);
+  }
+  const repeatPenalty = `${sampling}.querySelector('[name="repeat_penalty"]')`;
+  await js(`${repeatPenalty}.focus()`);
+  await fill('repeat_penalty', '0', sampling);
+  assert.equal(Object.hasOwn(await json(), 'repeat_penalty'), false);
+  await js(`${repeatPenalty}.blur()`);
+  assert.equal((await json()).repeat_penalty, 0.01);
+  await fill('repeat_penalty', '', sampling);
   await select(reply, 'Лимит, токены', 'server');
   await fill('top_p', '0.82', sampling);
   const example = await json();

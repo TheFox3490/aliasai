@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ModelProfile, ModelProfileInput, ProfileRole } from '../../shared/model-profiles';
-import { deepseekProfileId, inNumberBounds, isChatProfile, profileRole, temperatureBounds } from '../../shared/model-profiles';
+import { deepseekProfileId, inNumberBounds, isChatProfile, profileRole, temperatureBounds, validSampling } from '../../shared/model-profiles';
 import { errorText } from '../catalog/useCatalog';
 import { ModelGenerationSettings } from './ModelGenerationSettings';
 
@@ -19,6 +19,8 @@ export function ModelsView({ profiles, onSaved }: { profiles: ModelProfile[]; on
       ...profile,
       temperature: inNumberBounds(profile.temperature, temperatureBounds) ? profile.temperature : undefined,
       normalizationTemperature: inNumberBounds(profile.normalizationTemperature, temperatureBounds) ? profile.normalizationTemperature : undefined,
+      sampling: validSampling(profile.sampling),
+      normalizationSampling: validSampling(profile.normalizationSampling),
       endpoint: profile.endpoint ?? (profile.id === deepseekProfileId ? 'https://routerai.ru/api/v1' : ''),
       key: '',
     } : blank);

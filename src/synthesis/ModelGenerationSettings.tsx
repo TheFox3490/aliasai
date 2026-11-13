@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
 import type { GenerationTarget, ModelProfileInput, NumberBounds, ReasoningEffort, ThinkingFormat } from '../../shared/model-profiles';
-import { deepseekProfile, defaultGenerationLimit, gemmaProfile, generationFields, reasoningReplayFields, samplingKeys, samplingParameters, temperatureBounds, thinkingEfforts, thinkingFormats, tokenLimitBounds, usesThinkingTemplate } from '../../shared/model-profiles';
+import { deepseekProfile, defaultGenerationLimit, gemmaProfile, generationFields, inNumberBounds, reasoningReplayFields, samplingKeys, samplingParameters, temperatureBounds, thinkingEfforts, thinkingFormats, tokenLimitBounds, usesThinkingTemplate } from '../../shared/model-profiles';
 import { ModelRequestPreview } from './ModelRequestPreview';
 
 const targets = ['reply', 'normalization'] as const;
@@ -29,13 +29,34 @@ function NumberSetting({ name, value, bounds, placeholder = 'Не задано',
   name: string; value?: number; bounds: NumberBounds; placeholder?: string; onChange: (value?: number) => void;
 }) {
   const { min, max, integer } = bounds;
+  const [fractionPrefix, setFractionPrefix] = useState<string>();
   return <input name={name} type="number" min={min} max={max} step={integer ? 1 : 'any'} className="desktop-select"
-    placeholder={placeholder} value={value ?? ''} onChange={({ target }) => {
+    placeholder={placeholder} value={fractionPrefix ?? value ?? ''} onChange={({ target }) => {
       if (target.validity.badInput) return;
-      if (target.value === '') { onChange(undefined); return; }
       const number = target.valueAsNumber;
+      if (!integer && min > 0 && min < 1 && number >= 0 && number < min) {
+        // Let the user finish typing a decimal that starts with zero.
+        setFractionPrefix(target.value);
+        onChange(undefined);
+        return;
+      }
+      setFractionPrefix(undefined);
+      if (target.value === '') { onChange(undefined); return; }
       onChange(Math.min(max, Math.max(min, integer ? Math.trunc(number) : number)));
+    }} onBlur={() => {
+      if (fractionPrefix === undefined) return;
+      setFractionPrefix(undefined);
+      onChange(min);
     }} />;
+}
+
+const rangeNumber = new Intl.NumberFormat('ru-RU');
+
+function SamplingRange({ bounds, hint }: { bounds: NumberBounds; hint?: string }) {
+  return <span className="model-sampling-hint">
+    {rangeNumber.format(bounds.min)} … {rangeNumber.format(bounds.max)}{bounds.integer ? ', целое' : ''}
+    {hint && <> · {hint}</>}
+  </span>;
 }
 
 function GenerationSection({ target, profile, update, changeFormat }: {
@@ -112,6 +133,7 @@ function GenerationSection({ target, profile, update, changeFormat }: {
         <label className="annotation-label">temperature
           <NumberSetting name={fields.temperature} bounds={temperatureBounds} value={profile[fields.temperature]}
             onChange={value => update({ [fields.temperature]: value })} />
+          <SamplingRange bounds={temperatureBounds} />
         </label>
         {samplingKeys.map(key => {
           const bounds = samplingParameters[key];
@@ -123,7 +145,7 @@ function GenerationSection({ target, profile, update, changeFormat }: {
                 else next[key] = value;
                 update({ [fields.sampling]: next });
               }} />
-            {'hint' in bounds && <span className="model-sampling-hint">{bounds.hint}</span>}
+            <SamplingRange bounds={bounds} hint={'hint' in bounds ? bounds.hint : undefined} />
           </label>;
         })}
       </div>

@@ -28,14 +28,14 @@ export const temperatureBounds: NumberBounds = { min: 0, max: 2 };
 export const tokenLimitBounds: NumberBounds = { min: 1, max: 131072, integer: true };
 export const samplingParameters = {
   top_p: { min: 0, max: 1 },
-  top_k: { min: 0, max: 2147483647, integer: true },
+  top_k: { min: 0, max: 4096, integer: true },
   min_p: { min: 0, max: 1, hint: 'llama.cpp / RouterAI' },
   top_a: { min: 0, max: 1, hint: 'RouterAI' },
   typical_p: { min: 0, max: 1, hint: 'llama.cpp' },
   frequency_penalty: { min: -2, max: 2 },
   presence_penalty: { min: -2, max: 2 },
-  repeat_penalty: { min: 0, max: 2, hint: 'llama.cpp' },
-  repeat_last_n: { min: -1, max: 4194304, integer: true, hint: 'llama.cpp' },
+  repeat_penalty: { min: 0.01, max: 2, hint: 'llama.cpp' },
+  repeat_last_n: { min: 0, max: 32768, integer: true, hint: 'llama.cpp' },
   repetition_penalty: { min: 0, max: 2, hint: 'RouterAI' },
   seed: { min: 0, max: 4294967295, integer: true },
 } satisfies Record<string, NumberBounds & { hint?: string }>;
@@ -45,6 +45,15 @@ export const samplingKeys = Object.keys(samplingParameters) as SamplingParameter
 
 export function inNumberBounds(value: unknown, { min, max, integer }: NumberBounds): value is number {
   return typeof value === 'number' && Number.isFinite(value) && value >= min && value <= max && (!integer || Number.isSafeInteger(value));
+}
+
+export function validSampling(values?: SamplingSettings): SamplingSettings {
+  const sampling: SamplingSettings = {};
+  for (const key of samplingKeys) {
+    const value = values?.[key];
+    if (inNumberBounds(value, samplingParameters[key])) sampling[key] = value;
+  }
+  return sampling;
 }
 
 export interface ModelProfile {
@@ -95,18 +104,12 @@ export function generationSettings(profile: GenerationProfile, independent = fal
   const fields = generationFields[independent ? 'normalization' : 'reply'];
   const maxTokens = profile[fields.maxTokens];
   const temperature = profile[fields.temperature];
-  const values = profile[fields.sampling];
-  const sampling: SamplingSettings = {};
-  for (const key of samplingKeys) {
-    const value = values?.[key];
-    if (inNumberBounds(value, samplingParameters[key])) sampling[key] = value;
-  }
   return {
     maxTokens: maxTokens === null ? undefined : maxTokens ?? defaultGenerationLimit(profile.contextSize, independent),
     effort: profile[fields.effort],
     thinkingEnabled: profile[fields.thinking],
     temperature: inNumberBounds(temperature, temperatureBounds) ? temperature : undefined,
-    sampling,
+    sampling: validSampling(profile[fields.sampling]),
   };
 }
 
