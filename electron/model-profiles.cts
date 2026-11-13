@@ -2,7 +2,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { randomUUID } from 'node:crypto';
 import path from 'node:path';
 import type { ModelProfile, ModelProfileInput, ProfileRole } from '../shared/model-profiles.js';
-import { deepseekProfile, defaultProfiles, generationFields, profileRole, reasoningReplayFields, thinkingEfforts, thinkingFormats, usesThinkingTemplate } from '../shared/model-profiles.js';
+import { deepseekProfile, defaultProfiles, generationFields, inNumberBounds, profileRole, reasoningReplayFields, samplingParameters, temperatureBounds, thinkingEfforts, thinkingFormats, tokenLimitBounds, usesThinkingTemplate } from '../shared/model-profiles.js';
 import { readRemoteCredentials } from './remote-chat.cjs';
 import { migrateStore } from './sqlite-migration.cjs';
 import { migrateGenerationProfile, migrateProfile } from './profile-migration.cjs';
@@ -57,9 +57,10 @@ export class ModelProfiles {
     const model: ModelProfile = { id, role, model: input.model.trim(), name: input.name.trim(), contextSize: input.contextSize,
       audio: role !== 'tts' && input.audio };
     for (const field of ['maxTokens', 'normalizationMaxTokens'] as const) {
-      if (input[field] === undefined) continue;
-      if (!Number.isSafeInteger(input[field]) || input[field]! < 1 || input[field]! > 131072) throw new Error('Некорректный бюджет генерации.');
-      model[field] = input[field];
+      const value = input[field];
+      if (value === undefined) continue;
+      if (!(value === null && role === 'chat') && !inNumberBounds(value, tokenLimitBounds)) throw new Error('Некорректный бюджет генерации.');
+      model[field] = value;
     }
     if (role === 'chat') {
       if (input.thinkingFormat !== undefined && !thinkingFormats.includes(input.thinkingFormat)) throw new Error('Неизвестный формат управления рассуждениями.');
@@ -70,11 +71,22 @@ export class ModelProfiles {
       model.preserveThinking = input.preserveThinking;
       for (const fields of Object.values(generationFields)) {
         const effort = input[fields.effort], thinking = input[fields.thinking], temperature = input[fields.temperature];
+        const sampling = input[fields.sampling];
         if (effort !== undefined && !thinkingEfforts(model.thinkingFormat).includes(effort)) throw new Error('Некорректное усилие рассуждений для этого API.');
         if (thinking !== undefined && (typeof thinking !== 'boolean' || !(usesThinkingTemplate(model.thinkingFormat) || model.thinkingFormat === 'deepseek'))) {
           throw new Error('Этот формат API не поддерживает отдельный переключатель thinking.');
         }
-        if (temperature !== undefined && (!Number.isFinite(temperature) || temperature < 0)) throw new Error('Температура должна быть конечным неотрицательным числом.');
+        if (temperature !== undefined && !inNumberBounds(temperature, temperatureBounds)) throw new Error('Температура должна быть от 0 до 2.');
+        if (sampling !== undefined) {
+          if (!sampling || typeof sampling !== 'object' || Array.isArray(sampling)) throw new Error('Некорректные параметры семплирования.');
+          for (const [key, value] of Object.entries(sampling)) {
+            const parameter = key as keyof typeof samplingParameters;
+            if (!Object.hasOwn(samplingParameters, parameter) || !inNumberBounds(value, samplingParameters[parameter])) {
+              throw new Error(`Некорректный параметр семплирования: ${key}.`);
+            }
+          }
+          if (Object.keys(sampling).length) model[fields.sampling] = sampling;
+        }
         model[fields.effort] = effort;
         model[fields.thinking] = thinking;
         model[fields.temperature] = temperature;

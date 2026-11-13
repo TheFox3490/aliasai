@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ModelProfile, ModelProfileInput, ProfileRole } from '../../shared/model-profiles';
-import { deepseekProfileId, isChatProfile, profileRole } from '../../shared/model-profiles';
+import { deepseekProfileId, inNumberBounds, isChatProfile, profileRole, temperatureBounds } from '../../shared/model-profiles';
 import { errorText } from '../catalog/useCatalog';
-import { ModelRequestPreview } from './ModelRequestPreview';
 import { ModelGenerationSettings } from './ModelGenerationSettings';
 
 const blank: ModelProfileInput = { name: '', model: '', endpoint: '', contextSize: 8192, audio: false };
@@ -18,6 +17,8 @@ export function ModelsView({ profiles, onSaved }: { profiles: ModelProfile[]; on
     setMessage('');
     setEditor(profile ? {
       ...profile,
+      temperature: inNumberBounds(profile.temperature, temperatureBounds) ? profile.temperature : undefined,
+      normalizationTemperature: inNumberBounds(profile.normalizationTemperature, temperatureBounds) ? profile.normalizationTemperature : undefined,
       endpoint: profile.endpoint ?? (profile.id === deepseekProfileId ? 'https://routerai.ru/api/v1' : ''),
       key: '',
     } : blank);
@@ -126,11 +127,8 @@ function ModelProfileDialog({ initial, onClose, onSaved }: {
               {form.id && <span className="font-normal text-stone-500">Пустое поле сохранит ключ для прежнего адреса.</span>}
             </label>
             {role === 'chat' && <details className="model-profile-advanced">
-              <summary className="cursor-pointer text-sm font-medium text-teal-800">Лимиты и рассуждения</summary>
-              <div className="model-thinking-layout mt-2">
-                <ModelGenerationSettings profile={form} update={patch => setForm(current => ({ ...current, ...patch }))} />
-                <ModelRequestPreview profile={form} />
-              </div>
+              <summary className="cursor-pointer text-sm font-medium text-teal-800">Параметры генерации</summary>
+              <ModelGenerationSettings profile={form} update={patch => { setError(''); setForm(current => ({ ...current, ...patch })); }} />
             </details>}
             {role === 'tts' && <>
               <label className="annotation-label">Голос<input required className="desktop-select" value={form.voice ?? ''} onChange={e => setForm({ ...form, voice: e.target.value })} /></label>

@@ -58,7 +58,8 @@ const server = createServer(async (req, res) => {
     const system = body.messages[0].content;
     const check = system.includes('Проверка подключения') || system.includes('одним словом');
     const normalization = system.includes('подготавливаешь русский текст');
-    if (!check) settings.push({ normalization, maxTokens: body.max_tokens, effort: body.reasoning_effort, temperature: body.temperature });
+    if (!check) settings.push({ normalization, hasLimit: Object.hasOwn(body, 'max_tokens'), maxTokens: body.max_tokens,
+      effort: body.reasoning_effort, temperature: body.temperature, topP: body.top_p, topK: body.top_k });
     if (!check) await (normalization ? normalizationGate : answerGate)?.waiting;
     if (failAnswer && !normalization && !check) {
       res.writeHead(503, { 'Content-Type': 'application/json' });
@@ -141,8 +142,8 @@ async function run(win) {
   await click('Модели');
   const modal = `document.querySelector('.model-profile-dialog')`;
   const fixtureRow = `Array.from(document.querySelectorAll('.studio-profile')).find(row => row.textContent.includes('Тестовая модель'))`;
-  const fill = (name, value) => js(`{
-    const input = ${modal}.querySelector('[name=${JSON.stringify(name)}]');
+  const fill = (name, value, panel = modal) => js(`{
+    const input = ${panel}.querySelector('[name=${JSON.stringify(name)}]');
     Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(input, ${JSON.stringify(value)});
     input.dispatchEvent(new Event('input', { bubbles:true }));
   }`);
@@ -173,7 +174,8 @@ async function run(win) {
   const reply = section('Ответ');
   const normalization = section('Нормализация');
   const preserve = section('preserve_thinking');
-  const json = panel => js(`JSON.parse(${panel}.querySelector('.model-request-json').textContent)`);
+  const json = () => js(`JSON.parse(${work}.querySelector('[role="tabpanel"]:not([hidden]) .model-request-json').textContent)`);
+  const openSettingsTab = title => js(`Array.from(${work}.querySelectorAll('[role="tab"]')).find(tab => tab.textContent === ${JSON.stringify(title)}).click()`);
   const select = (panel, label, value) => js(`{
     const input = Array.from(${panel}.querySelectorAll('label')).find(label => label.firstChild.textContent.trim() === ${JSON.stringify(label)}).querySelector('select');
     input.value = ${JSON.stringify(value)};
@@ -181,42 +183,63 @@ async function run(win) {
   }`);
   const requestCount = received.length;
   await js(`${work}.querySelector('details > summary').click()`);
-  assert.equal((await json(work)).reasoning_effort, undefined);
-  assert.equal(Object.hasOwn(await json(work), 'temperature'), false);
+  assert.equal((await json()).reasoning_effort, undefined);
+  assert.equal(Object.hasOwn(await json(), 'temperature'), false);
   assert.equal(await js(`Array.from(${work}.querySelectorAll('label')).some(el => el.firstChild.textContent.trim() === 'Формат управления thinking')`), false);
   await select(reply, 'Thinking', 'manual');
   await select(work, 'Формат управления thinking', 'qwen-template');
   await select(reply, 'enable_thinking', 'true');
-  assert.deepEqual((await json(work)).chat_template_kwargs, { enable_thinking: true });
-  assert.equal((await json(work)).reasoning_effort, undefined);
+  assert.deepEqual((await json()).chat_template_kwargs, { enable_thinking: true });
+  assert.equal((await json()).reasoning_effort, undefined);
   await select(reply, 'enable_thinking', '');
   await select(reply, 'reasoning_effort', 'low');
-  assert.equal((await json(work)).chat_template_kwargs, undefined);
+  assert.equal((await json()).chat_template_kwargs, undefined);
   await select(preserve, 'Поле истории', 'reasoning_details');
-  assert.equal((await json(work)).chat_template_kwargs, undefined);
+  assert.equal((await json()).chat_template_kwargs, undefined);
   await select(preserve, 'chat_template_kwargs.preserve_thinking', 'false');
   await select(reply, 'Температура', 'manual');
+  await fill('temperature', '99999');
+  assert.equal((await json()).temperature, 2);
   await fill('temperature', '0');
-  const example = await json(work);
+  await select(reply, 'Лимит, токены', 'server');
+  const sampling = `${work}.querySelector('[role="tabpanel"]:not([hidden]) .model-generation-details')`;
+  await js(`${sampling}.open = true`);
+  await fill('top_p', '0.82', sampling);
+  const example = await json();
   assert.equal(example.reasoning_effort, 'low');
   assert.equal(example.temperature, 0);
+  assert.equal(example.top_p, 0.82);
+  assert.equal(Object.hasOwn(example, 'max_tokens'), false);
   assert.deepEqual(example.chat_template_kwargs, { preserve_thinking: false });
   assert.equal(example.messages[2].reasoning_details[0].type, 'reasoning.summary');
   assert.ok(await js(`${work}.querySelector('.model-request-json .json-key') && ${work}.querySelector('.model-request-json').textContent.split(String.fromCharCode(10))[1].startsWith('  ')`));
   assert.ok(!JSON.stringify(example).includes('fixture-key'));
+  await openSettingsTab('Нормализация');
   await select(normalization, 'Температура', 'manual');
   await fill('normalizationTemperature', '0.6');
-  await js(`{const e=${work}.querySelector('[aria-label="Вид запроса для примера"]'); e.value='normalization'; e.dispatchEvent(new Event('change',{bubbles:true}));}`);
-  const normalizedExample = await json(work);
+  await select(normalization, 'Лимит, токены', 'manual');
+  await fill('normalizationMaxTokens', '7890');
+  await js(`${sampling}.open = true`);
+  await fill('top_k', '0', sampling);
+  const normalizedExample = await json();
   assert.equal(normalizedExample.reasoning_effort, undefined);
   assert.equal(normalizedExample.chat_template_kwargs, undefined);
   assert.equal(normalizedExample.temperature, 0.6);
+  assert.equal(normalizedExample.max_tokens, 7890);
+  assert.equal(normalizedExample.top_k, 0);
+  assert.equal(Object.hasOwn(normalizedExample, 'top_p'), false);
   assert.equal(normalizedExample.messages.length, 2);
 
+  await js(`Array.from(${work}.querySelectorAll('[role="tabpanel"]:not([hidden]) button')).find(button => button.textContent === 'Сбросить по умолчанию').click()`);
+  const normalizedDefaults = await json();
+  assert.equal(normalizedDefaults.max_tokens, 6144);
+  assert.equal(Object.hasOwn(normalizedDefaults, 'top_k'), false);
+  assert.equal(Object.hasOwn(normalizedDefaults, 'temperature'), false);
+  await openSettingsTab('Ответ');
+  assert.deepEqual(await json(), example);
   await select(reply, 'Thinking', 'server');
   await select(reply, 'Температура', 'server');
-  await js(`{const e=${work}.querySelector('[aria-label="Вид запроса для примера"]'); e.value='chat'; e.dispatchEvent(new Event('change',{bubbles:true}));}`);
-  const defaults = await json(work);
+  const defaults = await json();
   assert.equal(Object.hasOwn(defaults, 'temperature'), false);
   assert.equal(Object.hasOwn(defaults, 'reasoning_effort'), false);
   assert.deepEqual(defaults.chat_template_kwargs, { preserve_thinking: false });
@@ -257,7 +280,8 @@ async function run(win) {
   for (const mode of ['none','rules','llm']) {
     if (mode === 'rules') {
       const updated = await saveProfile({ id: profile.id, name:'Тестовая модель', model:'fixture-text',
-        maxTokens: 1234, normalizationMaxTokens: 5678, reasoningEffort:'medium', temperature:0, normalizationTemperature:0.6 });
+        maxTokens: null, normalizationMaxTokens: 5678, reasoningEffort:'medium', temperature:0, normalizationTemperature:0.6,
+        sampling:{ top_p:0.82 }, normalizationSampling:{ top_k:0 } });
       assert.equal(updated.reasoningEffort, 'medium');
       assert.equal(updated.normalizationReasoningEffort, undefined);
     }
@@ -292,8 +316,8 @@ async function run(win) {
     assert.equal(turn.normalization.text, turn.synthesis.text);
     assert.equal(turn.normalization.reasoning_content, mode === 'llm' ? 'Читаю код по цифрам.' : undefined);
     assert.equal(turn.reasoning_content, undefined);
-    if (mode === 'rules') assert.deepEqual(settings.at(-1), { normalization:false, maxTokens:1234, effort:'medium', temperature:0 });
-    if (mode === 'llm') assert.deepEqual(settings.at(-1), { normalization:true, maxTokens:5678, effort:undefined, temperature:0.6 });
+    if (mode === 'rules') assert.deepEqual(settings.at(-1), { normalization:false, hasLimit:false, maxTokens:undefined, effort:'medium', temperature:0, topP:0.82, topK:undefined });
+    if (mode === 'llm') assert.deepEqual(settings.at(-1), { normalization:true, hasLimit:true, maxTokens:5678, effort:undefined, temperature:0.6, topP:undefined, topK:0 });
   }
   await wait(`${newReply}.querySelector('[data-normalization-reasoning]')`);
   assert.equal(await js(`${newReply}.querySelector('[data-normalization]').open`), false);

@@ -1,6 +1,10 @@
-import { useState } from 'react';
-import type { GenerationTarget, ModelProfileInput, ReasoningEffort, ThinkingFormat } from '../../shared/model-profiles';
-import { generationFields, generationSettings, reasoningReplayFields, thinkingEfforts, thinkingFormats, usesThinkingTemplate } from '../../shared/model-profiles';
+import { useId, useState } from 'react';
+import type { GenerationTarget, ModelProfileInput, NumberBounds, ReasoningEffort, ThinkingFormat } from '../../shared/model-profiles';
+import { deepseekProfile, defaultGenerationLimit, gemmaProfile, generationFields, reasoningReplayFields, samplingKeys, samplingParameters, temperatureBounds, thinkingEfforts, thinkingFormats, tokenLimitBounds, usesThinkingTemplate } from '../../shared/model-profiles';
+import { ModelRequestPreview } from './ModelRequestPreview';
+
+const targets = ['reply', 'normalization'] as const;
+const targetLabels: Record<GenerationTarget, string> = { reply: 'Ответ', normalization: 'Нормализация' };
 
 const formatLabels: Record<ThinkingFormat, string> = {
   effort: 'Плоский reasoning_effort', nested: 'Вложенный reasoning.effort · RouterAI',
@@ -21,63 +25,137 @@ function ThinkingSwitch({ label, value, enabled, disabled, onChange }: {
   </label>;
 }
 
-function GenerationSection({ target, profile, update, manual, setManual }: {
+function NumberSetting({ name, value, bounds, placeholder = 'Не задано', onChange }: {
+  name: string; value?: number; bounds: NumberBounds; placeholder?: string; onChange: (value?: number) => void;
+}) {
+  const { min, max, integer } = bounds;
+  return <input name={name} type="number" min={min} max={max} step={integer ? 1 : 'any'} className="desktop-select"
+    placeholder={placeholder} value={value ?? ''} onChange={({ target }) => {
+      if (target.validity.badInput) return;
+      if (target.value === '') { onChange(undefined); return; }
+      const number = target.valueAsNumber;
+      onChange(Math.min(max, Math.max(min, integer ? Math.trunc(number) : number)));
+    }} />;
+}
+
+function GenerationSection({ target, profile, update, changeFormat }: {
   target: GenerationTarget; profile: ModelProfileInput; update: (patch: Partial<ModelProfileInput>) => void;
-  manual: boolean; setManual: (manual: boolean) => void;
+  changeFormat: (format: ThinkingFormat) => void;
 }) {
   const fields = generationFields[target];
   const normalization = target === 'normalization';
   const format = profile.thinkingFormat;
   const deepseek = format === 'deepseek';
   const efforts = thinkingEfforts(format);
-  const [setTemperature, setTemperatureMode] = useState(() => profile[fields.temperature] !== undefined);
-  const defaultLimit = generationSettings({ contextSize: profile.contextSize }, normalization).maxTokens;
+  const [manual, setManual] = useState(() => profile[fields.thinking] !== undefined || profile[fields.effort] !== undefined);
+  const [manualTemperature, setManualTemperature] = useState(() => profile[fields.temperature] !== undefined);
+  const defaultLimit = defaultGenerationLimit(profile.contextSize, normalization);
+  const limit = profile[fields.maxTokens];
+  const [limitMode, setLimitMode] = useState(() => limit === null ? 'server' : limit === undefined ? 'default' : 'manual');
+  const sampling = profile[fields.sampling];
 
-  return <fieldset className="model-generation-section">
-    <legend className="px-1 text-xs font-semibold text-stone-700">{normalization ? 'Нормализация' : 'Ответ'}</legend>
-    <label className="annotation-label">Лимит, токены
-      <input type="number" min={1} max={131072} className="desktop-select" placeholder={String(defaultLimit)}
-        value={profile[fields.maxTokens] ?? ''} onChange={e => update({ [fields.maxTokens]: e.target.value === '' ? undefined : e.target.valueAsNumber })} />
-    </label>
-    <label className="annotation-label">Thinking
-      <select className="desktop-select" value={manual ? 'manual' : 'server'} onChange={e => {
-        const manual = e.target.value === 'manual';
-        setManual(manual);
-        if (!manual) update({ [fields.thinking]: undefined, [fields.effort]: undefined });
-      }}><option value="server">Как на сервере</option><option value="manual">Вручную</option></select>
-    </label>
-    {manual && <>
-      {(deepseek || usesThinkingTemplate(format)) && <ThinkingSwitch label={deepseek ? 'thinking.type' : 'enable_thinking'}
-        value={profile[fields.thinking]} enabled={deepseek ? 'enabled' : 'true'} disabled={deepseek ? 'disabled' : 'false'}
-        onChange={value => update({ [fields.thinking]: value })} />}
-      {efforts.length > 0 && <label className="annotation-label">{format === 'nested' ? 'reasoning.effort' : 'reasoning_effort'}
-        <select className="desktop-select" value={profile[fields.effort] ?? ''} onChange={e => update({ [fields.effort]: (e.target.value || undefined) as ReasoningEffort | undefined })}>
-          <option value="">Не задано</option>{efforts.map(effort => <option key={effort}>{effort}</option>)}
+  function reset() {
+    const preset = [gemmaProfile, deepseekProfile].find(preset => preset.id === profile.id);
+    const presetLimit = preset?.[fields.maxTokens];
+    setManual(false);
+    setManualTemperature(false);
+    setLimitMode(presetLimit === undefined ? 'default' : 'manual');
+    update({ [fields.maxTokens]: presetLimit, [fields.effort]: undefined, [fields.thinking]: undefined,
+      [fields.temperature]: undefined, [fields.sampling]: undefined,
+      ...(normalization ? {} : { reasoningReplay: undefined, preserveThinking: undefined }) });
+  }
+
+  return <div className="model-thinking-fields">
+    <button type="button" className="desktop-button model-thinking-wide justify-self-start" onClick={reset}>Сбросить по умолчанию</button>
+    <fieldset className="model-generation-section model-generation-controls model-thinking-wide">
+      <legend className="sr-only">{targetLabels[target]}</legend>
+      <label className="annotation-label">Лимит, токены
+        <select className="desktop-select" value={limitMode} onChange={e => {
+          const mode = e.target.value;
+          setLimitMode(mode);
+          update({ [fields.maxTokens]: mode === 'server' ? null : undefined });
+        }}>
+          <option value="default">AliasAI · {defaultLimit}</option>
+          <option value="server">Как на сервере</option><option value="manual">Задать</option>
         </select>
+      </label>
+      {limitMode === 'manual' && <label className="annotation-label">max_tokens
+        <NumberSetting name={fields.maxTokens} bounds={tokenLimitBounds} value={limit ?? undefined} placeholder={String(defaultLimit)}
+          onChange={value => update({ [fields.maxTokens]: value })} />
       </label>}
-      {deepseek && <p className="text-xs text-stone-500">При выборе режима сервер отдаёт приоритет <code>thinking.type</code>.</p>}
-    </>}
-    <label className="annotation-label">Температура
-      <select className="desktop-select" value={setTemperature ? 'manual' : 'server'} onChange={e => {
-        const manual = e.target.value === 'manual';
-        setTemperatureMode(manual);
-        if (!manual) update({ [fields.temperature]: undefined });
-      }}><option value="server">Как на сервере</option><option value="manual">Задать</option></select>
-    </label>
-    {setTemperature && <label className="annotation-label">temperature
-      <input name={fields.temperature} type="number" min={0} step="any" required className="desktop-select" value={profile[fields.temperature] ?? ''}
-        onChange={e => update({ [fields.temperature]: e.target.value === '' ? undefined : e.target.valueAsNumber })} />
-    </label>}
-  </fieldset>;
+      <label className="annotation-label">Thinking
+        <select className="desktop-select" value={manual ? 'manual' : 'server'} onChange={e => {
+          const manual = e.target.value === 'manual';
+          setManual(manual);
+          if (!manual) update({ [fields.thinking]: undefined, [fields.effort]: undefined });
+        }}><option value="server">Как на сервере</option><option value="manual">Вручную</option></select>
+      </label>
+      {manual && <>
+        <label className="annotation-label model-thinking-wide">Формат управления thinking
+          <select className="desktop-select" value={format ?? 'effort'} onChange={e => changeFormat(e.target.value as ThinkingFormat)}>
+            {thinkingFormats.map(format => <option key={format} value={format}>{formatLabels[format]}</option>)}
+          </select>
+          <span className="font-normal text-stone-500">Общий для обеих вкладок.</span>
+        </label>
+        {(deepseek || usesThinkingTemplate(format)) && <ThinkingSwitch label={deepseek ? 'thinking.type' : 'enable_thinking'}
+          value={profile[fields.thinking]} enabled={deepseek ? 'enabled' : 'true'} disabled={deepseek ? 'disabled' : 'false'}
+          onChange={value => update({ [fields.thinking]: value })} />}
+        {efforts.length > 0 && <label className="annotation-label">{format === 'nested' ? 'reasoning.effort' : 'reasoning_effort'}
+          <select className="desktop-select" value={profile[fields.effort] ?? ''} onChange={e => update({ [fields.effort]: (e.target.value || undefined) as ReasoningEffort | undefined })}>
+            <option value="">Не задано</option>{efforts.map(effort => <option key={effort}>{effort}</option>)}
+          </select>
+        </label>}
+        {deepseek && <p className="model-thinking-wide text-xs text-stone-500">При выборе режима сервер отдаёт приоритет <code>thinking.type</code>.</p>}
+      </>}
+      <label className="annotation-label">Температура
+        <select className="desktop-select" value={manualTemperature ? 'manual' : 'server'} onChange={e => {
+          const manual = e.target.value === 'manual';
+          setManualTemperature(manual);
+          if (!manual) update({ [fields.temperature]: undefined });
+        }}><option value="server">Как на сервере</option><option value="manual">Задать</option></select>
+      </label>
+      {manualTemperature && <label className="annotation-label">temperature
+        <NumberSetting name={fields.temperature} bounds={temperatureBounds} value={profile[fields.temperature]}
+          onChange={value => update({ [fields.temperature]: value })} />
+      </label>}
+    </fieldset>
+    <details className="model-generation-details model-thinking-wide">
+      <summary className="cursor-pointer text-xs font-semibold text-stone-700">Параметры семплирования</summary>
+      <div className="model-thinking-fields mt-2">
+        {samplingKeys.map(key => {
+          const bounds = samplingParameters[key];
+          return <label className="annotation-label" key={key}>{key}
+            {'hint' in bounds && <span className="font-normal text-stone-500">{bounds.hint}</span>}
+            <NumberSetting name={key} bounds={bounds} value={sampling?.[key]}
+              onChange={value => {
+                const next = { ...sampling };
+                if (value === undefined) delete next[key];
+                else next[key] = value;
+                update({ [fields.sampling]: next });
+              }} />
+          </label>;
+        })}
+      </div>
+    </details>
+    {!normalization && <fieldset className="model-generation-section model-thinking-wide">
+      <legend className="px-1 font-mono text-xs text-stone-700">preserve_thinking</legend>
+      <label className="annotation-label">Поле истории
+        <select className="desktop-select" value={profile.reasoningReplay ?? ''} onChange={e => update({ reasoningReplay: (e.target.value || undefined) as ModelProfileInput['reasoningReplay'] })}>
+          <option value="">Не задано</option>{reasoningReplayFields.map(field => <option key={field}>{field}</option>)}
+        </select>
+      </label>
+      <ThinkingSwitch label="chat_template_kwargs.preserve_thinking" value={profile.preserveThinking} enabled="true" disabled="false"
+        onChange={value => update({ preserveThinking: value })} />
+      <p className="text-xs text-stone-500">Параметр шаблона llama.cpp для запросов с историей диалога.</p>
+    </fieldset>}
+  </div>;
 }
 
 export function ModelGenerationSettings({ profile, update }: {
   profile: ModelProfileInput; update: (patch: Partial<ModelProfileInput>) => void;
 }) {
-  const [manual, setManual] = useState(() => ({
-    reply: profile.reasoningEffort !== undefined || profile.thinkingEnabled !== undefined,
-    normalization: profile.normalizationReasoningEffort !== undefined || profile.normalizationThinkingEnabled !== undefined,
-  }));
+  const [active, setActive] = useState<GenerationTarget>('reply');
+  const id = useId();
   function changeFormat(thinkingFormat: ThinkingFormat) {
     const patch: Partial<ModelProfileInput> = { thinkingFormat };
     for (const fields of Object.values(generationFields)) {
@@ -89,29 +167,33 @@ export function ModelGenerationSettings({ profile, update }: {
     update(patch);
   }
 
-  return <div className="model-thinking-fields">
-    <label className="annotation-label model-thinking-wide">Контекст, токены
-      <input required type="number" min={512} max={4194304} className="desktop-select" value={profile.contextSize} onChange={e => update({ contextSize: Number(e.target.value) })} />
-    </label>
-    {(manual.reply || manual.normalization) && <label className="annotation-label model-thinking-wide">Формат управления thinking
-      <select className="desktop-select" value={profile.thinkingFormat ?? 'effort'} onChange={e => changeFormat(e.target.value as ThinkingFormat)}>
-        {thinkingFormats.map(format => <option key={format} value={format}>{formatLabels[format]}</option>)}
-      </select>
-    </label>}
-    {(['reply', 'normalization'] as const).map(target => <GenerationSection key={target} target={target} profile={profile} update={update}
-      manual={manual[target]} setManual={value => setManual(current => ({ ...current, [target]: value }))} />)}
-    <fieldset className="model-generation-section model-thinking-wide">
-      <legend className="px-1 font-mono text-xs text-stone-700">preserve_thinking</legend>
-      <label className="annotation-label">Поле истории
-        <select className="desktop-select" value={profile.reasoningReplay ?? ''} onChange={e => update({ reasoningReplay: (e.target.value || undefined) as ModelProfileInput['reasoningReplay'] })}>
-          <option value="">Не задано</option>{reasoningReplayFields.map(field => <option key={field}>{field}</option>)}
-        </select>
+  return <div className="mt-2 grid gap-3">
+    <div className="model-thinking-fields">
+      <label className="annotation-label">Контекст, токены
+        <input required type="number" min={512} max={4194304} className="desktop-select" value={profile.contextSize} onChange={e => update({ contextSize: Number(e.target.value) })} />
       </label>
-      <ThinkingSwitch label="chat_template_kwargs.preserve_thinking" value={profile.preserveThinking} enabled="true" disabled="false"
-        onChange={value => update({ preserveThinking: value })} />
-      <p className="text-xs text-stone-500">Параметр шаблона llama.cpp для запросов с историей диалога.</p>
-    </fieldset>
-    <label className="model-thinking-wide flex items-center gap-2 text-xs text-stone-600"><input type="checkbox" checked={profile.audio}
-      onChange={e => update({ audio: e.target.checked })} />Принимает WAV напрямую · звук отправляется на этот сервер</label>
+      <label className="flex items-center gap-2 text-xs text-stone-600"><input type="checkbox" checked={profile.audio}
+        onChange={e => update({ audio: e.target.checked })} />Принимает WAV напрямую · звук отправляется на этот сервер</label>
+    </div>
+    <div role="tablist" aria-label="Назначение запроса" className="model-generation-tabs">
+      {targets.map(target => <button key={target} type="button" role="tab" id={`${id}-tab-${target}`}
+        aria-selected={active === target} aria-controls={`${id}-panel-${target}`} tabIndex={active === target ? 0 : -1}
+        onClick={() => setActive(target)} onKeyDown={e => {
+          let next: GenerationTarget;
+          if (e.key === 'Home') next = 'reply';
+          else if (e.key === 'End') next = 'normalization';
+          else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') next = target === 'reply' ? 'normalization' : 'reply';
+          else return;
+          e.preventDefault();
+          setActive(next);
+          document.getElementById(`${id}-tab-${next}`)?.focus();
+        }}>{targetLabels[target]}</button>)}
+    </div>
+    {targets.map(target => <div key={target} role="tabpanel" hidden={active !== target} id={`${id}-panel-${target}`} aria-labelledby={`${id}-tab-${target}`}>
+      <fieldset disabled={active !== target} className="model-thinking-layout min-w-0">
+        <GenerationSection target={target} profile={profile} update={update} changeFormat={changeFormat} />
+        <ModelRequestPreview profile={profile} target={target} />
+      </fieldset>
+    </div>)}
   </div>;
 }

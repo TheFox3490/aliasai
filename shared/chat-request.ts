@@ -13,8 +13,9 @@ export function buildChatRequest(messages: ChatMessage[], profile: RequestProfil
   });
   const settings = generationSettings(profile, independent);
   const thinking = thinkingOptions(profile.thinkingFormat, settings, independent ? undefined : profile.preserveThinking);
-  return { model: profile.model, messages: wire, ...thinking, max_tokens: maxTokens ?? settings.maxTokens,
-    ...(settings.temperature !== undefined ? { temperature: settings.temperature } : {}), stream: false };
+  const limit = maxTokens ?? settings.maxTokens;
+  return { model: profile.model, messages: wire, ...thinking, ...(limit === undefined ? {} : { max_tokens: limit }),
+    ...settings.sampling, ...(settings.temperature !== undefined ? { temperature: settings.temperature } : {}), stream: false };
 }
 
 function thinkingOptions(format: ThinkingFormat | undefined, { effort, thinkingEnabled }: ReturnType<typeof generationSettings>, preserveThinking?: boolean): {

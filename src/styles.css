@@ -151,6 +151,10 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 .model-thinking-layout { display: grid; gap: 14px; align-items: start; }
 .model-thinking-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: 8px; min-width: 0; }
 .model-thinking-wide { grid-column: 1 / -1; }
+.model-generation-tabs { @apply flex gap-1 border-b border-stone-300; }
+.model-generation-tabs button { @apply rounded-t px-3 py-1.5 text-sm text-stone-600 hover:bg-stone-200; }
+.model-generation-tabs button[aria-selected="true"] { @apply bg-teal-100 font-medium text-teal-900; }
+.model-generation-details { @apply rounded border border-stone-200 bg-white p-2; }
 .model-request-preview { display: grid; gap: 8px; min-width: 0; }
 .model-request-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; }
 .model-request-json { @apply rounded-md border border-slate-700 bg-slate-900 font-mono text-slate-200; margin: 0; padding: 12px; max-height: 320px; overflow: auto; font-size: 12px; line-height: 1.55; user-select: text; }
@@ -158,6 +162,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 .model-request-json .json-string { @apply text-emerald-300; }
 .model-request-json .json-literal { @apply text-amber-300; }
 .model-generation-section { @apply rounded border border-stone-200 bg-white p-2; display: grid; align-content: start; gap: 8px; min-width: 0; }
+.model-generation-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (min-width: 760px) {
   .model-thinking-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
 }

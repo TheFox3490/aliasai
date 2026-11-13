@@ -17,11 +17,35 @@ export function thinkingEfforts(format: ThinkingFormat = 'effort'): readonly Rea
 }
 
 export const generationFields = {
-  reply: { maxTokens: 'maxTokens', effort: 'reasoningEffort', thinking: 'thinkingEnabled', temperature: 'temperature' },
-  normalization: { maxTokens: 'normalizationMaxTokens', effort: 'normalizationReasoningEffort', thinking: 'normalizationThinkingEnabled', temperature: 'normalizationTemperature' },
+  reply: { maxTokens: 'maxTokens', effort: 'reasoningEffort', thinking: 'thinkingEnabled', temperature: 'temperature', sampling: 'sampling' },
+  normalization: { maxTokens: 'normalizationMaxTokens', effort: 'normalizationReasoningEffort', thinking: 'normalizationThinkingEnabled', temperature: 'normalizationTemperature', sampling: 'normalizationSampling' },
 } as const;
 export type GenerationTarget = keyof typeof generationFields;
 type GenerationField = typeof generationFields[GenerationTarget][keyof typeof generationFields.reply];
+
+export type NumberBounds = { min: number; max: number; integer?: boolean };
+export const temperatureBounds: NumberBounds = { min: 0, max: 2 };
+export const tokenLimitBounds: NumberBounds = { min: 1, max: 131072, integer: true };
+export const samplingParameters = {
+  top_p: { min: 0, max: 1 },
+  top_k: { min: 0, max: 2147483647, integer: true },
+  min_p: { min: 0, max: 1, hint: 'llama.cpp / RouterAI' },
+  top_a: { min: 0, max: 1, hint: 'RouterAI' },
+  typical_p: { min: 0, max: 1, hint: 'llama.cpp' },
+  frequency_penalty: { min: -2, max: 2 },
+  presence_penalty: { min: -2, max: 2 },
+  repeat_penalty: { min: 0, max: 2, hint: 'llama.cpp' },
+  repeat_last_n: { min: -1, max: 4194304, integer: true, hint: 'llama.cpp' },
+  repetition_penalty: { min: 0, max: 2, hint: 'RouterAI' },
+  seed: { min: 0, max: 4294967295, integer: true },
+} satisfies Record<string, NumberBounds & { hint?: string }>;
+export type SamplingParameter = keyof typeof samplingParameters;
+export type SamplingSettings = Partial<Record<SamplingParameter, number>>;
+export const samplingKeys = Object.keys(samplingParameters) as SamplingParameter[];
+
+export function inNumberBounds(value: unknown, { min, max, integer }: NumberBounds): value is number {
+  return typeof value === 'number' && Number.isFinite(value) && value >= min && value <= max && (!integer || Number.isSafeInteger(value));
+}
 
 export interface ModelProfile {
   id: string;
@@ -34,14 +58,17 @@ export interface ModelProfile {
   reasoningReplay?: ReasoningReplayField;
   preserveThinking?: boolean;
   endpoint?: string;
-  maxTokens?: number;
-  normalizationMaxTokens?: number;
+  // null leaves the limit to the API; an absent setting uses the AliasAI default.
+  maxTokens?: number | null;
+  normalizationMaxTokens?: number | null;
   reasoningEffort?: ReasoningEffort;
   normalizationReasoningEffort?: ReasoningEffort;
   thinkingEnabled?: boolean;
   normalizationThinkingEnabled?: boolean;
   temperature?: number;
   normalizationTemperature?: number;
+  sampling?: SamplingSettings;
+  normalizationSampling?: SamplingSettings;
   voice?: string;
   format?: 'wav' | 'mp3' | 'pcm';
   pcmSampleRate?: number;
@@ -60,13 +87,26 @@ export const sameChatConnection = (a: ModelProfile, b: ModelProfile) => a.id ===
 
 export type GenerationProfile = Pick<ModelProfile, 'contextSize' | GenerationField>;
 
+export function defaultGenerationLimit(contextSize: number, independent: boolean) {
+  return independent ? 6144 : Math.min(2048, Math.floor(contextSize / 2));
+}
+
 export function generationSettings(profile: GenerationProfile, independent = false) {
   const fields = generationFields[independent ? 'normalization' : 'reply'];
+  const maxTokens = profile[fields.maxTokens];
+  const temperature = profile[fields.temperature];
+  const values = profile[fields.sampling];
+  const sampling: SamplingSettings = {};
+  for (const key of samplingKeys) {
+    const value = values?.[key];
+    if (inNumberBounds(value, samplingParameters[key])) sampling[key] = value;
+  }
   return {
-    maxTokens: profile[fields.maxTokens] ?? (independent ? 6144 : Math.min(2048, Math.floor(profile.contextSize / 2))),
+    maxTokens: maxTokens === null ? undefined : maxTokens ?? defaultGenerationLimit(profile.contextSize, independent),
     effort: profile[fields.effort],
     thinkingEnabled: profile[fields.thinking],
-    temperature: profile[fields.temperature],
+    temperature: inNumberBounds(temperature, temperatureBounds) ? temperature : undefined,
+    sampling,
   };
 }
 

@@ -5,6 +5,7 @@ import { dialoguePrompt, dialoguePromptVersion } from '../shared/dialogue.js';
 import type { ChatMessage, DialogueGenerationResult } from '../shared/dialogue.js';
 import { buildChatRequest } from '../shared/chat-request.js';
 import type { ModelProfile } from '../shared/model-profiles.js';
+import { samplingKeys } from '../shared/model-profiles.js';
 
 type Credentials = { key: string; endpoint: string };
 export class RemoteChatError extends Error {
@@ -86,7 +87,8 @@ export class HttpChatEngine {
           reasoningInputHashes: history.map(digest),
           effectiveRequestSettings: { model: body.model, reasoning: body.reasoning, reasoningEffort: body.reasoning_effort,
             thinking: body.thinking, chatTemplate: body.chat_template_kwargs, maxTokens: body.max_tokens,
-            temperature: body.temperature, stream: false, reasoningHistoryField: replay ?? null, historyPolicy: 'all-completed-turns' } } };
+            temperature: body.temperature, sampling: Object.fromEntries(samplingKeys.filter(key => body[key] !== undefined).map(key => [key, body[key]])),
+            stream: false, reasoningHistoryField: replay ?? null, historyPolicy: 'all-completed-turns' } } };
     } catch (error) {
       const label = this.profile.name;
       if (error instanceof RemoteChatError) throw new RemoteChatError(error.kind, redact(error.details), label);

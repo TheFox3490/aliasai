@@ -129,6 +129,34 @@ test('thinking fields and temperatures are explicit and independent for reply an
  assert.equal(remoteChatRequest(messages,direct,undefined,true).reasoning_effort,'none');
 });
 
+test('validates and persists optional token limits and independent sampling settings', async () => {
+ const dir = path.resolve('artifacts', `sampling-profile-${randomUUID()}`);
+ await mkdir(dir, { recursive: true });
+ const store = new ModelProfiles(dir, '.', {});
+ const input = { name: 'Sampling', model: 'fixture', endpoint: 'http://127.0.0.1:8080/v1',
+  audio: false, contextSize: 8192, maxTokens: null, sampling: { top_k: 0, frequency_penalty: -0.5 },
+  normalizationMaxTokens: 8192, normalizationSampling: { min_p: 0.1 } };
+ try {
+  await assert.rejects(store.save({ ...input, temperature: 99999 }), /Температура/);
+  await assert.rejects(store.save({ ...input, sampling: { top_p: 1.01 } }), /top_p/);
+  await assert.rejects(store.save({ ...input, sampling: { top_k: 2.5 } }), /top_k/);
+  await assert.rejects(store.save({ ...input, sampling: { stream: 1 } }), /stream/);
+  const { id } = await store.save(input);
+  const profile = store.get(id);
+  assert.equal(profile.maxTokens, null);
+  const reply = remoteChatRequest(messages, profile);
+  assert.equal(Object.hasOwn(reply, 'max_tokens'), false);
+  assert.equal(reply.top_k, 0);
+  assert.equal(reply.frequency_penalty, -0.5);
+  assert.equal(Object.hasOwn(reply, 'min_p'), false);
+  const normalization = remoteChatRequest(messages, profile, undefined, true);
+  assert.equal(normalization.max_tokens, 8192);
+  assert.equal(normalization.min_p, 0.1);
+  assert.equal(Object.hasOwn(normalization, 'top_k'), false);
+  assert.equal(remoteChatRequest(messages, profile, 512).max_tokens, 512);
+ } finally { store.close(); }
+});
+
 test('text-only profile refuses audio before HTTP',async()=>{
  assert.doesNotThrow(()=>validateDialogueConfig(defaultDialogueConfig));
  assert.throws(()=>validateDialogueConfig({...defaultDialogueConfig,profile:deepseekProfile,mode:'audio'}),/только текст/);

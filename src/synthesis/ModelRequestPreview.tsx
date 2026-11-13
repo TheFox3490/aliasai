@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { buildChatRequest } from '../../shared/chat-request';
 import type { ChatMessage } from '../../shared/dialogue';
-import type { ModelProfileInput } from '../../shared/model-profiles';
+import type { GenerationTarget, ModelProfileInput } from '../../shared/model-profiles';
 
 const sampleDialogue: ChatMessage[] = [
   { role: 'system', content: 'Угадывай слова по подсказкам.' },
@@ -28,21 +28,19 @@ function HighlightedJson({ value }: { value: object }) {
   </code></pre>;
 }
 
-export function ModelRequestPreview({ profile }: { profile: ModelProfileInput }) {
-  const [sample, setSample] = useState<'chat' | 'audio' | 'normalization'>('chat');
-  const mode = sample === 'audio' && !profile.audio ? 'chat' : sample;
-  const independent = mode === 'normalization';
-  const messages = independent ? sampleNormalization : mode === 'audio' ? sampleAudioDialogue : sampleDialogue;
+export function ModelRequestPreview({ profile, target }: { profile: ModelProfileInput; target: GenerationTarget }) {
+  const [sample, setSample] = useState<'chat' | 'audio'>('chat');
+  const independent = target === 'normalization';
+  const audio = sample === 'audio' && profile.audio;
+  const messages = independent ? sampleNormalization : audio ? sampleAudioDialogue : sampleDialogue;
   const { messages: wire, ...parameters } = buildChatRequest(messages, { ...profile, model: profile.model.trim() || '<ID модели>' }, undefined, independent);
   return <section className="model-request-preview" aria-label="Пример запроса">
     <div className="model-request-heading">
-      <div><h3 className="text-xs font-semibold text-stone-700">Пример запроса</h3>
+      <div><h3 className="text-xs font-semibold text-stone-700">{independent ? 'Пример запроса нормализации' : 'Пример запроса ответа'}</h3>
         <p className="text-xs text-stone-500">Тело запроса с условными репликами</p></div>
-      <select className="desktop-select" aria-label="Вид запроса для примера" value={mode} onChange={e => setSample(e.target.value as typeof sample)}>
-        <option value="chat">Ответ · текст</option>
-        {profile.audio && <option value="audio">Ответ · WAV</option>}
-        <option value="normalization">Нормализация</option>
-      </select>
+      {!independent && profile.audio && <select className="desktop-select" aria-label="Вид запроса для примера" value={sample} onChange={e => setSample(e.target.value as typeof sample)}>
+        <option value="chat">Текст</option><option value="audio">WAV</option>
+      </select>}
     </div>
     <HighlightedJson value={{ ...parameters, messages: wire }} />
   </section>;
