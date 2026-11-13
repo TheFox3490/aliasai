@@ -32,7 +32,7 @@ if (twoStage) {
 const save = () => fs.writeFileSync(path.join(directory, 'results.json'), JSON.stringify(report, null, 2) + '\n');
 
 async function main() {
-  const engine = new HttpChatEngine({...deepseekProfile, reasoningEffort: 'high'}, () => readRemoteCredentials(root));
+  const engine = new HttpChatEngine({...deepseekProfile, reasoningEffort: 'high', temperature: 1}, () => readRemoteCredentials(root));
   try {
     for (const input of source.inputs) {
       let currentText = input.text;

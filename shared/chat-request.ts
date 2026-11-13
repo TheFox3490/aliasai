@@ -1,9 +1,8 @@
 import type { ChatMessage } from './dialogue.js';
-import { generationSettings } from './model-profiles.js';
-import type { ModelProfile, ReasoningEffort, ThinkingFormat } from './model-profiles.js';
+import { generationSettings, usesThinkingTemplate } from './model-profiles.js';
+import type { GenerationProfile, ModelProfile, ThinkingFormat } from './model-profiles.js';
 
-type RequestProfile = Pick<ModelProfile, 'model' | 'thinkingFormat' | 'reasoningReplay' | 'contextSize'
-  | 'maxTokens' | 'normalizationMaxTokens' | 'reasoningEffort' | 'normalizationReasoningEffort'>;
+type RequestProfile = GenerationProfile & Pick<ModelProfile, 'model' | 'thinkingFormat' | 'reasoningReplay' | 'preserveThinking'>;
 
 export function buildChatRequest(messages: ChatMessage[], profile: RequestProfile, maxTokens?: number, independent = false) {
   const replay = independent ? undefined : profile.reasoningReplay;
@@ -13,25 +12,23 @@ export function buildChatRequest(messages: ChatMessage[], profile: RequestProfil
       ...(replay && message.role === 'assistant' && value !== undefined ? { [replay]: value } : {}) };
   });
   const settings = generationSettings(profile, independent);
-  const thinking = thinkingOptions(profile.thinkingFormat, settings.effort, replay !== undefined);
+  const thinking = thinkingOptions(profile.thinkingFormat, settings, independent ? undefined : profile.preserveThinking);
   return { model: profile.model, messages: wire, ...thinking, max_tokens: maxTokens ?? settings.maxTokens,
-    temperature: 1, stream: false };
+    ...(settings.temperature !== undefined ? { temperature: settings.temperature } : {}), stream: false };
 }
 
-function thinkingOptions(format: ThinkingFormat | undefined, effort: ReasoningEffort, preserve: boolean): {
+function thinkingOptions(format: ThinkingFormat | undefined, { effort, thinkingEnabled }: ReturnType<typeof generationSettings>, preserveThinking?: boolean): {
   reasoning_effort?: string; reasoning?: { effort: string }; thinking?: { type: 'enabled' | 'disabled' };
   chat_template_kwargs?: { enable_thinking?: boolean; preserve_thinking?: boolean };
 } {
-  const template = format === 'template' || format === 'qwen-template';
-  const explicit = effort !== 'omit';
-  if (template) {
-    const kwargs = { ...(explicit ? { enable_thinking: effort !== 'none' } : {}),
-      ...(format === 'qwen-template' && preserve ? { preserve_thinking: true } : {}) };
-    return { ...(Object.keys(kwargs).length ? { chat_template_kwargs: kwargs } : {}),
-      ...(format === 'qwen-template' && explicit && effort !== 'on' && effort !== 'none' ? { reasoning_effort: effort } : {}) };
-  }
-  if (!explicit) return {};
-  if (format === 'nested') return { reasoning: { effort } };
-  if (format === 'deepseek') return { thinking: { type: effort === 'none' ? 'disabled' : 'enabled' }, ...(effort !== 'none' ? { reasoning_effort: effort } : {}) };
-  return { reasoning_effort: effort };
+  const flatEffort = effort === undefined ? {} : { reasoning_effort: effort };
+  const kwargs = {
+    ...(usesThinkingTemplate(format) && thinkingEnabled !== undefined ? { enable_thinking: thinkingEnabled } : {}),
+    ...(preserveThinking === undefined ? {} : { preserve_thinking: preserveThinking }),
+  };
+  return {
+    ...(Object.keys(kwargs).length ? { chat_template_kwargs: kwargs } : {}),
+    ...(format === 'deepseek' && thinkingEnabled !== undefined ? { thinking: { type: thinkingEnabled ? 'enabled' : 'disabled' } } : {}),
+    ...(format === 'nested' ? (effort === undefined ? {} : { reasoning: { effort } }) : format === 'template' ? {} : flatEffort),
+  };
 }

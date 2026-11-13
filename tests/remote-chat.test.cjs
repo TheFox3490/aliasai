@@ -29,6 +29,35 @@ test('profile migration removes local launch fields and preserves saved secrets 
  } finally {store.close();}
 });
 
+test('migrates implicit thinking switches in saved HTTP profiles', async () => {
+ const dir = path.resolve('artifacts', `thinking-migration-${randomUUID()}`);
+ await mkdir(dir, { recursive: true });
+ const db = new DatabaseSync(path.join(dir, 'models.sqlite'));
+ db.exec('CREATE TABLE models (id TEXT PRIMARY KEY, data TEXT NOT NULL, secret BLOB); PRAGMA user_version=1');
+ const insert = db.prepare('INSERT INTO models (id,data) VALUES (?,?)');
+ for (const profile of [
+  { ...gemmaProfile, reasoningEffort: 'none', normalizationReasoningEffort: 'omit' },
+  { ...gemmaProfile, id: 'qwen', thinkingFormat: 'qwen-template', reasoningEffort: 'low', normalizationReasoningEffort: 'on', reasoningReplay: 'reasoning_content' },
+  { ...deepseekProfile, id: 'deepseek-direct', thinkingFormat: 'deepseek', reasoningEffort: 'none', normalizationReasoningEffort: 'max' },
+ ]) insert.run(profile.id, JSON.stringify(profile));
+ db.close();
+ const store = new ModelProfiles(dir, '.', {});
+ try {
+  assert.deepEqual(remoteChatRequest(messages, store.get(gemmaProfile.id)).chat_template_kwargs, { enable_thinking: false });
+  const qwen = store.get('qwen');
+  assert.deepEqual(remoteChatRequest(messages, qwen).chat_template_kwargs, { enable_thinking: true, preserve_thinking: true });
+  assert.equal(qwen.reasoningEffort, 'low');
+  assert.equal(qwen.normalizationThinkingEnabled, true);
+  assert.equal(qwen.normalizationReasoningEffort, undefined);
+  const direct = store.get('deepseek-direct');
+  assert.deepEqual(remoteChatRequest(messages, direct).thinking, { type: 'disabled' });
+  assert.equal(direct.reasoningEffort, undefined);
+  assert.equal(direct.normalizationThinkingEnabled, true);
+  assert.equal(direct.normalizationReasoningEffort, 'max');
+  assert.equal(direct.temperature, undefined);
+ } finally { store.close(); }
+});
+
 test('credentials stay server-side; endpoint is HTTPS without redirects/query credentials',async()=>{
  const dir=path.resolve('artifacts',`remote-unit-${randomUUID()}`);await mkdir(dir,{recursive:true});
  await writeFile(path.join(dir,'remote-api.txt'),key+'\r\nhttps://fixture.invalid/api/v1\r\n');
@@ -70,21 +99,34 @@ test('independent normalization gets its own budget and accepts a final answer w
  } finally {engine.dispose();}
 });
 
-test('profile limits and effort are independent, and omit sends no effort field',()=>{
- const settings={...deepseekProfile,maxTokens:9000,normalizationMaxTokens:12000,reasoningEffort:'omit',normalizationReasoningEffort:'high'};
+test('thinking fields and temperatures are explicit and independent for reply and normalization',()=>{
+ const settings={...deepseekProfile,maxTokens:9000,normalizationMaxTokens:12000,normalizationReasoningEffort:'high',temperature:0,normalizationTemperature:0.6};
  const reply=remoteChatRequest(messages,settings);
  const normalization=remoteChatRequest(messages,settings,undefined,true);
  assert.equal(reply.max_tokens,9000);
  assert.equal(normalization.max_tokens,12000);
+ assert.equal(reply.temperature,0);
+ assert.equal(normalization.temperature,0.6);
  assert.ok(!Object.hasOwn(reply,'reasoning') && !Object.hasOwn(reply,'reasoning_effort'));
  assert.equal(normalization.reasoning.effort,'high');
  const local=remoteChatRequest(messages,gemmaProfile);
  assert.equal(local.max_tokens,512);
  assert.ok(!Object.hasOwn(local,'reasoning') && !Object.hasOwn(local,'reasoning_effort') && !Object.hasOwn(local,'include_reasoning'));
- assert.deepEqual(remoteChatRequest(messages,{...gemmaProfile,reasoningEffort:'none'}).chat_template_kwargs,{enable_thinking:false});
- const qwen=remoteChatRequest(messages,{...gemmaProfile,model:'qwen',thinkingFormat:'qwen-template',reasoningReplay:'reasoning_content',reasoningEffort:'xhigh'});
- assert.deepEqual(qwen.chat_template_kwargs,{enable_thinking:true,preserve_thinking:true});
- assert.equal(qwen.reasoning_effort,'xhigh');
+ assert.equal(Object.hasOwn(local, 'temperature'), false);
+ assert.deepEqual(remoteChatRequest(messages,{...gemmaProfile,thinkingEnabled:false}).chat_template_kwargs,{enable_thinking:false});
+ const qwen={...gemmaProfile,model:'qwen',thinkingFormat:'qwen-template',reasoningReplay:'reasoning_content'};
+ const effortOnly=remoteChatRequest(messages,{...qwen,reasoningEffort:'xhigh'});
+ assert.equal(effortOnly.chat_template_kwargs,undefined);
+ assert.equal(effortOnly.reasoning_effort,'xhigh');
+ const toggleOnly=remoteChatRequest(messages,{...qwen,thinkingEnabled:true,preserveThinking:false});
+ assert.deepEqual(toggleOnly.chat_template_kwargs,{enable_thinking:true,preserve_thinking:false});
+ assert.equal(toggleOnly.reasoning_effort,undefined);
+ assert.deepEqual(remoteChatRequest(messages,{...qwen,preserveThinking:true}).chat_template_kwargs,{preserve_thinking:true});
+ const direct={...deepseekProfile,thinkingFormat:'deepseek',thinkingEnabled:true,normalizationReasoningEffort:'none'};
+ assert.deepEqual(remoteChatRequest(messages,direct).thinking,{type:'enabled'});
+ assert.equal(remoteChatRequest(messages,direct).reasoning_effort,undefined);
+ assert.equal(remoteChatRequest(messages,direct,undefined,true).thinking,undefined);
+ assert.equal(remoteChatRequest(messages,direct,undefined,true).reasoning_effort,'none');
 });
 
 test('text-only profile refuses audio before HTTP',async()=>{

@@ -28,18 +28,12 @@ function HighlightedJson({ value }: { value: object }) {
   </code></pre>;
 }
 
-export function ModelRequestPreview({ profile, prototypePreserve }: { profile: ModelProfileInput; prototypePreserve?: boolean }) {
+export function ModelRequestPreview({ profile }: { profile: ModelProfileInput }) {
   const [sample, setSample] = useState<'chat' | 'audio' | 'normalization'>('chat');
   const mode = sample === 'audio' && !profile.audio ? 'chat' : sample;
   const independent = mode === 'normalization';
   const messages = independent ? sampleNormalization : mode === 'audio' ? sampleAudioDialogue : sampleDialogue;
   const { messages: wire, ...parameters } = buildChatRequest(messages, { ...profile, model: profile.model.trim() || '<ID модели>' }, undefined, independent);
-  if (prototypePreserve !== undefined && !independent) {
-    // Only the prototype simulates an independent template kwarg toggle.
-    const { preserve_thinking: _preserve, ...kwargs } = parameters.chat_template_kwargs ?? {};
-    parameters.chat_template_kwargs = prototypePreserve ? { ...kwargs, preserve_thinking: true }
-      : Object.keys(kwargs).length ? kwargs : undefined;
-  }
   return <section className="model-request-preview" aria-label="Пример запроса">
     <div className="model-request-heading">
       <div><h3 className="text-xs font-semibold text-stone-700">Пример запроса</h3>

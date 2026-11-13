@@ -2,18 +2,26 @@ export const gemmaProfileId = 'gemma4-e4b';
 export const deepseekProfileId = 'deepseek/deepseek-v4.1-flash-1017';
 export type ProfileRole = 'chat' | 'asr' | 'tts';
 export type AudioProfileId = `http:${string}`;
-export const reasoningEfforts = ['omit', 'none', 'on', 'low', 'medium', 'high', 'xhigh', 'max'] as const;
+export const reasoningEfforts = ['none', 'low', 'medium', 'high', 'xhigh', 'max'] as const;
 export type ReasoningEffort = typeof reasoningEfforts[number];
 export const thinkingFormats = ['effort', 'nested', 'deepseek', 'template', 'qwen-template'] as const;
 export type ThinkingFormat = typeof thinkingFormats[number];
 export const reasoningReplayFields = ['reasoning_content', 'reasoning', 'reasoning_details'] as const;
 export type ReasoningReplayField = typeof reasoningReplayFields[number];
+export const usesThinkingTemplate = (format?: ThinkingFormat) => format === 'template' || format === 'qwen-template';
 export function thinkingEfforts(format: ThinkingFormat = 'effort'): readonly ReasoningEffort[] {
-  if (format === 'template') return ['omit', 'none', 'on'];
-  if (format === 'qwen-template') return ['omit', 'none', 'on', 'low', 'medium', 'xhigh'];
-  if (format === 'deepseek') return ['omit', 'none', 'low', 'high', 'max'];
-  return ['omit', 'none', 'low', 'medium', 'high', 'xhigh', 'max'];
+  if (format === 'template') return [];
+  if (format === 'qwen-template') return ['low', 'medium', 'xhigh'];
+  if (format === 'deepseek') return ['none', 'low', 'high', 'max'];
+  return reasoningEfforts;
 }
+
+export const generationFields = {
+  reply: { maxTokens: 'maxTokens', effort: 'reasoningEffort', thinking: 'thinkingEnabled', temperature: 'temperature' },
+  normalization: { maxTokens: 'normalizationMaxTokens', effort: 'normalizationReasoningEffort', thinking: 'normalizationThinkingEnabled', temperature: 'normalizationTemperature' },
+} as const;
+export type GenerationTarget = keyof typeof generationFields;
+type GenerationField = typeof generationFields[GenerationTarget][keyof typeof generationFields.reply];
 
 export interface ModelProfile {
   id: string;
@@ -24,11 +32,16 @@ export interface ModelProfile {
   audio: boolean;
   thinkingFormat?: ThinkingFormat;
   reasoningReplay?: ReasoningReplayField;
+  preserveThinking?: boolean;
   endpoint?: string;
   maxTokens?: number;
   normalizationMaxTokens?: number;
   reasoningEffort?: ReasoningEffort;
   normalizationReasoningEffort?: ReasoningEffort;
+  thinkingEnabled?: boolean;
+  normalizationThinkingEnabled?: boolean;
+  temperature?: number;
+  normalizationTemperature?: number;
   voice?: string;
   format?: 'wav' | 'mp3' | 'pcm';
   pcmSampleRate?: number;
@@ -45,12 +58,15 @@ export const profileRole = (profile: ModelProfile): ProfileRole => profile.role 
 export const isChatProfile = (profile: ModelProfile) => profileRole(profile) === 'chat' && (!!profile.endpoint || profile.id === deepseekProfileId);
 export const sameChatConnection = (a: ModelProfile, b: ModelProfile) => a.id === b.id && a.endpoint === b.endpoint && a.model === b.model;
 
-export function generationSettings(profile: Pick<ModelProfile, 'contextSize' | 'maxTokens' | 'normalizationMaxTokens' | 'reasoningEffort' | 'normalizationReasoningEffort'>, independent = false) {
-  const maxTokens = independent ? profile.normalizationMaxTokens : profile.maxTokens;
-  const effort = independent ? profile.normalizationReasoningEffort : profile.reasoningEffort;
+export type GenerationProfile = Pick<ModelProfile, 'contextSize' | GenerationField>;
+
+export function generationSettings(profile: GenerationProfile, independent = false) {
+  const fields = generationFields[independent ? 'normalization' : 'reply'];
   return {
-    maxTokens: maxTokens ?? (independent ? 6144 : Math.min(2048, Math.floor(profile.contextSize / 2))),
-    effort: effort ?? 'omit',
+    maxTokens: profile[fields.maxTokens] ?? (independent ? 6144 : Math.min(2048, Math.floor(profile.contextSize / 2))),
+    effort: profile[fields.effort],
+    thinkingEnabled: profile[fields.thinking],
+    temperature: profile[fields.temperature],
   };
 }
 

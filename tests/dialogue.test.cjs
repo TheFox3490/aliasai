@@ -55,6 +55,27 @@ test('dialogue migration backs up the database and removes only existing empty c
   reopened.close();
 });
 
+test('generation migration updates dialogue snapshots without pruning newer empty dialogues', async () => {
+  const f = await fixture();
+  const empty = f.store.create(defaultDialogueConfig);
+  const turn = await f.store.add(request(f.dialogue.id));
+  const oldConfig = { ...f.dialogue.config, profile: { ...gemmaProfile, reasoningEffort: 'none' } };
+  f.store.db.prepare('UPDATE dialogues SET config=? WHERE id=?').run(JSON.stringify(oldConfig), f.dialogue.id);
+  f.store.update({ ...turn, status: 'completed', reply: 'Компас?', environment: { ...turn.environment, config: oldConfig } });
+  f.store.db.exec('PRAGMA user_version=2');
+  await f.close();
+
+  const migrated = await DialogueStore.open(f.dir);
+  try {
+    const dialogue = migrated.get(f.dialogue.id);
+    assert.equal(dialogue.config.profile.thinkingEnabled, false);
+    assert.equal(dialogue.config.profile.reasoningEffort, undefined);
+    assert.deepEqual(dialogue.turns[0].environment.config, dialogue.config);
+    assert.equal(dialogue.turns[0].reply, 'Компас?');
+    assert.equal(migrated.get(empty.id).count, 0);
+  } finally { migrated.close(); }
+});
+
 test('ASR gate precedes generation; natural replies and successful history persist outside reference catalog', async()=>{
   const gate=deferred(),entered=deferred(),f=await fixture('asr',{judge:{evaluate:async()=>{entered.resolve();return gate.promise;}}});
   try {

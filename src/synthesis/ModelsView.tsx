@@ -1,12 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import type { ModelProfile, ModelProfileInput, ProfileRole, ReasoningEffort } from '../../shared/model-profiles';
-import { deepseekProfileId, generationSettings, isChatProfile, profileRole, reasoningReplayFields, thinkingEfforts } from '../../shared/model-profiles';
+import type { ModelProfile, ModelProfileInput, ProfileRole } from '../../shared/model-profiles';
+import { deepseekProfileId, isChatProfile, profileRole } from '../../shared/model-profiles';
 import { errorText } from '../catalog/useCatalog';
 import { ModelRequestPreview } from './ModelRequestPreview';
-import { effortFields, ModelThinkingPrototype, ThinkingFormatOptions, withThinkingFormat } from './ModelThinkingPrototype';
+import { ModelGenerationSettings } from './ModelGenerationSettings';
 
 const blank: ModelProfileInput = { name: '', model: '', endpoint: '', contextSize: 8192, audio: false };
-const effortLabels: Record<ReasoningEffort, string> = { omit: 'Как на сервере', none: 'Выключить', on: 'Включить', low: 'Низкое', medium: 'Среднее', high: 'Высокое', xhigh: 'Очень высокое', max: 'Максимальное' };
 const roleLabels: Record<ProfileRole, string> = { chat: 'Собеседники и нормализация', asr: 'Распознавание речи', tts: 'Озвучка' };
 
 export function ModelsView({ profiles, onSaved }: { profiles: ModelProfile[]; onSaved: () => void }) {
@@ -82,10 +81,7 @@ function ModelProfileDialog({ initial, onClose, onSaved }: {
   const dialog = useRef<HTMLDialogElement>(null), nameInput = useRef<HTMLInputElement>(null), submitting = useRef(false);
   const [form, setForm] = useState(initial);
   const [busy, setBusy] = useState(false), [error, setError] = useState('');
-  const [showPrototype, setShowPrototype] = useState(false);
   const role = form.role ?? 'chat';
-  const prototype = role === 'chat' && showPrototype;
-  const defaults = { contextSize: form.contextSize };
   const title = initial.id ? 'Изменить профиль' : 'Добавить профиль';
   useEffect(() => { dialog.current?.showModal(); nameInput.current?.focus(); }, []);
   function close() {
@@ -113,11 +109,7 @@ function ModelProfileDialog({ initial, onClose, onSaved }: {
         </div>
         <button type="button" className="desktop-button px-3" aria-label="Закрыть редактор профиля" disabled={busy} onClick={close}>×</button>
       </header>
-      {role === 'chat' && <div className="editor-modes self-start" role="group" aria-label="Варианты редактора">
-        <button type="button" aria-pressed={!prototype} disabled={busy} onClick={() => setShowPrototype(false)}>Текущий редактор</button>
-        <button type="button" aria-pressed={prototype} disabled={busy} onClick={() => setShowPrototype(true)}>Макет thinking</button>
-      </div>}
-      <form className="model-profile-content" hidden={prototype} onSubmit={event => { event.preventDefault(); void save(); }}
+      <form className="model-profile-content" onSubmit={event => { event.preventDefault(); void save(); }}
         onInvalidCapture={event => {
           if (event.target instanceof HTMLElement) event.target.closest('details')?.setAttribute('open', '');
         }}
@@ -136,24 +128,7 @@ function ModelProfileDialog({ initial, onClose, onSaved }: {
             {role === 'chat' && <details className="model-profile-advanced">
               <summary className="cursor-pointer text-sm font-medium text-teal-800">Лимиты и рассуждения</summary>
               <div className="model-thinking-layout mt-2">
-                <div className="model-thinking-fields">
-                  <label className="annotation-label">Контекст, токены<input required type="number" min={512} max={4194304} className="desktop-select" value={form.contextSize} onChange={e => setForm({ ...form, contextSize: Number(e.target.value) })} /></label>
-                  <label className="annotation-label">Лимит ответа<input type="number" min={1} max={131072} className="desktop-select" placeholder={String(generationSettings(defaults).maxTokens)} value={form.maxTokens ?? ''} onChange={e => setForm({ ...form, maxTokens: e.target.value ? Number(e.target.value) : undefined })} /></label>
-                  <label className="annotation-label">Лимит нормализации<input type="number" min={1} max={131072} className="desktop-select" placeholder={String(generationSettings(defaults, true).maxTokens)} value={form.normalizationMaxTokens ?? ''} onChange={e => setForm({ ...form, normalizationMaxTokens: e.target.value ? Number(e.target.value) : undefined })} /></label>
-                  <label className="annotation-label model-thinking-wide">Формат управления thinking<select className="desktop-select" value={form.thinkingFormat ?? 'effort'} onChange={e => {
-                    setForm({ ...form, ...withThinkingFormat(form, e.target.value as NonNullable<ModelProfileInput['thinkingFormat']>) });
-                  }}>
-                    <ThinkingFormatOptions />
-                  </select></label>
-                  {effortFields.map(([field, label]) =>
-                    <label key={field} className="annotation-label">{label}<select className="desktop-select" value={form[field] ?? 'omit'} onChange={e => setForm({ ...form, [field]: e.target.value as ReasoningEffort })}>
-                      {thinkingEfforts(form.thinkingFormat).map(effort => <option key={effort} value={effort}>{effortLabels[effort]}</option>)}
-                    </select></label>)}
-                  <label className="annotation-label model-thinking-wide">Возвращать мысли из истории<select className="desktop-select" value={form.reasoningReplay ?? ''} onChange={e => setForm({ ...form, reasoningReplay: (e.target.value || undefined) as ModelProfileInput['reasoningReplay'] })}>
-                    <option value="">Выключено</option>{reasoningReplayFields.map(field => <option key={field} value={field}>{field}</option>)}
-                  </select></label>
-                  <label className="model-thinking-wide flex items-center gap-2 text-xs text-stone-600"><input type="checkbox" checked={form.audio} onChange={e => setForm({ ...form, audio: e.target.checked })} />Принимает WAV напрямую · звук отправляется на этот сервер</label>
-                </div>
+                <ModelGenerationSettings profile={form} update={patch => setForm(current => ({ ...current, ...patch }))} />
                 <ModelRequestPreview profile={form} />
               </div>
             </details>}
@@ -173,7 +148,6 @@ function ModelProfileDialog({ initial, onClose, onSaved }: {
           <button className="desktop-button model-profile-primary px-3" type="submit" disabled={busy}>{busy ? 'Сохраняем…' : initial.id ? 'Сохранить изменения' : 'Создать профиль'}</button>
         </footer>
       </form>
-      {role === 'chat' && <div className="model-profile-fields" hidden={!prototype} aria-label="Макет thinking"><ModelThinkingPrototype profile={form} /></div>}
     </div>
   </dialog>;
 }

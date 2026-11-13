@@ -63,7 +63,7 @@ const metadata={date:'2026-11-02',mode,promptVersion:dialoguePromptVersion,promp
  historyPolicy:'all completed pairs; remote assistant.reasoning_content unchanged',scenarios};
 if(previous){assert.equal(previous.promptSha256,metadata.promptSha256);assert.deepEqual(previous.scenarios,scenarios);}
 const results=previous?.results||[];const save=()=>fs.writeFileSync(file,JSON.stringify({...metadata,results},null,2));
-const engine=mode==='remote'?new HttpChatEngine({...deepseekProfile,reasoningReplay:'reasoning_content',reasoningEffort:'high'},()=>readRemoteCredentials(root)):new LlamaServerEngine(root,'gemma4-e4b-no-thinking',undefined,'vulkan');
+const engine=mode==='remote'?new HttpChatEngine({...deepseekProfile,reasoningReplay:'reasoning_content',reasoningEffort:'high',temperature:1},()=>readRemoteCredentials(root)):new LlamaServerEngine(root,'gemma4-e4b-no-thinking',undefined,'vulkan');
 const safeMessages=messages=>messages.map(({reasoning_content,...m})=>({...m,...(typeof reasoning_content==='string'?{reasoningSha256:sha(reasoning_content),reasoningCharacters:reasoning_content.length}:{})}));
 (async()=>{console.log('Artifacts: '+directory);save();try{
  for(const scenario of scenarios){const history=(scenario.history||[]).map(m=>mode==='remote'?m:(({reasoning_content,...rest})=>rest)(m));

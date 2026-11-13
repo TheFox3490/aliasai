@@ -8,7 +8,7 @@ import { validateDialogueConfig, validateDialogueSpeech } from '../shared/dialog
 import type { Dialogue, DialogueConfig, DialogueSend, DialogueSpeech, DialogueSummary, DialogueTurn } from '../shared/dialogue.js';
 import { defaultProfiles } from '../shared/model-profiles.js';
 import type { ModelProfile } from '../shared/model-profiles.js';
-import { migrateDialogue } from './profile-migration.cjs';
+import { migrateDialogue, migrateDialogueGeneration } from './profile-migration.cjs';
 
 const validId = (id: unknown): id is string => typeof id === 'string' && /^[a-zA-Z0-9][a-zA-Z0-9._-]{0,159}$/.test(id);
 export class DialogueStore {
@@ -23,16 +23,18 @@ export class DialogueStore {
       CREATE TABLE IF NOT EXISTS turns(id TEXT PRIMARY KEY, dialogue_id TEXT NOT NULL REFERENCES dialogues(id), data TEXT NOT NULL);
       CREATE INDEX IF NOT EXISTS turns_dialogue ON turns(dialogue_id);`);
     try {
-      migrateStore(this.db, file, 2, !!this.db.prepare('SELECT 1 FROM dialogues LIMIT 1').get(), () => {
-        this.db.exec('DELETE FROM dialogues WHERE NOT EXISTS (SELECT 1 FROM turns WHERE dialogue_id=dialogues.id)');
+      migrateStore(this.db, file, 3, !!this.db.prepare('SELECT 1 FROM dialogues LIMIT 1').get(), version => {
+        if (version < 2) this.db.exec('DELETE FROM dialogues WHERE NOT EXISTS (SELECT 1 FROM turns WHERE dialogue_id=dialogues.id)');
         const update = this.db.prepare('UPDATE dialogues SET config=? WHERE id=?');
         for (const row of this.db.prepare('SELECT id,config FROM dialogues').all()) {
-          update.run(JSON.stringify(migrateDialogue(JSON.parse(String(row.config)), lookup)), row.id);
+          const config = JSON.parse(String(row.config));
+          update.run(JSON.stringify(version < 2 ? migrateDialogue(config, lookup) : migrateDialogueGeneration(config)), row.id);
         }
         for (const row of this.db.prepare('SELECT data FROM turns').all()) {
           const turn = JSON.parse(String(row.data)) as DialogueTurn;
           if (!turn.environment?.config) continue;
-          turn.environment.config = migrateDialogue(turn.environment.config as DialogueConfig, lookup, true);
+          const config = turn.environment.config as DialogueConfig;
+          turn.environment.config = version < 2 ? migrateDialogue(config, lookup, true) : migrateDialogueGeneration(config);
           this.update(turn);
         }
       });

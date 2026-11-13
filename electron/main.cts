@@ -113,7 +113,8 @@ void app.whenReady().then(async () => {
       return createChatEngine(profiles, snapshot, profile => {
         const current = profiles.get(profile.id);
         return sameChatConnection(current, profile) ? { ...profile, maxTokens: current.maxTokens,
-          reasoningEffort: current.reasoningEffort, thinkingFormat: current.thinkingFormat, reasoningReplay: current.reasoningReplay } : profile;
+          reasoningEffort: current.reasoningEffort, thinkingEnabled: current.thinkingEnabled, temperature: current.temperature,
+          thinkingFormat: current.thinkingFormat, reasoningReplay: current.reasoningReplay, preserveThinking: current.preserveThinking } : profile;
       });
     },
   }, new NullJudge(), {

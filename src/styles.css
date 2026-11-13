@@ -144,7 +144,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 .model-profile-dialog { width: min(610px, calc(100vw - 32px)); overflow: hidden; }
 .model-profile-chat { width: min(900px, calc(100vw - 32px)); }
 .model-profile-form { display: flex; flex-direction: column; gap: 14px; max-height: calc(100dvh - 74px); }
-.model-profile-content:not([hidden]) { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+.model-profile-content { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
 .model-profile-fields { min-height: 0; overflow: auto; padding: 2px 4px; }
 .model-profile-advanced { @apply rounded border border-stone-200 bg-stone-50 p-3; grid-column: 1 / -1; }
 .model-profile-form footer { flex-shrink: 0; }
@@ -157,7 +157,7 @@ button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-
 .model-request-json .json-key { @apply text-sky-300; }
 .model-request-json .json-string { @apply text-emerald-300; }
 .model-request-json .json-literal { @apply text-amber-300; }
-.model-prototype-preserve { @apply rounded border border-stone-200 bg-stone-50 p-3; display: grid; gap: 10px; min-width: 0; }
+.model-generation-section { @apply rounded border border-stone-200 bg-white p-2; display: grid; align-content: start; gap: 8px; min-width: 0; }
 @media (min-width: 760px) {
   .model-thinking-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
 }

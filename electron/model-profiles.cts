@@ -2,10 +2,10 @@ import { DatabaseSync } from 'node:sqlite';
 import { randomUUID } from 'node:crypto';
 import path from 'node:path';
 import type { ModelProfile, ModelProfileInput, ProfileRole } from '../shared/model-profiles.js';
-import { deepseekProfile, defaultProfiles, profileRole, reasoningReplayFields, thinkingEfforts, thinkingFormats } from '../shared/model-profiles.js';
+import { deepseekProfile, defaultProfiles, generationFields, profileRole, reasoningReplayFields, thinkingEfforts, thinkingFormats, usesThinkingTemplate } from '../shared/model-profiles.js';
 import { readRemoteCredentials } from './remote-chat.cjs';
 import { migrateStore } from './sqlite-migration.cjs';
-import { migrateProfile } from './profile-migration.cjs';
+import { migrateGenerationProfile, migrateProfile } from './profile-migration.cjs';
 
 export function modelEndpoint(value: string, role: ProfileRole = 'chat') {
   let url: URL;
@@ -25,10 +25,11 @@ export class ModelProfiles {
     this.db = new DatabaseSync(file);
     this.db.exec('CREATE TABLE IF NOT EXISTS models (id TEXT PRIMARY KEY, data TEXT NOT NULL, secret BLOB)');
     try {
-      migrateStore(this.db, file, 1, !!this.db.prepare('SELECT 1 FROM models LIMIT 1').get(), () => {
+      migrateStore(this.db, file, 2, !!this.db.prepare('SELECT 1 FROM models LIMIT 1').get(), version => {
         const update = this.db.prepare('UPDATE models SET data=? WHERE id=?');
+        const migrate = version < 1 ? migrateProfile : migrateGenerationProfile;
         for (const row of this.db.prepare('SELECT id,data FROM models').all()) {
-          update.run(JSON.stringify(migrateProfile(JSON.parse(String(row.data)))), row.id);
+          update.run(JSON.stringify(migrate(JSON.parse(String(row.data)))), row.id);
         }
       });
     } catch (error) { this.db.close(); throw error; }
@@ -63,13 +64,20 @@ export class ModelProfiles {
     if (role === 'chat') {
       if (input.thinkingFormat !== undefined && !thinkingFormats.includes(input.thinkingFormat)) throw new Error('Неизвестный формат управления рассуждениями.');
       if (input.reasoningReplay !== undefined && !reasoningReplayFields.includes(input.reasoningReplay)) throw new Error('Неизвестное поле истории рассуждений.');
+      if (input.preserveThinking !== undefined && typeof input.preserveThinking !== 'boolean') throw new Error('Некорректное значение preserve_thinking.');
       model.thinkingFormat = input.thinkingFormat;
       model.reasoningReplay = input.reasoningReplay;
-      for (const field of ['reasoningEffort', 'normalizationReasoningEffort'] as const) {
-        const effort = input[field];
-        if (effort === undefined) continue;
-        if (!thinkingEfforts(model.thinkingFormat).includes(effort)) throw new Error('Некорректное усилие рассуждений для этого API.');
-        model[field] = effort;
+      model.preserveThinking = input.preserveThinking;
+      for (const fields of Object.values(generationFields)) {
+        const effort = input[fields.effort], thinking = input[fields.thinking], temperature = input[fields.temperature];
+        if (effort !== undefined && !thinkingEfforts(model.thinkingFormat).includes(effort)) throw new Error('Некорректное усилие рассуждений для этого API.');
+        if (thinking !== undefined && (typeof thinking !== 'boolean' || !(usesThinkingTemplate(model.thinkingFormat) || model.thinkingFormat === 'deepseek'))) {
+          throw new Error('Этот формат API не поддерживает отдельный переключатель thinking.');
+        }
+        if (temperature !== undefined && (!Number.isFinite(temperature) || temperature < 0)) throw new Error('Температура должна быть конечным неотрицательным числом.');
+        model[fields.effort] = effort;
+        model[fields.thinking] = thinking;
+        model[fields.temperature] = temperature;
       }
     }
     if (role === 'tts') {
